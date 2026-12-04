@@ -220,8 +220,31 @@ export const site = {
         title: "4. Data Retention and Deletion",
         text: "We retain your data for as long as the Bot is present in your Discord server or as long as your account is active. If the Bot is removed from a server, related configuration data may be deleted. You have the right to request the complete deletion of your personal data by contacting the developer team.",
       },
+      antiScraper: {
+        title: "5. Self-bot Protection",
+        intro:
+          "Servers can turn on Amelia’s protection against self-bots (accounts driven by a script that join servers to copy them). For it the Bot keeps a database shared by the servers that opt in:",
+        items: {
+          stored: {
+            label: "What is stored:",
+            text: "the Discord ID, last username and avatar of a suspicious account, the kind and date of each sign the Bot noticed (for example, joining several servers within an hour), the server it was seen on, and the reason of a moderator’s report. Never message content.",
+          },
+          activity: {
+            label: "Activity of new members:",
+            text: "on protected servers, when a member who joined after the protection was turned on first wrote and first entered voice. Deleted after 30 to 60 days.",
+          },
+          decisions: {
+            label: "Decisions:",
+            text: "the Bot only adds up signs; administrators of Amelia confirm or clear an account. Each sign stops counting after 30 to 180 days, and records without any sign left are deleted after 90 days.",
+          },
+          rights: {
+            label: "Your rights:",
+            text: "you can see the level of your own account, the reasons and their expiry on the Account standing page of your profile or with /user standing, and appeal there. Publicly, only “no record”, “under suspicion” (without details) or “confirmed” is shown.",
+          },
+        },
+      },
       cookies: {
-        title: "5. Cookies and Local Storage",
+        title: "6. Cookies and Local Storage",
         intro: "The website stores a small amount of data in your browser:",
         items: {
           session: {
@@ -247,7 +270,7 @@ export const site = {
         },
       },
       s5: {
-        title: "6. Contact Us",
+        title: "7. Contact Us",
         text: "If you have any questions or concerns about this Privacy Policy, please contact us via our Support Discord Server or reach out to the developer directly.",
       },
     },

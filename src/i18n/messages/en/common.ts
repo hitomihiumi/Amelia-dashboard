@@ -46,6 +46,7 @@ export const common = {
     docs: "Docs",
     news: "News",
     status: "Status",
+    scrapers: "Self-bot check",
     terms: "Terms of Service",
     privacy: "Privacy Policy",
     dashboard: "Dashboard",

@@ -7,6 +7,7 @@ export const adminScrapers: Dict<typeof en> = {
     "Аккаунты, которые бот подозревает в сборе данных серверов. Подтвердите или снимите подозрения: пока бот только оповещает и никого не наказывает.",
   unavailable: "Не удалось прочитать базу self-ботов.",
   counts: {
+    appeals: "Апелляции",
     queue: "На проверку",
     suspected: "Подозреваемые",
     confirmed: "Подтверждённые",
@@ -19,6 +20,7 @@ export const adminScrapers: Dict<typeof en> = {
   },
   filter: {
     queue: "На проверку",
+    appeals: "Апелляции",
     suspected: "Подозреваемые",
     confirmed: "Подтверждённые",
     cleared: "Сняты",
@@ -37,6 +39,7 @@ export const adminScrapers: Dict<typeof en> = {
     title: "Пусто",
     text: "Под этот фильтр не подходит ни один аккаунт.",
   },
+  appealTag: "апелляция",
   openAccount: "Открыть {name}",
   pageOf: "{from}–{to} из {total}",
   prev: "Назад",
@@ -106,7 +109,23 @@ export const adminScrapers: Dict<typeof en> = {
     reopened: "Аккаунт снова на проверке",
     deleted: "Запись удалена",
   },
+  answer: {
+    title: "Ответ на апелляцию",
+    response: "Ответ владельцу",
+    responseHint:
+      "Показывается на его странице состояния и приходит в личные сообщения. Обязателен для отказа.",
+    approve: "Одобрить и снять подозрения",
+    reject: "Отклонить",
+    approved: "Апелляция одобрена, подозрения сняты",
+    rejected: "Апелляция отклонена",
+    disputed:
+      "Оспаривает {count, plural, one {# признак} few {# признака} many {# признаков} other {# признака}}",
+    handled: "Ответил {by}, {date}",
+  },
   errors: {
+    responseRequired: "Напишите ответ, чтобы отклонить апелляцию.",
+    responseLength: "Ответ слишком длинный (не больше 1000 символов).",
+    appealNotPending: "На эту апелляцию уже ответили.",
     unknownDecision: "Неизвестное решение.",
     noteLength: "Комментарий слишком длинный (не больше 500 символов).",
     noteRequired: "Напишите, почему подозрения сняты.",

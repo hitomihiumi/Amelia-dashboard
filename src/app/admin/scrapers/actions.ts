@@ -73,6 +73,8 @@ export async function reviewScraper(input: {
           clearedAt,
           score: scoreOf(account.evidence, now, clearedAt),
           guildsSeen: guildsOf(counting).size,
+          // Back in review: a new confirmation is announced to the owner again.
+          ...(decision === "reopen" ? { notifiedStatus: null } : {}),
         },
       });
     }
@@ -100,6 +102,83 @@ export async function deleteScraper(input: { userId: string }): Promise<ScraperA
     return { ok: true };
   } catch (error) {
     console.error("[Admin Scrapers] Delete failed:", error);
+    return { ok: false, error: t("adminScrapers.errors.saveFailed") };
+  }
+}
+
+const RESPONSE_MAX = 1000;
+const APPEAL_COOLDOWN_DAYS = 30;
+
+/**
+ * Answer an appeal. Approving clears the account (all evidence seen so far stops counting, like
+ * `clear`); rejecting needs an answer and closes appeals for 30 days. The bot tells the owner by
+ * direct message, the standing page shows the answer.
+ */
+export async function answerScraperAppeal(input: {
+  appealId: string;
+  approve: boolean;
+  response?: string;
+}): Promise<ScraperActionResult> {
+  const t = await getT();
+  try {
+    const gate = await requireSiteAdmin();
+    if (!gate.ok) return gate;
+
+    const response = String(input?.response ?? "").trim();
+    if (response.length > RESPONSE_MAX) {
+      return { ok: false, error: t("adminScrapers.errors.responseLength") };
+    }
+    if (!input?.approve && !response) {
+      return { ok: false, error: t("adminScrapers.errors.responseRequired") };
+    }
+
+    const appeal = await prisma.scraperAppeal.findUnique({
+      where: { id: String(input?.appealId ?? "") },
+      include: { account: { include: { evidence: true } } },
+    });
+    if (!appeal) return { ok: false, error: t("adminScrapers.errors.notFound") };
+    if (appeal.status !== "pending") {
+      return { ok: false, error: t("adminScrapers.errors.appealNotPending") };
+    }
+
+    const now = new Date();
+    const handled = { response: response || null, handledBy: gate.admin.id, handledAt: now };
+
+    if (input.approve) {
+      await prisma.$transaction([
+        prisma.scraperAppeal.update({
+          where: { id: appeal.id },
+          data: { ...handled, status: "approved" },
+        }),
+        prisma.scraperAccount.update({
+          where: { userId: appeal.userId },
+          data: {
+            status: "cleared",
+            clearedAt: now,
+            score: scoreOf(appeal.account.evidence, now, now),
+            guildsSeen: 0,
+            reviewedBy: gate.admin.id,
+            reviewedAt: now,
+            reviewNote: response || appeal.account.reviewNote,
+          },
+        }),
+      ]);
+    } else {
+      await prisma.scraperAppeal.update({
+        where: { id: appeal.id },
+        data: {
+          ...handled,
+          status: "rejected",
+          cooldownUntil: new Date(now.getTime() + APPEAL_COOLDOWN_DAYS * 24 * 60 * 60 * 1000),
+        },
+      });
+    }
+
+    revalidate(appeal.userId);
+    revalidatePath("/profile/standing");
+    return { ok: true };
+  } catch (error) {
+    console.error("[Admin Scrapers] Appeal answer failed:", error);
     return { ok: false, error: t("adminScrapers.errors.saveFailed") };
   }
 }

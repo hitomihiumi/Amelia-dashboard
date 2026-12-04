@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { Column, Row, Text } from "@once-ui-system/core";
+import { Column, Row, Tag, Text } from "@once-ui-system/core";
 import { getFormatters, getT } from "@/i18n/server";
 import { SCRAPER_PAGE_SIZE, type ScrapersOverview } from "@/lib/admin/scrapers";
 import { AdminCard } from "@/components/admin/AdminPage";
@@ -53,7 +53,14 @@ export async function ScraperList({
               <Row gap="12" vertical="center" minWidth={0}>
                 <Avatar url={row.avatarUrl} name={name} />
                 <Column minWidth={0} gap="2">
-                  <span className={styles.name}>{name}</span>
+                  <Row gap="8" vertical="center" minWidth={0}>
+                    <span className={styles.name}>{name}</span>
+                    {row.pendingAppeal && (
+                      <Tag size="s" scheme="warning">
+                        {t("adminScrapers.appealTag")}
+                      </Tag>
+                    )}
+                  </Row>
                   <Text variant="body-default-xs" onBackground="neutral-weak">
                     {row.userId}
                   </Text>

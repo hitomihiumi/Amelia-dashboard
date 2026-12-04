@@ -7,6 +7,7 @@ export const adminScrapers: Dict<typeof en> = {
     "Акаунти, які бот підозрює у збиранні даних серверів. Підтвердіть або зніміть підозри: поки бот лише сповіщає й нікого не карає.",
   unavailable: "Не вдалося прочитати базу self-ботів.",
   counts: {
+    appeals: "Апеляції",
     queue: "На перевірку",
     suspected: "Підозрювані",
     confirmed: "Підтверджені",
@@ -19,6 +20,7 @@ export const adminScrapers: Dict<typeof en> = {
   },
   filter: {
     queue: "На перевірку",
+    appeals: "Апеляції",
     suspected: "Підозрювані",
     confirmed: "Підтверджені",
     cleared: "Знято",
@@ -37,6 +39,7 @@ export const adminScrapers: Dict<typeof en> = {
     title: "Порожньо",
     text: "Під цей фільтр не підходить жоден акаунт.",
   },
+  appealTag: "апеляція",
   openAccount: "Відкрити {name}",
   pageOf: "{from}–{to} з {total}",
   prev: "Назад",
@@ -105,7 +108,23 @@ export const adminScrapers: Dict<typeof en> = {
     reopened: "Акаунт знову на перевірці",
     deleted: "Запис видалено",
   },
+  answer: {
+    title: "Відповідь на апеляцію",
+    response: "Відповідь власнику",
+    responseHint:
+      "Показується на його сторінці стану й надходить в особисті повідомлення. Обов’язкова для відмови.",
+    approve: "Схвалити й зняти підозри",
+    reject: "Відхилити",
+    approved: "Апеляцію схвалено, підозри знято",
+    rejected: "Апеляцію відхилено",
+    disputed:
+      "Оскаржує {count, plural, one {# ознаку} few {# ознаки} many {# ознак} other {# ознаки}}",
+    handled: "Відповів {by}, {date}",
+  },
   errors: {
+    responseRequired: "Напишіть відповідь, щоб відхилити апеляцію.",
+    responseLength: "Відповідь задовга (не більше 1000 символів).",
+    appealNotPending: "На цю апеляцію вже відповіли.",
     unknownDecision: "Невідоме рішення.",
     noteLength: "Коментар задовгий (не більше 500 символів).",
     noteRequired: "Напишіть, чому підозри знято.",

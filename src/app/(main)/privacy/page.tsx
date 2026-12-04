@@ -26,7 +26,7 @@ export default async function PrivacyPolicyPage() {
             <Text as="h1" variant="heading-strong-xl">{t("common.nav.privacy")}</Text>
             <Text variant="body-default-m" onBackground="neutral-weak">
               {t("site.legal.lastUpdated", {
-                date: format.date("2026-10-03", { dateStyle: "long", timeZone: "UTC" }),
+                date: format.date("2026-12-04", { dateStyle: "long", timeZone: "UTC" }),
               })}
             </Text>
           </Column>
@@ -95,6 +95,23 @@ export default async function PrivacyPolicyPage() {
             <Text variant="body-default-m" onBackground="neutral-medium">
               {t("site.legal.privacy.s4.text")}
             </Text>
+          </Column>
+        </RevealFx>
+
+        <RevealFx delay={1450} translateY={-0.5}>
+          <Column gap="16" id="self-bots" style={{ scrollMarginTop: "6rem" }}>
+            <Text variant="heading-strong-m">{t("site.legal.privacy.antiScraper.title")}</Text>
+            <Text variant="body-default-m" onBackground="neutral-medium">
+              {t("site.legal.privacy.antiScraper.intro")}
+            </Text>
+            <List as={"ul"} textVariant="body-default-m" gap="4">
+              {(["stored", "activity", "decisions", "rights"] as const).map((item) => (
+                <ListItem key={item}>
+                  <strong>{t(`site.legal.privacy.antiScraper.items.${item}.label`)}</strong>{" "}
+                  {t(`site.legal.privacy.antiScraper.items.${item}.text`)}
+                </ListItem>
+              ))}
+            </List>
           </Column>
         </RevealFx>
 

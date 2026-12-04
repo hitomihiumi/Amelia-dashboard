@@ -16,13 +16,15 @@ import {
  */
 
 /**
- * `queue`: waiting for a decision — suspected with a high score, or reported by a server.
+ * `queue`: waiting for a decision — suspected with a high score or reported by a server, or with an
+ * open appeal. `appeals`: open appeals only.
  */
-export type ScraperFilter = "queue" | "suspected" | "confirmed" | "cleared" | "all";
+export type ScraperFilter = "queue" | "appeals" | "suspected" | "confirmed" | "cleared" | "all";
 export type ScraperSort = "score" | "recent";
 
 export const SCRAPER_FILTERS: ScraperFilter[] = [
   "queue",
+  "appeals",
   "suspected",
   "confirmed",
   "cleared",
@@ -40,6 +42,7 @@ export interface ScraperRow {
   score: number;
   guildsSeen: number;
   reports: number;
+  pendingAppeal: boolean;
   lastSeenAt: string;
 }
 
@@ -48,7 +51,7 @@ export interface ScrapersOverview {
   total: number;
   page: number;
   pages: number;
-  counts: Record<"queue" | "suspected" | "confirmed" | "cleared", number>;
+  counts: Record<"queue" | "appeals" | "suspected" | "confirmed" | "cleared", number>;
 }
 
 export function avatarUrl(userId: string, hash: string | null, size = 64): string | null {
@@ -57,12 +60,22 @@ export function avatarUrl(userId: string, hash: string | null, size = 64): strin
   return `https://cdn.discordapp.com/avatars/${userId}/${hash}.${ext}?size=${size}`;
 }
 
+/** Accounts with an appeal waiting for an answer. */
+export const APPEALS_WHERE: Prisma.ScraperAccountWhereInput = {
+  appeals: { some: { status: "pending" } },
+};
+
 /** Accounts waiting for a decision. Shared by the list and the sidebar badge. */
 export const QUEUE_WHERE: Prisma.ScraperAccountWhereInput = {
-  status: "suspected",
   OR: [
-    { score: { gte: SCRAPER_LEVEL_THRESHOLDS.high } },
-    { evidence: { some: { kind: "report" } } },
+    {
+      status: "suspected",
+      OR: [
+        { score: { gte: SCRAPER_LEVEL_THRESHOLDS.high } },
+        { evidence: { some: { kind: "report" } } },
+      ],
+    },
+    APPEALS_WHERE,
   ],
 };
 
@@ -70,6 +83,8 @@ function filterWhere(filter: ScraperFilter): Prisma.ScraperAccountWhereInput {
   switch (filter) {
     case "queue":
       return QUEUE_WHERE;
+    case "appeals":
+      return APPEALS_WHERE;
     case "all":
       return {};
     default:
@@ -97,9 +112,10 @@ export async function getScrapersOverview(query: {
 }): Promise<ScrapersOverview> {
   const where = { AND: [filterWhere(query.filter), searchWhere(query.search)] };
 
-  const [total, queue, suspected, confirmed, cleared] = await Promise.all([
+  const [total, queue, appeals, suspected, confirmed, cleared] = await Promise.all([
     prisma.scraperAccount.count({ where }),
     prisma.scraperAccount.count({ where: QUEUE_WHERE }),
+    prisma.scraperAccount.count({ where: APPEALS_WHERE }),
     prisma.scraperAccount.count({ where: { status: "suspected" } }),
     prisma.scraperAccount.count({ where: { status: "confirmed" } }),
     prisma.scraperAccount.count({ where: { status: "cleared" } }),
@@ -116,7 +132,14 @@ export async function getScrapersOverview(query: {
         : [{ lastSeenAt: "desc" }, { score: "desc" }],
     skip: (page - 1) * SCRAPER_PAGE_SIZE,
     take: SCRAPER_PAGE_SIZE,
-    include: { _count: { select: { evidence: { where: { kind: "report" } } } } },
+    include: {
+      _count: {
+        select: {
+          evidence: { where: { kind: "report" } },
+          appeals: { where: { status: "pending" } },
+        },
+      },
+    },
   });
 
   return {
@@ -129,12 +152,13 @@ export async function getScrapersOverview(query: {
       score: account.score,
       guildsSeen: account.guildsSeen,
       reports: account._count.evidence,
+      pendingAppeal: account._count.appeals > 0,
       lastSeenAt: account.lastSeenAt.toISOString(),
     })),
     total,
     page,
     pages,
-    counts: { queue, suspected, confirmed, cleared },
+    counts: { queue, appeals, suspected, confirmed, cleared },
   };
 }
 
@@ -170,7 +194,16 @@ export interface ScraperDetail {
   review: { by: string | null; at: string | null; note: string | null; clearedAt: string | null };
   canConfirm: boolean;
   evidence: EvidenceView[];
-  appeals: { id: string; status: string; text: string; createdAt: string }[];
+  appeals: {
+    id: string;
+    status: string;
+    text: string;
+    response: string | null;
+    handledBy: string | null;
+    disputed: number;
+    createdAt: string;
+    handledAt: string | null;
+  }[];
 }
 
 export async function getScraperDetail(userId: string): Promise<ScraperDetail | null> {
@@ -247,7 +280,11 @@ export async function getScraperDetail(userId: string): Promise<ScraperDetail | 
       id: appeal.id,
       status: appeal.status,
       text: appeal.text,
+      response: appeal.response,
+      handledBy: appeal.handledBy,
+      disputed: appeal.evidenceIds.length,
       createdAt: appeal.createdAt.toISOString(),
+      handledAt: appeal.handledAt?.toISOString() ?? null,
     })),
   };
 }

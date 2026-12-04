@@ -61,7 +61,7 @@ export default async function AdminScrapersPage({
   return (
     <AdminPage title={t("adminScrapers.title")} description={t("adminScrapers.description")}>
       <Tiles
-        items={(["queue", "suspected", "confirmed", "cleared"] as const).map((key) => ({
+        items={(["queue", "appeals", "suspected", "confirmed", "cleared"] as const).map((key) => ({
           label: t(`adminScrapers.counts.${key}`),
           value: number(overview.counts[key]),
         }))}

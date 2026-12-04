@@ -6,6 +6,7 @@ import { AdminCard } from "@/components/admin/AdminPage";
 import { Avatar } from "./Avatar";
 import { LevelTag } from "./LevelTag";
 import { ReviewPanel } from "./ReviewPanel";
+import { AppealAnswer } from "./AppealAnswer";
 import styles from "./Scrapers.module.scss";
 
 export async function ScraperDetailView({ account }: { account: ScraperDetail }) {
@@ -154,6 +155,34 @@ export async function ScraperDetailView({ account }: { account: ScraperDetail })
                   <Text variant="body-default-s" style={{ whiteSpace: "pre-wrap" }}>
                     {appeal.text}
                   </Text>
+                  {appeal.disputed > 0 && (
+                    <Text variant="body-default-xs" onBackground="neutral-weak">
+                      {t("adminScrapers.answer.disputed", { count: appeal.disputed })}
+                    </Text>
+                  )}
+                  {appeal.status === "pending" ? (
+                    <AppealAnswer appealId={appeal.id} />
+                  ) : (
+                    <>
+                      {appeal.response && (
+                        <Text
+                          variant="body-default-s"
+                          onBackground="neutral-medium"
+                          style={{ whiteSpace: "pre-wrap" }}
+                        >
+                          {appeal.response}
+                        </Text>
+                      )}
+                      {appeal.handledAt && (
+                        <Text variant="body-default-xs" onBackground="neutral-weak">
+                          {t("adminScrapers.answer.handled", {
+                            by: appeal.handledBy ?? "—",
+                            date: dateTime(appeal.handledAt),
+                          })}
+                        </Text>
+                      )}
+                    </>
+                  )}
                 </Column>
               ))
             )}

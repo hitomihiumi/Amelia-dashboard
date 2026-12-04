@@ -10,6 +10,7 @@ import { adminIncidents } from "./adminIncidents";
 import { adminLogs } from "./adminLogs";
 import { adminServers } from "./adminServers";
 import { adminScrapers } from "./adminScrapers";
+import { scrapers } from "./scrapers";
 import { layouts } from "./layouts";
 import { send } from "./send";
 import { ai } from "./ai";
@@ -20,4 +21,4 @@ import { levelAnnounce } from "./levelAnnounce";
 import { banners } from "./banners";
 import { slots } from "./slots";
 
-export const uk = { common, site, admin, settings, builder, moderation, docs, adminNews, adminIncidents, adminLogs, adminServers, adminScrapers, layouts, send, ai, adminAi, profile, levelAnnounce, games, banners, slots, };
+export const uk = { common, site, admin, settings, builder, moderation, docs, adminNews, adminIncidents, adminLogs, adminServers, adminScrapers, scrapers, layouts, send, ai, adminAi, profile, levelAnnounce, games, banners, slots, };

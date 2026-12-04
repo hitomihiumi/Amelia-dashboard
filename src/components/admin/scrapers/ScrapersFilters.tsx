@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { Input, Row, SegmentedControl } from "@once-ui-system/core";
 import { useT } from "@/i18n/client";
 
-type Filter = "queue" | "suspected" | "confirmed" | "cleared" | "all";
+type Filter = "queue" | "appeals" | "suspected" | "confirmed" | "cleared" | "all";
 type Sort = "score" | "recent";
 
 interface Props {
@@ -14,7 +14,7 @@ interface Props {
   sort: Sort;
 }
 
-const FILTERS: Filter[] = ["queue", "suspected", "confirmed", "cleared", "all"];
+const FILTERS: Filter[] = ["queue", "appeals", "suspected", "confirmed", "cleared", "all"];
 const SORTS: Sort[] = ["score", "recent"];
 
 /** Filters live in the URL, so a view can be bookmarked and survives a refresh. */

@@ -17,6 +17,7 @@ const NAV: { href: string; match: string; label: MessageKey }[] = [
   { href: "/docs/get-started", match: "/docs", label: "common.nav.docs" },
   { href: "/news", match: "/news", label: "common.nav.news" },
   { href: "/status", match: "/status", label: "common.nav.status" },
+  { href: "/scrapers", match: "/scrapers", label: "common.nav.scrapers" },
 ];
 
 export function Header() {
