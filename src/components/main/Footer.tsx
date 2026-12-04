@@ -47,7 +47,6 @@ export function Footer() {
           <Text onBackground="neutral-weak" variant={"body-default-s"}>
             <SmartLink href={"/news"}>{t("common.nav.news")}</SmartLink> /{" "}
             <SmartLink href={"/status"}>{t("common.nav.status")}</SmartLink> /{" "}
-            <SmartLink href={"/scrapers"}>{t("common.nav.scrapers")}</SmartLink> /{" "}
             <SmartLink href={"/terms"}>{t("common.nav.terms")}</SmartLink> /{" "}
             <SmartLink href={"/privacy"}>{t("common.nav.privacy")}</SmartLink> /{" "}
             <CookieSettingsButton />

@@ -25,16 +25,18 @@ export const scrapers = {
     metaDescription:
       "Check whether a Discord account is listed in Amelia's database of self-bots that scrape servers.",
     intro:
-      "Amelia looks for self-bots: accounts driven by a script that join servers to copy their members and messages. Enter a Discord ID to see whether the account is listed.",
-    label: "Discord ID or mention",
-    labelSignedIn: "Discord ID, mention or username",
+      "Look an account up in the database of self-bots: accounts driven by a script that join servers to copy their members and messages.",
+    myStanding: "My account standing",
+    label: "Discord ID, mention or username",
     submit: "Check",
-    hintAnonymous: "Sign in with Discord to search by username as well.",
-    hintSignedIn: "Username search only finds confirmed accounts.",
+    hint: "Username search only finds confirmed accounts. Any account can be checked by ID.",
+    signIn: "Sign in with Discord to check accounts.",
     rateLimited: "Too many checks in a short time. Try again in a few minutes.",
-    invalid: "Enter a Discord ID (17–20 digits) or a mention.",
+    invalid: "Enter a Discord ID (17–20 digits), a mention or a username of at least 2 characters.",
     unavailable: "The check is unavailable right now. Try again later.",
     noResults: "No confirmed account matches this username.",
+    placeholderTitle: "Nothing checked yet",
+    placeholderText: "Paste a Discord ID or a mention above, or type a username.",
     status: {
       none: "No record",
       suspected: "Under suspicion",
@@ -48,10 +50,12 @@ export const scrapers = {
         "Administrators reviewed the evidence and confirmed that the account scrapes servers.",
     },
     evidence: "Based on",
-    servers:
-      "Seen on {count, plural, one {# server} few {# servers} many {# servers} other {# servers}}",
-    confirmedAt: "Confirmed on {date}",
-    mine: "This is my account",
+    stats: {
+      servers: "Servers with evidence",
+      confirmed: "Confirmed",
+    },
+    mine: "This is your account. The reasons and the appeal are on your standing page.",
+    statusesTitle: "What the answers mean",
     howItWorks: "How it works",
     howItWorksText:
       "The bot never reads private messages and stores no message content. It notices how accounts join servers and behave there; a person makes the final decision, and the owner of an account can always see why and appeal.",

@@ -17,7 +17,6 @@ const NAV: { href: string; match: string; label: MessageKey }[] = [
   { href: "/docs/get-started", match: "/docs", label: "common.nav.docs" },
   { href: "/news", match: "/news", label: "common.nav.news" },
   { href: "/status", match: "/status", label: "common.nav.status" },
-  { href: "/scrapers", match: "/scrapers", label: "common.nav.scrapers" },
 ];
 
 export function Header() {
@@ -170,6 +169,13 @@ export function Header() {
                       label={t("common.nav.profile")}
                       value={"profile"}
                     />
+                    <Option
+                      fillWidth
+                      prefix={<Icon size="xs" onBackground="neutral-weak" name="navScrapers" />}
+                      href={"/scrapers"}
+                      label={t("common.nav.scrapers")}
+                      value={"scrapers"}
+                    />
                     {session.user?.isAdmin && (
                       <Option
                         fillWidth
@@ -261,6 +267,9 @@ export function Header() {
                 </Button>
                 <Button href="/profile" variant="secondary" fillWidth prefixIcon="user">
                   {t("common.nav.profile")}
+                </Button>
+                <Button href="/scrapers" variant="secondary" fillWidth prefixIcon="navScrapers">
+                  {t("common.nav.scrapers")}
                 </Button>
               </>
             ) : (

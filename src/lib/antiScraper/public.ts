@@ -11,9 +11,10 @@ import {
 import { avatarUrl } from "@/lib/admin/scrapers";
 
 /**
- * What the website shows about accounts outside the admin panel.
+ * What the website shows about accounts outside the admin panel (the check page is for signed-in
+ * people only).
  *
- * In public only three answers exist: no record, under suspicion (no details: suspicion is not proof),
+ * Only three answers exist: no record, under suspicion (no details: suspicion is not proof),
  * and confirmed (with the kinds of evidence). Weak records and cleared accounts read as "no record".
  * The owner of an account sees more on their standing page.
  */

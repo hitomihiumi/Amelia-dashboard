@@ -243,7 +243,7 @@ export const site = {
           },
           rights: {
             label: "Your rights:",
-            text: "you can see the level of your own account, the reasons and their expiry on the Account standing page of your profile or with /user standing, and appeal there. Publicly, only “no record”, “under suspicion” (without details) or “confirmed” is shown.",
+            text: "you can see the level of your own account, the reasons and their expiry on the Account standing page of your profile or with /user standing, and appeal there. Other signed-in people checking an account only see “no record”, “under suspicion” (without details) or “confirmed”.",
           },
         },
       },
