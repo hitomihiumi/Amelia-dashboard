@@ -26,6 +26,7 @@ import {
   IoSend,
   IoTrophy,
   IoEyeOff,
+  IoEyeOutline,
   IoLink,
   IoDocumentAttach,
   IoList,
@@ -170,6 +171,7 @@ export const iconLibrary = {
   navIncidents: IoWarningOutline,
   navLogs: IoTerminalOutline,
   navServers: IoServerOutline,
+  navScrapers: IoEyeOutline,
   navSiteSettings: IoSettingsOutline,
   navAdminPanel: IoShieldHalfOutline,
   navHome: IoHomeOutline,
@@ -267,6 +269,7 @@ declare module "@once-ui-system/core" {
     navIncidents: true;
     navLogs: true;
     navServers: true;
+    navScrapers: true;
     navSiteSettings: true;
     navAdminPanel: true;
     navHome: true;

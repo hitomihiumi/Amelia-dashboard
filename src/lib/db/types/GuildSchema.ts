@@ -13,6 +13,7 @@ import { AutoModerationSettings, ModerationForm, Punishment, WarnThreshold } fro
 import { AuditSettings } from "./Audit";
 import { AiSettings, PremiumSettings } from "./Ai";
 import type { BannerSettings } from "./Banner";
+import type { AntiScraperSettings } from "./AntiScraper";
 
 export interface GuildSchema {
   id: string;
@@ -133,6 +134,8 @@ export interface GuildSchema {
       appeal: ModerationForm;
     };
     auto_moderation: AutoModerationSettings;
+    /** Self-bot detection, see `docs/ANTI_SCRAPER.md` in the bot repository. */
+    anti_scraper: AntiScraperSettings;
   };
   audit: AuditSettings;
   ai: AiSettings;

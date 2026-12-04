@@ -1,0 +1,180 @@
+import React from "react";
+import { Column, Row, Tag, Text } from "@once-ui-system/core";
+import { getFormatters, getT } from "@/i18n/server";
+import type { ScraperDetail } from "@/lib/admin/scrapers";
+import { AdminCard } from "@/components/admin/AdminPage";
+import { Avatar } from "./Avatar";
+import { LevelTag } from "./LevelTag";
+import { ReviewPanel } from "./ReviewPanel";
+import styles from "./Scrapers.module.scss";
+
+export async function ScraperDetailView({ account }: { account: ScraperDetail }) {
+  const t = await getT();
+  const { number, date, dateTime, relative } = await getFormatters();
+  const name = account.username ?? account.userId;
+
+  const tiles = [
+    { label: t("adminScrapers.detail.score"), value: number(account.score) },
+    { label: t("adminScrapers.detail.servers"), value: number(account.guildsSeen) },
+    { label: t("adminScrapers.detail.created"), value: date(account.accountCreatedAt) },
+    { label: t("adminScrapers.detail.lastSeen"), value: relative(account.lastSeenAt) },
+  ];
+
+  return (
+    <Column fillWidth gap="16">
+      <AdminCard>
+        <Row gap="16" vertical="center" wrap>
+          <Avatar url={account.avatarUrl} name={name} large />
+          <Column gap="4" minWidth={0} flex={1}>
+            <Text variant="heading-strong-l">{name}</Text>
+            <Text variant="body-default-s" onBackground="neutral-weak">
+              {account.userId} · {t("adminScrapers.detail.firstSeen")} {date(account.firstSeenAt)}
+            </Text>
+          </Column>
+          <LevelTag level={account.level} label={t(`adminScrapers.levels.${account.level}`)} />
+        </Row>
+      </AdminCard>
+
+      <div className={styles.tiles}>
+        {tiles.map((tile) => (
+          <Column
+            key={tile.label}
+            gap="4"
+            padding="16"
+            radius="l"
+            border="neutral-medium"
+            background="surface"
+            minWidth={0}
+          >
+            <Text variant="label-default-s" onBackground="neutral-weak">
+              {tile.label}
+            </Text>
+            <Text variant="heading-strong-l" style={{ fontVariantNumeric: "tabular-nums" }}>
+              {tile.value}
+            </Text>
+          </Column>
+        ))}
+      </div>
+
+      <div className={styles.layout}>
+        <Column gap="16" minWidth={0}>
+          <AdminCard gap="8">
+            <Text variant="heading-strong-s" as="h2">
+              {t("adminScrapers.detail.evidence")}
+            </Text>
+            <Text variant="body-default-xs" onBackground="neutral-weak">
+              {t("adminScrapers.detail.evidenceHint")}
+            </Text>
+
+            {account.evidence.length === 0 && (
+              <Text variant="body-default-s">{t("adminScrapers.detail.noEvidence")}</Text>
+            )}
+
+            <div>
+              {account.evidence.map((item) => (
+                <div
+                  key={item.id}
+                  className={`${styles.evidence} ${item.counts ? "" : styles.faded}`}
+                >
+                  <Row gap="12" vertical="center" wrap>
+                    <span className={styles.weight}>
+                      {t("adminScrapers.detail.weight", { weight: item.weight })}
+                    </span>
+                    <Text variant="body-strong-s">
+                      {t(`adminScrapers.kinds.${item.kind}` as any)}
+                    </Text>
+                    {!item.automatic && (
+                      <Tag size="s" scheme="neutral">
+                        {t("adminScrapers.detail.manual")}
+                      </Tag>
+                    )}
+                    {item.disputed && (
+                      <Tag size="s" scheme="warning">
+                        {t("adminScrapers.detail.disputed")}
+                      </Tag>
+                    )}
+                    {item.inactiveReason === "expired" && (
+                      <Tag size="s" scheme="neutral">
+                        {t("adminScrapers.detail.expired")}
+                      </Tag>
+                    )}
+                    {item.inactiveReason === "before_clearing" && (
+                      <Tag size="s" scheme="neutral">
+                        {t("adminScrapers.detail.beforeClearing")}
+                      </Tag>
+                    )}
+                  </Row>
+                  <Text variant="body-default-xs" onBackground="neutral-weak">
+                    {dateTime(item.createdAt)}
+                    {item.guild &&
+                      ` · ${t("adminScrapers.detail.onServer", { server: item.guild.name })}`}
+                    {item.counts &&
+                      item.expiresAt &&
+                      ` · ${t("adminScrapers.detail.expires", { date: date(item.expiresAt) })}`}
+                  </Text>
+                  {item.burst.length > 0 && (
+                    <Text variant="body-default-xs" onBackground="neutral-weak">
+                      {t("adminScrapers.detail.burst", {
+                        servers: item.burst.map((guild) => guild.name).join(", "),
+                      })}
+                    </Text>
+                  )}
+                  {item.kind === "report" && (
+                    <Text variant="body-default-xs" onBackground="neutral-weak">
+                      {t("adminScrapers.detail.reportBy", {
+                        id: item.reporterId ?? "—",
+                        reason: item.reason ?? "",
+                      })}
+                    </Text>
+                  )}
+                </div>
+              ))}
+            </div>
+          </AdminCard>
+
+          <AdminCard gap="8">
+            <Text variant="heading-strong-s" as="h2">
+              {t("adminScrapers.detail.appeals")}
+            </Text>
+            {account.appeals.length === 0 ? (
+              <Text variant="body-default-s" onBackground="neutral-weak">
+                {t("adminScrapers.detail.noAppeals")}
+              </Text>
+            ) : (
+              account.appeals.map((appeal) => (
+                <Column key={appeal.id} gap="4" paddingY="8">
+                  <Row gap="8" vertical="center">
+                    <Tag size="s" scheme={appeal.status === "pending" ? "warning" : "neutral"}>
+                      {t(`adminScrapers.detail.appealStatus.${appeal.status}` as any)}
+                    </Tag>
+                    <Text variant="body-default-xs" onBackground="neutral-weak">
+                      {dateTime(appeal.createdAt)}
+                    </Text>
+                  </Row>
+                  <Text variant="body-default-s" style={{ whiteSpace: "pre-wrap" }}>
+                    {appeal.text}
+                  </Text>
+                </Column>
+              ))
+            )}
+          </AdminCard>
+        </Column>
+
+        <ReviewPanel
+          userId={account.userId}
+          status={account.status}
+          canConfirm={account.canConfirm}
+          note={account.review.note}
+          last={
+            account.review.at
+              ? t("adminScrapers.review.last", {
+                  by: account.review.by ?? "—",
+                  date: dateTime(account.review.at),
+                })
+              : null
+          }
+        />
+      </div>
+    </Column>
+  );
+}

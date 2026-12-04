@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { AppShell } from "@/components/layout/AppShell";
 import { prisma } from "@/lib/db/db";
 import { getSiteAdmin } from "@/lib/admin/access";
+import { getQueueCount } from "@/lib/admin/scrapers";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { UnsavedChangesProvider } from "@/contexts/UnsavedChangesContext";
 import { UnsavedNavigationGuard } from "@/components/layout/UnsavedNavigationGuard";
@@ -20,15 +21,16 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const admin = await getSiteAdmin();
   if (!admin) notFound();
 
-  const [drafts, openIncidents] = await Promise.all([
+  const [drafts, openIncidents, scraperQueue] = await Promise.all([
     prisma.newsPost.count({ where: { published: false } }).catch(() => 0),
     prisma.incident.count({ where: { resolvedAt: null } }).catch(() => 0),
+    getQueueCount().catch(() => 0),
   ]);
 
   return (
     <UnsavedChangesProvider>
       <UnsavedNavigationGuard />
-      <AppShell sidebar={<AdminSidebar adminName={admin.name} counts={{ drafts, openIncidents }} />}>
+      <AppShell sidebar={<AdminSidebar adminName={admin.name} counts={{ drafts, openIncidents, scraperQueue }} />}>
         {children}
       </AppShell>
       <UnsavedBar />
