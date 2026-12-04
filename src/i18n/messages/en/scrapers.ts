@@ -16,6 +16,9 @@ export const scrapers = {
     onboarding: "Never started a server's onboarding",
     young_account: "Recently created account",
     default_avatar: "Default avatar",
+    honeypot: "Touched the bait in a trap channel",
+    cohort: "Joined with a batch of similar new accounts",
+    import: "Listed in a public list of self-bots",
   },
   lookup: {
     title: "Self-bot check",
@@ -129,6 +132,24 @@ export const scrapers = {
         "A member who has not written nor entered voice by then counts as inactive ({min}–{max}).",
       applies: "Changes apply within a minute.",
       saved: "Settings saved",
+    },
+    trap: {
+      title: "Trap channel",
+      description:
+        "A channel with a bait that looks like a giveaway. People are warned not to touch it; self-bots that join giveaways on their own do not read warnings.",
+      none: "No trap yet. Create it in Discord with /antiscraper honeypot action:Create the trap — the bot makes the channel and the bait itself.",
+      channel: "Channel",
+      created: "Created {date}",
+      beacon: "Beacon link",
+      beaconHint:
+        "A link inside the bait. Opened outside Discord, it means someone copied the channel. It cannot tell who.",
+      noBeacon: "No beacon: the bot has no website address (DASHBOARD_URL).",
+      hits: "{count, plural, =0 {No visits} one {# visit} other {# visits}} in 30 days",
+      lastHits: "Latest visits",
+      noHits: "Nobody opened the link yet.",
+      browser: "Browser",
+      from: "From",
+      unknown: "unknown",
     },
     seen: {
       title: "Seen on this server",

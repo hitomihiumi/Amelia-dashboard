@@ -237,6 +237,10 @@ export const site = {
             label: "Decisions:",
             text: "the Bot only adds up signs; administrators of Amelia confirm or clear an account. Each sign stops counting after 30 to 180 days, and records without any sign left are deleted after 90 days.",
           },
+          traps: {
+            label: "Traps and imports:",
+            text: "a server may add a trap channel with a link; when the link is opened we keep the time, a shortened browser name and a salted hash of the address (never the address), for 180 days. Administrators may import public lists of self-bot IDs, which count only as weak evidence.",
+          },
           rights: {
             label: "Your rights:",
             text: "you can see the level of your own account, the reasons and their expiry on the Account standing page of your profile or with /user standing, and appeal there. Publicly, only “no record”, “under suspicion” (without details) or “confirmed” is shown.",

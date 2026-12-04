@@ -1,5 +1,5 @@
 import React from "react";
-import { Column, Row, Tag, Text } from "@once-ui-system/core";
+import { Button, Column, Row, Tag, Text } from "@once-ui-system/core";
 import { getFormatters, getT } from "@/i18n/server";
 import type { ScraperDetail } from "@/lib/admin/scrapers";
 import { AdminCard } from "@/components/admin/AdminPage";
@@ -7,6 +7,8 @@ import { Avatar } from "./Avatar";
 import { LevelTag } from "./LevelTag";
 import { ReviewPanel } from "./ReviewPanel";
 import { AppealAnswer } from "./AppealAnswer";
+import { ConfirmCluster } from "./ConfirmCluster";
+import Link from "next/link";
 import styles from "./Scrapers.module.scss";
 
 export async function ScraperDetailView({ account }: { account: ScraperDetail }) {
@@ -132,6 +134,52 @@ export async function ScraperDetailView({ account }: { account: ScraperDetail })
               ))}
             </div>
           </AdminCard>
+
+          {account.cluster && (
+            <AdminCard gap="8">
+              <Row gap="8" vertical="center" horizontal="between" wrap>
+                <Column gap="2">
+                  <Text variant="heading-strong-s" as="h2">
+                    {t("adminScrapers.cluster.title")}
+                  </Text>
+                  <Text variant="body-default-xs" onBackground="neutral-weak">
+                    {account.cluster.kind === "cohort"
+                      ? t("adminScrapers.cluster.cohort", { server: account.cluster.server ?? "" })
+                      : t("adminScrapers.cluster.avatar")}
+                    {" · "}
+                    {t("adminScrapers.cluster.members", { count: account.cluster.count })}
+                  </Text>
+                </Column>
+                <Row gap="8" wrap>
+                  <Button
+                    size="s"
+                    variant="tertiary"
+                    href={`/admin/scrapers?cluster=${encodeURIComponent(account.cluster.id)}`}
+                  >
+                    {t("adminScrapers.cluster.open")}
+                  </Button>
+                  <ConfirmCluster clusterId={account.cluster.id} />
+                </Row>
+              </Row>
+              <Text variant="body-default-xs" onBackground="neutral-weak">
+                {t("adminScrapers.cluster.confirmAllHint")}
+              </Text>
+              {account.cluster.members.map((member) => (
+                <Row key={member.userId} gap="12" vertical="center" paddingY="4">
+                  <Link href={`/admin/scrapers/${member.userId}`}>
+                    <Text variant="body-strong-s">{member.username ?? member.userId}</Text>
+                  </Link>
+                  <Text variant="body-default-xs" onBackground="neutral-weak">
+                    {number(member.score)}
+                  </Text>
+                  <LevelTag
+                    level={member.level}
+                    label={t(`adminScrapers.levels.${member.level}`)}
+                  />
+                </Row>
+              ))}
+            </AdminCard>
+          )}
 
           <AdminCard gap="8">
             <Text variant="heading-strong-s" as="h2">

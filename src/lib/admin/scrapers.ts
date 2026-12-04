@@ -109,8 +109,16 @@ export async function getScrapersOverview(query: {
   sort: ScraperSort;
   search: string;
   page: number;
+  /** Only the accounts of one group. */
+  cluster?: string | null;
 }): Promise<ScrapersOverview> {
-  const where = { AND: [filterWhere(query.filter), searchWhere(query.search)] };
+  const where = {
+    AND: [
+      filterWhere(query.filter),
+      searchWhere(query.search),
+      query.cluster ? { clusterId: query.cluster } : {},
+    ],
+  };
 
   const [total, queue, appeals, suspected, confirmed, cleared] = await Promise.all([
     prisma.scraperAccount.count({ where }),
@@ -180,6 +188,54 @@ export interface EvidenceView {
   expiresAt: string | null;
 }
 
+export interface ClusterView {
+  id: string;
+  kind: "avatar" | "cohort";
+  /** Server a batch joined. */
+  server: string | null;
+  count: number;
+  /** The other accounts of the group, strongest first (at most 20). */
+  members: { userId: string; username: string | null; level: ScraperLevel; score: number }[];
+}
+
+const CLUSTER_SHOWN = 20;
+
+async function clusterOf(clusterId: string | null, userId: string): Promise<ClusterView | null> {
+  if (!clusterId) return null;
+  const [count, members] = await Promise.all([
+    prisma.scraperAccount.count({ where: { clusterId } }),
+    prisma.scraperAccount.findMany({
+      where: { clusterId, userId: { not: userId } },
+      orderBy: { score: "desc" },
+      take: CLUSTER_SHOWN,
+      select: { userId: true, username: true, status: true, score: true },
+    }),
+  ]);
+  if (count < 2) return null;
+
+  const kind = clusterId.startsWith("cohort:") ? "cohort" : "avatar";
+  let server: string | null = null;
+  if (kind === "cohort") {
+    const guildId = clusterId.split(":")[1];
+    server =
+      (await prisma.guildPresence.findUnique({ where: { id: guildId }, select: { name: true } }))
+        ?.name ?? guildId;
+  }
+
+  return {
+    id: clusterId,
+    kind,
+    server,
+    count,
+    members: members.map((member) => ({
+      userId: member.userId,
+      username: member.username,
+      level: scraperLevel(member.status, member.score),
+      score: member.score,
+    })),
+  };
+}
+
 export interface ScraperDetail {
   userId: string;
   username: string | null;
@@ -193,6 +249,7 @@ export interface ScraperDetail {
   lastSeenAt: string;
   review: { by: string | null; at: string | null; note: string | null; clearedAt: string | null };
   canConfirm: boolean;
+  cluster: ClusterView | null;
   evidence: EvidenceView[];
   appeals: {
     id: string;
@@ -275,6 +332,7 @@ export async function getScraperDetail(userId: string): Promise<ScraperDetail | 
       clearedAt: account.clearedAt?.toISOString() ?? null,
     },
     canConfirm: canConfirm(account.evidence, now),
+    cluster: await clusterOf(account.clusterId, account.userId),
     evidence,
     appeals: account.appeals.map((appeal) => ({
       id: appeal.id,

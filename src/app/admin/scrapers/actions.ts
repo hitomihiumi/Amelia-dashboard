@@ -182,3 +182,48 @@ export async function answerScraperAppeal(input: {
     return { ok: false, error: t("adminScrapers.errors.saveFailed") };
   }
 }
+
+/**
+ * Confirm every account of a group that may be confirmed (a strong signal the bot saw itself still
+ * counts); the others are left in review. Returns how many were confirmed.
+ */
+export async function confirmScraperCluster(input: {
+  clusterId: string;
+  note?: string;
+}): Promise<{ ok: true; count: number } | { ok: false; error: string }> {
+  const t = await getT();
+  try {
+    const gate = await requireSiteAdmin();
+    if (!gate.ok) return gate;
+
+    const clusterId = String(input?.clusterId ?? "");
+    const note =
+      String(input?.note ?? "")
+        .trim()
+        .slice(0, NOTE_MAX) || null;
+    if (!clusterId) return { ok: false, error: t("adminScrapers.errors.notFound") };
+
+    const accounts = await prisma.scraperAccount.findMany({
+      where: { clusterId, status: { not: "confirmed" } },
+      include: { evidence: true },
+    });
+    const now = new Date();
+    const ready = accounts
+      .filter((account) => canConfirm(account.evidence, now))
+      .map((a) => a.userId);
+
+    if (ready.length) {
+      await prisma.scraperAccount.updateMany({
+        where: { userId: { in: ready } },
+        data: { status: "confirmed", reviewedBy: gate.admin.id, reviewedAt: now, reviewNote: note },
+      });
+    }
+
+    revalidatePath("/admin/scrapers");
+    for (const userId of ready) revalidatePath(`/admin/scrapers/${userId}`);
+    return { ok: true, count: ready.length };
+  } catch (error) {
+    console.error("[Admin Scrapers] Group confirmation failed:", error);
+    return { ok: false, error: t("adminScrapers.errors.saveFailed") };
+  }
+}

@@ -62,3 +62,60 @@ export async function getGuildSightings(guildId: string): Promise<GuildSighting[
     )
     .slice(0, SHOWN);
 }
+
+export interface TrapView {
+  channelId: string;
+  createdAt: string;
+  beacon: {
+    hits30: number;
+    last: { at: string; browser: string | null; from: string | null }[];
+  } | null;
+}
+
+/** Short browser name from a user agent, enough to tell a person from a crawler. */
+export function browserName(userAgent: string | null): string | null {
+  if (!userAgent) return null;
+  const known = [
+    /(bot|crawler|spider|curl|wget|python|go-http|axios|node-fetch|java)[\w./-]*/i,
+    /(Edg|OPR|Firefox|Chrome|Safari)\/[\d.]+/,
+  ];
+  for (const pattern of known) {
+    const match = userAgent.match(pattern);
+    if (match) return match[0].slice(0, 40);
+  }
+  return userAgent.slice(0, 40);
+}
+
+/** The trap of a server and the visits of its beacon. */
+export async function getTrap(
+  honeypot: { channel_id: string; beacon: string | null; created_at: string } | null,
+): Promise<TrapView | null> {
+  if (!honeypot) return null;
+  if (!honeypot.beacon)
+    return { channelId: honeypot.channel_id, createdAt: honeypot.created_at, beacon: null };
+
+  const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+  const [hits30, last] = await Promise.all([
+    prisma.scraperBeaconHit.count({
+      where: { beaconId: honeypot.beacon, createdAt: { gte: since } },
+    }),
+    prisma.scraperBeaconHit.findMany({
+      where: { beaconId: honeypot.beacon },
+      orderBy: { createdAt: "desc" },
+      take: 10,
+    }),
+  ]);
+
+  return {
+    channelId: honeypot.channel_id,
+    createdAt: honeypot.created_at,
+    beacon: {
+      hits30,
+      last: last.map((hit) => ({
+        at: hit.createdAt.toISOString(),
+        browser: browserName(hit.userAgent),
+        from: hit.referer,
+      })),
+    },
+  };
+}

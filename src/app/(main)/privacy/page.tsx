@@ -105,7 +105,7 @@ export default async function PrivacyPolicyPage() {
               {t("site.legal.privacy.antiScraper.intro")}
             </Text>
             <List as={"ul"} textVariant="body-default-m" gap="4">
-              {(["stored", "activity", "decisions", "rights"] as const).map((item) => (
+              {(["stored", "activity", "traps", "decisions", "rights"] as const).map((item) => (
                 <ListItem key={item}>
                   <strong>{t(`site.legal.privacy.antiScraper.items.${item}.label`)}</strong>{" "}
                   {t(`site.legal.privacy.antiScraper.items.${item}.text`)}

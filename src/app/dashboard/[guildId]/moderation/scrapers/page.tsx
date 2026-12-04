@@ -8,7 +8,7 @@ import { fetchGuildTextChannels } from "@/lib/discord/channels-api";
 import { DISCORD_SESSION_EXPIRED_ERROR } from "@/lib/auth-errors";
 import type { ChannelPickOption } from "@/lib/discord/channel-type";
 import { normalizeAntiScraperSettings } from "@/lib/db/types/AntiScraper";
-import { getGuildSightings } from "@/lib/antiScraper/guild";
+import { getGuildSightings, getTrap } from "@/lib/antiScraper/guild";
 import { getFormatters, getT } from "@/i18n/server";
 import { ScrapersForm } from "./ScrapersForm";
 
@@ -19,7 +19,7 @@ export default async function AntiScraperPage({
 }: { params: Promise<{ guildId: string }> }) {
   const { guildId } = await params;
   const t = await getT();
-  const { relative, number } = await getFormatters();
+  const { relative, number, date, dateTime } = await getFormatters();
   const session = await getServerSession(authOptions);
 
   const loadChannels = async () => {
@@ -50,6 +50,12 @@ export default async function AntiScraperPage({
     }),
   ]);
 
+  const settings = normalizeAntiScraperSettings(stored);
+  const trap = await getTrap(settings.honeypot).catch((error) => {
+    console.error("[Anti-scraper trap]:", error);
+    return null;
+  });
+
   return (
     <Flex direction="column" gap="24">
       <PageHeader title={t("scrapers.guild.title")} description={t("scrapers.guild.description")} />
@@ -69,11 +75,77 @@ export default async function AntiScraperPage({
           />
         ))}
 
-      <ScrapersForm
-        guildId={guildId}
-        defaultSettings={normalizeAntiScraperSettings(stored)}
-        textChannels={discord.channels}
-      />
+      <ScrapersForm guildId={guildId} defaultSettings={settings} textChannels={discord.channels} />
+
+      <Column
+        fillWidth
+        gap="16"
+        padding="24"
+        radius="l"
+        border="neutral-medium"
+        background="surface"
+      >
+        <Column gap="4">
+          <Text variant="heading-strong-s" as="h2">
+            {t("scrapers.guild.trap.title")}
+          </Text>
+          <Text variant="body-default-s" onBackground="neutral-weak">
+            {t("scrapers.guild.trap.description")}
+          </Text>
+        </Column>
+
+        {!trap ? (
+          <Text variant="body-default-s">{t("scrapers.guild.trap.none")}</Text>
+        ) : (
+          <Column gap="12">
+            <Text variant="body-default-s">
+              {t("scrapers.guild.trap.channel")}: #
+              {discord.channels.find((channel) => channel.id === trap.channelId)?.name ??
+                trap.channelId}
+              {" · "}
+              {t("scrapers.guild.trap.created", { date: date(trap.createdAt) })}
+            </Text>
+
+            <Column gap="4">
+              <Text variant="label-strong-s">{t("scrapers.guild.trap.beacon")}</Text>
+              <Text variant="body-default-xs" onBackground="neutral-weak">
+                {t("scrapers.guild.trap.beaconHint")}
+              </Text>
+            </Column>
+
+            {!trap.beacon ? (
+              <Text variant="body-default-s" onBackground="neutral-weak">
+                {t("scrapers.guild.trap.noBeacon")}
+              </Text>
+            ) : (
+              <Column gap="8">
+                <Text variant="heading-strong-m">
+                  {t("scrapers.guild.trap.hits", { count: trap.beacon.hits30 })}
+                </Text>
+                {trap.beacon.last.length === 0 ? (
+                  <Text variant="body-default-s" onBackground="neutral-weak">
+                    {t("scrapers.guild.trap.noHits")}
+                  </Text>
+                ) : (
+                  <Column gap="4">
+                    <Text variant="label-default-s" onBackground="neutral-weak">
+                      {t("scrapers.guild.trap.lastHits")}
+                    </Text>
+                    {trap.beacon.last.map((hit) => (
+                      <Text key={hit.at} variant="body-default-xs">
+                        {dateTime(hit.at)} · {t("scrapers.guild.trap.browser")}:{" "}
+                        {hit.browser ?? t("scrapers.guild.trap.unknown")} ·{" "}
+                        {t("scrapers.guild.trap.from")}:{" "}
+                        {hit.from ?? t("scrapers.guild.trap.unknown")}
+                      </Text>
+                    ))}
+                  </Column>
+                )}
+              </Column>
+            )}
+          </Column>
+        )}
+      </Column>
 
       <Column
         fillWidth
