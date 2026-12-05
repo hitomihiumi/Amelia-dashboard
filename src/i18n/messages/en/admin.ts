@@ -6,6 +6,7 @@ export const admin = {
     news: "News",
     incidents: "Incidents",
     servers: "Servers",
+    scrapers: "Self-bots",
     bot: "Bot",
     logs: "Logs",
     ai: "AI & premium",

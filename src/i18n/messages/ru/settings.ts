@@ -34,6 +34,7 @@ export const settings: Dict<typeof en> = {
     moderationQueue: "Очередь обращений",
     moderationCases: "Журнал кейсов",
     moderationAudit: "Журнал аудита",
+    moderationScrapers: "Self-боты",
     engagement: "Вовлечённость",
     economy: "Экономика",
     shop: "Магазин",

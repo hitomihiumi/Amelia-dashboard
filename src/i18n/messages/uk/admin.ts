@@ -9,6 +9,7 @@ export const admin: Dict<typeof en> = {
     news: "Новини",
     incidents: "Інциденти",
     servers: "Сервери",
+    scrapers: "Self-боти",
     bot: "Бот",
     logs: "Логи",
     ai: "ШІ і преміум",

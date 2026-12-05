@@ -30,6 +30,7 @@ export const settings = {
     moderationQueue: "Submission queue",
     moderationCases: "Case log",
     moderationAudit: "Audit log",
+    moderationScrapers: "Self-bots",
     engagement: "Engagement",
     economy: "Economy",
     shop: "Shop",
