@@ -1,12 +1,14 @@
-import type {
-  ButtonCustom,
-  LayoutComponent,
-  LayoutCustom,
-  ModalCustom,
-  ScenarioAction,
-  ScenarioActionType,
-  ScenarioStep,
-  SelectMenuCustom,
+import {
+  type ButtonCustom,
+  type LayoutComponent,
+  type LayoutCustom,
+  type ModalCustom,
+  SCENARIO_LIMITS,
+  type ScenarioAction,
+  type ScenarioActionType,
+  type ScenarioCustom,
+  type ScenarioStep,
+  type SelectMenuCustom,
 } from "@/lib/db/types";
 
 // What a step can be answered with: the modal it shows, or the buttons / select menus it puts on a
@@ -117,11 +119,59 @@ export function awaitedComponents(
   return result;
 }
 
-/** Steps that only run as the answer to another step: nothing falls through into them. */
-export function continuationTargetIds(steps: Pick<ScenarioStep, "onInteraction">[]): Set<string> {
+/**
+ * Steps that only run when something links to them: the answer to another step, an outcome
+ * branch, the start of an extra trigger. Nothing falls through into them (the bot's twin is
+ * `continuationTargets` in `scenarioFlow.ts`).
+ */
+export function continuationTargetIds(
+  steps: Pick<ScenarioStep, "onInteraction" | "onOutcome">[],
+  extraTriggers: ScenarioCustom["extraTriggers"] = [],
+): Set<string> {
   const targets = new Set<string>();
   for (const step of steps) {
     for (const target of Object.values(step.onInteraction ?? {})) targets.add(target);
+    for (const target of Object.values(step.onOutcome ?? {})) targets.add(target);
   }
+  for (const trigger of extraTriggers ?? []) if (trigger.stepId) targets.add(trigger.stepId);
   return targets;
+}
+
+// ==================== OUTCOMES ====================
+
+// A branching action ends with one of several outcomes, each wired to its own next step
+// (`step.onOutcome`). The bot keeps a twin in `scenarioFlow.ts` (`actionOutcomes`).
+
+/** Prefix of the canvas handle that stands for one outcome. */
+export const OUTCOME_HANDLE_PREFIX = "out:";
+
+export function outcomeHandleId(outcome: string): string {
+  return `${OUTCOME_HANDLE_PREFIX}${outcome}`;
+}
+
+export function outcomeOfHandle(handle: string | null | undefined): string | null {
+  return handle?.startsWith(OUTCOME_HANDLE_PREFIX)
+    ? handle.slice(OUTCOME_HANDLE_PREFIX.length)
+    : null;
+}
+
+/** Number of outcomes of a `random` step, within the limits. */
+export function randomBranchCount(action: Pick<ScenarioAction, "branches">): number {
+  const n = Math.round(Number(action.branches) || SCENARIO_LIMITS.MIN_RANDOM_BRANCHES);
+  return Math.min(
+    SCENARIO_LIMITS.MAX_RANDOM_BRANCHES,
+    Math.max(SCENARIO_LIMITS.MIN_RANDOM_BRANCHES, n),
+  );
+}
+
+/** The outcomes an action can end with, in the order their handles are drawn. */
+export function actionOutcomes(action: ScenarioAction | undefined): string[] {
+  switch (action?.type) {
+    case "toggle_role":
+      return ["added", "removed"];
+    case "random":
+      return Array.from({ length: randomBranchCount(action) }, (_, i) => String(i + 1));
+    default:
+      return [];
+  }
 }

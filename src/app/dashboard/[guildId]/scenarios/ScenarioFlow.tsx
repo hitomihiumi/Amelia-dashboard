@@ -24,7 +24,7 @@ import "@xyflow/react/dist/style.css";
 import { DashIcon } from "@/components/dashboard/DashIcon";
 import { useT } from "@/i18n/client";
 import type { Translator } from "@/i18n/translate";
-import type { ScenarioStep } from "@/lib/db/types";
+import type { ScenarioCustom, ScenarioStep, ScenarioTriggerType } from "@/lib/db/types";
 import type { GuildChannelOption } from "@/lib/discord/channels-api";
 import type { DiscordRole } from "@/lib/discord/role-style";
 import { Button, Column, IconButton, Row, Text } from "@once-ui-system/core";
@@ -36,10 +36,15 @@ import {
   ACTION_icons,
   type ScenarioEdgeData,
   type ScenarioNodeData,
-  TRIGGER_NODE_ID,
+  TRIGGER_TYPE_LABEL,
   canvasEdge,
 } from "./scenarioGraph";
-import { awaitedComponents, interactionHandleId } from "./scenarioInteractions";
+import {
+  actionOutcomes,
+  awaitedComponents,
+  interactionHandleId,
+  outcomeHandleId,
+} from "./scenarioInteractions";
 import { LAYOUT_CAPABLE_ACTIONS } from "./scenarioValidation";
 import type { ComponentsLibrary } from "./scenariosTypes";
 
@@ -58,6 +63,12 @@ const ADD_STEP_TYPES: ScenarioStep["action"]["type"][] = [
   "set_variable",
   "edit_message",
   "delete_message",
+  "toggle_role",
+  "set_nickname",
+  "add_reaction",
+  "pin_message",
+  "wait",
+  "random",
 ];
 
 export interface ScenarioFlowProps {
@@ -78,12 +89,15 @@ export interface ScenarioFlowProps {
   library: ComponentsLibrary;
   roles: DiscordRole[];
   channels: GuildChannelOption[];
+  /** The main and the extra triggers, shown on the trigger nodes. */
+  triggers?: Pick<ScenarioCustom, "trigger" | "extraTriggers">;
 }
 
 interface ScenarioFlowLibraryContextValue {
   library: ComponentsLibrary;
   roles: DiscordRole[];
   channels: GuildChannelOption[];
+  triggers?: Pick<ScenarioCustom, "trigger" | "extraTriggers">;
 }
 
 const ScenarioFlowLibraryContext = createContext<ScenarioFlowLibraryContextValue | null>(null);
@@ -107,6 +121,7 @@ export function ScenarioFlow({
   library,
   roles,
   channels,
+  triggers,
 }: ScenarioFlowProps) {
   // Make `selected` authoritative on the node objects passed to React Flow so
   // the highlight stays in sync with our editor state (selection can otherwise
@@ -191,8 +206,8 @@ export function ScenarioFlow({
   );
 
   const contextValue = useMemo<ScenarioFlowLibraryContextValue>(
-    () => ({ library, roles, channels }),
-    [library, roles, channels],
+    () => ({ library, roles, channels, triggers }),
+    [library, roles, channels, triggers],
   );
 
   return (
@@ -341,9 +356,45 @@ function CanvasControls() {
   );
 }
 
+/** Name of the component a trigger listens to, or null when none is chosen / it is gone. */
+function triggerComponentName(
+  type: ScenarioTriggerType,
+  componentId: string,
+  library: ComponentsLibrary,
+  t: Translator,
+): string | null {
+  if (!componentId) return null;
+  if (type === "button") {
+    const button = library.buttons.find((b) => b.id === componentId);
+    return button ? button.name || button.label : null;
+  }
+  if (type === "select_menu") {
+    const menu = library.selectMenus.find((m) => m.id === componentId);
+    return menu ? menu.name || menu.placeholder || t("builder.fallback.menu") : null;
+  }
+  const modal = library.modals.find((m) => m.id === componentId);
+  return modal ? modal.title || t("builder.fallback.modal") : null;
+}
+
 function TriggerNode({ data }: NodeProps<ScenarioNode>) {
   const t = useT();
-  const hasTrigger = Boolean((data as ScenarioNodeData | undefined)?.step);
+  const ctx = useContext(ScenarioFlowLibraryContext);
+  const triggerId = (data as ScenarioNodeData | undefined)?.triggerId;
+  const extraIndex = triggerId
+    ? (ctx?.triggers?.extraTriggers ?? []).findIndex((x) => x.id === triggerId)
+    : -1;
+  const trigger = triggerId
+    ? ctx?.triggers?.extraTriggers?.[extraIndex]
+    : (ctx?.triggers?.trigger ?? undefined);
+
+  const title = triggerId
+    ? t("builder.flow.extraTrigger", { n: extraIndex + 2 })
+    : trigger
+      ? t("builder.flow.trigger")
+      : t("builder.flow.entryNoTrigger");
+  const component =
+    trigger && ctx ? triggerComponentName(trigger.type, trigger.componentId, ctx.library, t) : null;
+
   return (
     <Row
       gap="8"
@@ -351,13 +402,27 @@ function TriggerNode({ data }: NodeProps<ScenarioNode>) {
       padding="8"
       radius="m"
       background="surface"
-      border="neutral-medium"
-      style={{ minWidth: 160, boxShadow: "0 6px 16px rgba(0,0,0,0.25)", overflow: "visible" }}
+      border={triggerId ? "brand-medium" : "neutral-medium"}
+      style={{
+        minWidth: 160,
+        maxWidth: 240,
+        boxShadow: "0 6px 16px rgba(0,0,0,0.25)",
+        overflow: "visible",
+      }}
     >
-      <DashIcon name="trigger" size="s" />
-      <Text variant="label-strong-s">
-        {hasTrigger ? t("builder.flow.trigger") : t("builder.flow.entryNoTrigger")}
-      </Text>
+      <DashIcon name="trigger" size="s" style={{ flexShrink: 0 }} />
+      <Column gap="4" style={{ minWidth: 0 }}>
+        <Text variant="label-strong-s">{title}</Text>
+        {trigger && (
+          <Text
+            variant="body-default-s"
+            onBackground={component ? "neutral-weak" : "warning-medium"}
+            style={{ wordBreak: "break-word" }}
+          >
+            {t(TRIGGER_TYPE_LABEL[trigger.type])}: {component ?? t("builder.flow.triggerNotSet")}
+          </Text>
+        )}
+      </Column>
       <Handle type="source" position={Position.Right} id="success" />
     </Row>
   );
@@ -373,10 +438,21 @@ function describeStepTarget(
   const action = step.action;
   switch (action.type) {
     case "add_role":
-    case "remove_role": {
+    case "remove_role":
+    case "toggle_role": {
       const role = ctx.roles.find((r) => r.id === action.roleId);
       return role ? role.name : null;
     }
+    case "set_nickname":
+      return action.nickname || null;
+    case "add_reaction":
+      return action.emoji || null;
+    case "pin_message":
+      return action.unpin ? t("builder.flow.unpin") : t("builder.flow.pin");
+    case "wait":
+      return action.waitSeconds ? t("builder.flow.waitFor", { seconds: action.waitSeconds }) : null;
+    case "random":
+      return t("builder.flow.randomBranches", { count: actionOutcomes(action).length });
     case "send_message":
     case "send_embed":
     case "edit_message":
@@ -424,6 +500,14 @@ function describeStepLayout(
 
 const ANSWER_HANDLE_COLOR = "#4c8dff";
 
+const OUTCOME_HANDLE_COLOR = "#d99a2b";
+
+function outcomeLabel(outcome: string, t: Translator): string {
+  if (outcome === "added") return t("builder.flow.outcomeAdded");
+  if (outcome === "removed") return t("builder.flow.outcomeRemoved");
+  return t("builder.flow.outcomeRandom", { n: outcome });
+}
+
 const ANSWER_LABELS = {
   modal: "builder.flow.answerModal",
   button: "builder.flow.answerButton",
@@ -446,8 +530,10 @@ function StepNode({ id, data, selected }: NodeProps<ScenarioNode>) {
     () => (libraryContext ? awaitedComponents(step?.action, libraryContext.library) : []),
     [step?.action, libraryContext],
   );
+  // One outgoing handle per outcome of a branching action (role given / taken, random branch)
+  const outcomes = useMemo(() => actionOutcomes(step?.action), [step?.action]);
   const updateNodeInternals = useUpdateNodeInternals();
-  const answerKey = answers.map((a) => a.id).join("|");
+  const answerKey = [...answers.map((a) => a.id), ...outcomes.map((o) => `out:${o}`)].join("|");
   // biome-ignore lint/correctness/useExhaustiveDependencies: answerKey stands for the handle set
   useEffect(() => {
     updateNodeInternals(id);
@@ -537,6 +623,30 @@ function StepNode({ id, data, selected }: NodeProps<ScenarioNode>) {
               position={Position.Right}
               id={interactionHandleId(answer.id)}
               style={{ right: -9, top: "60%", background: ANSWER_HANDLE_COLOR }}
+            />
+          </div>
+        ))}
+        {outcomes.map((outcome) => (
+          <div
+            key={outcome}
+            style={{
+              position: "relative",
+              display: "flex",
+              alignItems: "center",
+              minHeight: 20,
+              marginTop: 2,
+              paddingTop: 4,
+              borderTop: "1px dashed var(--neutral-border-medium)",
+            }}
+          >
+            <Text variant="label-default-s" style={{ color: OUTCOME_HANDLE_COLOR }}>
+              ⑂ {outcomeLabel(outcome, t)}
+            </Text>
+            <Handle
+              type="source"
+              position={Position.Right}
+              id={outcomeHandleId(outcome)}
+              style={{ right: -9, top: "60%", background: OUTCOME_HANDLE_COLOR }}
             />
           </div>
         ))}

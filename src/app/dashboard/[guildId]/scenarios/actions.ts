@@ -22,7 +22,7 @@ import {
 import type { GuildActionState } from "@/types/dashboard";
 import { getServerSession } from "next-auth";
 import { revalidatePath } from "next/cache";
-import { awaitedComponents } from "./scenarioInteractions";
+import { actionOutcomes, awaitedComponents } from "./scenarioInteractions";
 import { type LibraryIds, makeReporter, validateAction } from "./scenarioValidation";
 
 const TRIGGER_TYPE_TO_COLLECTION: Record<ScenarioTriggerType, keyof ComponentsLibrary> = {
@@ -172,6 +172,48 @@ export async function updateScenarios(
         }
       }
     }
+    // Extra triggers: more components that start this scenario, each at its own step
+    const extraTriggers = scenario.extraTriggers;
+    if (extraTriggers != null && !Array.isArray(extraTriggers)) {
+      report("extraTriggersNotArray", ctx);
+    } else if (extraTriggers && extraTriggers.length > SCENARIO_LIMITS.MAX_EXTRA_TRIGGERS) {
+      report("tooManyExtraTriggers", ctx, { max: SCENARIO_LIMITS.MAX_EXTRA_TRIGGERS });
+    }
+    const startingComponents = new Set(
+      scenario.trigger?.componentId
+        ? [`${scenario.trigger.type}:${scenario.trigger.componentId}`]
+        : [],
+    );
+    const extraStepIds = new Set((scenario.steps ?? []).map((st) => st.id));
+    (Array.isArray(extraTriggers) ? extraTriggers : []).forEach((trigger, ti) => {
+      const n = ti + 2;
+      const coll = TRIGGER_TYPE_TO_COLLECTION[trigger?.type as ScenarioTriggerType];
+      if (!coll) {
+        report("extraTriggerInvalid", ctx, { n });
+        return;
+      }
+      if (!trigger.componentId) {
+        report("extraTriggerComponentRequired", ctx, { n });
+      } else if (!ids[coll as keyof typeof ids].has(trigger.componentId)) {
+        const token = TRIGGER_TYPE_TOKEN[trigger.type];
+        if (!new RegExp(`^CI_${token}_[A-Za-z0-9]+_[A-Za-z0-9]+$`).test(trigger.componentId)) {
+          report("extraTriggerComponentMissing", ctx, {
+            n,
+            id: trigger.componentId,
+            collection: t(COLLECTION_TAB_KEY[coll as keyof typeof COLLECTION_TAB_KEY]),
+          });
+        }
+      }
+      if (!trigger.stepId || !extraStepIds.has(trigger.stepId)) {
+        report("extraTriggerStepMissing", ctx, { n });
+      }
+      const key = `${trigger.type}:${trigger.componentId}`;
+      if (trigger.componentId && startingComponents.has(key)) {
+        report("extraTriggerDuplicate", ctx, { id: trigger.componentId });
+      }
+      startingComponents.add(key);
+    });
+
     if (Array.isArray(scenario.allowedRoles) && scenario.allowedRoles.some((r) => !r)) {
       report("allowedRolesEmpty", ctx);
     }
@@ -239,6 +281,16 @@ export async function updateScenarios(
           report("onInteractionDuplicate", sctx, { id: componentId });
         } else {
           answerOwners.set(componentId, `${scenario.id}/${step.id}`);
+        }
+      }
+
+      const outcomes = new Set(actionOutcomes(step.action));
+      for (const [outcome, target] of Object.entries(step.onOutcome ?? {})) {
+        if (!outcomes.has(outcome)) report("outcomeInvalid", sctx, { outcome });
+        if (typeof target !== "string" || !stepIds.has(target)) {
+          report("outcomeMissing", sctx, { id: String(target) });
+        } else if (target === step.id) {
+          report("outcomeSelf", sctx);
         }
       }
     });

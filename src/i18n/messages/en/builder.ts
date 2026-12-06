@@ -207,6 +207,16 @@ export const builder = {
     addVariable: "Add",
     preview: "Preview",
     selectStepHint: "Select a step on the canvas to edit its action and conditions.",
+    extraTriggers: "Additional triggers",
+    extraTriggersHint:
+      "More components that start this same scenario, each at its own step: a second button, a select menu, the submit of a modal shown elsewhere… Connect each trigger to its first step on the canvas or pick the step here.",
+    addTrigger: "Add trigger",
+    removeTrigger: "Remove trigger",
+    triggerStartStep: "Starts at step",
+    countsAsRun: "Counts as a new run",
+    countsAsRunHint:
+      "Apply the cooldown and use limits to runs started here. Leave it off when this trigger continues a run, like the submit of a modal opened from the main trigger.",
+    extraTriggerLimit: "At most {max} additional triggers.",
   },
 
   triggers: {
@@ -235,6 +245,12 @@ export const builder = {
       set_variable: "Set Variable",
       edit_message: "Edit Message",
       delete_message: "Delete Message",
+      toggle_role: "Toggle Role",
+      set_nickname: "Set Nickname",
+      add_reaction: "Add Reaction",
+      pin_message: "Pin Message",
+      wait: "Wait",
+      random: "Random Branch",
     },
     stepName: "Step name (optional)",
     stopOnFailure: "Stop if this step fails",
@@ -264,6 +280,22 @@ export const builder = {
     deleteDelay: "Delay (ms, optional)",
     noCandidates: "No candidates available — create one first in the Components page.",
     noneAvailable: "None available yet.",
+    toggleRoleHint:
+      'Gives the role when the member does not have it and takes it when they do. Connect the "Role given" and "Role taken" outputs on the canvas to different steps to answer differently. {var.role.toggled} holds added or removed.',
+    nickname: "New nickname (empty resets it)",
+    nicknameHint:
+      "Up to 32 characters, placeholders allowed. Discord never lets a bot rename the server owner.",
+    emoji: "Emoji",
+    emojiHint:
+      "A standard emoji (👍) or a custom one of this server (<:name:id>). The reaction goes on the message with the button or select menu.",
+    unpin: "Unpin instead of pinning",
+    pinHint: "Pins the message the button or select menu is on.",
+    waitSeconds: "Pause (seconds)",
+    waitHint:
+      "1 to 60 seconds. The interaction is acknowledged before the pause, so no modal can be shown after it.",
+    branches: "Number of branches",
+    randomHint:
+      "Picks one of the outputs at random and continues there. {var.random} holds its number.",
     messageType: {
       label: "Message type",
       classic: "Classic message",
@@ -359,6 +391,17 @@ export const builder = {
       "The blue outputs on the step continue the scenario once the user answers the modal, button or select menu: connect them to the steps that should run next. Variables set before this step are not carried over to those steps.",
     modalAfterModalWarning:
       "Discord cannot open a modal in response to a modal submit. Show it from a button or select menu instead.",
+    outcomeAdded: "Role given",
+    outcomeRemoved: "Role taken",
+    outcomeRandom: "Branch {n}",
+    outcomeHint:
+      "The orange outputs send each result to its own next step. A result without a link continues along ✓.",
+    extraTrigger: "Trigger {n}",
+    triggerNotSet: "Component not chosen",
+    waitFor: "{seconds} s",
+    randomBranches: "{count, plural, one {# branch} other {# branches}}",
+    unpin: "unpin",
+    pin: "pin",
   },
 
   workspace: {
@@ -403,6 +446,10 @@ export const builder = {
     roleAddedGeneric: "Role added.",
     roleRemoved: "Role {role} removed from user.",
     roleRemovedGeneric: "Role removed.",
+    roleToggled: "Role {role} given if the member lacks it, taken if they have it.",
+    roleToggledGeneric: "Role given or taken.",
+    nicknameSet: "Nickname changed to {nickname}.",
+    nicknameReset: "Nickname reset.",
     thread: "Thread",
     threadDescription: "Thread will be created with archive={minutes} min.",
     setVariable: "Set `{name}` = `{value}`",
@@ -524,7 +571,22 @@ export const builder = {
       onInteractionSelf: "{ctx}: an answer link references its own step",
       onInteractionNotShown: "{ctx}: \"{id}\" is not shown by this step, so its answer cannot be linked",
       onInteractionDuplicate:
-        "{ctx}: the answer to \"{id}\" is already linked from another step, a component can continue only one step",
+        '{ctx}: the answer to "{id}" is already linked from another step, a component can continue only one step',
+      outcomeInvalid: '{ctx}: "{outcome}" is not a result of this action',
+      outcomeMissing: '{ctx}: the result link points to unknown step "{id}"',
+      outcomeSelf: "{ctx}: a result link references its own step",
+      nicknameTooLong: "{ctx}: a nickname can have at most 32 characters",
+      emojiRequired: "{ctx}: add a reaction emoji",
+      waitInvalid: "{ctx}: the pause must be between 1 and {max} seconds",
+      branchesInvalid: "{ctx}: a random step needs {min} to {max} branches",
+      extraTriggersNotArray: "{ctx}: additional triggers must be an array",
+      tooManyExtraTriggers: "{ctx}: at most {max} additional triggers",
+      extraTriggerInvalid: "{ctx}: additional trigger {n} has an invalid type",
+      extraTriggerComponentRequired: "{ctx}: pick a component for additional trigger {n}",
+      extraTriggerComponentMissing:
+        '{ctx}: the component "{id}" of additional trigger {n} does not exist among {collection}',
+      extraTriggerStepMissing: "{ctx}: connect additional trigger {n} to the step it starts at",
+      extraTriggerDuplicate: '{ctx}: "{id}" already starts this scenario',
     },
   },
 };
