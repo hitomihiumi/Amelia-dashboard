@@ -91,7 +91,8 @@ export const permissionType = {
   KickMembers: BigInt(2),
   BanMembers: BigInt(4),
   ManageMessages: BigInt(8192),
-  ModerateMembers: BigInt(40),
+  // Bit 40 (Time out members), not the number 40 (that would be Administrator + Manage Guild)
+  ModerateMembers: BigInt(1) << BigInt(40),
 };
 
 export const defaultPermissions = [

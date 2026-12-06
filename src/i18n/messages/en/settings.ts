@@ -282,6 +282,25 @@ export const settings = {
     blacklist: "Blacklisted Roles (Always Denied)",
     allowedCount: "Allowed: {count}",
     deniedCount: "Denied: {count}",
+    commandCount: "{count, plural, one {# command} other {# commands}}",
+    changedCount: "{count, plural, one {# changed} other {# changed}}",
+    perCommandHint:
+      "Each moderation command has its own settings. By default a command needs the Discord permission that matches what it does: /purge — Manage Messages, /ban and /unban — Ban Members, /kick — Kick Members, /slowmode — Manage Channels, the rest — Moderate Members. Discord itself also hides a command from members without its default permission: to let them in with a lower requirement, open the command to them in Server Settings → Integrations as well.",
+    mod: {
+      warn: "Warn a member.",
+      unwarn: "Revoke an active case by its number.",
+      mute: "Time out a member.",
+      unmute: "Remove the time out from a member.",
+      kick: "Kick a member from the server.",
+      ban: "Ban a user, permanently or for a limited time.",
+      unban: "Lift a ban.",
+      purge: "Bulk delete recent messages in a channel.",
+      slowmode: "Set the slowmode of a channel.",
+      note: "Attach a private note to a user.",
+      case: "Show a moderation case by its number.",
+      cases: "Moderation history of a user or of the server.",
+      link: "Post the links to the report and appeal forms.",
+    },
     saved: "Permissions updated successfully",
     saveFailed: "Update failed",
     items: {
@@ -299,7 +318,7 @@ export const settings = {
       },
       mod: {
         label: "Moderation",
-        description: "Moderation commands: /ban, /kick, /mute, /warn and the rest.",
+        description: "Moderation commands: each one with its own permissions.",
       },
       setting: {
         label: "Settings Control",

@@ -26,9 +26,16 @@ export async function updateCommandPermissions(
 
     const permissions = JSON.parse(permsRaw as string) as Record<string, CommandPermission>;
 
+    if (!permissions || typeof permissions !== "object" || Array.isArray(permissions)) {
+      return { ok: false, error: t("settings.commands.errors.missingPermissions") };
+    }
+
     for (const [cmdName, data] of Object.entries(permissions)) {
-      if (cmdName.length > 32)
+      if (cmdName.length > 32 || !/^[\w-]+$/.test(cmdName))
         return { ok: false, error: t("settings.commands.errors.invalidCommand") };
+
+      if (!data || !Array.isArray(data.roles))
+        return { ok: false, error: t("settings.commands.errors.invalidType") };
 
       if (data.roles.length > 100)
         return { ok: false, error: t("settings.commands.errors.tooManyOverrides") };
@@ -45,7 +52,7 @@ export async function updateCommandPermissions(
         }
       }
 
-      if (data.permission !== null) {
+      if (data.permission !== null && data.permission !== undefined) {
         const pStr = data.permission.toString();
         if (!/^\d+$/.test(pStr))
           return { ok: false, error: t("settings.commands.errors.invalidBitmask") };
@@ -54,7 +61,8 @@ export async function updateCommandPermissions(
 
     const guild = new Guild(guildId);
 
-    await guild.set("permissions", permissions);
+    // The whole map: one entry per category, and one per moderation command (/ban, /purge...)
+    await guild.set("permissions.commands", permissions);
 
     revalidatePath(`/dashboard/${guildId}/commands`);
     return { ok: true };
