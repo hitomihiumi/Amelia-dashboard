@@ -1,6 +1,7 @@
 "use client";
 
-import { Background, BlobFx, Button, Column, Media, Row, Text, TypeFx } from "@once-ui-system/core";
+import { Background, Button, Column, Media, Row, Text } from "@once-ui-system/core";
+import { BlobFx, TypeFx } from "@once-ui-system/fx";
 import { signIn, useSession } from "next-auth/react";
 import { openDiscordOAuthPopup } from "@/lib/discord/popup-signin";
 import { useT } from "@/i18n/client";
@@ -30,11 +31,7 @@ export function Hero({
   // A custom tagline is shown as is; the default one keeps cycling.
   const words = tagline.includes(",")
     ? tagline.split(",").map((word) => word.trim())
-    : [
-        tagline,
-        t("site.landing.hero.wordMultipurpose"),
-        t("site.landing.hero.wordCustomizable"),
-      ];
+    : [tagline, t("site.landing.hero.wordMultipurpose"), t("site.landing.hero.wordCustomizable")];
 
   return (
     <Row fillWidth gap="l" padding="l" center radius="l" overflow="hidden" border="neutral-medium">
@@ -52,10 +49,10 @@ export function Hero({
       />
       <Column center gap="8">
         <Column gap="8" center paddingLeft="12">
-          <Text variant="heading-strong-xs" onBackground="brand-medium">
-            <TypeFx words={words} speed={80} hold={2000} trigger="instant" />
+          <Text textVariant="heading-strong-xs" onBackground="brand-medium">
+            <TypeFx words={words} charDuration={80} hold={2000} trigger="instant" />
           </Text>
-          <Text as="h1" variant="display-strong-l" onBackground="brand-weak">
+          <Text as="h1" textVariant="display-strong-l" onBackground="brand-weak">
             Amelia
           </Text>
         </Column>
@@ -77,7 +74,7 @@ export function Hero({
           </Button>
         </Row>
       </Column>
-      <Column fill height={12} width={12} s={{ hide: true }}>
+      <Column fill height="12rem" width="12rem" s={{ hide: true }}>
         <Row fill padding="2" radius="full" border="brand-medium" borderWidth="2">
           <Media fill src="/images/avatar.jpg" radius="full" alt="Amelia" />
         </Row>

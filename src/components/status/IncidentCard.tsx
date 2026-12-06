@@ -2,7 +2,7 @@
 
 import React from "react";
 import classNames from "classnames";
-import { Column, Flex, Line, Row, Tag, Text } from "@once-ui-system/core";
+import { Column, Line, Row, Tag, Text } from "@once-ui-system/core";
 import { useT } from "@/i18n/client";
 import {
   COMPONENT_LABEL_KEYS,
@@ -59,9 +59,8 @@ export function IncidentCard({ incident, updates, titleMuted }: IncidentCardProp
   const showBody = incident.body && !updates.some((update) => update.body === incident.body);
 
   return (
-    <Flex
+    <Column
       as="article"
-      direction="column"
       fillWidth
       gap="12"
       padding="20"
@@ -72,31 +71,31 @@ export function IncidentCard({ incident, updates, titleMuted }: IncidentCardProp
     >
       <Row fillWidth horizontal="between" vertical="center" gap="8" wrap>
         <Text
-          variant="heading-strong-s"
+          textVariant="heading-strong-s"
           className={classNames(styles.title, titleMuted && styles.muted)}
         >
           {incident.title}
         </Text>
         <Row gap="8" vertical="center" wrap>
-          <Tag scheme={severityTone(incident.severity)}>{severityLabel}</Tag>
-          <Tag scheme={statusTone(incident.status)}>{statusLabel(incident.status)}</Tag>
+          <Tag tone={severityTone(incident.severity)}>{severityLabel}</Tag>
+          <Tag tone={statusTone(incident.status)}>{statusLabel(incident.status)}</Tag>
         </Row>
       </Row>
 
       <Row gap="8" vertical="center" wrap>
-        <Text variant="body-default-xs" onBackground="neutral-weak">
+        <Text textVariant="body-default-xs" onBackground="neutral-weak">
           {startedOn}
           {resolvedOn && resolvedOn !== startedOn ? ` — ${resolvedOn}` : ""}
         </Text>
         {incident.component && isIncidentComponent(incident.component) && (
-          <Tag size="s" scheme="neutral">
+          <Tag size="s" tone="neutral">
             {t(COMPONENT_LABEL_KEYS[incident.component])}
           </Tag>
         )}
       </Row>
 
       {showBody && (
-        <Text variant="body-default-s" onBackground="neutral-medium" className={styles.updateBody}>
+        <Text textVariant="body-default-s" onBackground="neutral-medium" className={styles.updateBody}>
           {incident.body}
         </Text>
       )}
@@ -113,17 +112,17 @@ export function IncidentCard({ incident, updates, titleMuted }: IncidentCardProp
                 vertical="start"
                 className={tones[statusTone(update.status)]}
               >
-                <Flex aria-hidden className={styles.dot} />
+                <Row aria-hidden className={styles.dot} />
                 <Column gap="2" style={{ minWidth: 0 }}>
-                  <Text variant="label-default-s">{statusLabel(update.status)}</Text>
+                  <Text textVariant="label-default-s">{statusLabel(update.status)}</Text>
                   <Text
-                    variant="body-default-s"
+                    textVariant="body-default-s"
                     onBackground="neutral-medium"
                     className={styles.updateBody}
                   >
                     {update.body}
                   </Text>
-                  <Text variant="body-default-xs" onBackground="neutral-weak">
+                  <Text textVariant="body-default-xs" onBackground="neutral-weak">
                     {format.date(update.createdAt, { dateStyle: "long" })}
                   </Text>
                 </Column>
@@ -132,6 +131,6 @@ export function IncidentCard({ incident, updates, titleMuted }: IncidentCardProp
           </Column>
         </>
       )}
-    </Flex>
+    </Column>
   );
 }

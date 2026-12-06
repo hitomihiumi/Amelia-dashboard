@@ -63,8 +63,8 @@ export function LogsView({ result, filters }: LogsViewProps) {
   if (!result.available) {
     return (
       <AdminCard>
-        <Text variant="heading-strong-s">{t("adminLogs.unavailable.title")}</Text>
-        <Text variant="body-default-s" onBackground="neutral-weak">
+        <Text textVariant="heading-strong-s">{t("adminLogs.unavailable.title")}</Text>
+        <Text textVariant="body-default-s" onBackground="neutral-weak">
           {t("adminLogs.unavailable.text")}
         </Text>
       </AdminCard>
@@ -91,7 +91,7 @@ export function LogsView({ result, filters }: LogsViewProps) {
         >
           <span className={styles.statDot} aria-hidden />
           <span className={styles.statValue}>{totalErrors}</span>
-          <Text variant="label-default-m">{t("adminLogs.level.error")}</Text>
+          <Text textVariant="label-default-m">{t("adminLogs.level.error")}</Text>
         </button>
         <button
           type="button"
@@ -105,12 +105,12 @@ export function LogsView({ result, filters }: LogsViewProps) {
         >
           <span className={styles.statDot} aria-hidden />
           <span className={styles.statValue}>{totalWarnings}</span>
-          <Text variant="label-default-m">{t("adminLogs.level.warn")}</Text>
+          <Text textVariant="label-default-m">{t("adminLogs.level.warn")}</Text>
         </button>
       </div>
 
       <Column gap="8">
-        <Text variant="label-default-s" onBackground="neutral-weak">
+        <Text textVariant="label-default-s" onBackground="neutral-weak">
           {t("adminLogs.containers")}
         </Text>
         <div className={styles.containers}>
@@ -155,7 +155,7 @@ export function LogsView({ result, filters }: LogsViewProps) {
           fillWidth={false}
           aria-label={t("adminLogs.filters.period")}
           value={String(filters.hours)}
-          onChange={(value) => apply({ hours: Number(value) })}
+          onValueChange={(value) => apply({ hours: Number(value) })}
           buttons={HOURS.map((hours) => ({
             value: String(hours),
             label: t("adminLogs.filters.hours", { hours }),
@@ -179,8 +179,8 @@ export function LogsView({ result, filters }: LogsViewProps) {
 
       {result.entries.length === 0 ? (
         <AdminCard>
-          <Text variant="heading-strong-s">{t("adminLogs.empty.title")}</Text>
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="heading-strong-s">{t("adminLogs.empty.title")}</Text>
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {t("adminLogs.empty.text")}
           </Text>
         </AdminCard>

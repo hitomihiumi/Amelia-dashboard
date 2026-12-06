@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import {
-  Flex,
   Text,
   Input,
   Column,
@@ -14,7 +13,6 @@ import {
   useToast,
   Line,
   NumberInput,
-  RevealFx,
 } from "@once-ui-system/core";
 import { useUnsavedChanges } from "@/contexts/UnsavedChangesContext";
 import { updateLevelsSettings } from "./actions";
@@ -166,34 +164,18 @@ export function LevelsForm({
 
   return (
     <SectionGrid>
-      <SectionGrid.Full>
-        <RevealFx translateY={-0.5} fillWidth>
-          <Flex
-            direction="column"
-            padding="20"
-            border="neutral-medium"
-            radius="l"
-            background="surface"
-            fillWidth
-          >
-            <Row horizontal="between" vertical="center" gap="16">
-              <Row vertical="center" gap="16" style={{ minWidth: 0 }}>
-                <DashIcon name={"ribbon"} />
-                <Column gap="4">
-                  <Text variant="body-strong-l">{t("settings.levels.enableTitle")}</Text>
-                  <Text variant="body-default-s" onBackground="neutral-weak">
-                    {t("settings.levels.enableDescription")}
-                  </Text>
-                </Column>
-              </Row>
-              <Switch
-                checked={levels.enabled}
-                onToggle={() => setLevels((p) => ({ ...p, enabled: !p.enabled }))}
-              />
-            </Row>
-          </Flex>
-        </RevealFx>
-      </SectionGrid.Full>
+      <Section
+        title={t("settings.levels.enableTitle")}
+        description={t("settings.levels.enableDescription")}
+        num={1}
+        icon="ribbon"
+        switcher={
+          <Switch
+            checked={levels.enabled}
+            onCheckedChange={() => setLevels((p) => ({ ...p, enabled: !p.enabled }))}
+          />
+        }
+      />
 
       <Section
         title={t("settings.levels.rewardsTitle")}
@@ -203,7 +185,7 @@ export function LevelsForm({
       >
         {Object.entries(levels.level_roles).length === 0 ? (
           <Row fillWidth center padding="s">
-            <Text variant="body-default-s" onBackground="neutral-weak">
+            <Text textVariant="body-default-s" onBackground="neutral-weak">
               {t("settings.levels.rewardsEmpty")}
             </Text>
           </Row>
@@ -231,7 +213,7 @@ export function LevelsForm({
                   >
                     <Row vertical="center" gap="12" style={{ minWidth: 0 }}>
                       <Text
-                        variant="body-strong-m"
+                        textVariant="body-strong-m"
                         style={{ flex: "0 0 auto", minWidth: 40, whiteSpace: "nowrap" }}
                       >
                         {t("settings.levels.levelShort", { level: lvl })}
@@ -263,7 +245,7 @@ export function LevelsForm({
             <NumberInput
               id="new-reward-level"
               value={newLevel}
-              onChange={(value) => setNewLevel(value)}
+              onValueChange={(value) => setNewLevel(value)}
               placeholder="5"
               label={t("settings.levels.levelLabel")}
             />
@@ -298,7 +280,7 @@ export function LevelsForm({
         switcher={
           <Switch
             checked={levels.message.enabled}
-            onToggle={() =>
+            onCheckedChange={() =>
               setLevels((p) => ({
                 ...p,
                 message: { ...p.message, enabled: !p.message.enabled },
@@ -352,7 +334,7 @@ export function LevelsForm({
         switcher={
           <Switch
             checked={economy.enabled}
-            onToggle={() => setEconomy((p) => ({ ...p, enabled: !p.enabled }))}
+            onCheckedChange={() => setEconomy((p) => ({ ...p, enabled: !p.enabled }))}
           />
         }
       >
@@ -361,7 +343,7 @@ export function LevelsForm({
             id="eco-reward-amount"
             label={t("settings.levels.rewardAmount")}
             value={economy.amount}
-            onChange={(value) => setEconomy((p) => ({ ...p, amount: Number(value) }))}
+            onValueChange={(value) => setEconomy((p) => ({ ...p, amount: Number(value) }))}
           />
         </Fields>
       </Section>

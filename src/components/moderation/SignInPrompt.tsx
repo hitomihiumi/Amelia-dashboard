@@ -20,7 +20,7 @@ export function SignInPrompt({ description }: { description: string }) {
       background="surface"
       horizontal="center"
     >
-      <Text variant="body-default-m" onBackground="neutral-medium" align="center">
+      <Text textVariant="body-default-m" onBackground="neutral-medium" align="center">
         {description}
       </Text>
       <Button prefixIcon="discord" onClick={() => signIn("discord", { callbackUrl: pathname })}>

@@ -168,7 +168,6 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
         {editor && <EditorToolbar editor={editor} popover={popover} setPopover={setPopover} />}
         {header}
         <Column
-          fillWidth
           maxWidth="s"
           paddingX="24"
           paddingBottom="40"

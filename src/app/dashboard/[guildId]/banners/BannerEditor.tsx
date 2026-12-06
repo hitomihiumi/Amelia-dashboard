@@ -27,7 +27,6 @@ import type { IconName } from "@/resources/icons";
 import {
   Button,
   Column,
-  DropdownWrapper,
   Grid,
   Icon,
   IconButton,
@@ -38,6 +37,7 @@ import {
   Slider,
   Text,
 } from "@once-ui-system/core";
+import { Popover } from "@/components/ui/Popover";
 import { useMemo, useRef, useState } from "react";
 import { PreviewPane, Workspace } from "../components/Workspace";
 import { LayerForm } from "./LayerForm";
@@ -95,7 +95,7 @@ function BackgroundForm({
       <SegmentedControl
         fillWidth
         value={background.type}
-        onChange={(type) => {
+        onValueChange={(type) => {
           if (type === background.type) return;
           const next = BACKGROUND_DEFAULTS[type as BannerBackground["type"]];
           // The colour the author picked carries over to the new kind.
@@ -151,7 +151,7 @@ function BackgroundForm({
             step={5}
             showValue
             value={background.angle}
-            onChange={(angle) => onChange({ ...background, angle: Math.round(angle) })}
+            onValueChange={(angle) => onChange({ ...background, angle: Math.round(angle) })}
           />
         </>
       ) : null}
@@ -165,9 +165,9 @@ function BackgroundForm({
             value={background.src}
             onChange={(src) => onChange({ ...background, src })}
           />
-          <Text variant="body-default-xs" onBackground="neutral-weak" paddingX="4">
+          <Column paddingX="4"><Text textVariant="body-default-xs" onBackground="neutral-weak" >
             {t("banners.background.imageHint")}
-          </Text>
+          </Text></Column>
           <ColorInput
             id="banner-bg-dim-color"
             label={t("banners.background.dimColor")}
@@ -182,7 +182,7 @@ function BackgroundForm({
             step={1}
             showValue
             value={background.dim}
-            onChange={(dim) => onChange({ ...background, dim: Math.round(dim) })}
+            onValueChange={(dim) => onChange({ ...background, dim: Math.round(dim) })}
           />
           <Slider
             id="banner-bg-blur"
@@ -192,7 +192,7 @@ function BackgroundForm({
             step={1}
             showValue
             value={background.blur}
-            onChange={(blur) => onChange({ ...background, blur: Math.round(blur) })}
+            onValueChange={(blur) => onChange({ ...background, blur: Math.round(blur) })}
           />
         </>
       ) : null}
@@ -317,13 +317,13 @@ export function BannerEditor({ guildId, banner, stats, onChange }: BannerEditorP
         <PreviewPane title={t("banners.editor.panel")} icon={<Icon name="palette" size="xs" />}>
           <Column fillWidth gap="8">
             <Row fillWidth horizontal="between" vertical="center" gap="8" wrap>
-              <Text variant="label-strong-m">
+              <Text textVariant="label-strong-m">
                 {t("banners.editor.elements", {
                   count: banner.layers.length,
                   max: BANNER_LIMITS.layers,
                 })}
               </Text>
-              <DropdownWrapper
+              <Popover
                 open={addOpen}
                 onOpenChange={setAddOpen}
                 placement="bottom-end"
@@ -333,7 +333,7 @@ export function BannerEditor({ guildId, banner, stats, onChange }: BannerEditorP
                   </Button>
                 }
                 dropdown={
-                  <Column gap="2" padding="4" minWidth={14}>
+                  <Column gap="2" padding="4" minWidth="14rem">
                     {LAYER_TYPES.map((type) => (
                       <Option
                         key={type}
@@ -393,7 +393,7 @@ export function BannerEditor({ guildId, banner, stats, onChange }: BannerEditorP
                       onClick={() => setSelectedId(layer.id)}
                     >
                       <Icon name={LAYER_ICON[layer.type]} size="xs" onBackground="neutral-weak" />
-                      <Text variant="body-default-s" style={{ overflowWrap: "anywhere" }}>
+                      <Text textVariant="body-default-s" style={{ overflowWrap: "anywhere" }}>
                         {layerName(layer)}
                       </Text>
                     </Row>
@@ -456,7 +456,7 @@ export function BannerEditor({ guildId, banner, stats, onChange }: BannerEditorP
                 onClick={() => setSelectedId(null)}
               >
                 <Icon name="image" size="xs" onBackground="neutral-weak" />
-                <Text variant="body-default-s">{t("banners.editor.background")}</Text>
+                <Text textVariant="body-default-s">{t("banners.editor.background")}</Text>
               </Row>
             </Column>
           </Column>
@@ -469,7 +469,7 @@ export function BannerEditor({ guildId, banner, stats, onChange }: BannerEditorP
             border="neutral-medium"
             background="surface"
           >
-            <Text variant="label-strong-m">
+            <Text textVariant="label-strong-m">
               {selected ? layerName(selected) : t("banners.editor.background")}
             </Text>
             {selected ? (
@@ -490,7 +490,7 @@ export function BannerEditor({ guildId, banner, stats, onChange }: BannerEditorP
     >
       <Column fillWidth gap="16">
         <Row fillWidth gap="12" wrap vertical="start">
-          <Column flex="2" minWidth={16} style={{ flexBasis: 240 }}>
+          <Column flex="2" minWidth="16rem" style={{ flexBasis: 240 }}>
             <Input
               id="banner-name"
               label={t("banners.editor.name")}
@@ -499,7 +499,7 @@ export function BannerEditor({ guildId, banner, stats, onChange }: BannerEditorP
               onChange={(e) => update({ name: e.target.value })}
             />
           </Column>
-          <Column flex="1" minWidth={16} style={{ flexBasis: 200 }}>
+          <Column flex="1" minWidth="16rem" style={{ flexBasis: 200 }}>
             <LabelSelect
               id="banner-timezone"
               label={t("banners.editor.timezone")}
@@ -521,7 +521,7 @@ export function BannerEditor({ guildId, banner, stats, onChange }: BannerEditorP
           onChangeLayer={(id, patch) => updateLayer(id, patch)}
           onDropFiles={(files) => void addPictures(files)}
         />
-        <Text variant="body-default-xs" onBackground="neutral-weak">
+        <Text textVariant="body-default-xs" onBackground="neutral-weak">
           {t("banners.editor.canvasHint")}
         </Text>
       </Column>

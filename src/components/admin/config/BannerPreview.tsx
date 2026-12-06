@@ -1,7 +1,13 @@
 "use client";
 
 import React from "react";
-import { Banner, Column, Icon, Row, Text } from "@once-ui-system/core";
+import {
+  Column,
+  Icon,
+  Row,
+  Text,
+} from "@once-ui-system/core";
+import { Banner } from "@once-ui-system/blocks";
 import { useT } from "@/i18n/client";
 import styles from "./Config.module.scss";
 
@@ -58,13 +64,13 @@ export function BannerPreview({
 
         <Row fillWidth vertical="center" gap="12" paddingX="16" paddingY="12">
           <Row
-            width={1.5}
-            height={1.5}
+            width="1.5rem"
+            height="1.5rem"
             radius="full"
             background="brand-alpha-medium"
             border="brand-alpha-strong"
           />
-          <Text variant="label-strong-s">Amelia</Text>
+          <Text textVariant="label-strong-s">Amelia</Text>
           <Row fitWidth gap="8" style={{ marginLeft: "auto" }}>
             <FakeLine width={2.25} />
             <FakeLine width={1.75} />
@@ -81,7 +87,7 @@ export function BannerPreview({
       {note && (
         <Row gap="8" vertical="center" paddingTop="8">
           <Icon name="info" size="xs" onBackground="neutral-weak" />
-          <Text variant="body-default-s" onBackground="neutral-weak" role="status">
+          <Text textVariant="body-default-s" onBackground="neutral-weak" role="status">
             {note}
           </Text>
         </Row>
@@ -92,5 +98,5 @@ export function BannerPreview({
 
 /** A grey bar standing in for text in the sketch of the site. */
 function FakeLine({ width }: { width: number | `${number}%` }) {
-  return <Row width={width} height={0.5} radius="full" background="neutral-alpha-medium" />;
+  return <Row width={width} height="0.5rem" radius="full" background="neutral-alpha-medium" />;
 }

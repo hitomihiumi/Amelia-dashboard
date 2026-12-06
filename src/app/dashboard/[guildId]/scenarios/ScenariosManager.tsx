@@ -13,16 +13,16 @@ import type { GuildActionState } from "@/types/dashboard";
 import {
   Button,
   Card,
+  Column,
   Feedback,
-  Flex,
   Grid,
   IconButton,
-  RevealFx,
   Row,
   Tag,
   Text,
   useToast,
 } from "@once-ui-system/core";
+import { Reveal } from "@/components/layout/Reveal";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createScenarioAction, deleteScenarioAction, updateScenarios } from "./actions";
@@ -148,8 +148,8 @@ export function ScenariosManager({
   );
 
   return (
-    <Flex direction="column" gap="16" fillWidth>
-      <RevealFx delay={300} translateY={-0.5} fillWidth>
+    <Column gap="16" fillWidth>
+      <Reveal index={1} fillWidth>
         <Row
           fillWidth
           vertical="center"
@@ -160,8 +160,8 @@ export function ScenariosManager({
         >
           <Row vertical="center" gap="12" minWidth={0}>
             <DashIcon name="gitnet" />
-            <Text variant="heading-strong-s">{t("builder.scenarios.title")}</Text>
-            <Text variant="body-default-s" onBackground="neutral-weak">
+            <Text textVariant="heading-strong-s">{t("builder.scenarios.title")}</Text>
+            <Text textVariant="body-default-s" onBackground="neutral-weak">
               {scenarios.length}/{MAX_SCENARIOS}
             </Text>
           </Row>
@@ -173,36 +173,35 @@ export function ScenariosManager({
             {t("builder.scenarios.newScenario")}
           </Button>
         </Row>
-      </RevealFx>
+      </Reveal>
 
       {scenarios.length === 0 ? (
-        <RevealFx delay={600} translateY={-0.5} fillWidth>
+        <Reveal index={2} fillWidth>
           <Feedback
-            variant="info"
+            tone="info"
             title={t("builder.scenarios.emptyTitle")}
             description={t("builder.scenarios.emptyText")}
           />
-        </RevealFx>
+        </Reveal>
       ) : (
         <Grid
           fillWidth
-          minWidth={0}
           gap="16"
           style={{ gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 340px), 1fr))" }}
         >
           {scenarios.map((scenario, idx) => (
-            <RevealFx delay={400 + idx * 100} translateY={-0.5} key={scenario.id} fillWidth>
+            <Reveal index={3 + idx} key={scenario.id} fillWidth>
               <ScenarioCard
                 scenario={scenario}
                 guildId={guildId}
                 onDuplicate={() => duplicateScenario(scenario.id)}
                 onDelete={() => deleteScenario(scenario.id)}
               />
-            </RevealFx>
+            </Reveal>
           ))}
         </Grid>
       )}
-    </Flex>
+    </Column>
   );
 }
 
@@ -222,8 +221,7 @@ function ScenarioCard({
   return (
     <Card
       href={`/dashboard/${guildId}/scenarios/${scenario.id}`}
-      fillWidth
-      fillHeight
+      fill
       direction="column"
       gap="12"
       padding="20"
@@ -231,8 +229,8 @@ function ScenarioCard({
       minWidth={0}
       className={styles.card}
     >
-      <Row fillWidth vertical="start" horizontal="between" gap="12" minWidth={0}>
-        <Text variant="body-strong-m" style={{ minWidth: 0, overflowWrap: "anywhere" }}>
+      <Row fillWidth vertical="start" horizontal="between" gap="12">
+        <Text textVariant="body-strong-m" style={{ minWidth: 0, overflowWrap: "anywhere" }}>
           {scenario.name || t("builder.scenarios.untitled")}
         </Text>
         <Row gap="8" style={{ flexShrink: 0 }}>
@@ -249,7 +247,7 @@ function ScenarioCard({
           />
           <IconButton
             icon="trash"
-            variant="danger"
+            tone="danger"
             size="m"
             tooltip={t("common.actions.delete")}
             onClick={(e: any) => {
@@ -261,32 +259,35 @@ function ScenarioCard({
         </Row>
       </Row>
       {scenario.description && (
-        <Text variant="body-default-s" onBackground="neutral-weak" style={{ maxWidth: "100%" }}>
+        <Text textVariant="body-default-s" onBackground="neutral-weak" style={{ maxWidth: "100%" }}>
           {scenario.description}
         </Text>
       )}
       <Row wrap gap="8" style={{ marginTop: "auto" }}>
         {triggerMissing ? (
-          <Tag label={t("builder.scenarios.noTrigger")} scheme="warning" />
+          <Tag label={t("builder.scenarios.noTrigger")} tone="warning" />
         ) : (
-          <Tag label={triggerTypeLabel(scenario.trigger!.type, t)} scheme="accent" />
+          <Tag label={triggerTypeLabel(scenario.trigger!.type, t)} tone="accent" />
         )}
-        <Tag label={t("builder.scenarios.stepsCount", { count: scenario.steps.length })} scheme="brand" />
+        <Tag
+          label={t("builder.scenarios.stepsCount", { count: scenario.steps.length })}
+          tone="brand"
+        />
         {(scenario.cooldown ?? 0) > 0 && (
           <Tag
             label={t("builder.scenarios.cooldownTag", { seconds: scenario.cooldown ?? 0 })}
-            scheme="neutral"
+            tone="neutral"
           />
         )}
         {(scenario.allowedRoles?.length ?? 0) > 0 && (
           <Tag
             label={t("builder.scenarios.rolesTag", { count: scenario.allowedRoles!.length })}
-            scheme="neutral"
+            tone="neutral"
           />
         )}
         <Tag
           label={scenario.enabled ? t("common.state.enabled") : t("common.state.disabled")}
-          scheme={scenario.enabled ? "success" : "danger"}
+          tone={scenario.enabled ? "success" : "danger"}
         />
       </Row>
     </Card>

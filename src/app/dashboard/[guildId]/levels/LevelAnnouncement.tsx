@@ -53,9 +53,9 @@ export interface LevelAnnouncementProps {
 function Heading({ title, hint }: { title: string; hint?: string }) {
   return (
     <Column gap="4" fillWidth>
-      <Text variant="label-strong-m">{title}</Text>
+      <Text textVariant="label-strong-m">{title}</Text>
       {hint ? (
-        <Text variant="body-default-s" onBackground="neutral-weak">
+        <Text textVariant="body-default-s" onBackground="neutral-weak">
           {hint}
         </Text>
       ) : null}
@@ -142,12 +142,12 @@ export function LevelAnnouncement({
               value={previewLevel}
               min={1}
               max={1000}
-              onChange={(next) => setPreviewLevel(Math.max(1, Math.round(Number(next) || 1)))}
+              onValueChange={(next) => setPreviewLevel(Math.max(1, Math.round(Number(next) || 1)))}
               style={{ minWidth: 200, maxWidth: 240 }}
             />
             {content.card ? (
               <Text
-                variant="body-default-xs"
+                textVariant="body-default-xs"
                 onBackground="neutral-weak"
                 style={{ flex: "1 1 180px" }}
               >
@@ -160,7 +160,7 @@ export function LevelAnnouncement({
     >
       <Column fillWidth gap="16">
         {!value.enabled ? (
-          <Feedback variant="warning" description={t("levelAnnounce.disabledNote")} />
+          <Feedback tone="warning" description={t("levelAnnounce.disabledNote")} />
         ) : null}
 
         <Heading title={t("levelAnnounce.text.title")} hint={t("levelAnnounce.text.hint")} />
@@ -201,7 +201,7 @@ export function LevelAnnouncement({
           label={t("levelAnnounce.card.switch")}
           description={t("levelAnnounce.card.switchHint")}
           checked={content.card}
-          onToggle={() => setContent({ card: !content.card })}
+          onCheckedChange={() => setContent({ card: !content.card })}
         />
 
         <Line />
@@ -216,14 +216,14 @@ export function LevelAnnouncement({
           selectedChannel={value.channel || ""}
           setSelectedChannel={(val) => onChange({ ...value, channel: (val as string) || null })}
         />
-        <Text variant="body-default-xs" onBackground="neutral-weak" paddingX="4">
+        <Column paddingX="4"><Text textVariant="body-default-xs" onBackground="neutral-weak" >
           {t("levelAnnounce.delivery.channelHint")}
-        </Text>
+        </Text></Column>
         <Switch
           label={t("levelAnnounce.delivery.reply")}
           description={t("levelAnnounce.delivery.replyHint")}
           checked={content.reply}
-          onToggle={() => setContent({ reply: !content.reply })}
+          onCheckedChange={() => setContent({ reply: !content.reply })}
         />
         <NumberInput
           id="msg-delete-delay"
@@ -231,7 +231,7 @@ export function LevelAnnouncement({
           value={value.delete}
           min={0}
           max={LEVEL_MESSAGE_LIMITS.deleteMax}
-          onChange={(next) => onChange({ ...value, delete: Number(next) })}
+          onValueChange={(next) => onChange({ ...value, delete: Number(next) })}
         />
       </Column>
     </Workspace>

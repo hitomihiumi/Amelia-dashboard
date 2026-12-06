@@ -33,10 +33,10 @@ export function ProfileHeader({
         }}
       />
       <Column gap="8" minWidth={0}>
-        <Text variant="display-strong-xs" style={{ overflowWrap: "anywhere" }}>
+        <Text textVariant="display-strong-xs" style={{ overflowWrap: "anywhere" }}>
           {name}
         </Text>
-        <Text variant="body-default-m" onBackground="neutral-weak">
+        <Text textVariant="body-default-m" onBackground="neutral-weak">
           {description}
         </Text>
       </Column>

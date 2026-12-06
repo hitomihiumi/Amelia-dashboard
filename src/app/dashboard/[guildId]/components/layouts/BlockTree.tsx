@@ -89,7 +89,7 @@ const BlockCard = memo(function BlockCard({
       className={`${styles.card} ${block.type === "container" ? styles.containerCard : ""}`}
       style={accent ? ({ "--layout-accent": accent } as React.CSSProperties) : undefined}
       onFocus={(e) => {
-        // Only the innermost card claims the focus, not the container around it.
+        // Only the innermost card claims the focus, not the container vertical="around" it.
         if (!selected && (e.target as HTMLElement).closest("[data-block-card]") === e.currentTarget) {
           actions.select(block.id);
         }
@@ -151,15 +151,15 @@ const BlockCard = memo(function BlockCard({
             {meta.icon(16)}
           </Row>
           <Column minWidth="0">
-            <Text variant="body-strong-s">{t(meta.label)}</Text>
+            <Text textVariant="body-strong-s">{t(meta.label)}</Text>
             {collapsed ? (
-              <Text variant="body-default-xs" onBackground="neutral-weak" truncate>
+              <Text textVariant="body-default-xs" onBackground="neutral-weak" truncate>
                 {summarize(block, t, env.library)}
               </Text>
             ) : null}
           </Column>
           {issues.length > 0 ? (
-            <Tag scheme="danger" size="s" prefixIcon="danger" label={String(issues.length)} />
+            <Tag tone="danger" size="s" prefixIcon="danger" label={String(issues.length)} />
           ) : null}
         </Row>
 
@@ -210,7 +210,7 @@ const BlockCard = memo(function BlockCard({
       </Row>
 
       {collapsed ? null : (
-        <Column fillWidth gap="12" paddingTop="4" paddingX="12" paddingBottom="12" minWidth="0">
+        <Column fillWidth gap="12" paddingTop="4" paddingX="12" paddingBottom="12">
           {issues.length > 0 ? <IssueList issues={issues} context={issueContext} /> : null}
 
           {block.type === "text" && <TextBlockEditor block={block} invalid={invalid} onChange={onChange} />}
@@ -279,7 +279,7 @@ export function BlockList({
     ) : null;
 
   return (
-    <Column fillWidth gap="8" minWidth="0">
+    <Column fillWidth gap="8">
       {rows.map(({ block, visibleIndex }, index) => (
         <Fragment key={block.id}>
           {block.id !== dragId ? indicator(visibleIndex) : null}
@@ -310,7 +310,7 @@ export function BlockList({
         data-over={over}
         onDragOver={(e) => actions.dragOverEnd(e, { parentId, visibleCount })}
       >
-        <Text variant="label-default-s">{t("layouts.block.dropHere")}</Text>
+        <Text textVariant="label-default-s">{t("layouts.block.dropHere")}</Text>
       </Row>
     </Column>
   );
@@ -342,7 +342,7 @@ export function IssueList({
       {issues.map((issue, i) => (
         <Row as="li" key={`${issue.code}-${i}`} gap="8" vertical="start">
           <LuCircleAlert size={14} aria-hidden style={{ flexShrink: 0, marginTop: 3 }} />
-          <Text variant="body-default-s">{formatIssue(t, issue, context)}</Text>
+          <Text textVariant="body-default-s">{formatIssue(t, issue, context)}</Text>
         </Row>
       ))}
     </Column>

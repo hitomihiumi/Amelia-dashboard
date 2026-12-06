@@ -1,5 +1,6 @@
 import React, { type ReactNode } from "react";
 import { Column } from "@once-ui-system/core";
+import { Reveal } from "@/components/layout/Reveal";
 import { PageHeader } from "@/components/layout/PageHeader";
 
 interface AdminPageProps {
@@ -19,7 +20,11 @@ export function AdminPage({ title, description, actions, badge, children }: Admi
   return (
     <>
       <PageHeader title={title} description={description} actions={actions} badge={badge} />
-      {children}
+      <Reveal index={1} fillWidth>
+        <Column fillWidth gap="24">
+          {children}
+        </Column>
+      </Reveal>
     </>
   );
 }

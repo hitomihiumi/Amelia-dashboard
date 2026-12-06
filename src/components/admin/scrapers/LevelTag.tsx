@@ -13,7 +13,7 @@ const SCHEME: Record<ScraperLevel, "neutral" | "warning" | "danger" | "info" | "
 /** The level of an account, coloured like the alert the bot posts. */
 export function LevelTag({ level, label }: { level: ScraperLevel; label: string }) {
   return (
-    <Tag scheme={SCHEME[level]} size="s">
+    <Tag tone={SCHEME[level]} size="s">
       {label}
     </Tag>
   );

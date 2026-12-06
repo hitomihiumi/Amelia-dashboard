@@ -51,13 +51,13 @@ export function IncidentTimeline({ incident, now, actions, run, pending }: Incid
 
   return (
     <AdminCard padding="24" gap="24">
-      <Text variant="heading-strong-m" as="h2">
+      <Text textVariant="heading-strong-m" as="h2">
         {t("adminIncidents.detail.timeline.title")}
       </Text>
 
       {updates.length === 0 && (
         <Column fillWidth padding="16" radius="m" border="neutral-alpha-strong" borderStyle="dashed">
-          <Text as="p" variant="body-default-s" onBackground="neutral-weak">
+          <Text as="p" textVariant="body-default-s" onBackground="neutral-weak">
             {t("adminIncidents.detail.timeline.empty")}
           </Text>
         </Column>
@@ -92,7 +92,7 @@ export function IncidentTimeline({ incident, now, actions, run, pending }: Incid
                 <>
                   <EntryHead>
                     <StatusChip status={update.status} />
-                    <Text variant="body-default-xs" onBackground="neutral-weak" title={absolute(update.createdAt)}>
+                    <Text textVariant="body-default-xs" onBackground="neutral-weak" title={absolute(update.createdAt)}>
                       {relativeAgo(format, update.createdAt, now)} · {absolute(update.createdAt)}
                     </Text>
                     <Row fitWidth gap="2" vertical="center" style={{ marginLeft: "auto" }}>
@@ -118,7 +118,7 @@ export function IncidentTimeline({ incident, now, actions, run, pending }: Incid
                   </EntryHead>
                   <Text
                     as="p"
-                    variant="body-default-m"
+                    textVariant="body-default-m"
                     onBackground="neutral-medium"
                     style={{ overflowWrap: "anywhere", whiteSpace: "pre-wrap", lineHeight: 1.55 }}
                   >
@@ -136,8 +136,8 @@ export function IncidentTimeline({ incident, now, actions, run, pending }: Incid
           opened
         >
           <EntryHead>
-            <Text variant="label-default-s">{t("adminIncidents.detail.timeline.opened")}</Text>
-            <Text variant="body-default-xs" onBackground="neutral-weak" title={absolute(incident.startedAt)}>
+            <Text textVariant="label-default-s">{t("adminIncidents.detail.timeline.opened")}</Text>
+            <Text textVariant="body-default-xs" onBackground="neutral-weak" title={absolute(incident.startedAt)}>
               {relativeAgo(format, incident.startedAt, now)} · {absolute(incident.startedAt)}
             </Text>
           </EntryHead>
@@ -173,8 +173,8 @@ function TimelineEntry({
       <Column horizontal="center">
         <Row
           center
-          width={2.25}
-          height={2.25}
+          width="2.25rem"
+          height="2.25rem"
           radius="full"
           border={`${tone}-strong`}
           borderStyle={opened ? "dashed" : "solid"}
@@ -212,7 +212,7 @@ function EntryHead({ children }: { children: React.ReactNode }) {
       wrap
       vertical="center"
       gap="4"
-      minHeight={2.25}
+      minHeight="2.25rem"
       style={{ columnGap: "var(--static-space-12)" }}
     >
       {children}

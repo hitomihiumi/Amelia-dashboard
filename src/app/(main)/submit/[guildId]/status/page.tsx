@@ -43,11 +43,11 @@ export default async function StatusPage({
 
   return (
     <Column fillWidth gap="16">
-      <Text variant="heading-strong-l">{t("site.submit.status.title")}</Text>
+      <Text textVariant="heading-strong-l">{t("site.submit.status.title")}</Text>
 
       {submissions.length === 0 && (
         <Feedback
-          variant="info"
+          tone="info"
           title={t("site.submit.status.emptyTitle")}
           description={t("site.submit.status.emptyDescription")}
         />
@@ -64,25 +64,25 @@ export default async function StatusPage({
           background="surface"
         >
           <Row fillWidth horizontal="between" vertical="center" gap="8">
-            <Text variant="label-default-m">
+            <Text textVariant="label-default-m">
               {submission.kind === "appeal" ? t("site.submit.kinds.appeal") : t("site.submit.kinds.report")}{" "}
               #{submission.number}
             </Text>
-            <Tag scheme={STATUS_VARIANT[submission.status] ?? "neutral"}>
+            <Tag tone={STATUS_VARIANT[submission.status] ?? "neutral"}>
               {STATUS_LABEL_KEYS[submission.status]
                 ? t(STATUS_LABEL_KEYS[submission.status])
                 : submission.status}
             </Tag>
           </Row>
 
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {t("site.submit.status.sent", { date: format.dateTime(submission.createdAt) })}
           </Text>
 
           {submission.response && (
             <Column gap="4">
-              <Text variant="label-default-s">{t("site.submit.status.response")}</Text>
-              <Text variant="body-default-s" onBackground="neutral-medium">
+              <Text textVariant="label-default-s">{t("site.submit.status.response")}</Text>
+              <Text textVariant="body-default-s" onBackground="neutral-medium">
                 {submission.response}
               </Text>
             </Column>

@@ -31,11 +31,11 @@ export default async function AdminScraperImportPage() {
       </AdminCard>
 
       <AdminCard gap="8">
-        <Text variant="heading-strong-s" as="h2">
+        <Text textVariant="heading-strong-s" as="h2">
           {t("adminScrapers.import.history")}
         </Text>
         {imports.length === 0 ? (
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {t("adminScrapers.import.empty")}
           </Text>
         ) : (
@@ -50,10 +50,10 @@ export default async function AdminScraperImportPage() {
               style={{ borderTop: "1px solid var(--neutral-alpha-weak)" }}
             >
               <Column gap="2" flex={1} minWidth={0} style={{ minWidth: "14rem" }}>
-                <Text variant="body-strong-s" style={{ overflowWrap: "anywhere" }}>
+                <Text textVariant="body-strong-s" style={{ overflowWrap: "anywhere" }}>
                   {item.source}
                 </Text>
-                <Text variant="body-default-xs" onBackground="neutral-weak">
+                <Text textVariant="body-default-xs" onBackground="neutral-weak">
                   {[
                     `${t("adminScrapers.import.columns.accounts")}: ${number(item.count)}`,
                     `${t("adminScrapers.import.columns.weight")}: ${item.weight}`,
@@ -62,7 +62,7 @@ export default async function AdminScraperImportPage() {
                   ].join(" · ")}
                 </Text>
                 {item.note && (
-                  <Text variant="body-default-xs" onBackground="neutral-weak">
+                  <Text textVariant="body-default-xs" onBackground="neutral-weak">
                     {item.note}
                   </Text>
                 )}

@@ -554,8 +554,8 @@ export function NewsEditor({ post, actions }: { post: NewsPostDTO | null; action
         horizontal="between"
         gap="12"
         s={{ gap: "8" }}
-        height={3.5}
-        borderBottom="neutral-alpha-weak"
+        height="3.5rem"
+        borderBottom
         className={styles.topbar}
       >
         <Row vertical="center" gap="12" style={{ minWidth: 0 }}>
@@ -576,15 +576,15 @@ export function NewsEditor({ post, actions }: { post: NewsPostDTO | null; action
           <Line vert height={1.25} s={{ hide: true }} background="neutral-alpha-medium" aria-hidden />
           <Row vertical="center" gap="8" role="status" aria-live="polite" style={{ minWidth: 0 }}>
             <Row
-              width={0.5}
-              height={0.5}
+              width="0.5rem"
+              height="0.5rem"
               radius="full"
               solid={DOT_SOLID[stateKey]}
               className={styles.dot}
               data-state={stateKey}
               aria-hidden
             />
-            <Text variant="body-default-s" onBackground="neutral-medium" truncate className={styles.stateText}>
+            <Text textVariant="body-default-s" onBackground="neutral-medium" truncate className={styles.stateText}>
               {t(`adminNews.editor.state.${stateKey}`)}
               {savedAgo && (
                 <Text as="span" onBackground="neutral-weak">
@@ -594,7 +594,7 @@ export function NewsEditor({ post, actions }: { post: NewsPostDTO | null; action
               )}
             </Text>
           </Row>
-          <Tag scheme={meta.published ? "success" : "neutral"} size="s" s={{ hide: true }}>
+          <Tag tone={meta.published ? "success" : "neutral"} size="s" s={{ hide: true }}>
             {meta.published ? t("adminNews.status.published") : t("adminNews.status.draft")}
           </Tag>
         </Row>
@@ -662,7 +662,7 @@ export function NewsEditor({ post, actions }: { post: NewsPostDTO | null; action
           role="alert"
         >
           <Text
-            variant="body-default-s"
+            textVariant="body-default-s"
             onBackground="neutral-strong"
             style={{ flex: "1 1 16rem", minWidth: 0 }}
           >
@@ -696,7 +696,7 @@ export function NewsEditor({ post, actions }: { post: NewsPostDTO | null; action
               fillWidth={false}
               aria-label={t("adminNews.editor.tabsLabel")}
               value={tab}
-              onChange={(value) => setTab(value as Tab)}
+              onValueChange={(value) => setTab(value as Tab)}
               buttons={tabs.map((item) => ({
                 value: item.id,
                 id: `news-tab-${item.id}`,
@@ -780,7 +780,7 @@ export function NewsEditor({ post, actions }: { post: NewsPostDTO | null; action
             {tab === "markdown" && (
               <>
                 {header}
-                <Column fillWidth borderTop="neutral-alpha-weak" padding="8">
+                <Column fillWidth borderTop padding="8">
                   <Textarea
                     id="news-markdown"
                     variant="ghost"
@@ -808,7 +808,7 @@ export function NewsEditor({ post, actions }: { post: NewsPostDTO | null; action
             )}
           </Column>
           {errors.content && (
-            <Text as="p" variant="label-default-s" onBackground="danger-strong">
+            <Text as="p" textVariant="label-default-s" onBackground="danger-strong">
               {errors.content}
             </Text>
           )}
@@ -825,7 +825,7 @@ export function NewsEditor({ post, actions }: { post: NewsPostDTO | null; action
             <SegmentedControl
               aria-label={t("adminNews.editor.sideLabel")}
               value={side}
-              onChange={(value) => changeSide(value as Side)}
+              onValueChange={(value) => changeSide(value as Side)}
               buttons={[
                 { value: "settings", size: "m", weight: "strong", label: t("adminNews.editor.settings") },
                 { value: "preview", size: "m", weight: "strong", label: t("adminNews.editor.livePreview") },
@@ -884,7 +884,7 @@ export function NewsEditor({ post, actions }: { post: NewsPostDTO | null; action
               {t("adminNews.leave.stay")}
             </Button>
             <Button
-              variant="danger"
+              tone="danger"
               onClick={() => {
                 if (leaveHref) leaveTo(leaveHref);
               }}

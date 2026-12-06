@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Column, Flex, Icon, IconButton, Row, Switch, Text } from "@once-ui-system/core";
+import { Column, Icon, IconButton, Row, Switch, Text } from "@once-ui-system/core";
 import {
   BANNER_VARIANTS,
   CONFIG_DEFAULTS,
@@ -70,13 +70,13 @@ export function BannerSection({ state, update }: SectionProps) {
       description={t("admin.config.banner.description")}
       aside={
         <Row gap="12" vertical="center">
-          <Text variant="label-default-s" as="span" id="banner-switch-label">
+          <Text textVariant="label-default-s" as="span" id="banner-switch-label">
             {t("admin.config.banner.show")}
           </Text>
           <Switch
-            ariaLabel={t("admin.config.banner.show")}
+            aria-label={t("admin.config.banner.show")}
             checked={state.bannerEnabled}
-            onToggle={() => update({ bannerEnabled: !state.bannerEnabled })}
+            onCheckedChange={() => update({ bannerEnabled: !state.bannerEnabled })}
           />
         </Row>
       }
@@ -92,7 +92,7 @@ export function BannerSection({ state, update }: SectionProps) {
       />
 
       <Column fillWidth gap="8">
-        <Text variant="label-default-s" onBackground="neutral-weak">
+        <Text textVariant="label-default-s" onBackground="neutral-weak">
           {t("admin.config.banner.style")}
         </Text>
         <ChipPicker
@@ -273,7 +273,7 @@ export function LandingSection({ state, update }: SectionProps) {
         <PreviewLabel>{t("admin.config.preview")}</PreviewLabel>
         <HeroPreview tagline={state.heroTagline} text={state.heroText} />
         {words.length > 1 && (
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {t("admin.config.landing.cycles", { words: words.join(" → ") })}
           </Text>
         )}
@@ -327,17 +327,17 @@ export function StatusSection({ state, update }: SectionProps) {
         border={state.maintenance ? "warning-alpha-strong" : "neutral-alpha-medium"}
       >
         <Column flex={1} gap="2">
-          <Text variant="body-strong-s" as="span">
+          <Text textVariant="body-strong-s" as="span">
             {t("admin.config.status.maintenance")}
           </Text>
-          <Text variant="body-default-xs" onBackground="neutral-weak">
+          <Text textVariant="body-default-xs" onBackground="neutral-weak">
             {t("admin.config.status.maintenanceHint")}
           </Text>
         </Column>
         <Switch
-          ariaLabel={t("admin.config.status.maintenance")}
+          aria-label={t("admin.config.status.maintenance")}
           checked={state.maintenance}
-          onToggle={() => update({ maintenance: !state.maintenance })}
+          onCheckedChange={() => update({ maintenance: !state.maintenance })}
         />
       </Row>
 
@@ -354,8 +354,8 @@ export function StatusSection({ state, update }: SectionProps) {
         >
           <Icon name="warning" size="m" onBackground="warning-strong" />
           <Column flex={1} gap="2">
-            <Text variant="body-strong-s">{t("admin.config.status.maintenanceWarningTitle")}</Text>
-            <Text variant="body-default-s" onBackground="neutral-medium">
+            <Text textVariant="body-strong-s">{t("admin.config.status.maintenanceWarningTitle")}</Text>
+            <Text textVariant="body-default-s" onBackground="neutral-medium">
               {t("admin.config.status.maintenanceWarning")}
             </Text>
           </Column>
@@ -371,10 +371,10 @@ export function StatusSection({ state, update }: SectionProps) {
       />
 
       <Column fillWidth gap="4">
-        <Text variant="body-strong-m" as="h3">
+        <Text textVariant="body-strong-m" as="h3">
           {t("admin.config.status.services")}
         </Text>
-        <Text variant="body-default-s" onBackground="neutral-weak">
+        <Text textVariant="body-default-s" onBackground="neutral-weak">
           {t("admin.config.status.servicesHint")}
         </Text>
       </Column>
@@ -403,19 +403,19 @@ export function StatusSection({ state, update }: SectionProps) {
               <Row fillWidth vertical="center" gap="12" wrap>
                 <Row flex={1} gap="12" vertical="center">
                   {tone === "neutral" ? (
-                    <Flex
+                    <Row
                       aria-hidden
-                      width={0.5}
-                      height={0.5}
+                      width="0.5rem"
+                      height="0.5rem"
                       radius="full"
                       border="neutral-strong"
                     />
                   ) : (
                     <StatusDot tone={tone} />
                   )}
-                  <Text variant="body-strong-s">{service}</Text>
+                  <Text textVariant="body-strong-s">{service}</Text>
                   {state.maintenance && (
-                    <Text variant="body-default-xs" onBackground="neutral-weak">
+                    <Text textVariant="body-default-xs" onBackground="neutral-weak">
                       {t("admin.config.status.overridden")}
                     </Text>
                   )}

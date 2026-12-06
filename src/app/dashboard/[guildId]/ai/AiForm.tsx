@@ -1,5 +1,6 @@
 "use client";
 
+import { ToggleRow } from "@/components/dashboard/ToggleRow";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Column,
@@ -138,12 +139,14 @@ export function AiForm({
         span="full"
         num={1}
         icon="navAi"
-        switcher={<Switch checked={ai.enabled} onToggle={() => update({ enabled: !ai.enabled })} />}
+        premium
+        switcher={
+          <Switch checked={ai.enabled} onCheckedChange={() => update({ enabled: !ai.enabled })} />
+        }
       >
         <Grid
           fillWidth
           gap="24"
-          minWidth={0}
           style={{
             gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))",
             alignItems: "start",
@@ -175,12 +178,12 @@ export function AiForm({
 
           <Column gap="16" minWidth={0}>
             <Feedback
-              variant="info"
+              tone="info"
               title={t("ai.general.triggersTitle")}
               description={t("ai.general.triggersText")}
             />
             <Feedback
-              variant="warning"
+              tone="warning"
               title={t("ai.general.privacyTitle")}
               description={t("ai.general.privacyText")}
             />
@@ -197,13 +200,13 @@ export function AiForm({
         <SegmentedControl
           fillWidth
           value={ai.model}
-          onChange={(value) => update({ model: value as AiModelChoice })}
+          onValueChange={(value) => update({ model: value as AiModelChoice })}
           buttons={AI_MODEL_CHOICES.map((choice) => ({
             label: t(`ai.model.options.${choice}`),
             value: choice,
           }))}
         />
-        <Text variant="body-default-s" onBackground="neutral-weak">
+        <Text textVariant="body-default-s" onBackground="neutral-weak">
           {t(`ai.model.hints.${ai.model}`)}
         </Text>
       </Section>
@@ -218,7 +221,6 @@ export function AiForm({
           <Grid
             fillWidth
             gap="16"
-            minWidth={0}
             style={{
               gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))",
               alignItems: "start",
@@ -238,12 +240,12 @@ export function AiForm({
                   errorMessage={
                     limitInvalid(field) ? t("ai.limits.range", { min, max }) : undefined
                   }
-                  onChange={(value: number) => updateLimit(field, value)}
+                  onValueChange={(value: number) => updateLimit(field, value)}
                 />
               );
             })}
           </Grid>
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {t("ai.limits.note")}
           </Text>
         </Column>
@@ -258,17 +260,17 @@ export function AiForm({
       >
         <Column gap="16" fillWidth>
           {OPTION_KEYS.map((key) => (
-            <Switch
+            <ToggleRow
               key={key}
               label={t(`ai.memory.${key}`)}
               description={t(`ai.memory.${key}Hint`)}
               checked={ai.options[key]}
-              onToggle={() => toggleOption(key)}
+              onCheckedChange={() => toggleOption(key)}
             />
           ))}
 
           <Row fillWidth gap="12" vertical="center" wrap>
-            <Text variant="body-default-s" onBackground="neutral-weak">
+            <Text textVariant="body-default-s" onBackground="neutral-weak">
               {t("ai.memory.stored", { count: memoryCount })}
             </Text>
             {memoryCount > 0 && (
@@ -302,7 +304,7 @@ export function AiForm({
             onChange={(e) => update({ persona: e.target.value || null })}
           />
           <Row fillWidth>
-            <Text variant="body-default-s" onBackground="neutral-weak">
+            <Text textVariant="body-default-s" onBackground="neutral-weak">
               {t("ai.persona.hint")}
             </Text>
           </Row>

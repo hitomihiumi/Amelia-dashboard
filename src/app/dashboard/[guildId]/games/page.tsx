@@ -9,7 +9,7 @@ import { fetchGuildTextVoiceAndCategories } from "@/lib/discord/channels-api";
 import type { DiscordRole } from "@/lib/discord/role-style";
 import { fetchGuildRoles } from "@/lib/discord/roles-api";
 import { normalizeFindTeam } from "@/lib/games/findTeam";
-import { Feedback, Flex } from "@once-ui-system/core";
+import { Column, Feedback } from "@once-ui-system/core";
 import { getServerSession } from "next-auth";
 import { GamesForm } from "./GamesForm";
 
@@ -45,22 +45,22 @@ export default async function GamesSettingsPage({
   const settings = normalizeFindTeam(await storedPromise);
 
   return (
-    <Flex direction="column" gap="24">
-      <PageHeader title={t("games.title")} description={t("games.description")} />
+    <Column gap="24">
+      <PageHeader
+        eyebrow={t("settings.nav.utils")}
+        title={t("games.title")}
+        description={t("games.description")}
+      />
 
       {loadError &&
         (loadError === DISCORD_SESSION_EXPIRED_ERROR ? (
           <Feedback
-            variant="danger"
+            tone="danger"
             title={t("settings.shared.sessionExpiredTitle")}
             description={t("settings.shared.sessionExpiredText")}
           />
         ) : (
-          <Feedback
-            variant="danger"
-            title={t("settings.shared.errorTitle")}
-            description={loadError}
-          />
+          <Feedback tone="danger" title={t("settings.shared.errorTitle")} description={loadError} />
         ))}
 
       <GamesForm
@@ -69,6 +69,6 @@ export default async function GamesSettingsPage({
         textChannels={textChannels}
         roles={roles}
       />
-    </Flex>
+    </Column>
   );
 }

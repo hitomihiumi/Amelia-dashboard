@@ -1,4 +1,4 @@
-import { Card, Column, Flex, Icon, Row, Tag, Text } from "@once-ui-system/core";
+import { Card, Column, Icon, Row, Tag, Text } from "@once-ui-system/core";
 import styles from "@/components/profile/Profile.module.scss";
 import { AvatarWFrame } from "@/components/user/AvatarWFrame";
 import { getNextLevelXP } from "@/components/profile/cards/utils";
@@ -47,10 +47,10 @@ export function GuildStatsCard({
             radius="full"
           />
           <Column gap="2" minWidth={0}>
-            <Text variant="heading-strong-s" truncate>
+            <Text textVariant="heading-strong-s" truncate>
               {guild.name}
             </Text>
-            <Text variant="body-default-s" onBackground="neutral-weak">
+            <Text textVariant="body-default-s" onBackground="neutral-weak">
               {t("profile.overview.servers.levelLine", {
                 level: stats.level,
                 xp: format.number(stats.xp),
@@ -60,7 +60,7 @@ export function GuildStatsCard({
           </Column>
         </Row>
         {guild.rank !== null && (
-          <Tag size="m" scheme="brand" style={{ flexShrink: 0 }}>
+          <Tag size="m" tone="brand" style={{ flexShrink: 0 }}>
             {t("profile.overview.servers.rank", { rank: guild.rank, total: guild.ranked })}
           </Tag>
         )}
@@ -68,7 +68,7 @@ export function GuildStatsCard({
 
       <Row
         fillWidth
-        height={0.5}
+        height="0.5rem"
         radius="full"
         background="neutral-alpha-medium"
         overflow="hidden"
@@ -82,23 +82,23 @@ export function GuildStatsCard({
         />
       </Row>
 
-      <Flex horizontal="between" gap="16" wrap>
+      <Row horizontal="between" gap="16" wrap>
         <Row gap="8" vertical="center">
           <Icon name="actionMessage" size="xs" onBackground="neutral-weak" />
-          <Text variant="body-strong-s" style={{ fontVariantNumeric: "tabular-nums" }}>
+          <Text textVariant="body-strong-s" style={{ fontVariantNumeric: "tabular-nums" }}>
             {format.number(stats.messageCount)}
           </Text>
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {t("profile.overview.servers.messagesShort")}
           </Text>
         </Row>
         <Row gap="8" vertical="center">
           <Icon name="navPrivate" size="xs" onBackground="neutral-weak" />
-          <Text variant="body-strong-s" style={{ fontVariantNumeric: "tabular-nums" }}>
+          <Text textVariant="body-strong-s" style={{ fontVariantNumeric: "tabular-nums" }}>
             {formatDuration(stats.voiceTime, units)}
           </Text>
         </Row>
-      </Flex>
+      </Row>
     </Card>
   );
 }

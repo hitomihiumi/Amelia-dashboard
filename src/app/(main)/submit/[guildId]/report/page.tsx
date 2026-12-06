@@ -21,7 +21,7 @@ export default async function ReportPage({
   if (!form.enabled) {
     return (
       <Feedback
-        variant="info"
+        tone="info"
         title={t("site.submit.report.closedTitle")}
         description={t("site.submit.report.closedDescription")}
       />
@@ -41,7 +41,7 @@ export default async function ReportPage({
   if (!access.allowed) {
     return (
       <Feedback
-        variant="danger"
+        tone="danger"
         title={t("site.submit.report.deniedTitle")}
         description={t("site.submit.report.deniedDescription")}
       />
@@ -51,8 +51,8 @@ export default async function ReportPage({
   return (
     <Column fillWidth gap="20">
       <Column gap="8">
-        <Text variant="heading-strong-l">{t("site.submit.report.title")}</Text>
-        <Text variant="body-default-m" onBackground="neutral-medium">
+        <Text textVariant="heading-strong-l">{t("site.submit.report.title")}</Text>
+        <Text textVariant="body-default-m" onBackground="neutral-medium">
           {t("site.submit.report.intro")}
         </Text>
       </Column>

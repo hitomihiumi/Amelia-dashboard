@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
+import { Reveal } from "@/components/layout/Reveal";
 import { notFound } from "next/navigation";
-import { Avatar, Column, Flex, Row, Text } from "@once-ui-system/core";
+import { Avatar, Column, Row, Text } from "@once-ui-system/core";
 import { fetchGuildBrief } from "@/lib/discord/rest";
 import { getT } from "@/i18n/server";
 import { PRIVATE_METADATA } from "@/lib/seo/metadata";
@@ -27,20 +28,22 @@ export default async function SubmitLayout({
   if (!guild) notFound();
 
   return (
-    <Flex fillWidth horizontal="center" paddingY="32" paddingX="16">
-      <Column fillWidth maxWidth="s" gap="24">
+    <Row fillWidth horizontal="center" paddingY="32" paddingX="16">
+      <Column maxWidth="s" gap="24">
         <Row gap="12" vertical="center">
-          <Avatar src={guild.iconUrl || undefined} size="l" border={false} />
+          <Avatar src={guild.iconUrl || undefined} size="l" />
           <Column gap="2" style={{ minWidth: 0 }}>
-            <Text variant="heading-strong-m">{guild.name}</Text>
-            <Text variant="body-default-s" onBackground="neutral-weak">
+            <Text textVariant="heading-strong-m">{guild.name}</Text>
+            <Text textVariant="body-default-s" onBackground="neutral-weak">
               {t("site.submit.layout.subtitle")}
             </Text>
           </Column>
         </Row>
 
-        {children}
+        <Reveal index={1} fillWidth>
+          {children}
+        </Reveal>
       </Column>
-    </Flex>
+    </Row>
   );
 }

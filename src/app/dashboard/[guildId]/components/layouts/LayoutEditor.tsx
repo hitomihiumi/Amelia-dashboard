@@ -353,7 +353,7 @@ export function LayoutEditor({
           className={styles.editor}
           onDrop={commitDrop}
           onDragOver={(e) => {
-            // The gaps between blocks keep the last valid drop target.
+            // The gaps vertical="between" blocks keep the last valid drop target.
             if (dragRef.current && dropRef.current) e.preventDefault();
           }}
           onDragLeave={(e) => {
@@ -385,11 +385,11 @@ export function LayoutEditor({
               radius="m"
             >
               <LuLayoutTemplate size={28} aria-hidden />
-              <Text variant="body-strong-m" align="center">
+              <Text textVariant="body-strong-m" align="center">
                 {t("layouts.empty.title")}
               </Text>
               <Text
-                variant="body-default-s"
+                textVariant="body-default-s"
                 onBackground="neutral-weak"
                 align="center"
                 style={{ maxWidth: 360 }}

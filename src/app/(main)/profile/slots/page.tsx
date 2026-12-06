@@ -1,4 +1,5 @@
-import { Button, Card, Column, Feedback, Grid, RevealFx, Row, Text } from "@once-ui-system/core";
+import { Button, Card, Column, Feedback, Grid, Row, Text } from "@once-ui-system/core";
+import { Reveal } from "@/components/layout/Reveal";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
@@ -52,13 +53,13 @@ export default async function SlotsServersPage() {
         }
       />
 
-      <RevealFx delay={200} translateY={-0.5}>
+      <Reveal index={1}>
         <ResponsibleBanner t={t} />
-      </RevealFx>
+      </Reveal>
 
       {loadError && (
         <Feedback
-          variant="danger"
+          tone="danger"
           title={t("slots.page.loadError")}
           description={t(
             loadError === "session" ? "slots.page.sessionExpired" : "slots.page.loadErrorHint",
@@ -75,8 +76,8 @@ export default async function SlotsServersPage() {
           background="surface"
           horizontal="center"
         >
-          <Text variant="body-strong-m">{t("slots.page.empty")}</Text>
-          <Text variant="body-default-s" onBackground="neutral-weak" align="center">
+          <Text textVariant="body-strong-m">{t("slots.page.empty")}</Text>
+          <Text textVariant="body-default-s" onBackground="neutral-weak" align="center">
             {t("slots.page.emptyHint")}
           </Text>
         </Column>
@@ -89,7 +90,7 @@ export default async function SlotsServersPage() {
           style={{ gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 340px), 1fr))" }}
         >
           {guilds.map((guild, index) => (
-            <RevealFx key={guild.id} delay={300 + index * 100} translateY={-0.5} fill>
+            <Reveal key={guild.id} index={2 + index} fill>
               <Card
                 href={`/profile/slots/${guild.id}`}
                 fillWidth
@@ -108,10 +109,10 @@ export default async function SlotsServersPage() {
                       radius="full"
                     />
                     <Column gap="2" minWidth={0}>
-                      <Text variant="heading-strong-s" truncate>
+                      <Text textVariant="heading-strong-s" truncate>
                         {guild.name}
                       </Text>
-                      <Text variant="body-default-s" onBackground="neutral-weak">
+                      <Text textVariant="body-default-s" onBackground="neutral-weak">
                         {t("slots.page.bets", {
                           min: format.number(guild.settings.min),
                           max: format.number(guild.settings.max),
@@ -122,7 +123,7 @@ export default async function SlotsServersPage() {
                   <Row horizontal="between" vertical="center" gap="12">
                     <Column gap="2">
                       <Text
-                        variant="label-default-xs"
+                        textVariant="label-default-xs"
                         onBackground="neutral-weak"
                         className={styles.eyebrow}
                       >
@@ -130,7 +131,7 @@ export default async function SlotsServersPage() {
                       </Text>
                       <Row gap="8" vertical="center">
                         <Text
-                          variant="heading-strong-m"
+                          textVariant="heading-strong-m"
                           style={{ display: "inline-flex", alignItems: "center", gap: 8 }}
                         >
                           <Currency currency={guild.currency} />
@@ -138,18 +139,18 @@ export default async function SlotsServersPage() {
                         </Text>
                       </Row>
                     </Column>
-                    <Text variant="label-strong-s" onBackground="brand-medium">
+                    <Text textVariant="label-strong-s" onBackground="brand-medium">
                       {t("slots.page.play")} →
                     </Text>
                   </Row>
                 </Column>
               </Card>
-            </RevealFx>
+            </Reveal>
           ))}
         </Grid>
       )}
 
-      <Text variant="body-default-xs" onBackground="neutral-weak" align="center">
+      <Text textVariant="body-default-xs" onBackground="neutral-weak" align="center">
         {t("slots.footer.text")}
       </Text>
     </>

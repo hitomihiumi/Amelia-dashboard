@@ -1,17 +1,8 @@
 "use client";
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
-import {
-  Text,
-  useToast,
-  Column,
-  Grid,
-  Line,
-  Row,
-  Select,
-  RevealFx,
-  Tag,
-} from "@once-ui-system/core";
+import { Text, useToast, Column, Grid, Line, Row, Select, Tag } from "@once-ui-system/core";
+import { Reveal } from "@/components/layout/Reveal";
 import styles from "./CommandsFrom.module.scss";
 import { useUnsavedChanges } from "@/contexts/UnsavedChangesContext";
 import { updateCommandPermissions } from "./actions";
@@ -358,7 +349,7 @@ export function CommandsFrom({
 
     return (
       <>
-        <Tag size="s" scheme="neutral" prefixIcon="shield">
+        <Tag size="s" tone="neutral" prefixIcon="shield">
           {cmd.permission === null
             ? t("settings.commands.defaultNone")
             : label
@@ -366,12 +357,12 @@ export function CommandsFrom({
               : cmd.permission.toString()}
         </Tag>
         {allowed > 0 && (
-          <Tag size="s" scheme="success">
+          <Tag size="s" tone="success">
             {t("settings.commands.allowedCount", { count: allowed })}
           </Tag>
         )}
         {denied > 0 && (
-          <Tag size="s" scheme="danger">
+          <Tag size="s" tone="danger">
             {t("settings.commands.deniedCount", { count: denied })}
           </Tag>
         )}
@@ -396,7 +387,7 @@ export function CommandsFrom({
           id={`${name}-perm`}
           options={permissionOptions}
           value={cmd.permission?.toString() || "null"}
-          onSelect={(val) =>
+          onValueChange={(val) =>
             updateCmd(name, { permission: val === "null" ? null : BigInt(String(val)) })
           }
         />
@@ -438,8 +429,8 @@ export function CommandsFrom({
 
   const renderCommandTitle = (label: string, name: string) => (
     <Row center gap={"8"} wrap>
-      <Text variant="body-strong-m">{label}</Text>
-      <Text variant="body-default-s" onBackground={"brand-weak"}>
+      <Text textVariant="body-strong-m">{label}</Text>
+      <Text textVariant="body-default-s" onBackground={"brand-weak"}>
         /{name}
       </Text>
     </Row>
@@ -478,23 +469,23 @@ export function CommandsFrom({
         iconName={cmd.icon}
         meta={
           <>
-            <Tag size="s" scheme="neutral" prefixIcon="command">
+            <Tag size="s" tone="neutral" prefixIcon="command">
               {t("settings.commands.commandCount", { count: cmd.commands.length })}
             </Tag>
             {changed > 0 && (
-              <Tag size="s" scheme="brand">
+              <Tag size="s" tone="brand">
                 {t("settings.commands.changedCount", { count: changed })}
               </Tag>
             )}
           </>
         }
-        title={<Text variant="body-strong-m">{label}</Text>}
+        title={<Text textVariant="body-strong-m">{label}</Text>}
         subline={description}
         fillWidth
       >
         <Column gap="12" paddingBottom="12">
           <Line />
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {t("settings.commands.perCommandHint")}
           </Text>
           {cmd.commands.map((single) => (
@@ -503,7 +494,7 @@ export function CommandsFrom({
               iconName={cmd.icon}
               meta={renderMeta(single.name)}
               title={
-                <Text variant="body-strong-m" onBackground="brand-weak">
+                <Text textVariant="body-strong-m" onBackground="brand-weak">
                   /{single.name}
                 </Text>
               }
@@ -524,15 +515,9 @@ export function CommandsFrom({
   return (
     <Grid fillWidth className={styles.grid} style={{ minWidth: 0 }}>
       {commandList.map((cmd, idx) => (
-        <RevealFx
-          key={cmd.name}
-          delay={Math.min(60 * idx, 400)}
-          translateY={-0.5}
-          fillWidth
-          style={{ minWidth: 0 }}
-        >
+        <Reveal key={cmd.name} index={1 + idx} fillWidth style={{ minWidth: 0 }}>
           {renderCategory(cmd)}
-        </RevealFx>
+        </Reveal>
       ))}
     </Grid>
   );

@@ -1,4 +1,5 @@
-import { Background, Banner, Column, Icon } from "@once-ui-system/core";
+import { Background, Column, Icon } from "@once-ui-system/core";
+import { Banner } from "@once-ui-system/blocks";
 import { Header } from "@/components/main/Header";
 import { Footer } from "@/components/main/Footer";
 import { getGlobalConfig } from "@/lib/admin/config";
@@ -24,9 +25,9 @@ export default async function SiteLayout({
         fill
         position={"absolute"}
         mask={{
-          radius: 100,
-          x: 100,
-          y: 100,
+          radius: "100svh",
+          x: "100%",
+          y: "100%",
         }}
         dots={{
           display: true,
@@ -39,9 +40,9 @@ export default async function SiteLayout({
         fill
         position={"absolute"}
         mask={{
-          radius: 100,
-          x: 0,
-          y: 100,
+          radius: "100svh",
+          x: "0%",
+          y: "100%",
         }}
         dots={{
           display: true,

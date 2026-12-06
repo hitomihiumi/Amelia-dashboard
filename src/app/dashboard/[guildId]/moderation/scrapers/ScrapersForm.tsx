@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { ToggleRow } from "@/components/dashboard/ToggleRow";
 import { useRouter } from "next/navigation";
 import {
   Column,
@@ -114,14 +115,13 @@ export function ScrapersForm({
       switcher={
         <Switch
           checked={settings.enabled}
-          onToggle={() => update({ enabled: !settings.enabled })}
+          onCheckedChange={() => update({ enabled: !settings.enabled })}
         />
       }
     >
       <Grid
         fillWidth
         gap="24"
-        minWidth={0}
         style={{
           gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))",
           alignItems: "start",
@@ -129,12 +129,12 @@ export function ScrapersForm({
       >
         <Column gap="16" minWidth={0}>
           <Column gap="8">
-            <Text variant="label-default-s">{t("scrapers.guild.general.mode")}</Text>
+            <Text textVariant="label-default-s">{t("scrapers.guild.general.mode")}</Text>
             <SegmentedControl
               fillWidth={false}
               aria-label={t("scrapers.guild.general.mode")}
               value={settings.mode}
-              onChange={(value) => update({ mode: value as AntiScraperMode })}
+              onValueChange={(value) => update({ mode: value as AntiScraperMode })}
               buttons={ANTI_SCRAPER_MODES.map((mode) => ({
                 value: mode,
                 label: t(`scrapers.guild.general.modes.${mode}`),
@@ -153,14 +153,12 @@ export function ScrapersForm({
           />
 
           <Column gap="8">
-            <Row gap="12" vertical="center">
-              <Switch
-                checked={settings.share_to_global}
-                onToggle={() => update({ share_to_global: !settings.share_to_global })}
-              />
-              <Text variant="label-default-s">{t("scrapers.guild.general.share")}</Text>
-            </Row>
-            <Text variant="body-default-xs" onBackground="neutral-weak">
+            <ToggleRow
+              label={t("scrapers.guild.general.share")}
+              checked={settings.share_to_global}
+              onCheckedChange={() => update({ share_to_global: !settings.share_to_global })}
+            />
+            <Text textVariant="body-default-xs" onBackground="neutral-weak">
               {t("scrapers.guild.general.shareHint")}
             </Text>
           </Column>
@@ -187,7 +185,7 @@ export function ScrapersForm({
             value={inactiveDays}
             onChange={(event) => setInactiveDays(event.target.value)}
           />
-          <Text variant="body-default-xs" onBackground="neutral-weak">
+          <Text textVariant="body-default-xs" onBackground="neutral-weak">
             {t("scrapers.guild.general.applies")}
           </Text>
         </Column>

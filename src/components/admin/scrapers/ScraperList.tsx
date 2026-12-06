@@ -21,8 +21,8 @@ export async function ScraperList({
   if (overview.rows.length === 0) {
     return (
       <AdminCard>
-        <Text variant="heading-strong-s">{t("adminScrapers.empty.title")}</Text>
-        <Text variant="body-default-s" onBackground="neutral-weak">
+        <Text textVariant="heading-strong-s">{t("adminScrapers.empty.title")}</Text>
+        <Text textVariant="body-default-s" onBackground="neutral-weak">
           {t("adminScrapers.empty.text")}
         </Text>
       </AdminCard>
@@ -56,12 +56,12 @@ export async function ScraperList({
                   <Row gap="8" vertical="center" minWidth={0}>
                     <span className={styles.name}>{name}</span>
                     {row.pendingAppeal && (
-                      <Tag size="s" scheme="warning">
+                      <Tag size="s" tone="warning">
                         {t("adminScrapers.appealTag")}
                       </Tag>
                     )}
                   </Row>
-                  <Text variant="body-default-xs" onBackground="neutral-weak">
+                  <Text textVariant="body-default-xs" onBackground="neutral-weak">
                     {row.userId}
                   </Text>
                 </Column>
@@ -73,7 +73,7 @@ export async function ScraperList({
               <span className={styles.cell}>{number(row.guildsSeen)}</span>
               <span className={styles.cell}>{number(row.reports)}</span>
               <span className={styles.cell}>
-                <Text variant="body-default-s" onBackground="neutral-weak">
+                <Text textVariant="body-default-s" onBackground="neutral-weak">
                   {relative(row.lastSeenAt)}
                 </Text>
               </span>
@@ -84,7 +84,7 @@ export async function ScraperList({
 
       {overview.pages > 1 && (
         <Row fillWidth horizontal="between" vertical="center" gap="12">
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {t("adminScrapers.pageOf", {
               from: (overview.page - 1) * SCRAPER_PAGE_SIZE + 1,
               to: Math.min(overview.page * SCRAPER_PAGE_SIZE, overview.total),
@@ -94,12 +94,12 @@ export async function ScraperList({
           <Row gap="8">
             {overview.page > 1 && (
               <Link href={pageHref(overview.page - 1)}>
-                <Text variant="label-strong-s">{t("adminScrapers.prev")}</Text>
+                <Text textVariant="label-strong-s">{t("adminScrapers.prev")}</Text>
               </Link>
             )}
             {overview.page < overview.pages && (
               <Link href={pageHref(overview.page + 1)}>
-                <Text variant="label-strong-s">{t("adminScrapers.next")}</Text>
+                <Text textVariant="label-strong-s">{t("adminScrapers.next")}</Text>
               </Link>
             )}
           </Row>

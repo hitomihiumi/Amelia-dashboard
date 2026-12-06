@@ -1,7 +1,8 @@
 import React from "react";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
-import { Button, Column, Feedback, RevealFx, Row, Tag, Text } from "@once-ui-system/core";
+import { Button, Column, Feedback, Row, Tag, Text } from "@once-ui-system/core";
+import { Reveal } from "@/components/layout/Reveal";
 import { authOptions } from "@/lib/auth";
 import { getFormatters, getT } from "@/i18n/server";
 import { APPEAL_TEXT, getStanding } from "@/lib/antiScraper/public";
@@ -47,13 +48,13 @@ export default async function StandingPage() {
 
   return (
     <>
-      <RevealFx translateY={-0.5}>
+      <Reveal index={0}>
         <Row fillWidth horizontal="between" vertical="center" gap="16" wrap>
           <Column gap="8">
-            <Text as="h1" variant="heading-strong-xl">
+            <Text as="h1" textVariant="heading-strong-xl">
               {t("scrapers.standing.title")}
             </Text>
-            <Text variant="body-default-m" onBackground="neutral-weak">
+            <Text textVariant="body-default-m" onBackground="neutral-weak">
               {t("scrapers.standing.description")}
             </Text>
           </Column>
@@ -61,14 +62,14 @@ export default async function StandingPage() {
             {t("common.nav.profile")}
           </Button>
         </Row>
-      </RevealFx>
+      </Reveal>
 
       {!standing ? (
-        <Feedback variant="danger" description={t("scrapers.standing.errors.failed")} />
+        <Feedback tone="danger" description={t("scrapers.standing.errors.failed")} />
       ) : (
         <>
           <Card>
-            <Text variant="label-default-s" onBackground="neutral-weak">
+            <Text textVariant="label-default-s" onBackground="neutral-weak">
               {t("scrapers.standing.scaleLabel")}
             </Text>
             <StandingScale
@@ -78,14 +79,14 @@ export default async function StandingPage() {
             />
             <Column gap="4">
               <Row gap="8" vertical="center" wrap>
-                <Text variant="heading-strong-m">{levels[standing.level]}</Text>
+                <Text textVariant="heading-strong-m">{levels[standing.level]}</Text>
                 {standing.level === "cleared" && standing.clearedAt && (
-                  <Tag size="s" scheme="info">
+                  <Tag size="s" tone="info">
                     {t("scrapers.standing.clearedOn", { date: date(standing.clearedAt) })}
                   </Tag>
                 )}
               </Row>
-              <Text variant="body-default-m" onBackground="neutral-medium">
+              <Text textVariant="body-default-m" onBackground="neutral-medium">
                 {t(`scrapers.standing.explain.${standing.level}`)}
               </Text>
             </Column>
@@ -93,24 +94,24 @@ export default async function StandingPage() {
 
           {standing.evidence.length > 0 && (
             <Card gap="8">
-              <Text variant="heading-strong-s" as="h2">
+              <Text textVariant="heading-strong-s" as="h2">
                 {t("scrapers.standing.reasons")}
               </Text>
-              <Text variant="body-default-xs" onBackground="neutral-weak">
+              <Text textVariant="body-default-xs" onBackground="neutral-weak">
                 {t("scrapers.standing.reasonsHint")}
               </Text>
               <div>
                 {standing.evidence.map((item) => (
                   <div key={item.id} className={styles.reason}>
                     <Row gap="8" vertical="center" wrap>
-                      <Text variant="body-strong-s">{t(`scrapers.kinds.${item.kind}`)}</Text>
+                      <Text textVariant="body-strong-s">{t(`scrapers.kinds.${item.kind}`)}</Text>
                       {item.disputed && (
-                        <Tag size="s" scheme="warning">
+                        <Tag size="s" tone="warning">
                           {t("scrapers.standing.disputed")}
                         </Tag>
                       )}
                     </Row>
-                    <Text variant="body-default-xs" onBackground="neutral-weak">
+                    <Text textVariant="body-default-xs" onBackground="neutral-weak">
                       {t("scrapers.standing.seenOn", { date: date(item.createdAt) })}
                       {item.expiresAt &&
                         ` · ${t("scrapers.standing.expires", { date: date(item.expiresAt) })}`}
@@ -123,12 +124,12 @@ export default async function StandingPage() {
 
           {(standing.appealBlock !== "level" || standing.appeals.length > 0) && (
             <Card>
-              <Text variant="heading-strong-s" as="h2">
+              <Text textVariant="heading-strong-s" as="h2">
                 {t("scrapers.standing.appeal.title")}
               </Text>
               {standing.appealBlock === null ? (
                 <>
-                  <Text variant="body-default-s" onBackground="neutral-weak">
+                  <Text textVariant="body-default-s" onBackground="neutral-weak">
                     {t("scrapers.standing.appeal.intro")}
                   </Text>
                   <AppealForm
@@ -142,7 +143,7 @@ export default async function StandingPage() {
                 </>
               ) : (
                 <Feedback
-                  variant="info"
+                  tone="info"
                   description={t(`scrapers.standing.appeal.blocked.${standing.appealBlock}`, {
                     date: standing.cooldownUntil ? date(standing.cooldownUntil) : "",
                   })}
@@ -151,13 +152,13 @@ export default async function StandingPage() {
 
               {standing.appeals.length > 0 && (
                 <Column gap="8">
-                  <Text variant="label-strong-s">{t("scrapers.standing.appeal.history")}</Text>
+                  <Text textVariant="label-strong-s">{t("scrapers.standing.appeal.history")}</Text>
                   {standing.appeals.map((appeal) => (
                     <div key={appeal.id} className={styles.reason}>
                       <Row gap="8" vertical="center">
                         <Tag
                           size="s"
-                          scheme={
+                          tone={
                             appeal.status === "approved"
                               ? "success"
                               : appeal.status === "rejected"
@@ -169,16 +170,16 @@ export default async function StandingPage() {
                             `scrapers.standing.appeal.status.${appeal.status as "pending" | "approved" | "rejected"}`,
                           )}
                         </Tag>
-                        <Text variant="body-default-xs" onBackground="neutral-weak">
+                        <Text textVariant="body-default-xs" onBackground="neutral-weak">
                           {dateTime(appeal.createdAt)}
                         </Text>
                       </Row>
-                      <Text variant="body-default-s" style={{ whiteSpace: "pre-wrap" }}>
+                      <Text textVariant="body-default-s" style={{ whiteSpace: "pre-wrap" }}>
                         {appeal.text}
                       </Text>
                       {appeal.response && (
                         <Text
-                          variant="body-default-s"
+                          textVariant="body-default-s"
                           onBackground="neutral-medium"
                           style={{ whiteSpace: "pre-wrap" }}
                         >

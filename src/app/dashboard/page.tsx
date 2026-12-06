@@ -10,8 +10,8 @@ import {
   Background,
   Feedback,
   useToast,
-  RevealFx,
 } from "@once-ui-system/core";
+import { Reveal } from "@/components/layout/Reveal";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { UserGuildCard } from "@/types/discord";
 import { GuildCard, SkeletonGuildCard } from "@/components/dashboard/GuildCard";
@@ -102,15 +102,15 @@ export default function Page() {
             color: "page-background",
           }}
         />
-        <Column fillWidth minHeight="100vh" maxWidth={"l"} padding="xl" gap={"xl"}>
-          <RevealFx translateY={-0.5}>
+        <Column minHeight="100vh" maxWidth={"l"} padding="xl" gap={"xl"}>
+          <Reveal index={0}>
             <Button prefixIcon={"back"} variant={"tertiary"} href={"/"}>
               {t("common.actions.backToHome")}
             </Button>
-          </RevealFx>
-          <RevealFx delay={300} translateY={-0.5} center>
+          </Reveal>
+          <Reveal index={1} center>
             <Column center gap={"16"} fill>
-              <Heading variant={"display-strong-l"}>
+              <Heading textVariant={"display-strong-l"}>
                 {t("settings.guilds.loginRequiredTitle")}
               </Heading>
               <Row maxWidth={"s"}>
@@ -119,7 +119,7 @@ export default function Page() {
                 </Text>
               </Row>
             </Column>
-          </RevealFx>
+          </Reveal>
         </Column>
       </Column>
     );
@@ -146,27 +146,27 @@ export default function Page() {
             color: "page-background",
           }}
         />
-        <Column fillWidth minHeight="100vh" maxWidth={"l"} padding="xl" gap={"xl"}>
-          <RevealFx translateY={-0.5}>
+        <Column minHeight="100vh" maxWidth={"l"} padding="xl" gap={"xl"}>
+          <Reveal index={0}>
             <Button prefixIcon={"back"} variant={"tertiary"} href={"/"}>
               {t("common.actions.backToHome")}
             </Button>
-          </RevealFx>
-          <RevealFx delay={300} translateY={-0.5} center>
+          </Reveal>
+          <Reveal index={1} center>
             <Column center gap={"16"}>
-              <Heading variant={"display-strong-l"}>{t("settings.guilds.title")}</Heading>
+              <Heading textVariant={"display-strong-l"}>{t("settings.guilds.title")}</Heading>
               <Row maxWidth={"s"}>
                 <Text onBackground={"neutral-weak"} align={"center"}>
                   {t("settings.guilds.description")}
                 </Text>
               </Row>
             </Column>
-          </RevealFx>
+          </Reveal>
           <Grid columns={3} m={{ columns: 2 }} s={{ columns: 1 }} gap="m" fillWidth>
             {[...Array(6)].map((_, idx) => (
-              <RevealFx delay={400 + idx * 100} translateY={-0.5} key={idx}>
+              <Reveal index={2 + idx} key={idx}>
                 <SkeletonGuildCard />
-              </RevealFx>
+              </Reveal>
             ))}
           </Grid>
         </Column>
@@ -194,41 +194,43 @@ export default function Page() {
           color: "page-background",
         }}
       />
-      <Column fillWidth minHeight="100vh" maxWidth={"l"} padding="xl" gap={"xl"}>
-        <RevealFx translateY={-0.5}>
+      <Column minHeight="100vh" maxWidth={"l"} padding="xl" gap={"xl"}>
+        <Reveal index={0}>
           <Button prefixIcon={"back"} variant={"tertiary"} href={"/"}>
             {t("common.actions.backToHome")}
           </Button>
-        </RevealFx>
-        <RevealFx delay={300} translateY={-0.5} center>
+        </Reveal>
+        <Reveal index={1} center>
           <Column center gap={"16"}>
-            <Heading variant={"display-strong-l"}>{t("settings.guilds.title")}</Heading>
+            <Heading textVariant={"display-strong-l"}>{t("settings.guilds.title")}</Heading>
             <Row maxWidth={"s"}>
               <Text onBackground={"neutral-weak"} align={"center"}>
                 {t("settings.guilds.description")}
               </Text>
             </Row>
           </Column>
-        </RevealFx>
+        </Reveal>
 
         {discordParam === "access" && (
-          <RevealFx translateY={-0.5}>
+          <Reveal index={0}>
             <Feedback
-              variant="danger"
+              tone="danger"
               title={t("settings.guilds.accessTitle")}
               description={t("settings.guilds.accessText")}
             />
-          </RevealFx>
+          </Reveal>
         )}
         {guildsWithBot.length > 0 && (
-          <Column gap={"m"} fillWidth maxWidth={"l"}>
-            <RevealFx translateY={-0.5} direction="column" gap="m">
-              <Heading variant={"heading-strong-xl"}>{t("settings.guilds.withBotTitle")}</Heading>
+          <Column gap={"m"} maxWidth={"l"}>
+            <Reveal index={0} direction="column" gap="m">
+              <Heading textVariant={"heading-strong-xl"}>
+                {t("settings.guilds.withBotTitle")}
+              </Heading>
               <Text onBackground={"neutral-weak"}>{t("settings.guilds.withBotText")}</Text>
-            </RevealFx>
+            </Reveal>
             <Grid columns={3} m={{ columns: 2 }} s={{ columns: 1 }} gap="m" fillWidth>
               {guildsWithBot.map((g: UserGuildCard, idx) => (
-                <RevealFx delay={100 + idx * 100} translateY={-0.5} key={`${g.id}`}>
+                <Reveal index={1 + idx} key={`${g.id}`}>
                   <GuildCard
                     name={g.name}
                     id={g.id}
@@ -236,22 +238,22 @@ export default function Page() {
                     inviteURL={g.inviteUrl}
                     hasBot={g.botPresent}
                   />
-                </RevealFx>
+                </Reveal>
               ))}
             </Grid>
           </Column>
         )}
         {guildsWithoutBot.length > 0 && (
-          <Column gap={"m"} fillWidth maxWidth={"l"}>
-            <RevealFx delay={300} translateY={-0.5} direction="column" gap="m">
-              <Heading variant={"heading-strong-xl"}>
+          <Column gap={"m"} maxWidth={"l"}>
+            <Reveal index={1} direction="column" gap="m">
+              <Heading textVariant={"heading-strong-xl"}>
                 {t("settings.guilds.withoutBotTitle")}
               </Heading>
               <Text onBackground={"neutral-weak"}>{t("settings.guilds.withoutBotText")}</Text>
-            </RevealFx>
+            </Reveal>
             <Grid columns={3} m={{ columns: 2 }} s={{ columns: 1 }} gap="m" fillWidth>
               {guildsWithoutBot.map((g: UserGuildCard, idx) => (
-                <RevealFx delay={400 + idx * 100} translateY={-0.5} key={`${g.id}`}>
+                <Reveal index={2 + idx} key={`${g.id}`}>
                   <GuildCard
                     name={g.name}
                     id={g.id}
@@ -260,7 +262,7 @@ export default function Page() {
                     hasBot={g.botPresent}
                     key={`${g.id}`}
                   />
-                </RevealFx>
+                </Reveal>
               ))}
             </Grid>
           </Column>

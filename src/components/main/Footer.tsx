@@ -3,7 +3,6 @@
 import {
   Button,
   Column,
-  Flex,
   Row,
   Text,
   Icon,
@@ -20,7 +19,7 @@ export function Footer() {
   const t = useT();
 
   return (
-    <Flex
+    <Row
       as={"footer"}
       fitHeight
       fillWidth
@@ -33,7 +32,7 @@ export function Footer() {
     >
       <Row fill horizontal={"between"} vertical={"center"}>
         <Row>
-          <Text variant="body-default-s" onBackground="neutral-strong">
+          <Text textVariant="body-default-s" onBackground="neutral-strong">
             <Text onBackground="neutral-weak">© 2026 /</Text>
             <Text onBackground="neutral-weak">
               {" "}
@@ -44,7 +43,7 @@ export function Footer() {
           </Text>
         </Row>
         <Row>
-          <Text onBackground="neutral-weak" variant={"body-default-s"}>
+          <Text onBackground="neutral-weak" textVariant={"body-default-s"}>
             <SmartLink href={"/news"}>{t("common.nav.news")}</SmartLink> /{" "}
             <SmartLink href={"/status"}>{t("common.nav.status")}</SmartLink> /{" "}
             <SmartLink href={"/terms"}>{t("common.nav.terms")}</SmartLink> /{" "}
@@ -53,6 +52,6 @@ export function Footer() {
           </Text>
         </Row>
       </Row>
-    </Flex>
+    </Row>
   );
 }

@@ -16,13 +16,13 @@ import {
   Column,
   Feedback,
   Grid,
-  RevealFx,
   Row,
   SegmentedControl,
   Switch,
   Text,
   Textarea,
 } from "@once-ui-system/core";
+import { Reveal } from "@/components/layout/Reveal";
 import { type CSSProperties, useDeferredValue, useMemo, useState, useTransition } from "react";
 import { PreviewPane, Workspace, WorkspaceCard } from "../components/Workspace";
 import { LayoutPicker, MultiReferences } from "../scenarios/ActionNodeForm";
@@ -164,7 +164,7 @@ export function SendComposer({ guildId, library, channels }: SendComposerProps) 
       title={t("send.preview.title")}
       meta={
         channelName ? (
-          <Text variant="body-default-s" onBackground="neutral-medium" truncate>
+          <Text textVariant="body-default-s" onBackground="neutral-medium" truncate>
             #{channelName}
           </Text>
         ) : undefined
@@ -175,16 +175,16 @@ export function SendComposer({ guildId, library, channels }: SendComposerProps) 
   );
 
   return (
-    <RevealFx delay={300} translateY={-0.5} fillWidth>
+    <Reveal index={1} fillWidth>
       <Workspace aside={previewPane}>
         <WorkspaceCard>
-          <Grid fillWidth minWidth={0} gap="16" style={FIELDS_GRID}>
+          <Grid fillWidth gap="16" style={FIELDS_GRID}>
             <Grid minWidth={0} gap="16" style={PAIR_GRID}>
               <Column gap="8" minWidth={0} center fill>
                 {channels.length === 0 ? (
                   <Column gap="4">
-                    <Text variant="label-default-s">{t("send.channel.label")}</Text>
-                    <Text variant="body-default-s" onBackground="danger-medium">
+                    <Text textVariant="label-default-s">{t("send.channel.label")}</Text>
+                    <Text textVariant="body-default-s" onBackground="danger-medium">
                       {t("send.channel.none")}
                     </Text>
                   </Column>
@@ -203,11 +203,11 @@ export function SendComposer({ guildId, library, channels }: SendComposerProps) 
               </Column>
 
               <Column gap="8" minWidth={0}>
-                <Text variant="label-default-s">{t("send.mode.label")}</Text>
+                <Text textVariant="label-default-s">{t("send.mode.label")}</Text>
                 <SegmentedControl
                   fillWidth
                   value={mode}
-                  onChange={(value) => {
+                  onValueChange={(value) => {
                     setMode(value as Mode);
                     setResult(null);
                   }}
@@ -216,7 +216,7 @@ export function SendComposer({ guildId, library, channels }: SendComposerProps) 
                     { label: t("send.mode.layout"), value: "layout" },
                   ]}
                 />
-                <Text variant="body-default-xs" onBackground="neutral-weak">
+                <Text textVariant="body-default-xs" onBackground="neutral-weak">
                   {t(mode === "layout" ? "send.mode.layoutHint" : "send.mode.classicHint")}
                 </Text>
               </Column>
@@ -296,7 +296,7 @@ export function SendComposer({ guildId, library, channels }: SendComposerProps) 
                 {(buttonIds.length > 0 || selectMenuIds.length > 0) && (
                   <Column minWidth={0} style={FULL_ROW}>
                     <Text
-                      variant="body-default-xs"
+                      textVariant="body-default-xs"
                       onBackground={tooManyRows ? "danger-medium" : "neutral-weak"}
                     >
                       {t("send.classic.rowsUsed", { used: rows, max: CLASSIC_LIMITS.ROWS })}
@@ -313,17 +313,17 @@ export function SendComposer({ guildId, library, channels }: SendComposerProps) 
                 label={t("send.mentions.label")}
                 description={t("send.mentions.description")}
                 checked={allowEveryone}
-                onToggle={() => setAllowEveryone((value) => !value)}
+                onCheckedChange={() => setAllowEveryone((value) => !value)}
               />
             </Column>
 
             <Column gap="8" minWidth={0} style={FULL_ROW}>
-              <Text variant="label-default-s">{t("send.placeholders.title")}</Text>
-              <Text variant="body-default-xs" onBackground="neutral-weak">
+              <Text textVariant="label-default-s">{t("send.placeholders.title")}</Text>
+              <Text textVariant="body-default-xs" onBackground="neutral-weak">
                 {t("send.placeholders.text", { tokens: EXAMPLE_TOKENS })}
               </Text>
               {hasInteractiveTokens && (
-                <Text variant="body-default-xs" onBackground="warning-medium">
+                <Text textVariant="body-default-xs" onBackground="warning-medium">
                   {t("send.placeholders.interactive", { tokens: INTERACTIVE_TOKENS })}
                 </Text>
               )}
@@ -331,10 +331,10 @@ export function SendComposer({ guildId, library, channels }: SendComposerProps) 
           </Grid>
 
           <Column fillWidth gap="12" paddingTop="16" borderTop="neutral-weak">
-            {result?.ok === false && <Feedback variant="danger" description={result.error} />}
+            {result?.ok === false && <Feedback tone="danger" description={result.error} />}
             {result?.ok === true && (
               <Feedback
-                variant={result.warnings.length > 0 ? "warning" : "success"}
+                tone={result.warnings.length > 0 ? "warning" : "success"}
                 title={t(
                   result.warnings.length > 0
                     ? "send.result.warningsTitle"
@@ -353,7 +353,7 @@ export function SendComposer({ guildId, library, channels }: SendComposerProps) 
                         <Text
                           as="li"
                           key={warning}
-                          variant="body-default-xs"
+                          textVariant="body-default-xs"
                           style={{ wordBreak: "break-word" }}
                         >
                           {warning}
@@ -391,13 +391,13 @@ export function SendComposer({ guildId, library, channels }: SendComposerProps) 
               </Button>
             </Row>
             {!channelId && channels.length > 0 && hasMessage && (
-              <Text variant="body-default-xs" onBackground="neutral-weak" align="right">
+              <Text textVariant="body-default-xs" onBackground="neutral-weak" align="right">
                 {t("send.channel.required")}
               </Text>
             )}
           </Column>
         </WorkspaceCard>
       </Workspace>
-    </RevealFx>
+    </Reveal>
   );
 }

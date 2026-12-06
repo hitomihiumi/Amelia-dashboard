@@ -4,18 +4,17 @@ import React, { useState } from "react";
 import {
   Button,
   Card,
-  Chip,
   Column,
   Feedback,
   Grid,
   IconButton,
   Input,
-  RevealFx,
   Row,
   Tag,
   Text,
   useToast,
 } from "@once-ui-system/core";
+import { Reveal } from "@/components/layout/Reveal";
 import { useRouter } from "next/navigation";
 import type { GuildActionState } from "@/types/dashboard";
 import { revokeModerationCase } from "../actions";
@@ -43,10 +42,7 @@ const SOURCES = ["command", "automod", "dashboard", "submission"] as const;
 
 const REVOCABLE = ["warn", "mute", "ban"];
 
-const TYPE_SCHEME: Record<
-  string,
-  "neutral" | "info" | "success" | "warning" | "danger"
-> = {
+const TYPE_SCHEME: Record<string, "neutral" | "info" | "success" | "warning" | "danger"> = {
   ban: "danger",
   kick: "danger",
   mute: "warning",
@@ -103,20 +99,15 @@ export function CasesClient({
   const router = useRouter();
   const [search, setSearch] = useState(user);
   // undefined: first case, null: the person closed the detail.
-  const [selectedId, setSelectedId] = useState<string | null | undefined>(
-    undefined,
-  );
+  const [selectedId, setSelectedId] = useState<string | null | undefined>(undefined);
 
   const selected =
-    selectedId === null
-      ? null
-      : (items.find((item) => item.id === selectedId) ?? items[0] ?? null);
+    selectedId === null ? null : (items.find((item) => item.id === selectedId) ?? items[0] ?? null);
 
   const navigate = (next: { type?: string; user?: string; page?: number }) => {
     const params = new URLSearchParams();
     params.set("type", next.type ?? type);
-    if ((next.user ?? user).trim())
-      params.set("user", (next.user ?? user).trim());
+    if ((next.user ?? user).trim()) params.set("user", (next.user ?? user).trim());
     params.set("page", String(next.page ?? 1));
     router.push(`/dashboard/${guildId}/moderation/cases?${params.toString()}`);
   };
@@ -130,7 +121,7 @@ export function CasesClient({
 
   return (
     <Column fillWidth gap="16">
-      <RevealFx delay={100} translateY={-0.5} fillWidth>
+      <Reveal index={1} fillWidth>
         <Row
           fillWidth
           wrap
@@ -140,7 +131,8 @@ export function CasesClient({
         >
           <Row wrap gap="8" minWidth={0} role="group">
             {TYPE_FILTERS.map((value) => (
-              <Chip
+              <Tag
+                interactive
                 key={value}
                 selected={type === value}
                 label={t(`moderation.cases.filters.${value}`)}
@@ -167,22 +159,21 @@ export function CasesClient({
             />
           </Column>
         </Row>
-      </RevealFx>
+      </Reveal>
 
       {items.length === 0 && (
-        <RevealFx delay={200} translateY={-0.5} fillWidth>
+        <Reveal index={2} fillWidth>
           <Feedback
-            variant="info"
+            tone="info"
             title={t("moderation.cases.emptyTitle")}
             description={t("moderation.cases.emptyText")}
           />
-        </RevealFx>
+        </Reveal>
       )}
 
       {items.length > 0 && (
         <Grid
           fillWidth
-          minWidth={0}
           className={styles.board}
           style={
             {
@@ -195,13 +186,9 @@ export function CasesClient({
             {COLUMNS.map(([area, key]) => (
               <Text
                 key={key}
-                className={
-                  area === "mod" || area === "source"
-                    ? styles.wideOnly
-                    : undefined
-                }
+                className={area === "mod" || area === "source" ? styles.wideOnly : undefined}
                 style={{ gridArea: area }}
-                variant="label-default-xs"
+                textVariant="label-default-xs"
                 onBackground="neutral-weak"
               >
                 {t(`moderation.cases.columns.${key}`)}
@@ -213,37 +200,28 @@ export function CasesClient({
             const open = selected?.id === item.id;
             return (
               <React.Fragment key={item.id}>
-                <RevealFx
-                  delay={Math.min(idx * 30, 400)}
-                  translateY={-0.5}
-                  fillWidth
-                  className={styles.rowWrap}
-                >
+                <Reveal index={3 + idx} fillWidth className={styles.rowWrap}>
                   <Card
                     selected={open}
                     onClick={() => setSelectedId(open ? null : item.id)}
                     padding="0"
                     radius="l"
                     fillWidth
-                    minWidth={0}
                     className={styles.card}
                   >
-                    <Grid fillWidth minWidth={0} className={styles.row}>
-                      <Text
-                        style={{ gridArea: "num" }}
-                        variant="heading-strong-s"
-                      >
+                    <Grid fillWidth className={styles.row}>
+                      <Text style={{ gridArea: "num" }} textVariant="heading-strong-s">
                         #{item.caseNumber}
                       </Text>
                       <Tag
-                        scheme={TYPE_SCHEME[item.type] ?? "neutral"}
+                        tone={TYPE_SCHEME[item.type] ?? "neutral"}
                         style={{ gridArea: "type", justifySelf: "start" }}
                       >
                         {item.typeLabel}
                       </Tag>
                       <Text
                         style={cell("user")}
-                        variant="code-default-xs"
+                        textVariant="code-default-xs"
                         onBackground="neutral-medium"
                       >
                         {item.targetId}
@@ -251,7 +229,7 @@ export function CasesClient({
                       <Text
                         className={styles.wideOnly}
                         style={cell("mod")}
-                        variant="body-default-xs"
+                        textVariant="body-default-xs"
                         onBackground="neutral-weak"
                       >
                         {moderatorLabel(item.moderatorId)}
@@ -259,7 +237,7 @@ export function CasesClient({
                       <Text
                         className={styles.clamp}
                         style={{ gridArea: "reason" }}
-                        variant="body-default-s"
+                        textVariant="body-default-s"
                         onBackground="neutral-medium"
                       >
                         {item.reason}
@@ -267,30 +245,28 @@ export function CasesClient({
                       <Text
                         className={styles.wideOnly}
                         style={cell("source")}
-                        variant="body-default-xs"
+                        textVariant="body-default-xs"
                         onBackground="neutral-weak"
                       >
                         {sourceLabel(item.source)}
                       </Text>
                       <Text
                         style={cell("date")}
-                        variant="body-default-xs"
+                        textVariant="body-default-xs"
                         onBackground="neutral-weak"
                       >
                         {format.dateTime(item.createdAt, COMPACT_DATE)}
                       </Text>
                       <Tag
-                        scheme={item.active ? "danger" : "neutral"}
+                        tone={item.active ? "danger" : "neutral"}
                         className={styles.status}
                         style={{ gridArea: "status" }}
                       >
-                        {item.active
-                          ? t("moderation.cases.active")
-                          : t("moderation.cases.closed")}
+                        {item.active ? t("moderation.cases.active") : t("moderation.cases.closed")}
                       </Tag>
                     </Grid>
                   </Card>
-                </RevealFx>
+                </Reveal>
 
                 {open && (
                   <CaseDetail
@@ -307,7 +283,7 @@ export function CasesClient({
 
           {!selected && (
             <Column center minWidth={0} className={styles.placeholder}>
-              <Text variant="body-default-m" onBackground="neutral-weak">
+              <Text textVariant="body-default-m" onBackground="neutral-weak">
                 {t("moderation.cases.selectHint")}
               </Text>
             </Column>
@@ -316,13 +292,8 @@ export function CasesClient({
       )}
 
       {pages > 1 && (
-        <RevealFx delay={200} translateY={-0.5} fillWidth>
-          <Row
-            wrap
-            vertical="center"
-            horizontal="center"
-            style={{ gap: "var(--static-space-8) var(--static-space-16)" }}
-          >
+        <Reveal index={2} fillWidth>
+          <Row wrap center style={{ gap: "var(--static-space-8) var(--static-space-16)" }}>
             <Button
               variant="secondary"
               disabled={page <= 1}
@@ -330,7 +301,7 @@ export function CasesClient({
             >
               {t("moderation.cases.previous")}
             </Button>
-            <Text variant="body-default-s" onBackground="neutral-weak">
+            <Text textVariant="body-default-s" onBackground="neutral-weak">
               {t("moderation.cases.pageOf", { page, pages })}
             </Text>
             <Button
@@ -341,7 +312,7 @@ export function CasesClient({
               {t("moderation.cases.next")}
             </Button>
           </Row>
-        </RevealFx>
+        </Reveal>
       )}
     </Column>
   );
@@ -371,11 +342,7 @@ function CaseDetail({
   const revoke = async () => {
     setPending(true);
 
-    const result: GuildActionState = await revokeModerationCase(
-      guildId,
-      item.caseNumber,
-      reason,
-    );
+    const result: GuildActionState = await revokeModerationCase(guildId, item.caseNumber, reason);
 
     setPending(false);
 
@@ -425,21 +392,19 @@ function CaseDetail({
         horizontal="between"
         style={{ gap: "var(--static-space-8) var(--static-space-16)" }}
       >
-        <Text variant="heading-strong-m">
+        <Text textVariant="heading-strong-m">
           {t("moderation.cases.caseTitle", {
             number: item.caseNumber,
             type: item.typeLabel,
           })}
         </Text>
-        <Tag scheme={item.active ? "danger" : "neutral"}>
-          {item.active
-            ? t("moderation.cases.active")
-            : t("moderation.cases.closed")}
+        <Tag tone={item.active ? "danger" : "neutral"}>
+          {item.active ? t("moderation.cases.active") : t("moderation.cases.closed")}
         </Tag>
       </Row>
 
       <Text
-        variant="body-default-m"
+        textVariant="body-default-m"
         onBackground="neutral-medium"
         style={{
           maxWidth: "72ch",
@@ -450,14 +415,9 @@ function CaseDetail({
         {item.reason}
       </Text>
 
-      <Grid
-        gap="4"
-        minWidth={0}
-        className={styles.facts}
-        style={{ overflowWrap: "anywhere" }}
-      >
+      <Grid gap="4" minWidth={0} className={styles.facts} style={{ overflowWrap: "anywhere" }}>
         {facts.map((fact) => (
-          <Text key={fact} variant="body-default-s" onBackground="neutral-weak">
+          <Text key={fact} textVariant="body-default-s" onBackground="neutral-weak">
             {fact}
           </Text>
         ))}
@@ -473,7 +433,7 @@ function CaseDetail({
             onChange={(e) => setReason(e.target.value)}
           />
           <Row horizontal="end" className={styles.revokeActions}>
-            <Button variant="danger" disabled={pending} onClick={revoke}>
+            <Button tone="danger" disabled={pending} onClick={revoke}>
               {t("moderation.cases.revoke")}
             </Button>
           </Row>

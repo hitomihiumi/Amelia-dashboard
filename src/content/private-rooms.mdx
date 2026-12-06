@@ -1,0 +1,34 @@
+---
+title: "Private rooms"
+updatedAt: "2026-12-06"
+summary: "Voice rooms that members create by joining one channel and that disappear when empty."
+navLabel: "Private rooms"
+navIcon: "navPrivate"
+---
+
+<Tldr title="In short">
+
+- A member joins the trigger voice channel and the bot creates a room for them and moves them in. An empty room is deleted.
+- The fastest start is **Auto-setup**: the bot creates the trigger channel, the category and the permissions.
+- The same settings are available with `/jtc` in Discord.
+
+</Tldr>
+
+## Set up
+
+Open **Dashboard → Private rooms** and turn the module on.
+
+| Setting | Meaning |
+| --- | --- |
+| Auto-setup | Creates a "Join to Create" voice channel, a category and permissions in one click |
+| Trigger channel | The voice channel members join to get a room |
+| Category | Where new rooms appear |
+| Default name | Name of a new room. `%{VAR}%` is replaced with the member's name |
+| When the owner joins again | **Back to their room** moves them to the room they already own. **New room** always makes another one and hands the old room to someone still inside, or deletes it if it is empty |
+
+The bot needs **Manage Channels** and **Move Members**.
+
+## Good to know
+
+- Rooms are deleted when the last person leaves.
+- If you delete the trigger channel or the category, pick new ones in the dashboard.

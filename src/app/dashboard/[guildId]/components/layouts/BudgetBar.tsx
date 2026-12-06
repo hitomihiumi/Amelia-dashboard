@@ -37,11 +37,11 @@ function Meter({
   return (
     <Column gap="4" minWidth="0" data-budget-state={state}>
       <Row horizontal="between" gap="8" style={{ alignItems: "baseline" }}>
-        <Text variant="label-default-xs" onBackground="neutral-weak">
+        <Text textVariant="label-default-xs" onBackground="neutral-weak">
           {label}
         </Text>
         <Text
-          variant="label-strong-s"
+          textVariant="label-strong-s"
           onBackground={STATE_TEXT[state]}
           style={{ fontVariantNumeric: "tabular-nums" }}
           data-state={state}
@@ -112,7 +112,7 @@ export function BudgetBar({
       />
       {issueCount === undefined ? null : (
         <Tag
-          scheme={issueCount > 0 ? "danger" : "success"}
+          tone={issueCount > 0 ? "danger" : "success"}
           size="m"
           prefixIcon={issueCount > 0 ? "danger" : "check"}
           label={

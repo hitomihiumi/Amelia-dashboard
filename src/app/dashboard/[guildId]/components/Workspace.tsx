@@ -93,7 +93,7 @@ export function PreviewPane({
       >
         <Row fitWidth vertical="center" gap="8">
           {icon ?? <LuEye size={16} aria-hidden />}
-          <Text variant="label-strong-s">{title}</Text>
+          <Text textVariant="label-strong-s">{title}</Text>
         </Row>
         {meta ? (
           <Row vertical="center" wrap gap="8" minWidth="0">
@@ -137,12 +137,12 @@ export function PreviewEmpty({ title, text }: { title: string; text?: string }) 
       className={styles.paneEmpty}
     >
       <LuEye size={26} aria-hidden style={{ marginBottom: "var(--static-space-4)", opacity: 0.8 }} />
-      <Text variant="body-strong-s" align="center">
+      <Text textVariant="body-strong-s" align="center">
         {title}
       </Text>
       {text ? (
         <Text
-          variant="body-default-s"
+          textVariant="body-default-s"
           onBackground="neutral-weak"
           align="center"
           wrap="balance"

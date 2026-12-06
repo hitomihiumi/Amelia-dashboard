@@ -1,7 +1,16 @@
 {
   "pages": {
     "get-started": 1,
-    "moderation": 2,
-    "site": 3
+    "commands": 2,
+    "moderation": 3,
+    "economy": 4,
+    "levels": 5,
+    "private-rooms": 6,
+    "games": 7,
+    "ai": 8,
+    "banners": 9,
+    "messages": 10,
+    "faq": 11,
+    "site": 12
   }
 }

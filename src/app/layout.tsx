@@ -6,7 +6,7 @@ import "@/resources/custom.css";
 import classNames from "classnames";
 
 import { fonts, fontStacks, style, dataStyle } from "@/resources/once-ui.config";
-import { Column, Flex, ThemeInit } from "@once-ui-system/core";
+import { Column, Row, ThemeInit } from "@once-ui-system/core";
 import { Providers } from "@/components/Providers";
 
 import { getServerSession } from "next-auth";
@@ -82,7 +82,7 @@ export default async function RootLayout({
   const consent = parseConsent((await cookies()).get(CONSENT_COOKIE)?.value);
 
   return (
-    <Flex
+    <Row
       suppressHydrationWarning
       as="html"
       lang={LOCALE_META[locale].tag}
@@ -119,6 +119,9 @@ export default async function RootLayout({
           <Column
             as="body"
             background="page"
+            // Once UI 3 text without its own variant inherits, so the page sets the base.
+            textVariant="body-default-m"
+            onBackground="neutral-strong"
             fillWidth
             margin="0"
             padding="0"
@@ -137,6 +140,6 @@ export default async function RootLayout({
           </Column>
         </CookieConsentProvider>
       </Providers>
-    </Flex>
+    </Row>
   );
 }

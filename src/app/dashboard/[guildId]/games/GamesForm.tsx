@@ -28,10 +28,8 @@ import {
   Button,
   Column,
   Feedback,
-  Flex,
   IconButton,
   Input,
-  RevealFx,
   Row,
   SegmentedControl,
   Switch,
@@ -220,34 +218,18 @@ export function GamesForm({ guildId, defaultSettings, textChannels, roles }: Gam
 
   return (
     <SectionGrid>
-      <SectionGrid.Full>
-        <RevealFx translateY={-0.5} fillWidth>
-          <Flex
-            direction="column"
-            padding="20"
-            border="neutral-medium"
-            radius="l"
-            background="surface"
-            fillWidth
-          >
-            <Row horizontal="between" vertical="center" gap="16">
-              <Row vertical="center" gap="16" style={{ minWidth: 0 }}>
-                <DashIcon name="gamepad" />
-                <Column gap="4">
-                  <Text variant="body-strong-l">{t("games.enable.title")}</Text>
-                  <Text variant="body-default-s" onBackground="neutral-weak">
-                    {t("games.enable.description")}
-                  </Text>
-                </Column>
-              </Row>
-              <Switch
-                checked={settings.enabled}
-                onToggle={() => update({ enabled: !settings.enabled })}
-              />
-            </Row>
-          </Flex>
-        </RevealFx>
-      </SectionGrid.Full>
+      <Section
+        title={t("games.enable.title")}
+        description={t("games.enable.description")}
+        num={1}
+        icon="gamepad"
+        switcher={
+          <Switch
+            checked={settings.enabled}
+            onCheckedChange={() => update({ enabled: !settings.enabled })}
+          />
+        }
+      />
 
       <Section
         title={t("games.channels.title")}
@@ -257,7 +239,7 @@ export function GamesForm({ guildId, defaultSettings, textChannels, roles }: Gam
         span="full"
       >
         <Row fillWidth wrap gap="12" vertical="start">
-          <Column flex="1" gap="4" minWidth={16} style={{ flexBasis: 240 }}>
+          <Column flex="1" gap="4" minWidth="16rem" style={{ flexBasis: 240 }}>
             <ChannelSelect
               label={t("games.channels.panel")}
               id="games-panel-channel"
@@ -265,11 +247,13 @@ export function GamesForm({ guildId, defaultSettings, textChannels, roles }: Gam
               selectedChannel={settings.channel ?? ""}
               setSelectedChannel={(value) => update({ channel: (value as string) || null })}
             />
-            <Text variant="body-default-xs" onBackground="neutral-weak" paddingX="4">
-              {t("games.channels.panelHint")}
-            </Text>
+            <Column paddingX="4">
+              <Text textVariant="body-default-xs" onBackground="neutral-weak">
+                {t("games.channels.panelHint")}
+              </Text>
+            </Column>
           </Column>
-          <Column flex="1" gap="4" minWidth={16} style={{ flexBasis: 240 }}>
+          <Column flex="1" gap="4" minWidth="16rem" style={{ flexBasis: 240 }}>
             <ChannelSelect
               label={t("games.channels.requests")}
               id="games-requests-channel"
@@ -278,9 +262,11 @@ export function GamesForm({ guildId, defaultSettings, textChannels, roles }: Gam
               setSelectedChannel={(value) => update({ send_channel: (value as string) || null })}
               error={settings.enabled && !settings.send_channel}
             />
-            <Text variant="body-default-xs" onBackground="neutral-weak" paddingX="4">
-              {t("games.channels.requestsHint")}
-            </Text>
+            <Column paddingX="4">
+              <Text textVariant="body-default-xs" onBackground="neutral-weak">
+                {t("games.channels.requestsHint")}
+              </Text>
+            </Column>
           </Column>
         </Row>
         <Row fillWidth vertical="center" gap="12" wrap>
@@ -293,7 +279,11 @@ export function GamesForm({ guildId, defaultSettings, textChannels, roles }: Gam
           >
             {t("games.channels.setup")}
           </Button>
-          <Text variant="body-default-xs" onBackground="neutral-weak" style={{ flex: "1 1 220px" }}>
+          <Text
+            textVariant="body-default-xs"
+            onBackground="neutral-weak"
+            style={{ flex: "1 1 220px" }}
+          >
             {t("games.channels.setupHint")}
           </Text>
         </Row>
@@ -369,7 +359,7 @@ export function GamesForm({ guildId, defaultSettings, textChannels, roles }: Gam
                 {t("games.panel.send")}
               </Button>
               <Text
-                variant="body-default-xs"
+                textVariant="body-default-xs"
                 onBackground="neutral-weak"
                 style={{ flex: "1 1 220px" }}
               >
@@ -395,7 +385,7 @@ export function GamesForm({ guildId, defaultSettings, textChannels, roles }: Gam
               title={t("games.preview.title")}
               meta={
                 previewGame ? (
-                  <Text variant="label-default-s" onBackground="neutral-weak">
+                  <Text textVariant="label-default-s" onBackground="neutral-weak">
                     {previewGame.name}
                   </Text>
                 ) : null
@@ -404,7 +394,7 @@ export function GamesForm({ guildId, defaultSettings, textChannels, roles }: Gam
                 <SegmentedControl
                   fillWidth
                   value={previewTab}
-                  onChange={(value) => setPreviewTab(value as PreviewTab)}
+                  onValueChange={(value) => setPreviewTab(value as PreviewTab)}
                   buttons={[
                     { label: t("games.preview.request"), value: "request" },
                     { label: t("games.preview.form"), value: "form" },
@@ -419,7 +409,7 @@ export function GamesForm({ guildId, defaultSettings, textChannels, roles }: Gam
                   <FormPreview game={previewGame} />
                 )
               ) : (
-                <Text variant="body-default-s" onBackground="neutral-weak" align="center">
+                <Text textVariant="body-default-s" onBackground="neutral-weak" align="center">
                   {t("games.preview.empty")}
                 </Text>
               )}
@@ -428,7 +418,7 @@ export function GamesForm({ guildId, defaultSettings, textChannels, roles }: Gam
         >
           <Column fillWidth gap="12">
             <Row fillWidth horizontal="between" vertical="center" gap="8" wrap>
-              <Text variant="label-default-s">
+              <Text textVariant="label-default-s">
                 {t("games.list.count", {
                   count: settings.games.length,
                   max: FIND_TEAM_LIMITS.games,
@@ -444,7 +434,7 @@ export function GamesForm({ guildId, defaultSettings, textChannels, roles }: Gam
             </Row>
 
             {settings.games.length === 0 ? (
-              <Feedback variant="info" description={t("games.list.empty")} />
+              <Feedback tone="info" description={t("games.list.empty")} />
             ) : (
               settings.games.map((game, index) => (
                 <Accordion
@@ -455,7 +445,7 @@ export function GamesForm({ guildId, defaultSettings, textChannels, roles }: Gam
                   title={
                     <Row vertical="center" gap="12" minWidth={0}>
                       <EmojiGlyph value={emojiText(game.emoji)} size={22} />
-                      <Text variant="body-strong-s" style={{ wordBreak: "break-word" }}>
+                      <Text textVariant="body-strong-s" style={{ wordBreak: "break-word" }}>
                         {game.name || t("games.game.unnamed")}
                       </Text>
                       <Tag size="s">
@@ -570,12 +560,14 @@ function GameEditor({
           selectedRole={game.role ?? ""}
           setSelectedRole={(value) => onChange({ role: (value as string) || null })}
         />
-        <Text variant="body-default-xs" onBackground="neutral-weak" paddingX="4">
-          {t("games.game.roleHint")}
-        </Text>
+        <Column paddingX="4">
+          <Text textVariant="body-default-xs" onBackground="neutral-weak">
+            {t("games.game.roleHint")}
+          </Text>
+        </Column>
       </Column>
 
-      <Text variant="label-strong-m">{t("games.game.form")}</Text>
+      <Text textVariant="label-strong-m">{t("games.game.form")}</Text>
       <ModalEditor
         value={modal}
         guildId={guildId}
@@ -634,7 +626,7 @@ function RequestPreview({ game }: { game: FindTeamGame }) {
           ],
         }}
       />
-      <Text variant="body-default-xs" onBackground="neutral-weak">
+      <Text textVariant="body-default-xs" onBackground="neutral-weak">
         {t("games.preview.requestNote")}
       </Text>
     </Column>
@@ -660,12 +652,12 @@ function FormPreview({ game }: { game: FindTeamGame }) {
         ];
 
   return (
-    <Flex fillWidth style={{ minHeight: 380 }}>
+    <Row fillWidth style={{ minHeight: 380 }}>
       <DiscordPreview
         message={{
           modal: { id: game.id, title: game.modal.title, fields },
         }}
       />
-    </Flex>
+    </Row>
   );
 }

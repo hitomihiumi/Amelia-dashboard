@@ -6,7 +6,6 @@ import {
   Dialog,
   Flex,
   Media,
-  RevealFx,
   Row,
   SegmentedControl,
   Slider,
@@ -14,6 +13,7 @@ import {
   Textarea,
   useToast,
 } from "@once-ui-system/core";
+import { Reveal } from "@/components/layout/Reveal";
 import { MediaUpload } from "@once-ui-system/core/media";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { saveAppearance, type CardPatch } from "@/app/(main)/profile/actions";
@@ -307,7 +307,7 @@ export function AppearanceEditor({
         }
       />
 
-      <RevealFx fillWidth delay={300} translateY={-0.5}>
+      <Reveal fillWidth index={1}>
         <Column gap="4" fillWidth>
           <Flex
             gap="16"
@@ -331,18 +331,18 @@ export function AppearanceEditor({
               fillWidth={false}
               aria-label={t("profile.appearance.cardLabel")}
               value={kind}
-              onChange={(value) => setKind(value as CardKind)}
+              onValueChange={(value) => setKind(value as CardKind)}
               buttons={CARD_KINDS.map((k) => ({
                 value: k,
                 label: t(`profile.appearance.cards.${k}`),
               }))}
             />
           </Flex>
-          <Text variant="body-default-xs" onBackground="neutral-weak">
+          <Text textVariant="body-default-xs" onBackground="neutral-weak">
             {t("profile.appearance.serverHint")}
           </Text>
         </Column>
-      </RevealFx>
+      </Reveal>
 
       <div className={styles.layout}>
         <Column gap="24" minWidth={0}>
@@ -408,7 +408,7 @@ export function AppearanceEditor({
                 onFileUpload={uploadBackground}
                 style={{ maxWidth: kind === "profile" ? 320 : undefined }}
               />
-              <Text variant="body-default-xs" onBackground="neutral-weak">
+              <Text textVariant="body-default-xs" onBackground="neutral-weak">
                 {t("profile.appearance.background.hint")}
               </Text>
               {background.image ? (
@@ -421,13 +421,13 @@ export function AppearanceEditor({
                     step={1}
                     showValue
                     value={background.dim}
-                    onChange={(value) =>
+                    onValueChange={(value) =>
                       update((next) => {
                         next[kind].background.dim = Math.round(value);
                       })
                     }
                   />
-                  <Flex>
+                  <Row>
                     <Button
                       variant="secondary"
                       prefixIcon="trash"
@@ -439,7 +439,7 @@ export function AppearanceEditor({
                     >
                       {t("profile.appearance.background.remove")}
                     </Button>
-                  </Flex>
+                  </Row>
                 </>
               ) : null}
             </Column>
@@ -467,7 +467,7 @@ export function AppearanceEditor({
                       })
                     }
                   />
-                  <Text variant="body-default-xs" onBackground="neutral-weak" align="right">
+                  <Text textVariant="body-default-xs" onBackground="neutral-weak" align="right">
                     {t("profile.appearance.bio.counter", {
                       count: draft.profile.bio.length,
                       max: BIO_MAX_LENGTH,
@@ -490,7 +490,7 @@ export function AppearanceEditor({
                   step={1}
                   showValue
                   value={draft.profile.iconsPadding}
-                  onChange={(value) =>
+                  onValueChange={(value) =>
                     update((next) => {
                       next.profile.iconsPadding = Math.round(value);
                     })
@@ -500,7 +500,7 @@ export function AppearanceEditor({
             </>
           )}
 
-          <Flex gap="8" wrap>
+          <Row gap="8" wrap>
             <Button variant="secondary" prefixIcon="redo" onClick={reset}>
               {t("profile.appearance.actions.reset")}
             </Button>
@@ -512,7 +512,7 @@ export function AppearanceEditor({
             >
               {t("profile.appearance.actions.applyAll")}
             </Button>
-          </Flex>
+          </Row>
         </Column>
 
         <Section

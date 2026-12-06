@@ -208,7 +208,6 @@ export function SlashMenu({
         background="page"
         shadow="xl"
         overflowY="auto"
-        textType="body"
         role="listbox"
         aria-label={t("adminNews.slash.title")}
         style={{
@@ -245,8 +244,8 @@ export function SlashMenu({
             >
               <Row fillWidth vertical="center" gap="12">
                 <Row
-                  width={2}
-                  height={2}
+                  width="2rem"
+                  height="2rem"
                   center
                   radius="s"
                   border="neutral-alpha-medium"
@@ -256,8 +255,8 @@ export function SlashMenu({
                   <ItemIcon size={16} aria-hidden />
                 </Row>
                 <Column flex={1} align="start">
-                  <Text variant="label-strong-s">{label(item)}</Text>
-                  <Text variant="label-default-s" onBackground="neutral-weak" truncate>
+                  <Text textVariant="label-strong-s">{label(item)}</Text>
+                  <Text textVariant="label-default-s" onBackground="neutral-weak" truncate>
                     {t(`adminNews.slash.hints.${item.id}`)}
                   </Text>
                 </Column>
@@ -415,7 +414,6 @@ export function BubbleToolbar({ editor }: Props) {
         border="neutral-alpha-strong"
         background="page"
         shadow="xl"
-        textType="body"
         role="toolbar"
         aria-label={t("adminNews.toolbar.label")}
         style={{

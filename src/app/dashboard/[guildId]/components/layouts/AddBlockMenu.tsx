@@ -2,7 +2,13 @@
 
 import { useT } from "@/i18n/client";
 import type { ParentId } from "@/lib/layouts/blocks";
-import { Button, Column, DropdownWrapper, Option, Text } from "@once-ui-system/core";
+import {
+  Button,
+  Column,
+  Option,
+  Text,
+} from "@once-ui-system/core";
+import { Popover } from "@/components/ui/Popover";
 import { Fragment, useState } from "react";
 import { ADD_GROUPS, KIND_META } from "./blockMeta";
 import { useEditorActions } from "./editorContext";
@@ -24,7 +30,7 @@ export function AddBlockMenu({
   const nested = parentId !== null;
 
   return (
-    <DropdownWrapper
+    <Popover
       open={open}
       onOpenChange={setOpen}
       placement="bottom-start"
@@ -34,21 +40,18 @@ export function AddBlockMenu({
         </Button>
       }
       dropdown={
-        <Column gap="2" padding="4" minWidth={18} maxHeight={28} style={{ overflowY: "auto" }}>
+        <Column gap="2" padding="4" minWidth="18rem" maxHeight="28rem" style={{ overflowY: "auto" }}>
           {ADD_GROUPS.map((group) => {
             const kinds = group.kinds.filter((kind) => !(nested && kind === "container"));
             if (kinds.length === 0) return null;
             return (
               <Fragment key={group.title}>
-                <Text
-                  variant="label-default-xs"
+                <Column paddingX="8" paddingTop="8" paddingBottom="4"><Text
+                  textVariant="label-default-xs"
                   onBackground="neutral-weak"
-                  paddingX="8"
-                  paddingTop="8"
-                  paddingBottom="4"
-                >
+                  >
                   {t(group.title)}
-                </Text>
+                </Text></Column>
                 {kinds.map((kind) => (
                   <Option
                     key={kind}

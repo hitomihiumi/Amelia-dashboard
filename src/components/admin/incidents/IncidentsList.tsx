@@ -85,7 +85,7 @@ export function IncidentsList({
           fillWidth={false}
           aria-label={t("adminIncidents.list.tabsLabel")}
           value={tab}
-          onChange={(value) => selectTab(value as Tab)}
+          onValueChange={(value) => selectTab(value as Tab)}
           buttons={tabs.map(({ id, label, count }) => ({
             value: id,
             id: `incidents-tab-${id}`,
@@ -96,14 +96,14 @@ export function IncidentsList({
               <Row vertical="center" gap="8">
                 {label}
                 <Row
-                  minWidth={1.5}
+                  minWidth="1.5rem"
                   paddingX="8"
                   radius="full"
                   center
                   background={id === "active" && count > 0 ? "danger-alpha-medium" : "neutral-alpha-weak"}
                   onBackground={id === "active" && count > 0 ? "danger-strong" : "neutral-medium"}
                 >
-                  <Text variant="label-default-xs" style={{ fontVariantNumeric: "tabular-nums" }}>
+                  <Text textVariant="label-default-xs" style={{ fontVariantNumeric: "tabular-nums" }}>
                     {count}
                   </Text>
                 </Row>
@@ -157,8 +157,8 @@ function EmptyState({ tab, basePath }: { tab: Tab; basePath: string }) {
       borderStyle="dashed"
     >
       <Row
-        width={4}
-        height={4}
+        width="4rem"
+        height="4rem"
         center
         radius="full"
         border={`${tone}-alpha-strong`}
@@ -168,10 +168,10 @@ function EmptyState({ tab, basePath }: { tab: Tab; basePath: string }) {
       >
         {isActive ? <IoCheckmarkCircleOutline size={32} /> : <IoArchiveOutline size={32} />}
       </Row>
-      <Text variant="heading-strong-m" align="center">
+      <Text textVariant="heading-strong-m" align="center">
         {t(isActive ? "adminIncidents.list.empty.activeTitle" : "adminIncidents.list.empty.historyTitle")}
       </Text>
-      <Text variant="body-default-s" onBackground="neutral-weak" align="center" style={{ maxWidth: "26rem" }}>
+      <Text textVariant="body-default-s" onBackground="neutral-weak" align="center" style={{ maxWidth: "26rem" }}>
         {t(isActive ? "adminIncidents.list.empty.activeText" : "adminIncidents.list.empty.historyText")}
       </Text>
       {isActive && (
@@ -230,16 +230,16 @@ function IncidentRow({
 
       <Column fillWidth flex={1} gap="12" paddingX="20" paddingY="16">
         <Row fillWidth vertical="start" horizontal="between" gap="12">
-          <Text variant="heading-strong-s" className={styles.itemTitle}>
+          <Text textVariant="heading-strong-s" className={styles.itemTitle}>
             {shown.title}
           </Text>
           <IoChevronForward aria-hidden className={styles.chevron} />
         </Row>
 
         <Row wrap vertical="center" gap="8">
-          <Tag scheme={tone}>{labels.severity(incident.severity)}</Tag>
+          <Tag tone={tone}>{labels.severity(incident.severity)}</Tag>
           <StatusChip status={status} ongoing={!resolved} />
-          {incident.component && <Tag scheme="neutral">{labels.component(incident.component)}</Tag>}
+          {incident.component && <Tag tone="neutral">{labels.component(incident.component)}</Tag>}
           {incident.auto && <AutoBadge />}
         </Row>
 
@@ -289,7 +289,7 @@ function LastUpdate({ status, body }: { status: string; body: string }) {
   const labels = useIncidentLabels();
 
   return (
-    <Text variant="body-default-s" onBackground="neutral-medium" className={styles.preview}>
+    <Text textVariant="body-default-s" onBackground="neutral-medium" className={styles.preview}>
       <Text as="span" weight="strong">
         {labels.status(status)}:
       </Text>{" "}

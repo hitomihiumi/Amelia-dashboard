@@ -1,4 +1,5 @@
-import { Column, Grid, Icon, RevealFx, Row, Text } from "@once-ui-system/core";
+import { Column, Grid, Icon, Row, Text } from "@once-ui-system/core";
+import { Reveal } from "@/components/layout/Reveal";
 import styles from "@/components/profile/Profile.module.scss";
 import type { IconName } from "@/resources/icons";
 
@@ -18,12 +19,7 @@ export function StatTiles({ items, start = 0 }: { items: StatTileData[]; start: 
       style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))" }}
     >
       {items.map((item) => (
-        <RevealFx
-          delay={300 + 100 * (start + items.indexOf(item))}
-          translateY={-0.5}
-          fill
-          key={item.label}
-        >
+        <Reveal index={1 + start + items.indexOf(item)} fill key={item.label}>
           <Column
             gap="12"
             padding="20"
@@ -36,21 +32,21 @@ export function StatTiles({ items, start = 0 }: { items: StatTileData[]; start: 
             <Row gap="8" vertical="center">
               <Icon name={item.icon} size="s" onBackground="neutral-weak" />
               <Text
-                variant="label-default-s"
+                textVariant="label-default-s"
                 onBackground="neutral-weak"
                 className={styles.eyebrow}
               >
                 {item.label}
               </Text>
             </Row>
-            <Text variant="heading-strong-xl" style={{ fontVariantNumeric: "tabular-nums" }}>
+            <Text textVariant="heading-strong-xl" style={{ fontVariantNumeric: "tabular-nums" }}>
               {item.value}
             </Text>
-            <Text variant="body-default-xs" onBackground="neutral-weak">
+            <Text textVariant="body-default-xs" onBackground="neutral-weak">
               {item.hint}
             </Text>
           </Column>
-        </RevealFx>
+        </Reveal>
       ))}
     </Grid>
   );

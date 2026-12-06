@@ -28,13 +28,13 @@ import {
   Grid,
   Icon,
   IconButton,
-  RevealFx,
   Row,
   SegmentedControl,
   Tag,
   Text,
   useToast,
 } from "@once-ui-system/core";
+import { Reveal } from "@/components/layout/Reveal";
 import { useRouter } from "next/navigation";
 import React, { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { BUTTON_STYLE_LABEL_KEY, ButtonEditor } from "./ButtonEditor";
@@ -248,7 +248,9 @@ export function ComponentsManager({
         const newId = generateID(guildId, COMPONENT_ID_TYPE[kind]);
         if (kind === "layouts") {
           const source = original as LayoutCustom;
-          const name = t("builder.shared.copyName", { name: source.name || t("layouts.fallbackName") });
+          const name = t("builder.shared.copyName", {
+            name: source.name || t("layouts.fallbackName"),
+          });
           return { ...prev, layouts: [...prev.layouts, copyLayout(source, newId, name)] };
         }
         const copy = {
@@ -259,7 +261,8 @@ export function ComponentsManager({
         const o = original as { name?: string; label?: string; title?: string };
         const c = copy as { name?: string; label?: string; title?: string };
         const copyName = (name: string) => t("builder.shared.copyName", { name });
-        if (kind === "buttons") c.name = copyName(o.name || o.label || t("builder.fallback.button"));
+        if (kind === "buttons")
+          c.name = copyName(o.name || o.label || t("builder.fallback.button"));
         else if (kind === "modals") c.title = copyName(o.title || t("builder.fallback.modal"));
         else if (kind === "embed") c.name = copyName(o.name || t("builder.fallback.embed"));
         else if (kind === "selectMenus")
@@ -336,7 +339,8 @@ export function ComponentsManager({
       if (!el) return;
       // Only when the card's head is off screen (a new item lands at the end of the list).
       const top = el.getBoundingClientRect().top;
-      if (top < 0 || top > window.innerHeight - 160) el.scrollIntoView({ block: "start", behavior: "smooth" });
+      if (top < 0 || top > window.innerHeight - 160)
+        el.scrollIntoView({ block: "start", behavior: "smooth" });
     });
     return () => cancelAnimationFrame(raf);
   }, [editing?.id]);
@@ -359,7 +363,7 @@ export function ComponentsManager({
       meta={
         editing && liveItem ? (
           <>
-            <Text variant="body-default-s" onBackground="neutral-medium" truncate>
+            <Text textVariant="body-default-s" onBackground="neutral-medium" truncate>
               {componentName(editing.kind, liveItem, t)}
             </Text>
             <Tag label={t(TAB_LABEL_KEYS[editing.kind])} size="s" />
@@ -382,14 +386,14 @@ export function ComponentsManager({
   );
 
   return (
-    <RevealFx delay={300} translateY={-0.5} fillWidth>
+    <Reveal index={1} fillWidth>
       <Workspace aside={preview}>
         <WorkspaceCard>
           <Column fillWidth ref={tabsRef}>
             <SegmentedControl
               fillWidth
               value={tab}
-              onChange={(val) => setTab(val as TabValue)}
+              onValueChange={(val) => setTab(val as TabValue)}
               buttons={[
                 { label: t(TAB_LABEL_KEYS.buttons), value: "buttons" },
                 { label: t(TAB_LABEL_KEYS.modals), value: "modals" },
@@ -409,8 +413,8 @@ export function ComponentsManager({
             style={{ columnGap: "var(--static-space-16)" }}
           >
             <Row fitWidth gap="12" minWidth="0" style={{ alignItems: "baseline" }}>
-              <Text variant="heading-strong-s">{t(TAB_LABEL_KEYS[tab])}</Text>
-              <Text variant="body-default-s" onBackground="neutral-weak">
+              <Text textVariant="heading-strong-s">{t(TAB_LABEL_KEYS[tab])}</Text>
+              <Text textVariant="body-default-s" onBackground="neutral-weak">
                 {items.length}
               </Text>
             </Row>
@@ -421,7 +425,7 @@ export function ComponentsManager({
 
           {items.length === 0 ? (
             <Feedback
-              variant="info"
+              tone="info"
               title={t("builder.components.emptyTitle")}
               description={t(EMPTY_TEXT_KEYS[tab])}
             />
@@ -469,7 +473,7 @@ export function ComponentsManager({
           )}
         </WorkspaceCard>
       </Workspace>
-    </RevealFx>
+    </Reveal>
   );
 }
 
@@ -511,7 +515,8 @@ function componentSubtitle(tab: TabValue, item: AnyComponent, t: Translator): st
   const o = item as { style?: string; disabled?: boolean; fields?: unknown[]; options?: unknown[] };
   if (tab === "buttons") {
     const style = o.style as ButtonCustom["style"] | undefined;
-    const styleLabel = style && style in BUTTON_STYLE_LABEL_KEY ? t(BUTTON_STYLE_LABEL_KEY[style]) : (o.style ?? "");
+    const styleLabel =
+      style && style in BUTTON_STYLE_LABEL_KEY ? t(BUTTON_STYLE_LABEL_KEY[style]) : (o.style ?? "");
     return o.disabled
       ? t("builder.components.buttonDisabledSuffix", { style: styleLabel })
       : styleLabel;
@@ -614,14 +619,14 @@ function ComponentItem({
           <Icon name={tabIcon(tab)} size="s" onBackground="brand-strong" />
         </Row>
         <Column gap="2" flex="1" minWidth="0" className={styles.itemText}>
-          <Text variant="body-strong-s">{name}</Text>
+          <Text textVariant="body-strong-s">{name}</Text>
           {subtitle && (
-            <Text variant="body-default-s" onBackground="neutral-weak">
+            <Text textVariant="body-default-s" onBackground="neutral-weak">
               {subtitle}
             </Text>
           )}
           {usage && (
-            <Text variant="body-default-xs" onBackground="brand-medium">
+            <Text textVariant="body-default-xs" onBackground="brand-medium">
               {tab === "layouts"
                 ? t("layouts.tab.usedIn", { count: usage.length })
                 : t("builder.components.usedIn", { count: usage.length })}
@@ -632,7 +637,10 @@ function ComponentItem({
           name="chevronDown"
           size="s"
           onBackground={open ? "neutral-strong" : "neutral-weak"}
-          style={{ transform: open ? "rotate(180deg)" : undefined, transition: "transform 0.15s ease" }}
+          style={{
+            transform: open ? "rotate(180deg)" : undefined,
+            transition: "transform 0.15s ease",
+          }}
         />
       </Row>
       {open && (
@@ -642,7 +650,6 @@ function ComponentItem({
           paddingTop="8"
           paddingX="16"
           paddingBottom="16"
-          minWidth="0"
           className={styles.itemBody}
         >
           <Row fillWidth wrap horizontal="end" gap="8">
@@ -676,7 +683,7 @@ function ComponentItem({
             ) : (
               <IconButton
                 icon="trash"
-                variant="danger"
+                tone="danger"
                 tooltip={t("builder.components.deleteComponent")}
                 onClick={onDelete}
               />
@@ -692,7 +699,11 @@ function ComponentItem({
             <EmbedEditor guildId={guildId} value={item as EmbedCustom} onChange={onChange} />
           )}
           {tab === "selectMenus" && (
-            <SelectMenuEditor guildId={guildId} value={item as SelectMenuCustom} onChange={onChange} />
+            <SelectMenuEditor
+              guildId={guildId}
+              value={item as SelectMenuCustom}
+              onChange={onChange}
+            />
           )}
           {tab === "layouts" && (
             <LayoutEditor

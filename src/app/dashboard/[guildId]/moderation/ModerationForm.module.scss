@@ -1,25 +1,6 @@
-// Page layout: "people and punishments" on one side, the auto-moderation filters on the other.
-// Columns follow the `page` container (the room next to the sidebar), not the viewport. Next to
-// a wide sidebar-less screen the filters split into a column each.
+// One column: people and punishments first, then the auto-moderation filters.
 .layout {
   grid-template-columns: minmax(0, 1fr);
-}
-
-@container page (min-width: 980px) {
-  .layout {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-  }
-}
-
-@container page (min-width: 1480px) {
-  .layout {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .filters {
-    display: contents;
-  }
 }
 
 @media (max-width: 640px) {

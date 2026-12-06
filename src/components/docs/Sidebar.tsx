@@ -178,14 +178,14 @@ const NavigationItemComponent: React.FC<{
         </Row>
         {item.navTag && (
           <Tag
-            data-theme="dark"
+            theme="dark"
             data-brand={item.navTagVariant}
             style={{
               marginRight: "-0.5rem",
               transform: "scale(0.8)",
               transformOrigin: "right center",
             }}
-            scheme="brand"
+            tone="brand"
             size="s"
           >
             {item.navTag}
@@ -343,8 +343,8 @@ const Sidebar: React.FC<SidebarProps> = ({ initialNavigation, ...rest }) => {
 
   return (
     <Column
-      width={layout.sidebar.width}
-      minWidth={layout.sidebar.width}
+      width={`${layout.sidebar.width}rem`}
+      minWidth={`${layout.sidebar.width}rem`}
       position="sticky"
       fitHeight
       gap="2"

@@ -73,7 +73,7 @@ export default async function Docs({ params }: { params: Promise<{ slug: string[
   return (
     <>
       <Row fillWidth horizontal="center">
-        <Column as="main" maxWidth={layout.content.width} gap="l" paddingBottom="xl">
+        <Column as="main" maxWidth={`${layout.content.width}rem`} gap="l" paddingBottom="xl">
           <Schema
             as="techArticle"
             title={doc.metadata.title + " – " + schema.name}
@@ -88,12 +88,12 @@ export default async function Docs({ params }: { params: Promise<{ slug: string[
             }}
           />
           <Column fillWidth gap="8" vertical="center" paddingTop="40">
-            <Text variant="label-default-l" onBackground="neutral-medium">
+            <Text textVariant="label-default-l" onBackground="neutral-medium">
               {sectionTitle}
             </Text>
-            <Heading variant="display-strong-s">{doc.metadata.title}</Heading>
+            <Heading textVariant="display-strong-s">{doc.metadata.title}</Heading>
             {doc.metadata.updatedAt && (
-              <Text variant="body-default-s" onBackground="neutral-weak">
+              <Text textVariant="body-default-s" onBackground="neutral-weak">
                 {t("docs.page.lastUpdate", {
                   date: formatDate(doc.metadata.updatedAt, false, locale),
                 })}
@@ -135,7 +135,7 @@ export default async function Docs({ params }: { params: Promise<{ slug: string[
           <Row gap="16" fillWidth horizontal="between" s={{ direction: "column" }}>
             {prevPage ? (
               <Row fillWidth>
-                <Row maxWidth={20}>
+                <Row maxWidth="20rem">
                   <Card
                     fillWidth
                     border="neutral-alpha-medium"
@@ -147,7 +147,7 @@ export default async function Docs({ params }: { params: Promise<{ slug: string[
                   >
                     <Icon name="chevronLeft" size="s" onBackground="neutral-weak" />
                     <Column gap="4" vertical="center" paddingX="16" paddingY="12">
-                      <Text variant="label-default-s" onBackground="neutral-weak">
+                      <Text textVariant="label-default-s" onBackground="neutral-weak">
                         {prevPage.slug.includes("/")
                           ? `${prevPage.slug
                               .split("/")[0]
@@ -156,7 +156,11 @@ export default async function Docs({ params }: { params: Promise<{ slug: string[
                               .join(" ")}`
                           : t("docs.page.label")}
                       </Text>
-                      <Text onBackground="neutral-strong" variant="heading-strong-m" wrap="balance">
+                      <Text
+                        onBackground="neutral-strong"
+                        textVariant="heading-strong-m"
+                        wrap="balance"
+                      >
                         {prevPage.metadata.title}
                       </Text>
                     </Column>
@@ -168,7 +172,7 @@ export default async function Docs({ params }: { params: Promise<{ slug: string[
             )}
             {nextPage ? (
               <Row fillWidth horizontal="end">
-                <Row maxWidth={20}>
+                <Row maxWidth="20rem">
                   <Card
                     fillWidth
                     border="neutral-alpha-medium"
@@ -180,7 +184,7 @@ export default async function Docs({ params }: { params: Promise<{ slug: string[
                     paddingX="16"
                   >
                     <Column horizontal="end" gap="4" vertical="center" paddingX="16" paddingY="12">
-                      <Text variant="label-default-s" onBackground="neutral-weak">
+                      <Text textVariant="label-default-s" onBackground="neutral-weak">
                         {nextPage.slug.includes("/")
                           ? `${nextPage.slug
                               .split("/")[0]
@@ -189,7 +193,11 @@ export default async function Docs({ params }: { params: Promise<{ slug: string[
                               .join(" ")}`
                           : t("docs.page.label")}
                       </Text>
-                      <Text onBackground="neutral-strong" variant="heading-strong-m" wrap="balance">
+                      <Text
+                        onBackground="neutral-strong"
+                        textVariant="heading-strong-m"
+                        wrap="balance"
+                      >
                         {nextPage.metadata.title}
                       </Text>
                     </Column>
@@ -205,13 +213,23 @@ export default async function Docs({ params }: { params: Promise<{ slug: string[
       </Row>
       <Column
         gap="16"
-        maxWidth={layout.sideNav.width}
+        maxWidth={`${layout.sideNav.width}rem`}
         s={{ hide: true }}
         fillHeight
         paddingLeft="24"
         borderLeft="neutral-alpha-medium"
       >
-        <HeadingNav position="sticky" top="80" fitHeight />
+        <Row
+          gap="12"
+          paddingLeft="2"
+          vertical="center"
+          onBackground="neutral-weak"
+          textVariant="label-default-s"
+        >
+          <Icon name="text" size="xs" />
+          {t("docs.page.onThisPage")}
+        </Row>
+        <HeadingNav header={false} position="sticky" top="80" fitHeight />
       </Column>
     </>
   );

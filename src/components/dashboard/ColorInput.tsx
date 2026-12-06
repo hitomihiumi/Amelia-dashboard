@@ -2,14 +2,15 @@
 
 import {
   Column,
-  DropdownWrapper,
   Flex,
   Icon,
   IconButton,
   Input,
   type InputProps,
+  Row,
   Slider,
 } from "@once-ui-system/core";
+import { Popover } from "@/components/ui/Popover";
 import React, { forwardRef, useCallback, useEffect, useRef, useState } from "react";
 import { useT } from "@/i18n/client";
 
@@ -23,7 +24,7 @@ export interface ColorInputProps extends Omit<InputProps, "onChange" | "value" |
 }
 
 // `Flex` does not type native button attributes; a swatch must never submit a surrounding form.
-const BUTTON_TYPE = { type: "button" };
+const BUTTON_TYPE = { type: "button" } as const;
 
 function clamp(n: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, n));
@@ -149,7 +150,7 @@ const ColorInput = forwardRef<HTMLInputElement, ColorInputProps>(
           }}
           {...props}
           prefix={
-            <Flex
+            <Row
               cursor="interactive"
               onClick={() => nativeColorRef.current?.click()}
               marginLeft="4"
@@ -157,18 +158,17 @@ const ColorInput = forwardRef<HTMLInputElement, ColorInputProps>(
               height="20"
               radius="xs"
               border="neutral-strong"
-              horizontal="center"
-              vertical="center"
+              center
               style={{ backgroundColor: hexValue || "transparent", flexShrink: 0 }}
             >
               {!hexValue && <Icon size="xs" name="eyeDropper" onBackground="neutral-medium" />}
-            </Flex>
+            </Row>
           }
           suffix={
             hexValue ? (
-              <Flex gap="4" vertical="center">
+              <Row gap="4" vertical="center">
                 {supportAlpha && (
-                  <DropdownWrapper
+                  <Popover
                     open={alphaMenuOpen}
                     onOpenChange={setAlphaMenuOpen}
                     placement="top-end"
@@ -182,10 +182,10 @@ const ColorInput = forwardRef<HTMLInputElement, ColorInputProps>(
                       />
                     }
                     dropdown={
-                      <Column padding="16" gap="12" fillWidth minWidth={12}>
+                      <Column padding="16" gap="12" fillWidth minWidth="12rem">
                         <Slider
                           value={alpha}
-                          onChange={handleAlphaChange}
+                          onValueChange={handleAlphaChange}
                           min={0}
                           max={100}
                           step={1}
@@ -204,17 +204,17 @@ const ColorInput = forwardRef<HTMLInputElement, ColorInputProps>(
                   tooltipPosition={supportAlpha ? "bottom" : "left"}
                   icon="close"
                 />
-              </Flex>
+              </Row>
             ) : undefined
           }
         />
         {presets && presets.length > 0 && (
-          <Flex wrap gap="4">
+          <Row wrap gap="4">
             {presets.map((preset) => {
               const presetHex = normalizeHex(preset) ?? preset;
               const active = hexValue.toLowerCase() === presetHex.toLowerCase();
               return (
-                <Flex
+                <Row
                   as="button"
                   key={preset}
                   {...BUTTON_TYPE}
@@ -233,7 +233,7 @@ const ColorInput = forwardRef<HTMLInputElement, ColorInputProps>(
                 />
               );
             })}
-          </Flex>
+          </Row>
         )}
       </Column>
     );

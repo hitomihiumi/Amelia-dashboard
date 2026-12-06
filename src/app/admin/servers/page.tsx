@@ -39,7 +39,7 @@ export default async function AdminServersPage({
     return (
       <AdminPage title={t("adminServers.title")} description={t("adminServers.description")}>
         <AdminCard>
-          <Text variant="body-default-s">{t("adminServers.unavailable")}</Text>
+          <Text textVariant="body-default-s">{t("adminServers.unavailable")}</Text>
         </AdminCard>
       </AdminPage>
     );

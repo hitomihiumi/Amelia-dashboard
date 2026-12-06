@@ -166,7 +166,7 @@ export function EditorToolbar({
       gap="8"
       paddingX="12"
       paddingY="8"
-      borderBottom="neutral-alpha-weak"
+      borderBottom
       background="surface"
       role="toolbar"
       aria-label={t("adminNews.toolbar.label")}
@@ -330,7 +330,7 @@ export function EditorToolbar({
           vertical="center"
           gap="8"
           paddingTop="8"
-          borderTop="neutral-alpha-weak"
+          borderTop
           borderStyle="dashed"
           role="group"
           aria-label={t("adminNews.toolbar.tableTools")}
@@ -382,7 +382,8 @@ function TableButton({
       type="button"
       size="s"
       rounded
-      variant={danger ? "danger" : "secondary"}
+      variant="secondary"
+      tone={danger ? "danger" : undefined}
       disabled={disabled}
       onMouseDown={(event: React.MouseEvent) => event.preventDefault()}
       onClick={onClick}
@@ -463,7 +464,7 @@ function LinkPopover({ editor, onClose }: { editor: Editor; onClose: () => void 
 
   return (
     <Popover label={t("adminNews.toolbar.link")}>
-      <Text as="label" variant="label-default-s" onBackground="neutral-weak" htmlFor="news-link-url">
+      <Text as="label" textVariant="label-default-s" onBackground="neutral-weak" htmlFor="news-link-url">
         {t("adminNews.toolbar.linkUrl")}
       </Text>
       <Input
@@ -488,13 +489,13 @@ function LinkPopover({ editor, onClose }: { editor: Editor; onClose: () => void 
         }}
       />
       {invalid && (
-        <Text as="p" variant="label-default-s" onBackground="danger-strong">
+        <Text as="p" textVariant="label-default-s" onBackground="danger-strong">
           {t("adminNews.toolbar.linkInvalid")}
         </Text>
       )}
       <Row fillWidth vertical="center" gap="8">
         {existing && (
-          <Button type="button" size="s" variant="danger" onClick={remove}>
+          <Button type="button" size="s" tone="danger" onClick={remove}>
             {t("adminNews.toolbar.linkRemove")}
           </Button>
         )}
@@ -538,7 +539,7 @@ function ImagePopover({ editor, onClose }: { editor: Editor; onClose: () => void
 
   return (
     <Popover label={t("adminNews.toolbar.image")}>
-      <Text as="label" variant="label-default-s" onBackground="neutral-weak" htmlFor="news-image-url">
+      <Text as="label" textVariant="label-default-s" onBackground="neutral-weak" htmlFor="news-image-url">
         {t("adminNews.toolbar.imageUrl")}
       </Text>
       <Input
@@ -557,7 +558,7 @@ function ImagePopover({ editor, onClose }: { editor: Editor; onClose: () => void
           }
         }}
       />
-      <Text as="label" variant="label-default-s" onBackground="neutral-weak" htmlFor="news-image-alt">
+      <Text as="label" textVariant="label-default-s" onBackground="neutral-weak" htmlFor="news-image-alt">
         {t("adminNews.toolbar.imageAlt")}
       </Text>
       <Input

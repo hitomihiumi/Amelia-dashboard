@@ -62,11 +62,11 @@ export function ConfirmIconButton({
       paddingY="4"
     >
       {confirmMessage ? (
-        <Text variant="body-default-s" onBackground="danger-medium" style={{ maxWidth: 280 }}>
+        <Text textVariant="body-default-s" onBackground="danger-medium" style={{ maxWidth: 280 }}>
           {confirmMessage}
         </Text>
       ) : (
-        <Text variant="body-default-s" onBackground="danger-medium">
+        <Text textVariant="body-default-s" onBackground="danger-medium">
           {t("common.confirmDelete.question")}
         </Text>
       )}
@@ -82,7 +82,7 @@ export function ConfirmIconButton({
       </Button>
       <Button
         size="s"
-        variant="danger"
+        tone="danger"
         onClick={(e: React.SyntheticEvent) => {
           stop(e);
           setPending(false);

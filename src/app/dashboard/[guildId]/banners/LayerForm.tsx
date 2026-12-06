@@ -98,7 +98,7 @@ function Num({
       min={min}
       max={max}
       step={1}
-      onChange={(next) => {
+      onValueChange={(next) => {
         const typed = Number(next) || 0;
         const accepted = Math.round(clamp(typed, min, max));
         reported.current = accepted;
@@ -128,7 +128,7 @@ export function LayerForm({ layer, onChange }: LayerFormProps) {
       />
 
       <Column fillWidth gap="8">
-        <Text variant="label-strong-s">{t("banners.layer.position")}</Text>
+        <Text textVariant="label-strong-s">{t("banners.layer.position")}</Text>
         <Fields>
           <Num
             id={id("x")}
@@ -171,13 +171,13 @@ export function LayerForm({ layer, onChange }: LayerFormProps) {
           step={1}
           showValue
           value={layer.opacity}
-          onChange={(opacity) => onChange({ opacity: Math.round(opacity) })}
+          onValueChange={(opacity) => onChange({ opacity: Math.round(opacity) })}
         />
       </Column>
 
       {layer.type === "text" ? (
         <Column fillWidth gap="8">
-          <Text variant="label-strong-s">{t("banners.layer.text.title")}</Text>
+          <Text textVariant="label-strong-s">{t("banners.layer.text.title")}</Text>
           <TextTools
             id={id("text")}
             value={layer.text}
@@ -194,13 +194,13 @@ export function LayerForm({ layer, onChange }: LayerFormProps) {
               onChange={(e) => onChange({ text: e.target.value })}
             />
           </TextTools>
-          <Text variant="body-default-xs" onBackground="neutral-weak" paddingX="4">
+          <Column paddingX="4"><Text textVariant="body-default-xs" onBackground="neutral-weak" >
             {t("banners.layer.text.hint")}
-          </Text>
+          </Text></Column>
           <SegmentedControl
             fillWidth
             value={layer.font}
-            onChange={(font) => onChange({ font })}
+            onValueChange={(font) => onChange({ font })}
             buttons={BANNER_FONTS.map((font) => ({ label: font, value: font }))}
           />
           <Fields>
@@ -216,7 +216,7 @@ export function LayerForm({ layer, onChange }: LayerFormProps) {
           <SegmentedControl
             fillWidth
             value={layer.align}
-            onChange={(align) => onChange({ align })}
+            onValueChange={(align) => onChange({ align })}
             buttons={[
               { label: t("banners.layer.text.left"), value: "left" },
               { label: t("banners.layer.text.center"), value: "center" },
@@ -233,14 +233,14 @@ export function LayerForm({ layer, onChange }: LayerFormProps) {
           <Switch
             label={t("banners.layer.text.shadow")}
             checked={layer.shadow}
-            onToggle={() => onChange({ shadow: !layer.shadow })}
+            onCheckedChange={() => onChange({ shadow: !layer.shadow })}
           />
         </Column>
       ) : null}
 
       {layer.type === "shape" ? (
         <Column fillWidth gap="8">
-          <Text variant="label-strong-s">{t("banners.layer.shape.title")}</Text>
+          <Text textVariant="label-strong-s">{t("banners.layer.shape.title")}</Text>
           <ColorInput
             id={id("color")}
             label={t("banners.layer.color")}
@@ -269,7 +269,7 @@ export function LayerForm({ layer, onChange }: LayerFormProps) {
           <Switch
             label={t("banners.layer.shape.stroke")}
             checked={Boolean(layer.stroke_color)}
-            onToggle={() =>
+            onCheckedChange={() =>
               onChange(
                 layer.stroke_color
                   ? { stroke_color: null, stroke_width: 0 }
@@ -303,7 +303,7 @@ export function LayerForm({ layer, onChange }: LayerFormProps) {
 
       {layer.type === "image" ? (
         <Column fillWidth gap="8">
-          <Text variant="label-strong-s">{t("banners.layer.image.title")}</Text>
+          <Text textVariant="label-strong-s">{t("banners.layer.image.title")}</Text>
           <ImageSourceField
             id={id("src")}
             purpose="layer"
@@ -334,21 +334,21 @@ export function LayerForm({ layer, onChange }: LayerFormProps) {
 
       {layer.type === "avatar" ? (
         <Column fillWidth gap="8">
-          <Text variant="label-strong-s">{t("banners.layer.avatar.title")}</Text>
+          <Text textVariant="label-strong-s">{t("banners.layer.avatar.title")}</Text>
           <SegmentedControl
             fillWidth
             value={layer.source}
-            onChange={(source) => onChange({ source })}
+            onValueChange={(source) => onChange({ source })}
             buttons={[
               { label: t("banners.layer.avatar.guildIcon"), value: "guild_icon" },
               { label: t("banners.layer.avatar.topMember"), value: "top_member" },
             ]}
           />
-          <Text variant="body-default-xs" onBackground="neutral-weak" paddingX="4">
+          <Column paddingX="4"><Text textVariant="body-default-xs" onBackground="neutral-weak" >
             {layer.source === "top_member"
               ? t("banners.layer.avatar.topHint")
               : t("banners.layer.avatar.iconHint")}
-          </Text>
+          </Text></Column>
           <Row fillWidth gap="8" vertical="end">
             <Column flex="1" minWidth={0}>
               <Num
@@ -389,7 +389,7 @@ export function LayerForm({ layer, onChange }: LayerFormProps) {
 
       {layer.type === "progress" ? (
         <Column fillWidth gap="8">
-          <Text variant="label-strong-s">{t("banners.layer.progress.title")}</Text>
+          <Text textVariant="label-strong-s">{t("banners.layer.progress.title")}</Text>
           <LabelSelect
             id={id("metric")}
             label={t("banners.layer.progress.metric")}

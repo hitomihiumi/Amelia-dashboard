@@ -41,7 +41,7 @@ export default async function ProfileServerPage({
       <>
         <PageHeader title={t("profile.server.loadError")} actions={back} />
         <Feedback
-          variant="danger"
+          tone="danger"
           title={t("profile.overview.errors.title")}
           description={t(
             access.status === "session"
@@ -83,13 +83,13 @@ export default async function ProfileServerPage({
           radius="full"
           style={{ flexShrink: 0 }}
         />
-        <Column flex={1} minWidth={0} fillWidth>
+        <Column flex={1} fillWidth>
           <PageHeader
             title={access.name}
             description={t("profile.server.description")}
             badge={
               row ? (
-                <Tag size="m" scheme="brand">
+                <Tag size="m" tone="brand">
                   {t("profile.overview.servers.rank", { rank: ahead + 1, total: ranked })}
                 </Tag>
               ) : undefined

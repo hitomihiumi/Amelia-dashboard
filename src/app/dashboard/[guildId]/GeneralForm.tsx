@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
-import { Flex, Text, Input, Select, useToast, RevealFx } from "@once-ui-system/core";
+import { Flex, Text, Input, Select, useToast } from "@once-ui-system/core";
 import { useUnsavedChanges } from "@/contexts/UnsavedChangesContext";
 import { updateGeneralSettings } from "./actions";
 
@@ -124,7 +124,7 @@ export function GeneralForm({
           value={language}
           options={BOT_LANGUAGES}
           label={t("settings.general.languageLabel")}
-          onSelect={(value) => setLanguage(String(value))}
+          onValueChange={(value) => setLanguage(String(value))}
           maxLength={5}
         />
       </Section>

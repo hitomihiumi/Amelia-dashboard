@@ -58,13 +58,13 @@ export default async function AppearancePage({
         {header}
         {loadError === "session" ? (
           <Feedback
-            variant="danger"
+            tone="danger"
             title={t("settings.shared.sessionExpiredTitle")}
             description={t("settings.shared.sessionExpiredText")}
           />
         ) : (
           <Feedback
-            variant="danger"
+            tone="danger"
             title={t("profile.overview.errors.title")}
             description={t(
               loadError === "rateLimit"
@@ -89,7 +89,7 @@ export default async function AppearancePage({
           background="surface"
           horizontal="center"
         >
-          <Text variant="body-strong-m" align="center">
+          <Text textVariant="body-strong-m" align="center">
             {t("profile.appearance.noServers")}
           </Text>
         </Column>

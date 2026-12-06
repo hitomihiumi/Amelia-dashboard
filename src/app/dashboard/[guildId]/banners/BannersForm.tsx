@@ -18,18 +18,17 @@ import type { GuildActionState } from "@/types/dashboard";
 import {
   Button,
   Column,
-  DropdownWrapper,
   Feedback,
-  Flex,
   Grid,
   Option,
-  RevealFx,
   Row,
   SegmentedControl,
   Switch,
   Text,
   useToast,
 } from "@once-ui-system/core";
+import { Popover } from "@/components/ui/Popover";
+import { Reveal } from "@/components/layout/Reveal";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { requestBannerRefresh, updateBannerSettings } from "./actions";
@@ -180,32 +179,25 @@ export function BannersForm({ guildId, defaultSettings, context }: BannersFormPr
     <BannerImagesProvider guildId={guildId} usedIds={usedUploads(draft.items)}>
       <SectionGrid>
         <SectionGrid.Full>
-          <RevealFx translateY={-0.5} fillWidth>
-            <Flex
-              direction="column"
-              padding="20"
-              border="neutral-medium"
-              radius="l"
-              background="surface"
-              fillWidth
-            >
+          <Reveal index={0} fillWidth>
+            <Column padding="20" border="neutral-medium" radius="l" background="surface" fillWidth>
               <Row horizontal="between" vertical="center" gap="16">
                 <Row vertical="center" gap="16" style={{ minWidth: 0 }}>
                   <DashIcon name="image" />
                   <Column gap="4">
-                    <Text variant="body-strong-l">{t("banners.enable.title")}</Text>
-                    <Text variant="body-default-s" onBackground="neutral-weak">
+                    <Text textVariant="body-strong-l">{t("banners.enable.title")}</Text>
+                    <Text textVariant="body-default-s" onBackground="neutral-weak">
                       {t("banners.enable.description")}
                     </Text>
                   </Column>
                 </Row>
                 <Switch
                   checked={draft.enabled}
-                  onToggle={() => update({ enabled: !draft.enabled })}
+                  onCheckedChange={() => update({ enabled: !draft.enabled })}
                 />
               </Row>
-            </Flex>
-          </RevealFx>
+            </Column>
+          </Reveal>
         </SectionGrid.Full>
 
         <Section
@@ -217,20 +209,20 @@ export function BannersForm({ guildId, defaultSettings, context }: BannersFormPr
         >
           {context.canHaveBanner === false ? (
             <Feedback
-              variant="warning"
+              tone="warning"
               title={t("banners.status.boostTitle")}
               description={t("banners.status.boostText", { tier: context.boostTier ?? 0 })}
             />
           ) : null}
           {status.error ? (
             <Feedback
-              variant="danger"
+              tone="danger"
               title={errorText(status.error_code)}
               description={status.error}
             />
           ) : status.last_ok ? (
             <Feedback
-              variant="success"
+              tone="success"
               description={t("banners.status.lastOk", {
                 time: format.dateTime(new Date(status.last_ok), {
                   dateStyle: "medium",
@@ -241,7 +233,7 @@ export function BannersForm({ guildId, defaultSettings, context }: BannersFormPr
           ) : null}
 
           <Row fillWidth gap="16" wrap vertical="start">
-            <Column flex="1" minWidth={16} style={{ flexBasis: 220 }}>
+            <Column flex="1" minWidth="16rem" style={{ flexBasis: 220 }}>
               <LabelSelect
                 id="banner-interval"
                 label={t("banners.delivery.interval")}
@@ -249,29 +241,28 @@ export function BannersForm({ guildId, defaultSettings, context }: BannersFormPr
                 selectedValue={String(draft.interval)}
                 setSelectedValue={(value) => update({ interval: Number(value) })}
               />
-              <Text
-                variant="body-default-xs"
-                onBackground="neutral-weak"
-                paddingX="4"
-                paddingTop="4"
-              >
-                {t("banners.delivery.intervalHint")}
-              </Text>
+              <Column paddingX="4" paddingTop="4">
+                <Text textVariant="body-default-xs" onBackground="neutral-weak">
+                  {t("banners.delivery.intervalHint")}
+                </Text>
+              </Column>
             </Column>
-            <Column flex="1" gap="4" minWidth={16} style={{ flexBasis: 220 }}>
-              <Text variant="label-default-s">{t("banners.delivery.window")}</Text>
+            <Column flex="1" gap="4" minWidth="16rem" style={{ flexBasis: 220 }}>
+              <Text textVariant="label-default-s">{t("banners.delivery.window")}</Text>
               <SegmentedControl
                 fillWidth
                 value={String(draft.activity_window)}
-                onChange={(value) => update({ activity_window: Number(value) })}
+                onValueChange={(value) => update({ activity_window: Number(value) })}
                 buttons={[
                   { label: t("banners.delivery.hours", { count: 1 }), value: "60" },
                   { label: t("banners.delivery.hours", { count: 2 }), value: "120" },
                 ]}
               />
-              <Text variant="body-default-xs" onBackground="neutral-weak" paddingX="4">
-                {t("banners.delivery.windowHint")}
-              </Text>
+              <Column paddingX="4">
+                <Text textVariant="body-default-xs" onBackground="neutral-weak">
+                  {t("banners.delivery.windowHint")}
+                </Text>
+              </Column>
             </Column>
           </Row>
 
@@ -286,7 +277,7 @@ export function BannersForm({ guildId, defaultSettings, context }: BannersFormPr
               {t("banners.delivery.refresh")}
             </Button>
             <Text
-              variant="body-default-xs"
+              textVariant="body-default-xs"
               onBackground="neutral-weak"
               style={{ flex: "1 1 220px" }}
             >
@@ -330,10 +321,10 @@ export function BannersForm({ guildId, defaultSettings, context }: BannersFormPr
                     cursor: "pointer",
                   }}
                 >
-                  <Text variant="body-strong-s">
+                  <Text textVariant="body-strong-s">
                     {t(`banners.templates.names.${template}` as MessageKey)}
                   </Text>
-                  <Text variant="body-default-s" onBackground="neutral-weak">
+                  <Text textVariant="body-default-s" onBackground="neutral-weak">
                     {t(`banners.templates.descriptions.${template}` as MessageKey)}
                   </Text>
                 </Column>
@@ -343,12 +334,12 @@ export function BannersForm({ guildId, defaultSettings, context }: BannersFormPr
             <>
               <Row fillWidth horizontal="between" vertical="center" gap="8" wrap>
                 <Feedback
-                  variant="info"
+                  tone="info"
                   description={t("banners.editor.sampleNote")}
                   style={{ flex: "1 1 320px" }}
                 />
                 <Row gap="8" vertical="center">
-                  <DropdownWrapper
+                  <Popover
                     open={templateOpen}
                     onOpenChange={setTemplateOpen}
                     placement="bottom-end"
@@ -358,15 +349,12 @@ export function BannersForm({ guildId, defaultSettings, context }: BannersFormPr
                       </Button>
                     }
                     dropdown={
-                      <Column gap="2" padding="4" minWidth={18}>
-                        <Text
-                          variant="body-default-xs"
-                          onBackground="neutral-weak"
-                          paddingX="8"
-                          paddingY="4"
-                        >
-                          {t("banners.editor.replaceHint")}
-                        </Text>
+                      <Column gap="2" padding="4" minWidth="18rem">
+                        <Column paddingX="8" paddingY="4">
+                          <Text textVariant="body-default-xs" onBackground="neutral-weak">
+                            {t("banners.editor.replaceHint")}
+                          </Text>
+                        </Column>
                         {BANNER_TEMPLATES.map((template) => (
                           <Option
                             key={template}

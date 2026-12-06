@@ -3,7 +3,7 @@ import {
   Button,
   Column,
   DateRange,
-  DateRangeInput,
+  DateInput,
   Dialog,
   Input,
   NumberInput, Row,
@@ -97,21 +97,21 @@ export const ShopModal: React.FC<ShopModalProps> = ({
             id={"price-set"}
             label={t("settings.shop.priceLabel")}
             value={shopRole.price}
-            onChange={(value) => setShopRole((prev) => ({ ...prev, price: Number(value) }))}
+            onValueChange={(value) => setShopRole((prev) => ({ ...prev, price: Number(value) }))}
             min={0}
             max={1000000}
             step={1}
           />
         </Column>
         <Column gap={"8"} fillWidth>
-          <Text variant={"body-default-s"} onBackground={"neutral-weak"}>
+          <Text textVariant={"body-default-s"} onBackground={"neutral-weak"}>
             {t("settings.shop.discountHint")}
           </Text>
           <NumberInput
             id={"discount-amount"}
             label={t("settings.shop.discountAmount")}
             value={shopRole.discount.amount}
-            onChange={(value) =>
+            onValueChange={(value) =>
               setShopRole((prev) => ({
                 ...prev,
                 discount: { ...prev.discount, amount: Number(value) },
@@ -122,7 +122,8 @@ export const ShopModal: React.FC<ShopModalProps> = ({
             step={1}
           />
           <Row center gap={"8"} fillWidth>
-            <DateRangeInput
+            <DateInput
+                range
                 id="basic-date-range-example"
                 startLabel={t("settings.shop.startDate")}
                 endLabel={t("settings.shop.endDate")}
@@ -134,7 +135,7 @@ export const ShopModal: React.FC<ShopModalProps> = ({
                       ? new Date(shopRole.discount.expires_at)
                       : undefined,
                 }}
-                onChange={handleChange}
+                onValueChange={handleChange}
             />
           </Row>
         </Column>

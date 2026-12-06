@@ -1,6 +1,6 @@
 import { Guild } from "@/lib/db/Guild";
 import { EconomyForm } from "@/app/dashboard/[guildId]/economy/EconomyForm";
-import { Flex } from "@once-ui-system/core";
+import { Column } from "@once-ui-system/core";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { getT } from "@/i18n/server";
 
@@ -16,14 +16,18 @@ export default async function GeneralSettingsPage({
   const settings = await guild.get("economy");
 
   return (
-    <Flex direction="column" gap="24">
-      <PageHeader title={t("settings.economy.title")} description={t("settings.economy.description")} />
+    <Column gap="24">
+      <PageHeader
+        eyebrow={t("settings.nav.engagement")}
+        title={t("settings.economy.title")}
+        description={t("settings.economy.description")}
+      />
 
       <EconomyForm
         guildId={resolvedParams.guildId}
         defaultCurrency={settings.currency}
         defaultIncome={settings.income}
       />
-    </Flex>
+    </Column>
   );
 }

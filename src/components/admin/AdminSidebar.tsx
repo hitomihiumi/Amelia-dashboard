@@ -1,6 +1,6 @@
 "use client";
 
-import { Column, Flex, Icon, Text } from "@once-ui-system/core";
+import { Column, Icon, Row, Text } from "@once-ui-system/core";
 import { useT } from "@/i18n/client";
 import { AppSidebar, type SidebarGroup } from "@/components/layout/AppSidebar";
 import styles from "@/components/layout/AppSidebar.module.scss";
@@ -65,7 +65,7 @@ export function AdminSidebar({ adminName, counts }: AdminSidebarProps) {
       footerLink={{ href: "/", icon: "navHome", label: t("admin.nav.backToSite") }}
       header={
         <>
-          <Flex
+          <Row
             center
             radius="m"
             background="brand-alpha-weak"
@@ -73,12 +73,12 @@ export function AdminSidebar({ adminName, counts }: AdminSidebarProps) {
             style={{ width: 44, height: 44, flexShrink: 0 }}
           >
             <Icon name="navAdminPanel" size="m" onBackground="brand-strong" />
-          </Flex>
+          </Row>
           <Column style={{ minWidth: 0 }} gap="2">
-            <Text variant="heading-strong-s" className={styles.truncate}>
+            <Text textVariant="heading-strong-s" className={styles.truncate}>
               {t("admin.nav.panelTitle")}
             </Text>
-            <Text variant="body-default-xs" onBackground="neutral-weak" className={styles.truncate}>
+            <Text textVariant="body-default-xs" onBackground="neutral-weak" className={styles.truncate}>
               {adminName}
             </Text>
           </Column>

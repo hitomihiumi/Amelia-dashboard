@@ -931,7 +931,7 @@ export function SlotMachine({
                 </button>
 
                 {!inFree && betValid && !canAfford && phase === "idle" && (
-                  <Text variant="body-default-xs" align="center" style={{ color: "#ffb3b9" }}>
+                  <Text textVariant="body-default-xs" align="center" style={{ color: "#ffb3b9" }}>
                     {t("slots.machine.notEnough")}
                   </Text>
                 )}
@@ -958,7 +958,7 @@ export function SlotMachine({
               >
                 <div className={styles.breakInner}>
                   <Text
-                    variant="heading-strong-m"
+                    textVariant="heading-strong-m"
                     id="slots-overlay-title"
                     style={{ color: "#fff" }}
                   >
@@ -968,7 +968,7 @@ export function SlotMachine({
                         ? t("slots.result.freeEnd")
                         : t("slots.breakReminder.title")}
                   </Text>
-                  <Text variant="body-default-s" style={{ color: "#e7d8f5" }}>
+                  <Text textVariant="body-default-s" style={{ color: "#e7d8f5" }}>
                     {overlay.kind === "freeWon"
                       ? t("slots.result.freeWonText")
                       : overlay.kind === "freeEnd"
@@ -1061,7 +1061,7 @@ export function SlotMachine({
         </Column>
       </div>
 
-      <Text variant="body-default-xs" onBackground="neutral-weak" align="center">
+      <Text textVariant="body-default-xs" onBackground="neutral-weak" align="center">
         {t("slots.footer.text")}
       </Text>
 
@@ -1084,7 +1084,7 @@ export function SlotMachine({
             <Checkbox
               label={t("slots.gate.checkbox")}
               checked={acknowledged}
-              onToggle={() => setAcknowledged((value) => !value)}
+              onCheckedChange={() => setAcknowledged((value) => !value)}
             />
             <Row gap="12" wrap>
               <Button
@@ -1120,14 +1120,14 @@ function Stat({
   return (
     <Column gap="4" horizontal="center">
       <Text
-        variant="label-default-xs"
+        textVariant="label-default-xs"
         onBackground="neutral-weak"
         style={{ textTransform: "uppercase", letterSpacing: "0.08em" }}
       >
         {label}
       </Text>
       <Text
-        variant="heading-strong-m"
+        textVariant="heading-strong-m"
         onBackground={
           tone === "danger" ? "danger-medium" : tone === "brand" ? "brand-medium" : "neutral-strong"
         }

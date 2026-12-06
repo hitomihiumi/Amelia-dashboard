@@ -1,6 +1,7 @@
 import React from "react";
+import { Reveal } from "@/components/layout/Reveal";
 import { notFound } from "next/navigation";
-import { Button, Column, Flex, Row, Tag, Text } from "@once-ui-system/core";
+import { Button, Column, Row, Tag, Text } from "@once-ui-system/core";
 import type { Metadata } from "next";
 import { baseURL, schema } from "@/resources";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -56,7 +57,7 @@ export default async function NewsPostPage({ params }: { params: Promise<{ slug:
   const cover = post.coverUrl || ogCardUrl(post.title, post.summary || undefined);
 
   return (
-    <Flex fillWidth horizontal="center" paddingY="40" paddingX="16">
+    <Row fillWidth horizontal="center" paddingY="40" paddingX="16">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -71,29 +72,35 @@ export default async function NewsPostPage({ params }: { params: Promise<{ slug:
           publisher: { "@type": "Organization", name: schema.name, url: baseURL },
         }}
       />
-      <Column maxWidth="s" fillWidth gap="24">
-        <Button size="s" variant="secondary" prefixIcon="back" href="/news">
-          {t("site.news.allNews")}
-        </Button>
+      <Column maxWidth="s" gap="24">
+        <Reveal index={0} fillWidth>
+          <Column fillWidth gap="24">
+            <Button size="s" variant="secondary" prefixIcon="back" href="/news">
+              {t("site.news.allNews")}
+            </Button>
 
-        <Column gap="12">
-          <Row gap="8" vertical="center" wrap>
-            <Tag scheme="neutral">
-              {isNewsCategory(post.category)
-                ? t(`site.news.categories.${post.category}`)
-                : post.category}
-            </Tag>
-            <Text variant="body-default-xs" onBackground="neutral-weak">
-              {format.date(post.publishedAt ?? post.createdAt, { dateStyle: "long" })}
-            </Text>
-          </Row>
-          <Text as="h1" variant="display-strong-xs">{post.title}</Text>
-          {post.summary && (
-            <Text variant="body-default-m" onBackground="neutral-medium">
-              {post.summary}
-            </Text>
-          )}
-        </Column>
+            <Column gap="12">
+              <Row gap="8" vertical="center" wrap>
+                <Tag tone="neutral">
+                  {isNewsCategory(post.category)
+                    ? t(`site.news.categories.${post.category}`)
+                    : post.category}
+                </Tag>
+                <Text textVariant="body-default-xs" onBackground="neutral-weak">
+                  {format.date(post.publishedAt ?? post.createdAt, { dateStyle: "long" })}
+                </Text>
+              </Row>
+              <Text as="h1" textVariant="display-strong-xs">
+                {post.title}
+              </Text>
+              {post.summary && (
+                <Text textVariant="body-default-m" onBackground="neutral-medium">
+                  {post.summary}
+                </Text>
+              )}
+            </Column>
+          </Column>
+        </Reveal>
 
         {post.coverUrl && (
           // A plain <img>: the cover can live on any host, which next/image would refuse.
@@ -101,14 +108,21 @@ export default async function NewsPostPage({ params }: { params: Promise<{ slug:
           <img
             src={post.coverUrl}
             alt={post.title}
-            style={{ width: "100%", aspectRatio: "16 / 9", objectFit: "cover", borderRadius: "var(--radius-l)" }}
+            style={{
+              width: "100%",
+              aspectRatio: "16 / 9",
+              objectFit: "cover",
+              borderRadius: "var(--radius-l)",
+            }}
           />
         )}
 
-        <Column fillWidth gap="16">
-          <Markdown source={post.content} />
-        </Column>
+        <Reveal index={2} fillWidth>
+          <Column fillWidth gap="16">
+            <Markdown source={post.content} />
+          </Column>
+        </Reveal>
       </Column>
-    </Flex>
+    </Row>
   );
 }

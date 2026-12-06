@@ -16,7 +16,6 @@ import {
   Button,
   Column,
   Feedback,
-  Flex,
   Grid,
   Input,
   Media,
@@ -180,7 +179,7 @@ export function useFilePicker(onFiles: (files: File[]) => void, multiple = false
   handler.current = onFiles;
 
   const input = (
-    <Flex style={{ display: "none" }} aria-hidden>
+    <Row style={{ display: "none" }} aria-hidden>
       <Input
         id="banner-image-file"
         ref={ref}
@@ -196,7 +195,7 @@ export function useFilePicker(onFiles: (files: File[]) => void, multiple = false
           if (files.length > 0) handler.current(files);
         }}
       />
-    </Flex>
+    </Row>
   );
 
   return { input, open: () => ref.current?.click() };
@@ -247,10 +246,10 @@ function Thumbnail({
       </Row>
       <Row fillWidth vertical="center" gap="4" paddingX="4">
         <Column flex="1" minWidth={0}>
-          <Text variant="body-default-xs" truncate>
+          <Text textVariant="body-default-xs" truncate>
             {image.name}
           </Text>
-          <Text variant="body-default-xs" onBackground="neutral-weak">
+          <Text textVariant="body-default-xs" onBackground="neutral-weak">
             {image.width}×{image.height}
           </Text>
         </Column>
@@ -306,14 +305,14 @@ function ImageLibrary({
         }}
         style={{ maxHeight: 160 }}
       />
-      <Text variant="body-default-xs" onBackground="neutral-weak" paddingX="4">
+      <Column paddingX="4"><Text textVariant="body-default-xs" onBackground="neutral-weak" >
         {t(`banners.images.hint.${purpose}`, {
           max: Math.round(BANNER_IMAGE_LIMITS.maxBytes / 1_000_000),
           count: BANNER_IMAGE_LIMITS.maxCount,
         })}
-      </Text>
+      </Text></Column>
 
-      {missing ? <Feedback variant="warning" description={t("banners.images.missing")} /> : null}
+      {missing ? <Feedback tone="warning" description={t("banners.images.missing")} /> : null}
 
       {images !== null && images.length > 0 ? (
         <Grid
@@ -357,7 +356,7 @@ export function ImageSourceField({ id, label, value, onChange, purpose }: ImageS
       <SegmentedControl
         fillWidth
         value={mode}
-        onChange={(next) => {
+        onValueChange={(next) => {
           if (next === mode) return;
           setMode(next as "link" | "upload");
           // A link field showing `upload:abc` would only confuse; the choice is dropped with it.

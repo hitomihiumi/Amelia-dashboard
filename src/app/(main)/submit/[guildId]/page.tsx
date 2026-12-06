@@ -21,7 +21,7 @@ export default async function SubmitIndexPage({
     <Column fillWidth gap="16">
       {!report.enabled && !appeal.enabled && (
         <Feedback
-          variant="info"
+          tone="info"
           title={t("site.submit.index.emptyTitle")}
           description={t("site.submit.index.emptyDescription")}
         />
@@ -79,8 +79,8 @@ function FormCard({
       >
         <Icon name={icon} onBackground="neutral-medium" />
         <Column gap="4">
-          <Text variant="heading-strong-s">{title}</Text>
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="heading-strong-s">{title}</Text>
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {description}
           </Text>
         </Column>

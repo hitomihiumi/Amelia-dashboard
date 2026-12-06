@@ -103,7 +103,6 @@ export function PremiumPanel({ guilds }: { guilds: PremiumGuildRow[] }) {
         <Grid
           fillWidth
           gap="16"
-          minWidth={0}
           style={{
             gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
             alignItems: "start",
@@ -133,7 +132,7 @@ export function PremiumPanel({ guilds }: { guilds: PremiumGuildRow[] }) {
             label={t("adminAi.premium.noEnd")}
             description={t("adminAi.premium.untilHint")}
             checked={until === null}
-            onToggle={() => setUntil(until === null ? inAMonth() : null)}
+            onCheckedChange={() => setUntil(until === null ? inAMonth() : null)}
           />
           {until !== null && (
             <DateInput
@@ -141,7 +140,7 @@ export function PremiumPanel({ guilds }: { guilds: PremiumGuildRow[] }) {
               label={t("adminAi.premium.until")}
               value={until}
               minDate={new Date()}
-              onChange={(date: Date) => setUntil(date)}
+              onValueChange={(date: Date) => setUntil(date)}
               style={{ minWidth: 220 }}
             />
           )}
@@ -160,12 +159,12 @@ export function PremiumPanel({ guilds }: { guilds: PremiumGuildRow[] }) {
         </Row>
 
         <Column fillWidth gap="8">
-          <Text variant="label-default-s" onBackground="neutral-weak">
+          <Text textVariant="label-default-s" onBackground="neutral-weak">
             {t("adminAi.premium.listTitle", { count: guilds.length })}
           </Text>
 
           {guilds.length === 0 ? (
-            <Text variant="body-default-s" onBackground="neutral-weak">
+            <Text textVariant="body-default-s" onBackground="neutral-weak">
               {t("adminAi.premium.empty")}
             </Text>
           ) : (
@@ -184,10 +183,10 @@ export function PremiumPanel({ guilds }: { guilds: PremiumGuildRow[] }) {
                 <Row gap="12" vertical="center" minWidth={0}>
                   <Avatar src={row.iconUrl ?? undefined} size="m" />
                   <Column gap="2" minWidth={0}>
-                    <Text variant="label-strong-m">
+                    <Text textVariant="label-strong-m">
                       {row.name ?? t("adminAi.premium.unknownGuild")}
                     </Text>
-                    <Text variant="body-default-xs" onBackground="neutral-weak">
+                    <Text textVariant="body-default-xs" onBackground="neutral-weak">
                       {row.id}
                       {row.note ? ` · ${row.note}` : ""}
                     </Text>
@@ -195,10 +194,10 @@ export function PremiumPanel({ guilds }: { guilds: PremiumGuildRow[] }) {
                 </Row>
 
                 <Row gap="12" vertical="center">
-                  <Tag scheme={row.active ? "success" : "danger"} size="m">
+                  <Tag tone={row.active ? "success" : "danger"} size="m">
                     {row.active ? t("adminAi.premium.active") : t("adminAi.premium.expired")}
                   </Tag>
-                  <Text variant="body-default-s" onBackground="neutral-weak">
+                  <Text textVariant="body-default-s" onBackground="neutral-weak">
                     {row.until
                       ? t("adminAi.premium.endsOn", { date: day(row.until) })
                       : t("adminAi.premium.noEnd")}

@@ -52,14 +52,14 @@ export function AppealForm({ evidence, min, max }: Props) {
     <Column gap="16">
       {evidence.length > 0 && (
         <Column gap="8">
-          <Text variant="label-strong-s">{t("scrapers.standing.appeal.disputeLabel")}</Text>
+          <Text textVariant="label-strong-s">{t("scrapers.standing.appeal.disputeLabel")}</Text>
           {evidence.map((item) => (
             <Checkbox
               key={item.id}
               id={`dispute-${item.id}`}
               label={item.label}
               checked={disputed.includes(item.id)}
-              onToggle={() => toggle(item.id)}
+              onCheckedChange={() => toggle(item.id)}
             />
           ))}
         </Column>
@@ -73,7 +73,7 @@ export function AppealForm({ evidence, min, max }: Props) {
           maxLength={max}
           onChange={(event) => setText(event.target.value)}
         />
-        <Text variant="body-default-xs" onBackground="neutral-weak">
+        <Text textVariant="body-default-xs" onBackground="neutral-weak">
           {t("scrapers.standing.appeal.textHint", { min, max })} · {length}/{max}
         </Text>
       </Column>

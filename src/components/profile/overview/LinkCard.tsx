@@ -39,14 +39,14 @@ export function LinkCard({
         </Row>
         <Column gap="4" flex={1} minWidth={0}>
           <Row gap="8" vertical="center" wrap>
-            <Text variant="heading-strong-s">{title}</Text>
+            <Text textVariant="heading-strong-s">{title}</Text>
             {note && (
-              <Tag size="s" scheme="neutral">
+              <Tag size="s" tone="neutral">
                 {note}
               </Tag>
             )}
           </Row>
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {description}
           </Text>
         </Column>

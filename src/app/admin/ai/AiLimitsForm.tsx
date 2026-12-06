@@ -126,7 +126,6 @@ export function AiLimitsForm({ config }: { config: AiGlobalConfig }) {
         <Grid
           fillWidth
           gap="24"
-          minWidth={0}
           style={{
             gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))",
             alignItems: "start",
@@ -134,7 +133,7 @@ export function AiLimitsForm({ config }: { config: AiGlobalConfig }) {
         >
           {AI_MODEL_KEYS.map((model) => (
             <Column key={model} gap="16" minWidth={0}>
-              <Text variant="heading-strong-s">{t(`adminAi.models.${model}`)}</Text>
+              <Text textVariant="heading-strong-s">{t(`adminAi.models.${model}`)}</Text>
               {QUOTA_FIELDS.map((field) => {
                 const { min, max } = AI_QUOTA_BOUNDS[field];
                 const bad = outOfRange(state.quota[model][field], min, max);
@@ -148,7 +147,7 @@ export function AiLimitsForm({ config }: { config: AiGlobalConfig }) {
                     max={max}
                     error={bad}
                     errorMessage={bad ? t("adminAi.range", { min, max }) : undefined}
-                    onChange={(value: number) => setQuota(model, field, value)}
+                    onValueChange={(value: number) => setQuota(model, field, value)}
                   />
                 );
               })}
@@ -156,7 +155,7 @@ export function AiLimitsForm({ config }: { config: AiGlobalConfig }) {
           ))}
         </Grid>
         <Feedback
-          variant="info"
+          tone="info"
           title={t("adminAi.quota.noteTitle")}
           description={t("adminAi.quota.note")}
         />
@@ -172,7 +171,6 @@ export function AiLimitsForm({ config }: { config: AiGlobalConfig }) {
         <Grid
           fillWidth
           gap="16"
-          minWidth={0}
           style={{
             gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
             alignItems: "start",
@@ -191,7 +189,7 @@ export function AiLimitsForm({ config }: { config: AiGlobalConfig }) {
                 max={max}
                 error={bad}
                 errorMessage={bad ? t("adminAi.range", { min, max }) : undefined}
-                onChange={(value: number) => setCap(field, value)}
+                onValueChange={(value: number) => setCap(field, value)}
               />
             );
           })}

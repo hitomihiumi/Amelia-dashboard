@@ -119,7 +119,7 @@ export function ActionNodeForm({
 
   return (
     <Column gap="12" fillWidth padding="12" border="neutral-weak" radius="m" background="surface">
-      <Text variant="label-strong-s">{t(ACTION_LABELS[action.type])}</Text>
+      <Text textVariant="label-strong-s">{t(ACTION_LABELS[action.type])}</Text>
       <Input
         id={`${step.id}-stepname`}
         label={t("builder.actions.stepName")}
@@ -135,17 +135,17 @@ export function ActionNodeForm({
         update={update}
       />
       {action.type === "show_modal" && afterModalSubmit && (
-        <Text variant="body-default-s" onBackground="warning-medium">
+        <Text textVariant="body-default-s" onBackground="warning-medium">
           {t("builder.flow.modalAfterModalWarning")}
         </Text>
       )}
       {answers.length > 0 && (
-        <Text variant="body-default-s" onBackground="neutral-weak">
+        <Text textVariant="body-default-s" onBackground="neutral-weak">
           {t("builder.flow.answerHint")}
         </Text>
       )}
       {outcomes.length > 0 && (
-        <Text variant="body-default-s" onBackground="neutral-weak">
+        <Text textVariant="body-default-s" onBackground="neutral-weak">
           {t("builder.flow.outcomeHint")}
         </Text>
       )}
@@ -159,7 +159,7 @@ export function ActionNodeForm({
         label={t("builder.actions.stopOnFailure")}
         description={t("builder.actions.stopOnFailureHint")}
         checked={!!step.stopOnFailure}
-        onToggle={() => onUpdateMeta({ stopOnFailure: !step.stopOnFailure })}
+        onCheckedChange={() => onUpdateMeta({ stopOnFailure: !step.stopOnFailure })}
       />
     </Column>
   );
@@ -227,7 +227,7 @@ function ActionBody({
             value={action.roleId ?? ""}
             onChange={(v) => update({ roleId: v })}
           />
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {t("builder.actions.toggleRoleHint")}
           </Text>
         </>
@@ -270,9 +270,9 @@ function ActionBody({
           <Switch
             label={t("builder.actions.unpin")}
             checked={!!action.unpin}
-            onToggle={() => update({ unpin: !action.unpin || undefined })}
+            onCheckedChange={() => update({ unpin: !action.unpin || undefined })}
           />
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {t("builder.actions.pinHint")}
           </Text>
         </>
@@ -287,7 +287,7 @@ function ActionBody({
           max={SCENARIO_LIMITS.MAX_WAIT_SECONDS}
           step={1}
           value={action.waitSeconds ?? 1}
-          onChange={(v) => update({ waitSeconds: Number(v) || 1 })}
+          onValueChange={(v) => update({ waitSeconds: Number(v) || 1 })}
         />
       );
     case "random":
@@ -300,9 +300,9 @@ function ActionBody({
             max={SCENARIO_LIMITS.MAX_RANDOM_BRANCHES}
             step={1}
             value={action.branches ?? SCENARIO_LIMITS.MIN_RANDOM_BRANCHES}
-            onChange={(v) => update({ branches: Number(v) || SCENARIO_LIMITS.MIN_RANDOM_BRANCHES })}
+            onValueChange={(v) => update({ branches: Number(v) || SCENARIO_LIMITS.MIN_RANDOM_BRANCHES })}
           />
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {t("builder.actions.randomHint")}
           </Text>
         </>
@@ -332,7 +332,7 @@ function ActionBody({
           <SegmentedControl
             fillWidth
             value={String(action.autoArchiveDuration ?? 1440)}
-            onChange={(v) => update({ autoArchiveDuration: Number(v) as any })}
+            onValueChange={(v) => update({ autoArchiveDuration: Number(v) as any })}
             buttons={[
               { label: t("builder.actions.archive1h"), value: "60" },
               { label: t("builder.actions.archive24h"), value: "1440" },
@@ -379,7 +379,7 @@ function ActionBody({
           <Switch
             label={t("builder.actions.deleteOriginal")}
             checked={!!action.deleteOriginal}
-            onToggle={() => update({ deleteOriginal: !action.deleteOriginal })}
+            onCheckedChange={() => update({ deleteOriginal: !action.deleteOriginal })}
           />
           <NumberInput
             id={`${guildId}-delete-delay`}
@@ -388,7 +388,7 @@ function ActionBody({
             max={60000}
             step={100}
             value={action.deleteDelay ?? 0}
-            onChange={(v) => update({ deleteDelay: Number(v) || undefined })}
+            onValueChange={(v) => update({ deleteDelay: Number(v) || undefined })}
           />
         </>
       );
@@ -435,7 +435,7 @@ function MessageActionFields({
       label={t("builder.actions.ephemeral")}
       description={t(ephemeralHint)}
       checked={!!action.ephemeral}
-      onToggle={() => update({ ephemeral: !action.ephemeral })}
+      onCheckedChange={() => update({ ephemeral: !action.ephemeral })}
     />
   ) : null;
 
@@ -450,11 +450,11 @@ function MessageActionFields({
       )}
 
       <Column gap="8" fillWidth>
-        <Text variant="label-default-s">{t("builder.actions.messageType.label")}</Text>
+        <Text textVariant="label-default-s">{t("builder.actions.messageType.label")}</Text>
         <SegmentedControl
           fillWidth
           value={isLayout ? "layout" : "classic"}
-          onChange={(v) =>
+          onValueChange={(v) =>
             update({ layoutId: v === "layout" ? (action.layoutId ?? "") : undefined })
           }
           buttons={[
@@ -462,7 +462,7 @@ function MessageActionFields({
             { label: t("builder.actions.messageType.layout"), value: "layout" },
           ]}
         />
-        <Text variant="body-default-xs" onBackground="neutral-weak">
+        <Text textVariant="body-default-xs" onBackground="neutral-weak">
           {t(
             isLayout
               ? "builder.actions.messageType.layoutHint"
@@ -481,7 +481,7 @@ function MessageActionFields({
           />
           {action.type === "edit_message" && (
             <Feedback
-              variant="info"
+              tone="info"
               title={t("builder.actions.layout.editRuleTitle")}
               description={t("builder.actions.layout.editRuleText")}
             />
@@ -636,8 +636,8 @@ export function LayoutPicker({
       >
         <LuLayoutTemplate size={22} aria-hidden />
         <Column gap="4" horizontal="center">
-          <Text variant="label-strong-s">{t("builder.actions.layout.emptyTitle")}</Text>
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="label-strong-s">{t("builder.actions.layout.emptyTitle")}</Text>
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {t("builder.actions.layout.emptyText")}
           </Text>
         </Column>
@@ -669,7 +669,7 @@ export function LayoutPicker({
       />
 
       {layoutId && !selected && (
-        <Feedback variant="warning" description={t("builder.actions.layout.gone")} />
+        <Feedback tone="warning" description={t("builder.actions.layout.gone")} />
       )}
 
       {selected && summary && (
@@ -684,7 +684,7 @@ export function LayoutPicker({
           <Row gap="8" vertical="center" horizontal="between">
             <Row gap="8" vertical="center" style={{ minWidth: 0 }}>
               <LuLayoutTemplate size={16} aria-hidden style={{ flexShrink: 0 }} />
-              <Text variant="label-strong-s" style={{ wordBreak: "break-word" }}>
+              <Text textVariant="label-strong-s" style={{ wordBreak: "break-word" }}>
                 {selected.name || t("builder.fallback.layout")}
               </Text>
             </Row>
@@ -693,7 +693,7 @@ export function LayoutPicker({
             </Button>
           </Row>
           <Text
-            variant="body-default-s"
+            textVariant="body-default-s"
             onBackground="neutral-weak"
             style={{ wordBreak: "break-word", fontStyle: summary.excerpt ? undefined : "italic" }}
           >
@@ -724,14 +724,14 @@ export function LayoutPicker({
 
       {problems && problems.missingRefs > 0 && (
         <Feedback
-          variant="warning"
+          tone="warning"
           title={t("builder.actions.layout.missingRefs", { count: problems.missingRefs })}
           description={t("builder.actions.layout.fixInLayouts")}
         />
       )}
       {problems && problems.other > 0 && (
         <Feedback
-          variant="warning"
+          tone="warning"
           title={t("builder.actions.layout.otherIssues", { count: problems.other })}
           description={t("builder.actions.layout.fixInLayouts")}
         />
@@ -743,7 +743,7 @@ export function LayoutPicker({
 function SummaryChip({ children }: { children: React.ReactNode }) {
   return (
     <Row paddingX="8" paddingY="2" radius="full" border="neutral-weak" background="surface">
-      <Text variant="label-default-xs" onBackground="neutral-medium">
+      <Text textVariant="label-default-xs" onBackground="neutral-medium">
         {children}
       </Text>
     </Row>
@@ -785,8 +785,8 @@ function ReferenceField({
   if (options.length === 0) {
     return (
       <Column gap="4">
-        <Text variant="label-default-s">{label}</Text>
-        <Text variant="body-default-s" onBackground="danger-medium">
+        <Text textVariant="label-default-s">{label}</Text>
+        <Text textVariant="body-default-s" onBackground="danger-medium">
           {t("builder.actions.noCandidates")}
         </Text>
       </Column>
@@ -818,8 +818,8 @@ export function MultiReferences({
   if (options.length === 0) {
     return (
       <Column gap="4">
-        <Text variant="label-default-s">{label}</Text>
-        <Text variant="body-default-s" onBackground="neutral-weak">
+        <Text textVariant="label-default-s">{label}</Text>
+        <Text textVariant="body-default-s" onBackground="neutral-weak">
           {t("builder.actions.noneAvailable")}
         </Text>
       </Column>
@@ -863,7 +863,7 @@ function ConditionsEditor({
   return (
     <Column gap="8" fillWidth padding="8" border="neutral-weak" radius="s">
       <Row fillWidth horizontal="between" vertical="center">
-        <Text variant="label-default-s">
+        <Text textVariant="label-default-s">
           {t("builder.conditions.title", { count: conditions.length })}
         </Text>
         <Button size="s" variant="secondary" prefixIcon="plus" onClick={addCondition}>
@@ -874,7 +874,7 @@ function ConditionsEditor({
         <SegmentedControl
           fillWidth
           value={logic}
-          onChange={(v) => onUpdate({ conditionLogic: v as "and" | "or" })}
+          onValueChange={(v) => onUpdate({ conditionLogic: v as "and" | "or" })}
           buttons={[
             { label: t("builder.conditions.logicAnd"), value: "and" },
             { label: t("builder.conditions.logicOr"), value: "or" },
@@ -952,7 +952,7 @@ function ConditionRow({
               value={condition.field ?? ""}
               onChange={(e) => onChange({ field: e.target.value })}
             />
-            <Text variant="body-default-xs" onBackground="neutral-weak">
+            <Text textVariant="body-default-xs" onBackground="neutral-weak">
               {t("builder.conditions.fieldIndexHint")}
             </Text>
           </Column>

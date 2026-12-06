@@ -3,7 +3,7 @@
 import React from "react";
 
 import { ShopRole } from "@/lib/db/types";
-import { Button, Column, Flex, Row, Text } from "@once-ui-system/core";
+import { Button, Column, Row, Text } from "@once-ui-system/core";
 import { RolePill } from "@/components/dashboard/discord/RolePill";
 import { DiscordRole } from "@/lib/discord/role-style";
 import { useFormat, useT } from "@/i18n/client";
@@ -40,8 +40,7 @@ export const RoleCard: React.FC<RoleCardProps> = ({
       radius="m"
       border="neutral-medium"
       background={"surface"}
-      vertical="center"
-      horizontal="center"
+      center
       gap={"16"}
     >
       <Column center fill gap={"4"}>
@@ -50,7 +49,7 @@ export const RoleCard: React.FC<RoleCardProps> = ({
           label={discordRole?.name || t("common.select.unknownRole")}
         />
         {role.discount.amount > 0 && (
-          <Text variant="body-default-s" onBackground={"neutral-weak"}>
+          <Text textVariant="body-default-s" onBackground={"neutral-weak"}>
             {t("settings.shop.onSale", { dates: saleDate ?? "" })}
           </Text>
         )}
@@ -58,34 +57,34 @@ export const RoleCard: React.FC<RoleCardProps> = ({
       <Column gap={"16"} fillWidth>
         <Row horizontal="between">
           <Column center>
-            <Text variant="body-default-s" onBackground={"neutral-weak"}>
+            <Text textVariant="body-default-s" onBackground={"neutral-weak"}>
               {t("settings.shop.price")}
             </Text>
             {role.discount.amount > 0 ? (
               <Row gap={"4"} vertical="center">
-                <Text as="s" variant="body-default-m" onBackground={"neutral-weak"}>
+                <Text as="s" textVariant="body-default-m" onBackground={"neutral-weak"}>
                   {role.price}
                 </Text>
-                <Text variant="body-default-m">
+                <Text textVariant="body-default-m">
                   {Math.floor(role.price * (1 - role.discount.amount / 100))}
                 </Text>
               </Row>
             ) : (
-              <Text variant="body-default-m">{role.price}</Text>
+              <Text textVariant="body-default-m">{role.price}</Text>
             )}
           </Column>
           {role.discount.amount > 0 && (
             <Column center>
-              <Text variant="body-default-s" onBackground={"neutral-weak"}>
+              <Text textVariant="body-default-s" onBackground={"neutral-weak"}>
                 {t("settings.shop.discount")}
               </Text>
-              <Text variant="body-default-m" onBackground={"brand-weak"}>
+              <Text textVariant="body-default-m" onBackground={"brand-weak"}>
                 {role.discount.amount}%
               </Text>
             </Column>
           )}
         </Row>
-        <Flex direction="row" gap="8" horizontal={"between"}>
+        <Row gap="8" horizontal={"between"}>
           <Button
             variant="secondary"
             onClick={() => {
@@ -96,14 +95,14 @@ export const RoleCard: React.FC<RoleCardProps> = ({
             {t("common.actions.edit")}
           </Button>
           <Button
-            variant="danger"
+            tone="danger"
             onClick={() => {
               setRoles((prev) => prev.filter((lRole) => lRole.role !== role.role));
             }}
           >
             {t("common.actions.remove")}
           </Button>
-        </Flex>
+        </Row>
       </Column>
     </Column>
   );

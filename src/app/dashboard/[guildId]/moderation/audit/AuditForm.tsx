@@ -1,12 +1,7 @@
 "use client";
 
-import React, {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { ToggleRow } from "@/components/dashboard/ToggleRow";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Accordion,
   Column,
@@ -28,16 +23,8 @@ import { RolePill } from "@/components/dashboard/discord/RolePill";
 import type { ChannelPickOption } from "@/lib/discord/channel-type";
 import type { DiscordRole } from "@/lib/discord/role-style";
 import type { GuildActionState } from "@/types/dashboard";
-import type {
-  AuditCategory,
-  AuditEventKey,
-  AuditSettings,
-} from "@/lib/db/types";
-import {
-  AUDIT_CATEGORIES,
-  AUDIT_EVENT_CATEGORY,
-  AUDIT_EVENT_KEYS,
-} from "@/lib/db/types";
+import type { AuditCategory, AuditEventKey, AuditSettings } from "@/lib/db/types";
+import { AUDIT_CATEGORIES, AUDIT_EVENT_CATEGORY, AUDIT_EVENT_KEYS } from "@/lib/db/types";
 import { updateAuditSettings } from "../actions";
 import { Section } from "@/components/dashboard/Section";
 import { SectionGrid } from "@/components/layout/SectionGrid";
@@ -119,8 +106,7 @@ export function AuditForm({
     };
   }, [handleSave, handleCancel, setSaveAction, setCancelAction]);
 
-  const update = (patch: Partial<AuditSettings>) =>
-    setAudit((prev) => ({ ...prev, ...patch }));
+  const update = (patch: Partial<AuditSettings>) => setAudit((prev) => ({ ...prev, ...patch }));
 
   const eventConfig = (event: AuditEventKey) =>
     audit.events[event] ?? { enabled: true, channel: null };
@@ -157,45 +143,43 @@ export function AuditForm({
           })}
           options={channelOptions}
           selectedChannel={audit.categories?.[category]?.channel ?? ""}
-          setSelectedChannel={(value) =>
-            updateCategory(category, (value as string) || null)
-          }
+          setSelectedChannel={(value) => updateCategory(category, (value as string) || null)}
           description={t("moderation.audit.category.channelHint")}
         />
 
-        {AUDIT_EVENT_KEYS.filter(
-          (event) => AUDIT_EVENT_CATEGORY[event] === category,
-        ).map((event) => (
-          <Accordion
-            key={event}
-            title={
-              <Row fillWidth gap="12" horizontal="between" marginRight={"12"}>
-                {t(`moderation.audit.events.${event}`)}
-                <Switch
-                  checked={eventConfig(event).enabled}
-                  onToggle={() =>
-                    updateEvent(event, {
-                      enabled: !eventConfig(event).enabled,
-                    })
+        {AUDIT_EVENT_KEYS.filter((event) => AUDIT_EVENT_CATEGORY[event] === category).map(
+          (event) => (
+            <Accordion
+              key={event}
+              title={
+                <Row fillWidth gap="12" horizontal="between" marginRight={"12"}>
+                  {t(`moderation.audit.events.${event}`)}
+                  <Switch
+                    checked={eventConfig(event).enabled}
+                    onCheckedChange={() =>
+                      updateEvent(event, {
+                        enabled: !eventConfig(event).enabled,
+                      })
+                    }
+                  />
+                </Row>
+              }
+            >
+              <Column fillWidth gap="12">
+                <ChannelSelect
+                  fillWidth
+                  id={`audit-channel-${event}`}
+                  label={t("moderation.audit.event.channel")}
+                  options={channelOptions}
+                  selectedChannel={eventConfig(event).channel ?? ""}
+                  setSelectedChannel={(value) =>
+                    updateEvent(event, { channel: (value as string) || null })
                   }
                 />
-              </Row>
-            }
-          >
-            <Column fillWidth gap="12">
-              <ChannelSelect
-                fillWidth
-                id={`audit-channel-${event}`}
-                label={t("moderation.audit.event.channel")}
-                options={channelOptions}
-                selectedChannel={eventConfig(event).channel ?? ""}
-                setSelectedChannel={(value) =>
-                  updateEvent(event, { channel: (value as string) || null })
-                }
-              />
-            </Column>
-          </Accordion>
-        ))}
+              </Column>
+            </Accordion>
+          ),
+        )}
       </Section>
     );
   };
@@ -235,17 +219,15 @@ export function AuditForm({
         switcher={
           <Switch
             checked={audit.enabled}
-            onToggle={() => update({ enabled: !audit.enabled })}
+            onCheckedChange={() => update({ enabled: !audit.enabled })}
           />
         }
       >
         <Grid
           fillWidth
           gap="24"
-          minWidth={0}
           style={{
-            gridTemplateColumns:
-              "repeat(auto-fit, minmax(min(100%, 340px), 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))",
             alignItems: "start",
           }}
         >
@@ -257,9 +239,7 @@ export function AuditForm({
               description={t("moderation.audit.general.channelHint")}
               options={channelOptions}
               selectedChannel={audit.channel ?? ""}
-              setSelectedChannel={(value) =>
-                update({ channel: (value as string) || null })
-              }
+              setSelectedChannel={(value) => update({ channel: (value as string) || null })}
             />
 
             <ChannelSelect
@@ -269,9 +249,7 @@ export function AuditForm({
               label={t("moderation.audit.general.ignoredChannels")}
               options={channelOptions}
               selectedChannel={audit.ignore_channels}
-              setSelectedChannel={(value) =>
-                update({ ignore_channels: value as string[] })
-              }
+              setSelectedChannel={(value) => update({ ignore_channels: value as string[] })}
             />
 
             <RoleSelect
@@ -281,20 +259,14 @@ export function AuditForm({
               label={t("moderation.audit.general.ignoredRoles")}
               options={roleOptions}
               selectedRole={audit.ignore_roles}
-              setSelectedRole={(value) =>
-                update({ ignore_roles: value as string[] })
-              }
+              setSelectedRole={(value) => update({ ignore_roles: value as string[] })}
             />
 
-            <Row fillWidth gap="12" vertical="center">
-              <Switch
-                checked={audit.ignore_bots}
-                onToggle={() => update({ ignore_bots: !audit.ignore_bots })}
-              />
-              <Text variant="label-default-s">
-                {t("moderation.audit.general.skipBots")}
-              </Text>
-            </Row>
+            <ToggleRow
+              label={t("moderation.audit.general.skipBots")}
+              checked={audit.ignore_bots}
+              onCheckedChange={() => update({ ignore_bots: !audit.ignore_bots })}
+            />
           </Column>
           <Column gap="16" minWidth={0}>
             <Input
@@ -321,7 +293,7 @@ export function AuditForm({
             />
 
             <Feedback
-              variant="info"
+              tone="info"
               title={t("moderation.audit.general.permissionsTitle")}
               description={t("moderation.audit.general.permissionsText")}
             />
@@ -334,7 +306,6 @@ export function AuditForm({
           ref={catsRef}
           fillWidth
           gap="24"
-          minWidth={0}
           className={styles.cats}
           style={{
             gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,

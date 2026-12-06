@@ -1,7 +1,11 @@
 "use client";
 
 import React, { type ComponentProps, type ReactNode, useState } from "react";
-import { Column, DropdownWrapper, Option } from "@once-ui-system/core";
+import {
+  Column,
+  Option,
+} from "@once-ui-system/core";
+import { Popover } from "@/components/ui/Popover";
 
 export interface MenuOption {
   value: string;
@@ -22,13 +26,13 @@ export function MenuSelect({
   options: MenuOption[];
   value: string;
   onSelect: (value: string) => void;
-  placement?: ComponentProps<typeof DropdownWrapper>["placement"];
+  placement?: ComponentProps<typeof Popover>["placement"];
   minWidth?: number;
 }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <DropdownWrapper
+    <Popover
       open={open}
       onOpenChange={setOpen}
       placement={placement}

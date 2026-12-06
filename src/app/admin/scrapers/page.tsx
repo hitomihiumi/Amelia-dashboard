@@ -49,7 +49,7 @@ export default async function AdminScrapersPage({
     return (
       <AdminPage title={t("adminScrapers.title")} description={t("adminScrapers.description")}>
         <AdminCard>
-          <Text variant="body-default-s">{t("adminScrapers.unavailable")}</Text>
+          <Text textVariant="body-default-s">{t("adminScrapers.unavailable")}</Text>
         </AdminCard>
       </AdminPage>
     );
@@ -84,7 +84,7 @@ export default async function AdminScrapersPage({
       />
       {cluster ? (
         <Row gap="12" vertical="center" wrap>
-          <Text variant="label-strong-s">{t("adminScrapers.cluster.filtered")}</Text>
+          <Text textVariant="label-strong-s">{t("adminScrapers.cluster.filtered")}</Text>
           <Button href="/admin/scrapers?filter=all" size="s" variant="secondary">
             {t("adminScrapers.cluster.showAll")}
           </Button>

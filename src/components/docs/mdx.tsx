@@ -25,7 +25,11 @@ import {
   Line,
 } from "@once-ui-system/core";
 import { CodeBlock } from "@once-ui-system/core/code";
+import { MdxTable, MdxBlockQuote } from "@once-ui-system/core/mdx";
+import remarkGfm from "remark-gfm";
 import { PageList } from "./PageList";
+import { Tldr, Steps, Step } from "./blocks";
+import { CommandCatalog } from "./CommandCatalog";
 import { getT } from "@/i18n/server";
 
 const onceUIComponents = {
@@ -126,7 +130,7 @@ function createParagraph({ children }: TextProps) {
   return (
     <Text
       style={{ lineHeight: "175%" }}
-      variant="body-default-m"
+      textVariant="body-default-m"
       onBackground="neutral-medium"
       marginTop="8"
       marginBottom="12"
@@ -189,7 +193,13 @@ const components = {
   ol: createList as any,
   li: createListItem as any,
   hr: createHR as any,
+  table: MdxTable as any,
+  blockquote: MdxBlockQuote as any,
   PageList,
+  Tldr,
+  Steps,
+  Step,
+  CommandCatalog,
   ...onceUIComponents,
 };
 
@@ -205,7 +215,7 @@ export async function CustomMDX(props: CustomMDXProps) {
     return (
       <MDXRemote
         {...props}
-        options={{ blockJS: false }}
+        options={{ blockJS: false, mdxOptions: { remarkPlugins: [remarkGfm] } }}
         components={{
           ...components,
           ...(props.components || {}),
@@ -218,10 +228,10 @@ export async function CustomMDX(props: CustomMDXProps) {
     // Return a fallback UI when an error occurs
     return (
       <Column gap="16" padding="24" border="accent-medium" radius="m">
-        <Text variant="heading-strong-m" onBackground="accent-strong">
+        <Text textVariant="heading-strong-m" onBackground="accent-strong">
           {t("docs.mdx.errorTitle")}
         </Text>
-        <Text variant="body-default-m" onBackground="accent-medium">
+        <Text textVariant="body-default-m" onBackground="accent-medium">
           {t("docs.mdx.errorText")}
         </Text>
       </Column>

@@ -1,4 +1,4 @@
-import { Column, Flex } from "@once-ui-system/core";
+import { Column, Row } from "@once-ui-system/core";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
@@ -23,11 +23,11 @@ export default async function ProfileLayout({ children }: { children: ReactNode 
   return (
     <UnsavedChangesProvider>
       <UnsavedNavigationGuard />
-      <Flex fillWidth horizontal="center" paddingY="40" paddingX="16">
-        <Column maxWidth="l" fillWidth gap="32" className={styles.page}>
+      <Row fillWidth horizontal="center" paddingY="40" paddingX="16">
+        <Column maxWidth="l" gap="32" className={styles.page}>
           {children}
         </Column>
-      </Flex>
+      </Row>
       <UnsavedBar />
     </UnsavedChangesProvider>
   );

@@ -34,21 +34,21 @@ export async function LookupResult({ account, mine }: { account: PublicAccount; 
         />
         {/* Wide enough for a name, so on a phone the status moves to the next line. */}
         <Column gap="4" flex={1} style={{ minWidth: "12rem" }}>
-          <Text variant="heading-strong-m" style={{ overflowWrap: "anywhere" }}>
+          <Text textVariant="heading-strong-m" style={{ overflowWrap: "anywhere" }}>
             {name}
           </Text>
           {account.username && (
-            <Text variant="body-default-s" onBackground="neutral-weak">
+            <Text textVariant="body-default-s" onBackground="neutral-weak">
               {account.userId}
             </Text>
           )}
         </Column>
-        <Tag size="l" scheme={STATUS_SCHEME[account.status]}>
+        <Tag size="l" tone={STATUS_SCHEME[account.status]}>
           {t(`scrapers.lookup.status.${account.status}`)}
         </Tag>
       </Row>
 
-      <Text variant="body-default-m" onBackground="neutral-medium">
+      <Text textVariant="body-default-m" onBackground="neutral-medium">
         {t(`scrapers.lookup.explain.${account.status}`)}
       </Text>
 
@@ -65,22 +65,22 @@ export async function LookupResult({ account, mine }: { account: PublicAccount; 
                 value: account.confirmedAt ? date(account.confirmedAt) : "—",
               },
             ].map((stat) => (
-              <Column key={stat.label} gap="4" padding="16" radius="m" border="neutral-alpha-weak">
-                <Text variant="label-default-s" onBackground="neutral-weak">
+              <Column key={stat.label} gap="4" padding="16" radius="m" border>
+                <Text textVariant="label-default-s" onBackground="neutral-weak">
                   {stat.label}
                 </Text>
-                <Text variant="heading-strong-s">{stat.value}</Text>
+                <Text textVariant="heading-strong-s">{stat.value}</Text>
               </Column>
             ))}
           </div>
 
           {account.kinds.length > 0 && (
             <Column gap="8">
-              <Text variant="label-strong-s">{t("scrapers.lookup.evidence")}</Text>
+              <Text textVariant="label-strong-s">{t("scrapers.lookup.evidence")}</Text>
               {account.kinds.map((kind) => (
                 <Row key={kind} gap="8" vertical="center">
                   <Icon name="shield" size="xs" onBackground="danger-weak" />
-                  <Text variant="body-default-s">{t(`scrapers.kinds.${kind}`)}</Text>
+                  <Text textVariant="body-default-s">{t(`scrapers.kinds.${kind}`)}</Text>
                 </Row>
               ))}
             </Column>
@@ -89,7 +89,7 @@ export async function LookupResult({ account, mine }: { account: PublicAccount; 
       )}
 
       {mine && account.status !== "none" && (
-        <Feedback variant="info" description={t("scrapers.lookup.mine")}>
+        <Feedback tone="info" description={t("scrapers.lookup.mine")}>
           <Row paddingTop="8">
             <Button href="/profile/standing" size="s" variant="secondary" prefixIcon="shield">
               {t("scrapers.lookup.myStanding")}

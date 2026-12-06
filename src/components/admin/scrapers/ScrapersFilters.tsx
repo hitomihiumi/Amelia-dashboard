@@ -59,14 +59,14 @@ export function ScrapersFilters({ search, filter, sort }: Props) {
         fillWidth={false}
         aria-label={t("adminScrapers.filters.show")}
         value={filter}
-        onChange={(value) => apply({ filter: value as Filter })}
+        onValueChange={(value) => apply({ filter: value as Filter })}
         buttons={FILTERS.map((value) => ({ value, label: t(`adminScrapers.filter.${value}`) }))}
       />
       <SegmentedControl
         fillWidth={false}
         aria-label={t("adminScrapers.filters.sort")}
         value={sort}
-        onChange={(value) => apply({ sort: value as Sort })}
+        onValueChange={(value) => apply({ sort: value as Sort })}
         buttons={SORTS.map((value) => ({ value, label: t(`adminScrapers.sort.${value}`) }))}
       />
     </Row>

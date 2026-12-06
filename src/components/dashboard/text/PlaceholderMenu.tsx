@@ -3,7 +3,14 @@
 import { useT } from "@/i18n/client";
 import { placeholderGroups, type PlaceholderDef, type PlaceholderSet } from "@/lib/discord/placeholders";
 import { insertTemplate } from "@/lib/layouts/markdown";
-import { Column, DropdownWrapper, IconButton, Line, Option, Text } from "@once-ui-system/core";
+import {
+  Column,
+  IconButton,
+  Line,
+  Option,
+  Text,
+} from "@once-ui-system/core";
+import { Popover } from "@/components/ui/Popover";
 import { Fragment, type ComponentProps, useState } from "react";
 import { LuBraces } from "react-icons/lu";
 import type { ApplyEdit } from "./applyEdit";
@@ -18,7 +25,7 @@ export interface PlaceholderMenuProps {
   set?: PlaceholderSet;
   /** `s` ghost button for the formatting bar, `m` for a field. */
   size?: "s" | "m";
-  placement?: ComponentProps<typeof DropdownWrapper>["placement"];
+  placement?: ComponentProps<typeof Popover>["placement"];
 }
 
 /** A button with a menu of the placeholders the bot fills in when the message is sent. */
@@ -40,7 +47,7 @@ export function PlaceholderMenu({
   };
 
   return (
-    <DropdownWrapper
+    <Popover
       open={open}
       onOpenChange={setOpen}
       placement={placement}
@@ -59,21 +66,21 @@ export function PlaceholderMenu({
         </IconButton>
       }
       dropdown={
-        <Column gap="2" padding="4" minWidth={18} maxHeight={26} style={{ overflowY: "auto" }}>
-          <Text variant="body-default-xs" onBackground="neutral-weak" paddingX="8" paddingY="4">
+        <Column gap="2" padding="4" minWidth="18rem" maxHeight="26rem" style={{ overflowY: "auto" }}>
+          <Column paddingX="8" paddingY="4"><Text textVariant="body-default-xs" onBackground="neutral-weak" >
             {urlOnly
               ? t("common.textTools.placeholders.urlHint")
               : t("common.textTools.placeholders.hint", { token: "{user.name}" })}
-          </Text>
+          </Text></Column>
           {groups.map((group, index) => (
             <Fragment key={group.id}>
               {index > 0 ? <Line background="neutral-alpha-weak" marginY="4" /> : null}
               <Column gap="2" paddingX="8" paddingTop="4">
-                <Text variant="label-default-xs" onBackground="neutral-medium">
+                <Text textVariant="label-default-xs" onBackground="neutral-medium">
                   {t(group.labelKey)}
                 </Text>
                 {group.hintKey ? (
-                  <Text variant="body-default-xs" onBackground="neutral-weak">
+                  <Text textVariant="body-default-xs" onBackground="neutral-weak">
                     {t(group.hintKey)}
                   </Text>
                 ) : null}

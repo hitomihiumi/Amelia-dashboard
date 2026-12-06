@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import {
-  Flex,
   Text,
   Input,
   Row,
@@ -126,7 +125,7 @@ export function EconomyForm({
           num={1}
           icon="money"
         >
-          <Flex direction="column" gap="8">
+          <Column gap="8">
             <Row wrap vertical="end" gap="12">
               <Row style={{ flex: "1 1 200px", minWidth: 0 }}>
                 <Input
@@ -153,10 +152,10 @@ export function EconomyForm({
                 />
               </Row>
             </Row>
-            <Text variant="body-default-s" onBackground="neutral-weak">
+            <Text textVariant="body-default-s" onBackground="neutral-weak">
               {t("settings.economy.currencyHint")}
             </Text>
-          </Flex>
+          </Column>
         </Section>
       </Column>
 
@@ -179,7 +178,7 @@ export function EconomyForm({
                   id={"work-min-income"}
                   label={t("settings.economy.minIncome")}
                   value={income.work.min}
-                  onChange={(value) => setWork({ min: Number(value) })}
+                  onValueChange={(value) => setWork({ min: Number(value) })}
                   min={0}
                   max={10000}
                   step={1}
@@ -188,7 +187,7 @@ export function EconomyForm({
                   id={"work-max-income"}
                   label={t("settings.economy.maxIncome")}
                   value={income.work.max}
-                  onChange={(value) => setWork({ max: Number(value) })}
+                  onValueChange={(value) => setWork({ max: Number(value) })}
                   min={0}
                   max={100000}
                   step={1}
@@ -197,7 +196,7 @@ export function EconomyForm({
                   id={"work-cooldown-income"}
                   label={t("settings.economy.cooldown")}
                   value={income.work.cooldown}
-                  onChange={(value) => setWork({ cooldown: Number(value) })}
+                  onValueChange={(value) => setWork({ cooldown: Number(value) })}
                   min={0}
                   max={86400}
                   step={1}
@@ -212,7 +211,7 @@ export function EconomyForm({
               enabled={income.rob.enabled}
               onToggle={() => setRob({ enabled: !income.rob.enabled })}
             >
-              <Text variant="label-default-xs" onBackground="neutral-weak" className={styles.groupLabel}>
+              <Text textVariant="label-default-xs" onBackground="neutral-weak" className={styles.groupLabel}>
                 {t("settings.economy.income")}
               </Text>
               <SegmentedControl
@@ -221,14 +220,14 @@ export function EconomyForm({
                   { value: "fixed", label: t("settings.economy.fixed") },
                   { value: "percentage", label: t("settings.economy.percentage") },
                 ]}
-                onChange={(value) => setRobIncome({ type: value as "fixed" | "percentage" })}
+                onValueChange={(value) => setRobIncome({ type: value as "fixed" | "percentage" })}
               />
               <Fields>
                 <NumberInput
                   id={"rob-min-income"}
                   label={t("settings.economy.minIncome")}
                   value={income.rob.income.min}
-                  onChange={(value) => setRobIncome({ min: Number(value) })}
+                  onValueChange={(value) => setRobIncome({ min: Number(value) })}
                   min={0}
                   max={10000}
                   step={1}
@@ -237,7 +236,7 @@ export function EconomyForm({
                   id={"rob-max-income"}
                   label={t("settings.economy.maxIncome")}
                   value={income.rob.income.max}
-                  onChange={(value) => setRobIncome({ max: Number(value) })}
+                  onValueChange={(value) => setRobIncome({ max: Number(value) })}
                   min={0}
                   max={100000}
                   step={1}
@@ -246,14 +245,14 @@ export function EconomyForm({
                   id={"rob-cooldown-income"}
                   label={t("settings.economy.cooldown")}
                   value={income.rob.cooldown}
-                  onChange={(value) => setRob({ cooldown: Number(value) })}
+                  onValueChange={(value) => setRob({ cooldown: Number(value) })}
                   min={0}
                   max={86400}
                   step={1}
                 />
               </Fields>
               <Line />
-              <Text variant="label-default-xs" onBackground="neutral-weak" className={styles.groupLabel}>
+              <Text textVariant="label-default-xs" onBackground="neutral-weak" className={styles.groupLabel}>
                 {t("settings.economy.punishmentGroup")}
               </Text>
               <SegmentedControl
@@ -262,14 +261,14 @@ export function EconomyForm({
                   { value: "fixed", label: t("settings.economy.fixed") },
                   { value: "percentage", label: t("settings.economy.percentage") },
                 ]}
-                onChange={(value) => setRobPunishment({ type: value as "fixed" | "percentage" })}
+                onValueChange={(value) => setRobPunishment({ type: value as "fixed" | "percentage" })}
               />
               <Fields>
                 <NumberInput
                   id={"rob-min-punishment"}
                   label={t("settings.economy.minPunishment")}
                   value={income.rob.punishment.min}
-                  onChange={(value) => setRobPunishment({ min: Number(value) })}
+                  onValueChange={(value) => setRobPunishment({ min: Number(value) })}
                   min={0}
                   max={10000}
                   step={1}
@@ -278,7 +277,7 @@ export function EconomyForm({
                   id={"rob-max-punishment"}
                   label={t("settings.economy.maxPunishment")}
                   value={income.rob.punishment.max}
-                  onChange={(value) => setRobPunishment({ max: Number(value) })}
+                  onValueChange={(value) => setRobPunishment({ max: Number(value) })}
                   min={0}
                   max={100000}
                   step={1}
@@ -287,25 +286,25 @@ export function EconomyForm({
               <Column gap="4" paddingX="4">
                 <Row horizontal="between" vertical="center" gap="16">
                   <Column center>
-                    <Text variant="body-strong-xl" onBackground="brand-weak">
+                    <Text textVariant="body-strong-xl" onBackground="brand-weak">
                       {income.rob.punishment.fail_chance}%
                     </Text>
-                    <Text variant="body-default-xs" onBackground="neutral-weak">
+                    <Text textVariant="body-default-xs" onBackground="neutral-weak">
                       {t("settings.economy.failChance")}
                     </Text>
                   </Column>
                   <Column center>
-                    <Text variant="body-strong-xl" onBackground="neutral-weak">
+                    <Text textVariant="body-strong-xl" onBackground="neutral-weak">
                       {100 - income.rob.punishment.fail_chance}%
                     </Text>
-                    <Text variant="body-default-xs" onBackground="neutral-weak">
+                    <Text textVariant="body-default-xs" onBackground="neutral-weak">
                       {t("settings.economy.winChance")}
                     </Text>
                   </Column>
                 </Row>
                 <Slider
                   value={income.rob.punishment.fail_chance}
-                  onChange={(value) => setRobPunishment({ fail_chance: value })}
+                  onValueChange={(value) => setRobPunishment({ fail_chance: value })}
                   min={5}
                   max={95}
                   step={1}
@@ -328,7 +327,7 @@ export function EconomyForm({
                 id={"timely-income"}
                 label={t("settings.economy.income")}
                 value={income.timely.amount}
-                onChange={(value) =>
+                onValueChange={(value) =>
                   setIncome((prev) => ({
                     ...prev,
                     timely: { ...prev.timely, amount: Number(value) },
@@ -355,7 +354,7 @@ export function EconomyForm({
                 id={"daily-income"}
                 label={t("settings.economy.income")}
                 value={income.daily.amount}
-                onChange={(value) =>
+                onValueChange={(value) =>
                   setIncome((prev) => ({
                     ...prev,
                     daily: { ...prev.daily, amount: Number(value) },
@@ -382,7 +381,7 @@ export function EconomyForm({
                 id={"weekly-income"}
                 label={t("settings.economy.income")}
                 value={income.weekly.amount}
-                onChange={(value) =>
+                onValueChange={(value) =>
                   setIncome((prev) => ({
                     ...prev,
                     weekly: { ...prev.weekly, amount: Number(value) },
@@ -402,7 +401,7 @@ export function EconomyForm({
               onToggle={() => setSlots({ enabled: !income.slots.enabled })}
             >
               <Feedback
-                variant="warning"
+                tone="warning"
                 title={t("settings.economy.slotsWarningTitle")}
                 description={t("settings.economy.slotsWarning")}
               />
@@ -411,7 +410,7 @@ export function EconomyForm({
                   id={"slots-min-bet"}
                   label={t("settings.economy.slotsMinBet")}
                   value={income.slots.min_bet}
-                  onChange={(value) => setSlots({ min_bet: Number(value) })}
+                  onValueChange={(value) => setSlots({ min_bet: Number(value) })}
                   min={1}
                   max={SLOT_LIMITS.maxBet}
                   step={1}
@@ -420,7 +419,7 @@ export function EconomyForm({
                   id={"slots-max-bet"}
                   label={t("settings.economy.slotsMaxBet")}
                   value={income.slots.max_bet}
-                  onChange={(value) => setSlots({ max_bet: Number(value) })}
+                  onValueChange={(value) => setSlots({ max_bet: Number(value) })}
                   min={1}
                   max={SLOT_LIMITS.maxBet}
                   step={1}
@@ -429,13 +428,13 @@ export function EconomyForm({
                   id={"slots-cooldown"}
                   label={t("settings.economy.slotsCooldown")}
                   value={income.slots.cooldown}
-                  onChange={(value) => setSlots({ cooldown: Number(value) })}
+                  onValueChange={(value) => setSlots({ cooldown: Number(value) })}
                   min={1}
                   max={SLOT_LIMITS.maxCooldown}
                   step={1}
                 />
               </Fields>
-              <Text variant="body-default-xs" onBackground="neutral-weak">
+              <Text textVariant="body-default-xs" onBackground="neutral-weak">
                 {t("settings.economy.slotsHint", {
                   rtp: (theoreticalReturn() * 100).toFixed(1),
                 })}
@@ -489,12 +488,12 @@ function IncomeCard({
     >
       <Row horizontal="between" vertical="start" gap="16">
         <Column gap="4" style={{ minWidth: 0, maxWidth: "60ch" }}>
-          <Text variant="body-strong-m">{title}</Text>
-          <Text variant="body-default-xs" onBackground="neutral-weak">
+          <Text textVariant="body-strong-m">{title}</Text>
+          <Text textVariant="body-default-xs" onBackground="neutral-weak">
             {description}
           </Text>
         </Column>
-        <Switch checked={enabled} onToggle={onToggle} />
+        <Switch checked={enabled} onCheckedChange={onToggle} />
       </Row>
       {children}
     </Column>

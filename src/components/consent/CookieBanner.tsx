@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useId, useState } from "react";
-import { Button, Column, Flex, Grid, Row, SmartLink, Switch, Text } from "@once-ui-system/core";
+import { Button, Column, Grid, Row, SmartLink, Switch, Text } from "@once-ui-system/core";
 import { LuCookie } from "react-icons/lu";
 import classNames from "classnames";
 import { useT } from "@/i18n/client";
@@ -48,7 +48,7 @@ export function CookieBanner() {
       className={styles.banner}
     >
       <Row gap="12" vertical="start">
-        <Flex
+        <Row
           center
           aria-hidden="true"
           radius="m"
@@ -58,12 +58,12 @@ export function CookieBanner() {
           style={{ width: "2.25rem", height: "2.25rem", flexShrink: 0 }}
         >
           <LuCookie size={20} />
-        </Flex>
+        </Row>
         <Column gap="4" style={{ minWidth: 0 }}>
-          <Text id={titleId} variant="heading-strong-s">
+          <Text id={titleId} textVariant="heading-strong-s">
             {t("common.cookies.title")}
           </Text>
-          <Text id={textId} variant="body-default-s" onBackground="neutral-weak">
+          <Text id={textId} textVariant="body-default-s" onBackground="neutral-weak">
             {t("common.cookies.description")}{" "}
             <SmartLink href="/privacy#cookies" className={styles.link}>
               {t("common.cookies.learnMore")}
@@ -76,27 +76,27 @@ export function CookieBanner() {
         <Column gap="8" paddingTop="4">
           <Row gap="12" vertical="center" horizontal="between" padding="12" radius="m" border="neutral-medium" background="neutral-alpha-weak">
             <Column gap="2" style={{ minWidth: 0 }}>
-              <Text variant="label-strong-s">{t("common.cookies.necessary.title")}</Text>
-              <Text variant="body-default-xs" onBackground="neutral-weak">
+              <Text textVariant="label-strong-s">{t("common.cookies.necessary.title")}</Text>
+              <Text textVariant="body-default-xs" onBackground="neutral-weak">
                 {t("common.cookies.necessary.text")}
               </Text>
             </Column>
-            <Text variant="label-default-xs" onBackground="neutral-weak" style={{ flexShrink: 0, whiteSpace: "nowrap" }}>
+            <Text textVariant="label-default-xs" onBackground="neutral-weak" style={{ flexShrink: 0, whiteSpace: "nowrap" }}>
               {t("common.cookies.alwaysOn")}
             </Text>
           </Row>
 
           <Row gap="12" vertical="center" horizontal="between" padding="12" radius="m" border="neutral-medium" background="neutral-alpha-weak">
             <Column gap="2" style={{ minWidth: 0 }}>
-              <Text variant="label-strong-s">{t("common.cookies.analytics.title")}</Text>
-              <Text variant="body-default-xs" onBackground="neutral-weak">
+              <Text textVariant="label-strong-s">{t("common.cookies.analytics.title")}</Text>
+              <Text textVariant="body-default-xs" onBackground="neutral-weak">
                 {t("common.cookies.analytics.text")}
               </Text>
             </Column>
             <Switch
               checked={analytics}
-              onToggle={() => setAnalytics((value) => !value)}
-              ariaLabel={t("common.cookies.analytics.title")}
+              onCheckedChange={() => setAnalytics((value) => !value)}
+              aria-label={t("common.cookies.analytics.title")}
             />
           </Row>
         </Column>

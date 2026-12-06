@@ -64,11 +64,11 @@ export function ReviewPanel({ userId, status, canConfirm, note: savedNote, last 
 
   return (
     <AdminCard gap="16">
-      <Text variant="heading-strong-s" as="h2">
+      <Text textVariant="heading-strong-s" as="h2">
         {t("adminScrapers.review.title")}
       </Text>
       {last && (
-        <Text variant="body-default-xs" onBackground="neutral-weak">
+        <Text textVariant="body-default-xs" onBackground="neutral-weak">
           {last}
         </Text>
       )}
@@ -82,7 +82,7 @@ export function ReviewPanel({ userId, status, canConfirm, note: savedNote, last 
           maxLength={NOTE_MAX}
           onChange={(event) => setNote(event.target.value)}
         />
-        <Text variant="body-default-xs" onBackground="neutral-weak">
+        <Text textVariant="body-default-xs" onBackground="neutral-weak">
           {t("adminScrapers.review.noteHint")}
         </Text>
       </Column>
@@ -92,7 +92,7 @@ export function ReviewPanel({ userId, status, canConfirm, note: savedNote, last 
           <>
             <Button
               fillWidth
-              variant="danger"
+              tone="danger"
               disabled={!canConfirm || pending}
               loading={busy === "confirm"}
               onClick={() => decide("confirm", t("adminScrapers.review.confirmed"))}
@@ -100,7 +100,7 @@ export function ReviewPanel({ userId, status, canConfirm, note: savedNote, last 
               {t("adminScrapers.review.confirm")}
             </Button>
             {!canConfirm && (
-              <Text variant="body-default-xs" onBackground="neutral-weak">
+              <Text textVariant="body-default-xs" onBackground="neutral-weak">
                 {t("adminScrapers.review.confirmHint")}
               </Text>
             )}
@@ -145,7 +145,7 @@ export function ReviewPanel({ userId, status, canConfirm, note: savedNote, last 
               {t("common.actions.cancel")}
             </Button>
             <Button
-              variant="danger"
+              tone="danger"
               loading={busy === "delete"}
               onClick={() =>
                 run(

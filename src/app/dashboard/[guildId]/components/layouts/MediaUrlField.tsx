@@ -101,7 +101,7 @@ export function MediaUrlField({
   const hasPlaceholder = /\{[a-zA-Z][\w.]*\}/.test(value);
 
   return (
-    <Row fillWidth gap="12" minWidth="0" vertical="start">
+    <Row fillWidth gap="12" vertical="start">
       <MediaThumb url={value} />
       <Column flex="1" gap="8" minWidth="0">
         <TextTools
@@ -126,9 +126,9 @@ export function MediaUrlField({
           />
         </TextTools>
         {hasPlaceholder ? (
-          <Text variant="body-default-xs" onBackground="neutral-weak" paddingX="4">
+          <Column paddingX="4"><Text textVariant="body-default-xs" onBackground="neutral-weak" >
             {t("layouts.media.placeholderNote")}
-          </Text>
+          </Text></Column>
         ) : null}
       </Column>
     </Row>

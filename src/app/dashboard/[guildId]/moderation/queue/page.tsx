@@ -1,5 +1,5 @@
 import React from "react";
-import { Flex } from "@once-ui-system/core";
+import { Column } from "@once-ui-system/core";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { prisma } from "@/lib/db/db";
 import type { ModerationSubmissionAnswer } from "@/lib/db/types";
@@ -66,7 +66,7 @@ export default async function ModerationQueuePage({
   }));
 
   return (
-    <Flex direction="column" gap="24">
+    <Column gap="24">
       <PageHeader title={t("moderation.queue.title")} description={t("moderation.queue.description")} />
 
       <QueueClient
@@ -76,6 +76,6 @@ export default async function ModerationQueuePage({
         status={status}
         kind={kind}
       />
-    </Flex>
+    </Column>
   );
 }

@@ -26,9 +26,15 @@ importers:
       '@nmmty/lazycanvas':
         specifier: ^1.1.0
         version: 1.1.0
+      '@once-ui-system/blocks':
+        specifier: 3.4.0
+        version: 3.4.0(72f84ba687249c57ca7e4a6f6d393447)
       '@once-ui-system/core':
-        specifier: ^2.0.0
-        version: 2.0.0(compressorjs@1.3.0)(next@16.3.1(@types/node@20.17.23)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.102.0))(prismjs@1.30.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(recharts@3.10.1(@types/react@19.0.1)(react-dom@19.2.8(react@19.2.8))(react-is@19.2.8)(react@19.2.8)(redux@5.0.1))(sass@1.102.0)(sharp@0.33.5)
+        specifier: ^3.4.0
+        version: 3.4.0(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4)(@tiptap/react@3.31.4(@floating-ui/dom@1.8.0)(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4)(@types/react-dom@19.0.2(@types/react@19.0.1))(@types/react@19.0.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(@tiptap/starter-kit@3.31.4)(compressorjs@1.3.0)(next@16.3.1(@types/node@20.17.23)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.102.0))(prismjs@1.30.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@once-ui-system/fx':
+        specifier: 3.4.0
+        version: 3.4.0(@once-ui-system/core@3.4.0(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4)(@tiptap/react@3.31.4(@floating-ui/dom@1.8.0)(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4)(@types/react-dom@19.0.2(@types/react@19.0.1))(@types/react@19.0.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(@tiptap/starter-kit@3.31.4)(compressorjs@1.3.0)(next@16.3.1(@types/node@20.17.23)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.102.0))(prismjs@1.30.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@prisma/adapter-pg':
         specifier: ^7.7.0
         version: 7.9.1
@@ -814,31 +820,70 @@ packages:
     resolution: {integrity: sha512-oye0v0odb5s6WIbmp6AzySb/tJ58MGtt7hNBGVKhEWslaTE2vSRsJOpBLiHXAKolu0mmDyI2QxHjXX2Z4pJesA==}
     engines: {node: '>=18'}
 
-  '@once-ui-system/core@2.0.0':
-    resolution: {integrity: sha512-pHaT1zUrD8EbwV630PAhj6i1Q2A8wtWMNiixWJg1fSRHFL31Y4R8XosPWl62hYZlOVLDBo1X+p0vJH6Me5wt6A==}
+  '@once-ui-system/blocks@3.4.0':
+    resolution: {integrity: sha512-I0+rHdJQrvqOSCjUJ/f/fcmRXrKVNyOwcwC4twzvUdFNNi0oqe0hLatSSHQVDnKHMSkSrm4kE7b25bdWVjWt/A==}
+    peerDependencies:
+      '@once-ui-system/core': ^3.4.0
+      '@once-ui-system/fx': ^3.4.0
+      react: '>=19'
+      react-dom: '>=19'
+
+  '@once-ui-system/core@3.4.0':
+    resolution: {integrity: sha512-G99O8kbYJ2T2QE06uvxzvZpEltdrdk/TBP5f1Xra7n3GH+iNwe7KCp0PWG8sH4ucl2bZtO/7rQ5rNzV2q96B0g==}
     hasBin: true
     peerDependencies:
+      '@a2ui/react': '>=0.17.0 <1'
+      '@a2ui/web_core': '>=0.17.0 <1'
+      '@json-render/core': '>=0.23.0 <1'
+      '@json-render/react': '>=0.23.0 <1'
+      '@tiptap/extensions': ^3.0.0
+      '@tiptap/pm': ^3.0.0
+      '@tiptap/react': ^3.0.0
+      '@tiptap/starter-kit': ^3.0.0
       compressorjs: ^1.3.0
+      maplibre-gl: ^5.0.0 || ^6.0.0
       next: '>=15.5'
       prismjs: ^1.30.0
-      react: '>=18'
-      react-dom: '>=18'
-      recharts: ^3.10.1
-      sass: ^1.77.6
-      sharp: ^0.33.4 || ^0.34 || ^0.35
+      react: '>=19'
+      react-dom: '>=19'
+      three: '>=0.160.0'
+      zod: ^4.0.0
     peerDependenciesMeta:
+      '@a2ui/react':
+        optional: true
+      '@a2ui/web_core':
+        optional: true
+      '@json-render/core':
+        optional: true
+      '@json-render/react':
+        optional: true
+      '@tiptap/extensions':
+        optional: true
+      '@tiptap/pm':
+        optional: true
+      '@tiptap/react':
+        optional: true
+      '@tiptap/starter-kit':
+        optional: true
       compressorjs:
+        optional: true
+      maplibre-gl:
         optional: true
       next:
         optional: true
       prismjs:
         optional: true
-      recharts:
+      three:
         optional: true
-      sass:
+      zod:
         optional: true
-      sharp:
-        optional: true
+
+  '@once-ui-system/fx@3.4.0':
+    resolution: {integrity: sha512-o3i7TG53vikuoCutltTvOL+m9kE+cv4cvO6Ao0SKFSklzg7q+A9OdICi0QJR3sjOd5u3AWPkDp+PHicWNWNafA==}
+    peerDependencies:
+      '@once-ui-system/core': ^3.0.0-0
+      react: '>=19'
+      react-dom: '>=19'
 
   '@panva/hkdf@1.2.1':
     resolution: {integrity: sha512-6oclG6Y3PiDFcoyk8srjLfVKyMfVCKJ27JwNPViuXziFpmdz+MZnZN/aKY0JGXgYuO/VghU0jcOAZgWXZ1Dmrw==}
@@ -3456,7 +3501,15 @@ snapshots:
       js-yaml: 4.3.2
       yoga-layout: 3.2.1
 
-  '@once-ui-system/core@2.0.0(compressorjs@1.3.0)(next@16.3.1(@types/node@20.17.23)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.102.0))(prismjs@1.30.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(recharts@3.10.1(@types/react@19.0.1)(react-dom@19.2.8(react@19.2.8))(react-is@19.2.8)(react@19.2.8)(redux@5.0.1))(sass@1.102.0)(sharp@0.33.5)':
+  '@once-ui-system/blocks@3.4.0(72f84ba687249c57ca7e4a6f6d393447)':
+    dependencies:
+      '@once-ui-system/core': 3.4.0(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4)(@tiptap/react@3.31.4(@floating-ui/dom@1.8.0)(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4)(@types/react-dom@19.0.2(@types/react@19.0.1))(@types/react@19.0.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(@tiptap/starter-kit@3.31.4)(compressorjs@1.3.0)(next@16.3.1(@types/node@20.17.23)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.102.0))(prismjs@1.30.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@once-ui-system/fx': 3.4.0(@once-ui-system/core@3.4.0(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4)(@tiptap/react@3.31.4(@floating-ui/dom@1.8.0)(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4)(@types/react-dom@19.0.2(@types/react@19.0.1))(@types/react@19.0.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(@tiptap/starter-kit@3.31.4)(compressorjs@1.3.0)(next@16.3.1(@types/node@20.17.23)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.102.0))(prismjs@1.30.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      clsx: 2.1.1
+      react: 19.2.8
+      react-dom: 19.2.8(react@19.2.8)
+
+  '@once-ui-system/core@3.4.0(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4)(@tiptap/react@3.31.4(@floating-ui/dom@1.8.0)(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4)(@types/react-dom@19.0.2(@types/react@19.0.1))(@types/react@19.0.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(@tiptap/starter-kit@3.31.4)(compressorjs@1.3.0)(next@16.3.1(@types/node@20.17.23)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.102.0))(prismjs@1.30.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
       '@floating-ui/react-dom': 2.1.9(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       clsx: 2.1.1
@@ -3464,12 +3517,20 @@ snapshots:
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
     optionalDependencies:
+      '@tiptap/extensions': 3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4)
+      '@tiptap/pm': 3.31.4
+      '@tiptap/react': 3.31.4(@floating-ui/dom@1.8.0)(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4)(@types/react-dom@19.0.2(@types/react@19.0.1))(@types/react@19.0.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@tiptap/starter-kit': 3.31.4
       compressorjs: 1.3.0
       next: 16.3.1(@types/node@20.17.23)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.102.0)
       prismjs: 1.30.0
-      recharts: 3.10.1(@types/react@19.0.1)(react-dom@19.2.8(react@19.2.8))(react-is@19.2.8)(react@19.2.8)(redux@5.0.1)
-      sass: 1.102.0
-      sharp: 0.33.5
+
+  '@once-ui-system/fx@3.4.0(@once-ui-system/core@3.4.0(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4)(@tiptap/react@3.31.4(@floating-ui/dom@1.8.0)(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4)(@types/react-dom@19.0.2(@types/react@19.0.1))(@types/react@19.0.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(@tiptap/starter-kit@3.31.4)(compressorjs@1.3.0)(next@16.3.1(@types/node@20.17.23)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.102.0))(prismjs@1.30.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+    dependencies:
+      '@once-ui-system/core': 3.4.0(@tiptap/extensions@3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4)(@tiptap/react@3.31.4(@floating-ui/dom@1.8.0)(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4)(@types/react-dom@19.0.2(@types/react@19.0.1))(@types/react@19.0.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(@tiptap/starter-kit@3.31.4)(compressorjs@1.3.0)(next@16.3.1(@types/node@20.17.23)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.102.0))(prismjs@1.30.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      clsx: 2.1.1
+      react: 19.2.8
+      react-dom: 19.2.8(react@19.2.8)
 
   '@panva/hkdf@1.2.1': {}
 

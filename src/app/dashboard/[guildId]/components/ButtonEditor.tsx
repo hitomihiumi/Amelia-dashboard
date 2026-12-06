@@ -73,11 +73,11 @@ export function ButtonEditor({ value, onChange }: ButtonEditorProps) {
         />
       </TextTools>
       <Column gap="8" className={styles.full}>
-        <Text variant="label-default-s">{t("builder.buttons.style")}</Text>
+        <Text textVariant="label-default-s">{t("builder.buttons.style")}</Text>
         <SegmentedControl
           fillWidth
           value={value.style}
-          onChange={(v) => update({ style: v as ButtonCustom["style"] })}
+          onValueChange={(v) => update({ style: v as ButtonCustom["style"] })}
           buttons={STYLES.map((s) => ({ label: t(BUTTON_STYLE_LABEL_KEY[s]), value: s }))}
         />
       </Column>
@@ -108,7 +108,7 @@ export function ButtonEditor({ value, onChange }: ButtonEditorProps) {
           />
         </TextTools>
       ) : (
-        <Text variant="body-default-s" onBackground="neutral-weak" className={styles.full}>
+        <Text textVariant="body-default-s" onBackground="neutral-weak" className={styles.full}>
           {t("builder.shared.customId")} <InlineCode>{value.id}</InlineCode>{" "}
           {t("builder.buttons.customIdHint")}
         </Text>
@@ -118,7 +118,7 @@ export function ButtonEditor({ value, onChange }: ButtonEditorProps) {
           label={t("builder.buttons.disabled")}
           description={t("builder.buttons.disabledHint")}
           checked={!!value.disabled}
-          onToggle={() => update({ disabled: !value.disabled })}
+          onCheckedChange={() => update({ disabled: !value.disabled })}
         />
       </Row>
     </EditorGrid>

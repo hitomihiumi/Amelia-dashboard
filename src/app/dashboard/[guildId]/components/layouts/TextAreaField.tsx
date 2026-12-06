@@ -44,10 +44,10 @@ export function TextAreaField({
   return (
     <Column fillWidth gap="4">
       <Row fillWidth horizontal="between" vertical="center" gap="8" wrap>
-        <Text variant="label-default-s" onBackground="neutral-medium">
+        <Text textVariant="label-default-s" onBackground="neutral-medium">
           {label}
         </Text>
-        <Text variant="label-default-xs" onBackground="neutral-weak">
+        <Text textVariant="label-default-xs" onBackground="neutral-weak">
           {t("layouts.text.chars", { count: value.length })}
         </Text>
       </Row>

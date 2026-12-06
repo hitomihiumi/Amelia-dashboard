@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { Flex, Grid, Icon, Text } from "@once-ui-system/core";
+import { Column, Grid, Icon, Text } from "@once-ui-system/core";
 import type { StatusSnapshot } from "@/lib/status/status";
 import type { IconName } from "@/resources/icons";
 import { useFormat, useT } from "@/i18n/client";
@@ -64,9 +64,8 @@ export function LandingStats({ initialSnapshot }: { initialSnapshot: StatusSnaps
   return (
     <Grid columns={4} m={{ columns: 2 }} s={{ columns: 2 }} gap="16" fillWidth>
       {stats.map((stat) => (
-        <Flex
+        <Column
           key={stat.label}
-          direction="column"
           fillWidth
           center
           gap="8"
@@ -76,11 +75,11 @@ export function LandingStats({ initialSnapshot }: { initialSnapshot: StatusSnaps
           background="surface"
         >
           <Icon name={stat.icon} size="m" onBackground="brand-medium" />
-          <Text variant="display-strong-xs">{stat.value}</Text>
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="display-strong-xs">{stat.value}</Text>
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {t(stat.label)}
           </Text>
-        </Flex>
+        </Column>
       ))}
     </Grid>
   );

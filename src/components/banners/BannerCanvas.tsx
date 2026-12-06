@@ -2,7 +2,7 @@
 
 import "@/components/profile/cards/cardFonts.css";
 import { Scene } from "@nmmty/adapter-react";
-import { Column, Flex } from "@once-ui-system/core";
+import { Column, Row } from "@once-ui-system/core";
 import { useDeferredValue, useMemo, useRef, useState } from "react";
 import { bannerScene } from "./bannerScene";
 import {
@@ -254,7 +254,7 @@ export function BannerCanvas({
         {tree}
       </Scene>
 
-      <Flex
+      <Row
         position="absolute"
         top="0"
         left="0"
@@ -265,7 +265,7 @@ export function BannerCanvas({
         onPointerCancel={end}
       >
         {guides.x !== null ? (
-          <Flex
+          <Row
             position="absolute"
             background="brand-strong"
             style={{
@@ -278,7 +278,7 @@ export function BannerCanvas({
           />
         ) : null}
         {guides.y !== null ? (
-          <Flex
+          <Row
             position="absolute"
             background="brand-strong"
             style={{
@@ -294,7 +294,7 @@ export function BannerCanvas({
         {ordered.map((layer) => {
           const isSelected = layer.id === selectedId;
           return (
-            <Flex
+            <Row
               key={layer.id}
               position="absolute"
               title={layer.name}
@@ -313,7 +313,7 @@ export function BannerCanvas({
             >
               {isSelected
                 ? HANDLES.map((handle) => (
-                    <Flex
+                    <Row
                       key={handle}
                       position="absolute"
                       background="brand-strong"
@@ -331,10 +331,10 @@ export function BannerCanvas({
                     />
                   ))
                 : null}
-            </Flex>
+            </Row>
           );
         })}
-      </Flex>
+      </Row>
     </Column>
   );
 }

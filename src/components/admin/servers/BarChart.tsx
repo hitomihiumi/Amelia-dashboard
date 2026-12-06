@@ -52,10 +52,10 @@ export function BarChart({ title, total, labels, edges, series, formatNumber }: 
   return (
     <Column fillWidth gap="12">
       <Row fillWidth horizontal="between" vertical="end" gap="12" wrap>
-        <Text variant="label-default-s" onBackground="neutral-weak">
+        <Text textVariant="label-default-s" onBackground="neutral-weak">
           {title}
         </Text>
-        <Text variant="heading-strong-l" style={{ fontVariantNumeric: "tabular-nums" }}>
+        <Text textVariant="heading-strong-l" style={{ fontVariantNumeric: "tabular-nums" }}>
           {total}
         </Text>
       </Row>
@@ -103,7 +103,7 @@ export function BarChart({ title, total, labels, edges, series, formatNumber }: 
       </svg>
 
       <Row fillWidth horizontal="between">
-        <Text variant="body-default-xs" onBackground="neutral-weak">
+        <Text textVariant="body-default-xs" onBackground="neutral-weak">
           {edges[0]}
         </Text>
         {series.length > 1 && (
@@ -111,14 +111,14 @@ export function BarChart({ title, total, labels, edges, series, formatNumber }: 
             {series.map((item) => (
               <Row key={item.label} gap="4" vertical="center">
                 <span className={classNames(styles.legendDot, tones[item.tone])} aria-hidden />
-                <Text variant="body-default-xs" onBackground="neutral-weak">
+                <Text textVariant="body-default-xs" onBackground="neutral-weak">
                   {item.label}
                 </Text>
               </Row>
             ))}
           </Row>
         )}
-        <Text variant="body-default-xs" onBackground="neutral-weak">
+        <Text textVariant="body-default-xs" onBackground="neutral-weak">
           {edges[1]}
         </Text>
       </Row>

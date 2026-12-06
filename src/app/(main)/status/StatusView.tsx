@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import {Column, Flex, Grid, Icon, Line, Row, Text, RevealFx, CountFx} from "@once-ui-system/core";
+import { Column, Grid, Icon, Line, Row, Text } from "@once-ui-system/core";
+import { CountFx } from "@once-ui-system/fx";
+import { Reveal } from "@/components/layout/Reveal";
 import type { ServiceStatus, StatusSnapshot } from "@/lib/status/status";
 import type { IconName } from "@/resources/icons";
 import { useFormat, useT } from "@/i18n/client";
@@ -37,7 +39,7 @@ export function StatusView({
   const format = useFormat();
   const [snapshot, setSnapshot] = useState(initialSnapshot);
   const [uptimeMs, setUptimeMs] = useState(snapshot.metrics.uptimeMs);
-  const [ping , setPing] = useState(snapshot.metrics.ping);
+  const [ping, setPing] = useState(snapshot.metrics.ping);
   const [tick, setTick] = useState(0);
 
   const refresh = useCallback(async () => {
@@ -84,9 +86,8 @@ export function StatusView({
 
   return (
     <Column fillWidth gap="32">
-      <RevealFx translateY={-0.5}>
-        <Flex
-          direction="column"
+      <Reveal index={0}>
+        <Column
           fillWidth
           center
           gap="16"
@@ -95,7 +96,7 @@ export function StatusView({
           border="neutral-medium"
           background="surface"
         >
-          <Flex
+          <Row
             center
             padding="16"
             radius="l"
@@ -103,31 +104,35 @@ export function StatusView({
             style={{ color: STATUS_COLOR[overall] }}
           >
             <Icon name={HEADLINE_ICON[overall]} size="l" />
-          </Flex>
-          <Text as="h1" variant="display-strong-xs" align="center">
+          </Row>
+          <Text as="h1" textVariant="display-strong-xs" align="center">
             {t(`site.status.headline.${overall}`)}
           </Text>
-          <Text variant="body-default-m" onBackground="neutral-weak" align="center">
+          <Text textVariant="body-default-m" onBackground="neutral-weak" align="center">
             {t("site.status.lastUpdated", { time: relativeTime(snapshot.checkedAt) })}
           </Text>
-        </Flex>
-      </RevealFx>
+        </Column>
+      </Reveal>
 
-      <RevealFx delay={300} translateY={-0.5}>
+      <Reveal index={1}>
         <Grid columns={3} m={{ columns: 3 }} s={{ columns: 1 }} gap="16" fillWidth key={tick}>
           <MetricCard
             icon="target"
             label={t("site.status.metrics.ping.label")}
-            value={ping === null ? "—" : (
-                  <CountFx
-                      variant="display-strong-xs"
-                      value={ping}
-                      speed={5000}
-                      effect="wheel"
-                      easing="ease-out"
-                      children={` ${t("site.status.units.ms")}`}
-                  />
-            )}
+            value={
+              ping === null ? (
+                "—"
+              ) : (
+                <CountFx
+                  textVariant="display-strong-xs"
+                  value={ping}
+                  duration={5000}
+                  effect="wheel"
+                  easing="ease-out"
+                  children={` ${t("site.status.units.ms")}`}
+                />
+              )
+            }
             description={t("site.status.metrics.ping.description")}
           />
           <MetricCard
@@ -140,20 +145,19 @@ export function StatusView({
             icon="boxes"
             label={t("site.status.metrics.shards.label")}
             value={
-              <Text variant="display-strong-xs">
+              <Text textVariant="display-strong-xs">
                 {snapshot.metrics.shards.ready}/{snapshot.metrics.shards.total || 1}
               </Text>
             }
             description={t("site.status.metrics.shards.description")}
           />
         </Grid>
-      </RevealFx>
+      </Reveal>
 
-      <RevealFx delay={600} translateY={-0.5}>
+      <Reveal index={2}>
         <Column fillWidth gap="12">
-          <Text variant="heading-strong-m">{t("site.status.servicesTitle")}</Text>
-          <Flex
-            direction="column"
+          <Text textVariant="heading-strong-m">{t("site.status.servicesTitle")}</Text>
+          <Column
             fillWidth
             radius="l"
             border="neutral-medium"
@@ -165,13 +169,14 @@ export function StatusView({
                 {index > 0 && <Line />}
                 <Row fillWidth horizontal="between" vertical="center" padding="16" gap="12">
                   <Column gap="2">
-                    <Text variant="body-default-m">
+                    <Text textVariant="body-default-m">
                       {SERVICE_LABEL_KEYS[service.key]
                         ? t(SERVICE_LABEL_KEYS[service.key])
                         : service.label}
                     </Text>
-                    {(service.note || (service.key === "shards" && snapshot.metrics.shards.total > 0)) && (
-                      <Text variant="body-default-xs" onBackground="neutral-weak">
+                    {(service.note ||
+                      (service.key === "shards" && snapshot.metrics.shards.total > 0)) && (
+                      <Text textVariant="body-default-xs" onBackground="neutral-weak">
                         {service.note ??
                           t("site.status.shardsReady", {
                             ready: snapshot.metrics.shards.ready,
@@ -190,16 +195,16 @@ export function StatusView({
                         background: STATUS_COLOR[service.status],
                       }}
                     />
-                    <Text variant="body-default-s" onBackground="neutral-medium">
+                    <Text textVariant="body-default-s" onBackground="neutral-medium">
                       {t(`site.status.state.${service.status}`)}
                     </Text>
                   </Row>
                 </Row>
               </React.Fragment>
             ))}
-          </Flex>
+          </Column>
         </Column>
-      </RevealFx>
+      </Reveal>
     </Column>
   );
 }
@@ -216,19 +221,11 @@ function MetricCard({
   description: string;
 }) {
   return (
-    <Flex
-      direction="column"
-      fillWidth
-      gap="12"
-      padding="20"
-      radius="l"
-      border="neutral-medium"
-      background="surface"
-    >
+    <Column fillWidth gap="12" padding="20" radius="l" border="neutral-medium" background="surface">
       <Row gap="8" vertical="center">
         <Icon name={icon} size="s" onBackground="brand-medium" />
         <Text
-          variant="label-default-s"
+          textVariant="label-default-s"
           onBackground="neutral-weak"
           style={{ textTransform: "uppercase" }}
         >
@@ -236,10 +233,10 @@ function MetricCard({
         </Text>
       </Row>
       {value}
-      <Text variant="body-default-xs" onBackground="neutral-weak">
+      <Text textVariant="body-default-xs" onBackground="neutral-weak">
         {description}
       </Text>
-    </Flex>
+    </Column>
   );
 }
 
@@ -254,41 +251,56 @@ function formatUptime(
   const hours = Math.floor(uptimeMs / 3_600_000) % 24;
   const days = Math.floor(uptimeMs / 86_400_000);
 
-  if (days > 0) return <Row gap="8" vertical="end">
+  if (days > 0)
+    return (
+      <Row gap="8" vertical="end">
+        <CountFx
+          textVariant="display-strong-xs"
+          value={days}
+          duration={5000}
+          effect="wheel"
+          easing="ease-out"
+          children={unit.day}
+        />
+        <CountFx
+          textVariant="display-strong-xs"
+          value={hours}
+          duration={5000}
+          effect="wheel"
+          easing="ease-out"
+          children={unit.hour}
+        />
+      </Row>
+    );
+  if (hours > 0)
+    return (
+      <Row gap="8" vertical="end">
+        <CountFx
+          textVariant="display-strong-xs"
+          value={hours}
+          duration={5000}
+          effect="wheel"
+          easing="ease-out"
+          children={unit.hour}
+        />
+        <CountFx
+          textVariant="display-strong-xs"
+          value={minutes}
+          duration={5000}
+          effect="wheel"
+          easing="ease-out"
+          children={unit.minute}
+        />
+      </Row>
+    );
+  return (
     <CountFx
-        variant="display-strong-xs"
-        value={days}
-        speed={5000}
-        effect="wheel"
-        easing="ease-out"
-        children={unit.day}
+      textVariant="display-strong-xs"
+      value={minutes}
+      duration={5000}
+      effect="wheel"
+      easing="ease-out"
+      children={unit.minute}
     />
-    <CountFx
-        variant="display-strong-xs"
-        value={hours}
-        speed={5000}
-        effect="wheel"
-        easing="ease-out"
-        children={unit.hour}
-    />
-  </Row>;
-  if (hours > 0) return <Row gap="8" vertical="end">
-    <CountFx
-        variant="display-strong-xs"
-        value={hours}
-        speed={5000}
-        effect="wheel"
-        easing="ease-out"
-        children={unit.hour}
-    />
-    <CountFx
-        variant="display-strong-xs"
-        value={minutes}
-        speed={5000}
-        effect="wheel"
-        easing="ease-out"
-        children={unit.minute}
-    />
-  </Row>;
-  return <CountFx variant="display-strong-xs" value={minutes} speed={5000} effect="wheel" easing="ease-out" children={unit.minute} />;
+  );
 }

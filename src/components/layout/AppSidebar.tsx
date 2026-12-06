@@ -2,15 +2,7 @@
 
 import { type ReactNode, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import {
-  Column,
-  Flex,
-  Icon,
-  NavIcon,
-  Row,
-  SmartLink,
-  Text,
-} from "@once-ui-system/core";
+import { Column, Icon, NavIcon, Row, SmartLink, Text } from "@once-ui-system/core";
 import classNames from "classnames";
 import type { IconName } from "@/resources/icons";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
@@ -27,6 +19,8 @@ export interface SidebarItem {
   exact?: boolean;
   /** Small counter on the right, e.g. the number of open incidents. */
   badge?: number | string | null;
+  /** Paid feature that is not unlocked: shows a lock after the label. */
+  locked?: boolean;
 }
 
 export interface SidebarGroup {
@@ -50,13 +44,7 @@ interface AppSidebarProps {
  * Only the list scrolls, so the footer is never pushed off screen; on small screens it
  * turns into an off-canvas drawer.
  */
-export function AppSidebar({
-  header,
-  mobileTitle,
-  navLabel,
-  groups,
-  footerLink,
-}: AppSidebarProps) {
+export function AppSidebar({ header, mobileTitle, navLabel, groups, footerLink }: AppSidebarProps) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
 
@@ -78,14 +66,8 @@ export function AppSidebar({
 
   return (
     <>
-      <Row
-        className={styles.mobileBar}
-        fillWidth
-        paddingX="16"
-        paddingTop="16"
-        paddingBottom="8"
-      >
-        <Flex
+      <Row className={styles.mobileBar} fillWidth paddingX="16" paddingTop="16" paddingBottom="8">
+        <Row
           fillWidth
           padding={"s"}
           vertical={"center"}
@@ -96,17 +78,17 @@ export function AppSidebar({
         >
           <NavIcon onClick={() => setIsOpen(true)} />
           <Text
-            variant="heading-strong-s"
+            textVariant="heading-strong-s"
             truncate
             style={{ marginLeft: "12px", flex: 1, minWidth: 0 }}
           >
             {mobileTitle}
           </Text>
           <LanguageSwitcher />
-        </Flex>
+        </Row>
       </Row>
 
-      <Flex
+      <Row
         className={classNames(styles.overlay, isOpen && styles.open)}
         position="fixed"
         top="0"
@@ -118,15 +100,14 @@ export function AppSidebar({
         aria-hidden="true"
       />
 
-      <Flex
+      <Row
         className={classNames(styles.sidebarWrapper, isOpen && styles.open)}
         position="sticky"
         top="0"
         padding="16"
         zIndex={8}
       >
-        <Flex
-          direction="column"
+        <Column
           radius={"l"}
           border={"neutral-medium"}
           background="surface"
@@ -142,7 +123,7 @@ export function AppSidebar({
             paddingX="16"
             paddingTop="16"
             paddingBottom="12"
-            borderBottom="neutral-alpha-weak"
+            borderBottom
             style={{ flexShrink: 0 }}
           >
             {header}
@@ -162,73 +143,59 @@ export function AppSidebar({
           >
             {groups.map((group) => (
               <Column gap="4" key={group.id}>
-                <Text
-                  as="p"
-                  family="label"
-                  weight="strong"
-                  onBackground="neutral-weak"
-                  paddingX="12"
-                  className={styles.groupLabel}
-                >
-                  {group.label}
-                </Text>
+                <Column paddingX="12">
+                  <Text
+                    as="p"
+                    family="label"
+                    weight="strong"
+                    onBackground="neutral-weak"
+                    className={styles.groupLabel}
+                  >
+                    {group.label}
+                  </Text>
+                </Column>
                 <Column as="ul" gap="2" margin="0" padding="0">
                   {group.items.map((item) => {
                     const active = isActive(item);
 
                     return (
-                      <Flex as="li" key={item.href} fillWidth>
+                      <Row as="li" key={item.href} fillWidth>
                         <SmartLink
                           unstyled
                           fillWidth
                           href={item.href}
                           aria-current={active ? "page" : undefined}
-                          className={classNames(
-                            styles.item,
-                            active && styles.active,
-                          )}
+                          className={classNames(styles.item, active && styles.active)}
                         >
-                          <Icon
-                            name={item.icon}
-                            size="s"
-                            className={styles.itemIcon}
-                          />
-                          <Text
-                            truncate
-                            variant={
-                              active ? "body-strong-s" : "body-default-s"
-                            }
-                          >
+                          <Icon name={item.icon} size="s" className={styles.itemIcon} />
+                          <Text truncate textVariant={active ? "body-strong-s" : "body-default-s"}>
                             {item.label}
                           </Text>
-                          {item.badge !== null &&
-                            item.badge !== undefined &&
-                            item.badge !== 0 && (
-                              <Row
-                                horizontal="center"
-                                radius="full"
-                                paddingX={0.375}
-                                minWidth={1.25}
-                                height={1.25}
-                                background={
-                                  active ? undefined : "neutral-alpha-medium"
-                                }
-                                solid={active ? "brand-strong" : undefined}
-                                className={styles.badge}
+                          {item.locked && (
+                            <Icon name="lock" size="xs" onBackground="neutral-weak" />
+                          )}
+                          {item.badge !== null && item.badge !== undefined && item.badge !== 0 && (
+                            <Row
+                              horizontal="center"
+                              radius="full"
+                              paddingX={0.375}
+                              minWidth="1.25rem"
+                              height="1.25rem"
+                              background={active ? undefined : "neutral-alpha-medium"}
+                              solid={active ? "brand-strong" : undefined}
+                              className={styles.badge}
+                            >
+                              <Text
+                                textVariant="label-strong-xs"
+                                onBackground={active ? undefined : "neutral-strong"}
+                                onSolid={active ? "brand-strong" : undefined}
                               >
-                                <Text
-                                  variant="label-strong-xs"
-                                  onBackground={
-                                    active ? undefined : "neutral-strong"
-                                  }
-                                  onSolid={active ? "brand-strong" : undefined}
-                                >
-                                  {item.badge}
-                                </Text>
-                              </Row>
-                            )}
+                                {item.badge}
+                              </Text>
+                            </Row>
+                          )}
                         </SmartLink>
-                      </Flex>
+                      </Row>
                     );
                   })}
                 </Column>
@@ -240,25 +207,20 @@ export function AppSidebar({
             vertical="center"
             gap="8"
             padding="12"
-            borderTop="neutral-alpha-weak"
+            borderTop
             m={{ direction: "column", horizontal: "stretch" }}
             style={{ flexShrink: 0 }}
           >
-            <SmartLink
-              unstyled
-              fillWidth
-              href={footerLink.href}
-              className={styles.back}
-            >
+            <SmartLink unstyled fillWidth href={footerLink.href} className={styles.back}>
               <Icon name={footerLink.icon} size="s" />
-              <Text truncate variant="body-default-s">
+              <Text truncate textVariant="body-default-s">
                 {footerLink.label}
               </Text>
             </SmartLink>
             <LanguageSwitcher />
           </Row>
-        </Flex>
-      </Flex>
+        </Column>
+      </Row>
     </>
   );
 }

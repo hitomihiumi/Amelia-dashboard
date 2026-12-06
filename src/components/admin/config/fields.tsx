@@ -13,7 +13,7 @@ export function Counter({ count, max }: { count: number; max: number }) {
 
   return (
     <Text
-      variant="body-default-xs"
+      textVariant="body-default-xs"
       onBackground={level === "full" ? "danger-strong" : level === "near" ? "warning-strong" : "neutral-weak"}
       aria-hidden
       style={{ fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}
@@ -98,11 +98,11 @@ export function TextField({
         vertical="center"
         gap="4"
         paddingX="4"
-        minHeight={1.5}
+        minHeight="1.5rem"
         style={{ columnGap: "var(--static-space-12)" }}
       >
         <Text
-          variant="label-default-s"
+          textVariant="label-default-s"
           onBackground="neutral-weak"
           style={{ flex: "1 1 14rem", minWidth: 0 }}
         >
@@ -193,7 +193,7 @@ export function ChipPicker({
           <Row vertical="center" gap="8">
             <StatusIndicator
               aria-hidden
-              ariaLabel=""
+              aria-label=""
               size="m"
               color={TONE_COLOR[option.tone]}
               className={styles.chipDot}

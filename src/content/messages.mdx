@@ -1,0 +1,48 @@
+---
+title: "Messages and scenarios"
+updatedAt: "2026-12-06"
+summary: "Buttons, menus, forms and embeds that you build yourself, and scenarios that react to clicks."
+navLabel: "Messages"
+navIcon: "navSend"
+---
+
+<Tldr title="In short">
+
+- **Components** are the pieces you build: embeds, buttons, select menus and forms (modals).
+- **Scenarios** say what happens when someone clicks a button or submits a form: give a role, send a message, wait, pick at random and more.
+- **Send message** puts a finished message in any channel as the bot.
+
+</Tldr>
+
+## Components
+
+| Component | What it is |
+| --- | --- |
+| Embed | A message with title, description, color, fields and pictures |
+| Button | A button with a label, an emoji and a style, or a link |
+| Select menu | A drop-down list with your options |
+| Modal | A pop-up form with text fields |
+
+Every component has a name that only you see, and a custom id that the scenario uses to recognise it. You can also create them in Discord with `/embed`, `/button`, `/selectmenu` and `/modal`.
+
+## Scenarios
+
+A scenario starts with a trigger, for example a button click, and runs a chain of actions. Build it in **Dashboard → Scenarios** on a canvas or with `/scenario`.
+
+| Action | What it does |
+| --- | --- |
+| Send or reply to a message | Posts text or an embed, in the channel or as a reply |
+| Show a modal | Opens a form for the member |
+| Add, remove or toggle a role | Changes the member's roles |
+| Send a direct message | Writes to the member privately |
+| Edit or delete a message | Changes the message with the button |
+| Create a thread | Starts a thread under the message |
+| Set a nickname | Renames the member |
+| Add a reaction, pin | Reacts to or pins a message |
+| Set a variable | Stores a value for later steps |
+| Wait | Pauses the chain |
+| Pick at random | Goes down one of several branches |
+
+## Send a message
+
+**Dashboard → Send message** lets you choose a channel and compose either a classic message (text, embeds, buttons, menus) or a layout, which is a Components V2 message. A layout cannot carry plain text or embeds next to it. The preview on the right shows how it will look in Discord.

@@ -22,7 +22,7 @@ export default async function AppealPage({
   if (!form.enabled) {
     return (
       <Feedback
-        variant="info"
+        tone="info"
         title={t("site.submit.appeal.closedTitle")}
         description={t("site.submit.appeal.closedDescription")}
       />
@@ -42,7 +42,7 @@ export default async function AppealPage({
   if (!access.allowed) {
     return (
       <Feedback
-        variant="danger"
+        tone="danger"
         title={t("site.submit.appeal.deniedTitle")}
         description={t("site.submit.appeal.deniedDescription")}
       />
@@ -52,7 +52,7 @@ export default async function AppealPage({
   if (access.isBanned && !form.allow_banned) {
     return (
       <Feedback
-        variant="danger"
+        tone="danger"
         title={t("site.submit.appeal.bannedClosedTitle")}
         description={t("site.submit.appeal.bannedClosedDescription")}
       />
@@ -74,15 +74,15 @@ export default async function AppealPage({
   return (
     <Column fillWidth gap="20">
       <Column gap="8">
-        <Text variant="heading-strong-l">{t("site.submit.appeal.title")}</Text>
-        <Text variant="body-default-m" onBackground="neutral-medium">
+        <Text textVariant="heading-strong-l">{t("site.submit.appeal.title")}</Text>
+        <Text textVariant="body-default-m" onBackground="neutral-medium">
           {t("site.submit.appeal.intro")}
         </Text>
       </Column>
 
       {access.isBanned && (
         <Feedback
-          variant="info"
+          tone="info"
           title={t("site.submit.appeal.bannedTitle")}
           description={t("site.submit.appeal.bannedDescription")}
         />
@@ -90,7 +90,7 @@ export default async function AppealPage({
 
       {cases.length === 0 && (
         <Feedback
-          variant="warning"
+          tone="warning"
           title={t("site.submit.appeal.noCasesTitle")}
           description={t("site.submit.appeal.noCasesDescription")}
         />

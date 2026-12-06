@@ -1,6 +1,6 @@
 import React from "react";
 import { getServerSession } from "next-auth";
-import { Feedback, Flex } from "@once-ui-system/core";
+import { Column, Feedback } from "@once-ui-system/core";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { authOptions } from "@/lib/auth";
 import { Guild } from "@/lib/db/Guild";
@@ -31,14 +31,18 @@ export default async function AiPage({ params }: { params: Promise<{ guildId: st
   // The AI chat is a premium feature, handed out by the bot's administrators.
   if (!isPremiumActive(premium)) {
     return (
-      <Flex direction="column" gap="24">
-        <PageHeader title={t("ai.title")} description={t("ai.description")} />
+      <Column gap="24">
+        <PageHeader
+          eyebrow={t("settings.nav.utils")}
+          title={t("ai.title")}
+          description={t("ai.description")}
+        />
         <Feedback
-          variant="info"
+          tone="info"
           title={t("ai.premium.requiredTitle")}
           description={t("ai.premium.requiredText")}
         />
-      </Flex>
+      </Column>
     );
   }
 
@@ -69,22 +73,26 @@ export default async function AiPage({ params }: { params: Promise<{ guildId: st
   const memoryCount = await prisma.aiMemory.count({ where: { guildId } });
 
   return (
-    <Flex direction="column" gap="24">
-      <PageHeader title={t("ai.title")} description={t("ai.description")} />
+    <Column gap="24">
+      <PageHeader
+        eyebrow={t("settings.nav.utils")}
+        title={t("ai.title")}
+        description={t("ai.description")}
+      />
 
       {loadError &&
         (loadError === DISCORD_SESSION_EXPIRED_ERROR ? (
           <Feedback
-            variant="danger"
+            tone="danger"
             title={t("settings.shared.sessionExpiredTitle")}
             description={t("settings.shared.sessionExpiredText")}
           />
         ) : (
-          <Feedback variant="danger" title={t("ai.errors.genericTitle")} description={loadError} />
+          <Feedback tone="danger" title={t("ai.errors.genericTitle")} description={loadError} />
         ))}
 
       <Feedback
-        variant="success"
+        tone="success"
         title={t("ai.premium.activeTitle")}
         description={
           premium.until
@@ -102,6 +110,6 @@ export default async function AiPage({ params }: { params: Promise<{ guildId: st
         caps={caps}
         memoryCount={memoryCount}
       />
-    </Flex>
+    </Column>
   );
 }

@@ -108,14 +108,14 @@ export function SubmissionForm({
   };
 
   if (done) {
-    return <Feedback variant="success" title={t("site.submit.form.submittedTitle")} description={done} />;
+    return <Feedback tone="success" title={t("site.submit.form.submittedTitle")} description={done} />;
   }
 
   return (
     <Column fillWidth gap="20">
       {anonymous && (
         <Feedback
-          variant="info"
+          tone="info"
           title={t("site.submit.form.anonymousTitle")}
           description={t("site.submit.form.anonymousDescription")}
         />
@@ -152,7 +152,7 @@ export function SubmissionForm({
 
       {fields.length === 0 && (
         <Feedback
-          variant="warning"
+          tone="warning"
           title={t("site.submit.form.noFieldsTitle")}
           description={t("site.submit.form.noFieldsDescription")}
         />
@@ -202,18 +202,18 @@ function FormField({
           value={typeof value === "number" ? value : undefined}
           min={field.min ?? undefined}
           max={field.max ?? undefined}
-          onChange={(next: number) => onChange(next)}
+          onValueChange={(next: number) => onChange(next)}
         />
       );
 
     case "boolean":
       return (
         <Row fillWidth gap="12" vertical="center">
-          <Switch checked={value === true} onToggle={() => onChange(!(value === true))} />
+          <Switch checked={value === true} onCheckedChange={() => onChange(!(value === true))} />
           <Column gap="4">
-            <Text variant="label-default-s">{label}</Text>
+            <Text textVariant="label-default-s">{label}</Text>
             {field.description && (
-              <Text variant="body-default-xs" onBackground="neutral-weak">
+              <Text textVariant="body-default-xs" onBackground="neutral-weak">
                 {field.description}
               </Text>
             )}

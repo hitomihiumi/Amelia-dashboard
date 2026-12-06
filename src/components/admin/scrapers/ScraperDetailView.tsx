@@ -29,8 +29,8 @@ export async function ScraperDetailView({ account }: { account: ScraperDetail })
         <Row gap="16" vertical="center" wrap>
           <Avatar url={account.avatarUrl} name={name} large />
           <Column gap="4" minWidth={0} flex={1}>
-            <Text variant="heading-strong-l">{name}</Text>
-            <Text variant="body-default-s" onBackground="neutral-weak">
+            <Text textVariant="heading-strong-l">{name}</Text>
+            <Text textVariant="body-default-s" onBackground="neutral-weak">
               {account.userId} · {t("adminScrapers.detail.firstSeen")} {date(account.firstSeenAt)}
             </Text>
           </Column>
@@ -49,10 +49,10 @@ export async function ScraperDetailView({ account }: { account: ScraperDetail })
             background="surface"
             minWidth={0}
           >
-            <Text variant="label-default-s" onBackground="neutral-weak">
+            <Text textVariant="label-default-s" onBackground="neutral-weak">
               {tile.label}
             </Text>
-            <Text variant="heading-strong-l" style={{ fontVariantNumeric: "tabular-nums" }}>
+            <Text textVariant="heading-strong-l" style={{ fontVariantNumeric: "tabular-nums" }}>
               {tile.value}
             </Text>
           </Column>
@@ -62,15 +62,15 @@ export async function ScraperDetailView({ account }: { account: ScraperDetail })
       <div className={styles.layout}>
         <Column gap="16" minWidth={0}>
           <AdminCard gap="8">
-            <Text variant="heading-strong-s" as="h2">
+            <Text textVariant="heading-strong-s" as="h2">
               {t("adminScrapers.detail.evidence")}
             </Text>
-            <Text variant="body-default-xs" onBackground="neutral-weak">
+            <Text textVariant="body-default-xs" onBackground="neutral-weak">
               {t("adminScrapers.detail.evidenceHint")}
             </Text>
 
             {account.evidence.length === 0 && (
-              <Text variant="body-default-s">{t("adminScrapers.detail.noEvidence")}</Text>
+              <Text textVariant="body-default-s">{t("adminScrapers.detail.noEvidence")}</Text>
             )}
 
             <div>
@@ -83,31 +83,31 @@ export async function ScraperDetailView({ account }: { account: ScraperDetail })
                     <span className={styles.weight}>
                       {t("adminScrapers.detail.weight", { weight: item.weight })}
                     </span>
-                    <Text variant="body-strong-s">
+                    <Text textVariant="body-strong-s">
                       {t(`adminScrapers.kinds.${item.kind}` as any)}
                     </Text>
                     {!item.automatic && (
-                      <Tag size="s" scheme="neutral">
+                      <Tag size="s" tone="neutral">
                         {t("adminScrapers.detail.manual")}
                       </Tag>
                     )}
                     {item.disputed && (
-                      <Tag size="s" scheme="warning">
+                      <Tag size="s" tone="warning">
                         {t("adminScrapers.detail.disputed")}
                       </Tag>
                     )}
                     {item.inactiveReason === "expired" && (
-                      <Tag size="s" scheme="neutral">
+                      <Tag size="s" tone="neutral">
                         {t("adminScrapers.detail.expired")}
                       </Tag>
                     )}
                     {item.inactiveReason === "before_clearing" && (
-                      <Tag size="s" scheme="neutral">
+                      <Tag size="s" tone="neutral">
                         {t("adminScrapers.detail.beforeClearing")}
                       </Tag>
                     )}
                   </Row>
-                  <Text variant="body-default-xs" onBackground="neutral-weak">
+                  <Text textVariant="body-default-xs" onBackground="neutral-weak">
                     {dateTime(item.createdAt)}
                     {item.guild &&
                       ` · ${t("adminScrapers.detail.onServer", { server: item.guild.name })}`}
@@ -116,14 +116,14 @@ export async function ScraperDetailView({ account }: { account: ScraperDetail })
                       ` · ${t("adminScrapers.detail.expires", { date: date(item.expiresAt) })}`}
                   </Text>
                   {item.burst.length > 0 && (
-                    <Text variant="body-default-xs" onBackground="neutral-weak">
+                    <Text textVariant="body-default-xs" onBackground="neutral-weak">
                       {t("adminScrapers.detail.burst", {
                         servers: item.burst.map((guild) => guild.name).join(", "),
                       })}
                     </Text>
                   )}
                   {item.kind === "report" && (
-                    <Text variant="body-default-xs" onBackground="neutral-weak">
+                    <Text textVariant="body-default-xs" onBackground="neutral-weak">
                       {t("adminScrapers.detail.reportBy", {
                         id: item.reporterId ?? "—",
                         reason: item.reason ?? "",
@@ -139,10 +139,10 @@ export async function ScraperDetailView({ account }: { account: ScraperDetail })
             <AdminCard gap="8">
               <Row gap="8" vertical="center" horizontal="between" wrap>
                 <Column gap="2">
-                  <Text variant="heading-strong-s" as="h2">
+                  <Text textVariant="heading-strong-s" as="h2">
                     {t("adminScrapers.cluster.title")}
                   </Text>
-                  <Text variant="body-default-xs" onBackground="neutral-weak">
+                  <Text textVariant="body-default-xs" onBackground="neutral-weak">
                     {account.cluster.kind === "cohort"
                       ? t("adminScrapers.cluster.cohort", { server: account.cluster.server ?? "" })
                       : t("adminScrapers.cluster.avatar")}
@@ -161,15 +161,15 @@ export async function ScraperDetailView({ account }: { account: ScraperDetail })
                   <ConfirmCluster clusterId={account.cluster.id} />
                 </Row>
               </Row>
-              <Text variant="body-default-xs" onBackground="neutral-weak">
+              <Text textVariant="body-default-xs" onBackground="neutral-weak">
                 {t("adminScrapers.cluster.confirmAllHint")}
               </Text>
               {account.cluster.members.map((member) => (
                 <Row key={member.userId} gap="12" vertical="center" paddingY="4">
                   <Link href={`/admin/scrapers/${member.userId}`}>
-                    <Text variant="body-strong-s">{member.username ?? member.userId}</Text>
+                    <Text textVariant="body-strong-s">{member.username ?? member.userId}</Text>
                   </Link>
-                  <Text variant="body-default-xs" onBackground="neutral-weak">
+                  <Text textVariant="body-default-xs" onBackground="neutral-weak">
                     {number(member.score)}
                   </Text>
                   <LevelTag
@@ -182,29 +182,29 @@ export async function ScraperDetailView({ account }: { account: ScraperDetail })
           )}
 
           <AdminCard gap="8">
-            <Text variant="heading-strong-s" as="h2">
+            <Text textVariant="heading-strong-s" as="h2">
               {t("adminScrapers.detail.appeals")}
             </Text>
             {account.appeals.length === 0 ? (
-              <Text variant="body-default-s" onBackground="neutral-weak">
+              <Text textVariant="body-default-s" onBackground="neutral-weak">
                 {t("adminScrapers.detail.noAppeals")}
               </Text>
             ) : (
               account.appeals.map((appeal) => (
                 <Column key={appeal.id} gap="4" paddingY="8">
                   <Row gap="8" vertical="center">
-                    <Tag size="s" scheme={appeal.status === "pending" ? "warning" : "neutral"}>
+                    <Tag size="s" tone={appeal.status === "pending" ? "warning" : "neutral"}>
                       {t(`adminScrapers.detail.appealStatus.${appeal.status}` as any)}
                     </Tag>
-                    <Text variant="body-default-xs" onBackground="neutral-weak">
+                    <Text textVariant="body-default-xs" onBackground="neutral-weak">
                       {dateTime(appeal.createdAt)}
                     </Text>
                   </Row>
-                  <Text variant="body-default-s" style={{ whiteSpace: "pre-wrap" }}>
+                  <Text textVariant="body-default-s" style={{ whiteSpace: "pre-wrap" }}>
                     {appeal.text}
                   </Text>
                   {appeal.disputed > 0 && (
-                    <Text variant="body-default-xs" onBackground="neutral-weak">
+                    <Text textVariant="body-default-xs" onBackground="neutral-weak">
                       {t("adminScrapers.answer.disputed", { count: appeal.disputed })}
                     </Text>
                   )}
@@ -214,7 +214,7 @@ export async function ScraperDetailView({ account }: { account: ScraperDetail })
                     <>
                       {appeal.response && (
                         <Text
-                          variant="body-default-s"
+                          textVariant="body-default-s"
                           onBackground="neutral-medium"
                           style={{ whiteSpace: "pre-wrap" }}
                         >
@@ -222,7 +222,7 @@ export async function ScraperDetailView({ account }: { account: ScraperDetail })
                         </Text>
                       )}
                       {appeal.handledAt && (
-                        <Text variant="body-default-xs" onBackground="neutral-weak">
+                        <Text textVariant="body-default-xs" onBackground="neutral-weak">
                           {t("adminScrapers.answer.handled", {
                             by: appeal.handledBy ?? "—",
                             date: dateTime(appeal.handledAt),

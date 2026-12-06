@@ -71,7 +71,7 @@ export function ImportForm({ max }: { max: number }) {
           maxLength={200}
           onChange={(event) => setSource(event.target.value)}
         />
-        <Text variant="body-default-xs" onBackground="neutral-weak">
+        <Text textVariant="body-default-xs" onBackground="neutral-weak">
           {t("adminScrapers.import.sourceHint")}
         </Text>
       </Column>
@@ -83,18 +83,18 @@ export function ImportForm({ max }: { max: number }) {
         onChange={(event) => setNote(event.target.value)}
       />
       <Column gap="8">
-        <Text variant="label-default-s">{t("adminScrapers.import.weight")}</Text>
+        <Text textVariant="label-default-s">{t("adminScrapers.import.weight")}</Text>
         <SegmentedControl
           fillWidth={false}
           aria-label={t("adminScrapers.import.weight")}
           value={String(weight)}
-          onChange={(value) => setWeight(Number(value))}
+          onValueChange={(value) => setWeight(Number(value))}
           buttons={IMPORT_WEIGHTS.map((value) => ({
             value: String(value),
             label: t(`adminScrapers.import.weights.w${value}`),
           }))}
         />
-        <Text variant="body-default-xs" onBackground="neutral-weak">
+        <Text textVariant="body-default-xs" onBackground="neutral-weak">
           {t("adminScrapers.import.weightHint")}
         </Text>
       </Column>
@@ -107,15 +107,15 @@ export function ImportForm({ max }: { max: number }) {
           onChange={(event) => setText(event.target.value)}
         />
         <Row gap="12" vertical="center" wrap horizontal="between">
-          <Text variant="body-default-xs" onBackground="neutral-weak">
+          <Text textVariant="body-default-xs" onBackground="neutral-weak">
             {t("adminScrapers.import.idsHint")}
           </Text>
-          <Text variant="label-strong-s">
+          <Text textVariant="label-strong-s">
             {t("adminScrapers.import.parsed", { count: ids.length })}
           </Text>
         </Row>
         <label>
-          <Text variant="label-default-s" onBackground="brand-weak" style={{ cursor: "pointer" }}>
+          <Text textVariant="label-default-s" onBackground="brand-weak" style={{ cursor: "pointer" }}>
             {t("adminScrapers.import.file")}
           </Text>
           <input

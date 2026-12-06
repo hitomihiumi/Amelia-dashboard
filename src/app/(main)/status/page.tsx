@@ -1,5 +1,6 @@
 import React from "react";
-import { Column, Flex, RevealFx, Text } from "@once-ui-system/core";
+import { Column, Row, Text } from "@once-ui-system/core";
+import { Reveal } from "@/components/layout/Reveal";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { evaluateIncidents, getIncidents, getStatusSnapshot } from "@/lib/status/status";
@@ -34,18 +35,16 @@ export default async function StatusPage() {
   const incidents = await getIncidents();
 
   return (
-    <Flex fillWidth horizontal="center" paddingY="40" paddingX="16">
-      <Column maxWidth="m" fillWidth gap="40">
-        <StatusView
-          initialSnapshot={snapshot}
-        />
+    <Row fillWidth horizontal="center" paddingY="40" paddingX="16">
+      <Column maxWidth="m" gap="40">
+        <StatusView initialSnapshot={snapshot} />
 
-        <RevealFx delay={900} translateY={-0.5}>
+        <Reveal index={1}>
           <Column fillWidth gap="16">
-            <Text variant="heading-strong-m">{t("site.status.history.title")}</Text>
+            <Text textVariant="heading-strong-m">{t("site.status.history.title")}</Text>
 
             {incidents.length === 0 && (
-              <Text variant="body-default-m" onBackground="neutral-weak">
+              <Text textVariant="body-default-m" onBackground="neutral-weak">
                 {t("site.status.history.empty")}
               </Text>
             )}
@@ -75,8 +74,8 @@ export default async function StatusPage() {
               );
             })}
           </Column>
-        </RevealFx>
+        </Reveal>
       </Column>
-    </Flex>
+    </Row>
   );
 }

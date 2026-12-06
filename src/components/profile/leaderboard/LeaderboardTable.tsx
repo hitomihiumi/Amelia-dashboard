@@ -40,7 +40,7 @@ export function LeaderboardTable({
         background="surface"
         horizontal="center"
       >
-        <Text variant="body-default-m" onBackground="neutral-weak" align="center">
+        <Text textVariant="body-default-m" onBackground="neutral-weak" align="center">
           {labels.empty}
         </Text>
       </Column>
@@ -69,7 +69,7 @@ export function LeaderboardTable({
           >
             <Row gap="16" vertical="center" style={{ minWidth: 0 }}>
               <Text
-                variant="heading-strong-m"
+                textVariant="heading-strong-m"
                 onBackground={entry.position <= 3 ? "brand-strong" : "neutral-weak"}
                 style={{ minWidth: 40, fontVariantNumeric: "tabular-nums" }}
               >
@@ -81,11 +81,11 @@ export function LeaderboardTable({
                 value={identity?.avatarUrl ? undefined : Array.from(name)[0]?.toUpperCase()}
                 radius="full"
               />
-              <Text variant="body-strong-m" truncate>
+              <Text textVariant="body-strong-m" truncate>
                 {name}
               </Text>
               {isViewer && (
-                <Tag size="s" scheme="brand" style={{ flexShrink: 0 }}>
+                <Tag size="s" tone="brand" style={{ flexShrink: 0 }}>
                   {labels.you}
                 </Tag>
               )}
@@ -93,7 +93,7 @@ export function LeaderboardTable({
 
             <Row gap="8" vertical="center" style={{ flexShrink: 0 }}>
               {sort === "coins" && <Currency currency={currency} />}
-              <Text variant="body-strong-m" style={{ fontVariantNumeric: "tabular-nums" }}>
+              <Text textVariant="body-strong-m" style={{ fontVariantNumeric: "tabular-nums" }}>
                 {sort === "level"
                   ? labels.level(entry.level, entry.xp)
                   : sort === "voice"
