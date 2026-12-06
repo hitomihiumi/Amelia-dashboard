@@ -46,6 +46,11 @@ export async function updatePrivateRoomSettings(
       return { ok: false, error: t("settings.private.errors.nameTooLong") };
     }
 
+    if (joinToCreate.mode == null) joinToCreate.mode = "return";
+    if (joinToCreate.mode !== "return" && joinToCreate.mode !== "new") {
+      return { ok: false, error: t("settings.private.errors.modeInvalid") };
+    }
+
     // If enabled, channel and category must be selected
     if (joinToCreate.enabled) {
       if (!joinToCreate.channel) {
@@ -101,6 +106,7 @@ export async function autoSetupTempVoiceSettings(
       channel: result.triggerChannelId,
       category: result.categoryId,
       default_name: existingConfig.default_name,
+      mode: existingConfig.mode === "new" ? "new" : "return",
     };
 
     await guild.set("utils.join_to_create", joinToCreateConfig);

@@ -26,6 +26,11 @@ export interface GuildSchema {
       channel: string | null;
       category: string | null;
       default_name: string;
+      /**
+       * When the owner of a temporary channel joins the lobby again: "return" moves them back to
+       * their channel, "new" creates a new one and hands the old one to a random member in it.
+       */
+      mode: "return" | "new";
     };
     counter: {
       enabled: boolean;

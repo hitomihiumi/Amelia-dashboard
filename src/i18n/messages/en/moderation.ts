@@ -159,7 +159,7 @@ export const moderation = {
       description: "Who may moderate and where actions are recorded.",
       roles: "Moderator roles",
       rolesHint:
-        "Members with these roles can use the /mod commands. Administrators always can.",
+        "Members with these roles can use the moderation commands (/warn, /ban...). Administrators always can.",
       logChannel: "Moderation log channel",
       dmNotify: "Notify punished members",
       dmNotifyHint:

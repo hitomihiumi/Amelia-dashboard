@@ -29,6 +29,9 @@ export const GuildPathMap: PathMap = {
   "utils.join_to_create.default_name": {
     field: "jtcDefaultName",
   },
+  "utils.join_to_create.mode": {
+    field: "jtcMode",
+  },
   "utils.counter.enabled": {
     field: "counterEnabled",
   },
@@ -374,7 +377,7 @@ export const GuildPathMap: PathMap = {
   },
   "utils.join_to_create": {
     field: "",
-    children: ["category", "channel", "default_name", "enabled"],
+    children: ["category", "channel", "default_name", "enabled", "mode"],
   },
   "utils.counter": {
     field: "",
@@ -555,6 +558,7 @@ export const GuildFieldMap: Record<string, string> = {
   "utils.join_to_create.channel": "jtcChannel",
   "utils.join_to_create.category": "jtcCategory",
   "utils.join_to_create.default_name": "jtcDefaultName",
+  "utils.join_to_create.mode": "jtcMode",
   "utils.counter.enabled": "counterEnabled",
   "utils.counter.category": "counterCategory",
   "utils.counter.channels": "counterChannels",

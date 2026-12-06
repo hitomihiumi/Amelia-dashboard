@@ -253,6 +253,15 @@ export const settings = {
     namePlaceholder: "Private Room",
     nameHintBefore: "Use",
     nameHintAfter: "to include user name in the channel name.",
+    modeTitle: "WHEN THE OWNER JOINS AGAIN",
+    modeDescription:
+      'What happens when someone who already owns a room joins the "Join to Create" channel again.',
+    modeReturn: "Back to their room",
+    modeNew: "New room",
+    modeReturnHint:
+      "The owner is moved back into the room they already own, as long as it still exists. A new room is only created when they have none.",
+    modeNewHint:
+      "The owner always gets a new room. Their old room is handed to a random member who is still in it, or deleted when it is empty.",
     errors: {
       nameEmpty: "Default room name cannot be empty.",
       nameTooLong: "Default room name is too long (max 100 characters).",
@@ -261,6 +270,7 @@ export const settings = {
       missingGuild: "Missing guild ID.",
       invalidIds: "Auto-setup created channels but returned invalid IDs.",
       autoSetupInternal: "Internal server error during auto-setup.",
+      modeInvalid: "Unknown room mode.",
     },
   },
   commands: {
@@ -289,7 +299,7 @@ export const settings = {
       },
       mod: {
         label: "Moderation",
-        description: "Commands for moderation like ban, kick, and mute.",
+        description: "Moderation commands: /ban, /kick, /mute, /warn and the rest.",
       },
       setting: {
         label: "Settings Control",

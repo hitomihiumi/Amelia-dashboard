@@ -11,6 +11,7 @@ import {
   Input,
   Switch,
   InlineCode,
+  SegmentedControl,
 } from "@once-ui-system/core";
 import { useUnsavedChanges } from "@/contexts/UnsavedChangesContext";
 import { autoSetupTempVoiceSettings, updatePrivateRoomSettings } from "./actions";
@@ -57,6 +58,8 @@ export function PrivateForm({
   const handleChannelName = (name: string) => {
     setJoinToCreate((prev) => ({ ...prev, default_name: name }));
   };
+
+  const mode = joinToCreate.mode === "new" ? "new" : "return";
 
   const [autoState, autoAction, autoPending] = useActionState<GuildActionState, FormData>(
     autoSetupTempVoiceSettings,
@@ -195,6 +198,31 @@ export function PrivateForm({
               </Row>
             }
           />
+        </Column>
+
+        <Column gap="12">
+          <Text variant="body-strong-s">{t("settings.private.modeTitle")}</Text>
+          <Text
+            variant="body-default-xs"
+            onBackground="neutral-medium"
+            style={{ maxWidth: "72ch" }}
+          >
+            {t("settings.private.modeDescription")}
+          </Text>
+          <SegmentedControl
+            fillWidth
+            value={mode}
+            onChange={(value) =>
+              setJoinToCreate((prev) => ({ ...prev, mode: value === "new" ? "new" : "return" }))
+            }
+            buttons={[
+              { label: t("settings.private.modeReturn"), value: "return" },
+              { label: t("settings.private.modeNew"), value: "new" },
+            ]}
+          />
+          <Text variant="body-default-xs" onBackground="neutral-weak" style={{ maxWidth: "72ch" }}>
+            {t(mode === "new" ? "settings.private.modeNewHint" : "settings.private.modeReturnHint")}
+          </Text>
         </Column>
       </Section>
 
