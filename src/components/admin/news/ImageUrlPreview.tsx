@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { LuImage, LuImageOff } from "react-icons/lu";
-import { Flex, Row } from "@once-ui-system/core";
+import { Row } from "@once-ui-system/core";
 import styles from "./ImageUrlPreview.module.scss";
 
 export type ImageStatus = "idle" | "loading" | "ok" | "error";
@@ -78,7 +78,7 @@ export function ImageUrlPreview({ url, hint, errorText, onStatus, ratio = "compa
         </Row>
       )}
       {status === "loading" && (
-        <Flex position="absolute" top="0" left="0" fill pointerEvents="none" aria-hidden className={styles.shimmer} />
+        <Row position="absolute" top="0" left="0" fill pointerEvents="none" aria-hidden className={styles.shimmer} />
       )}
     </Row>
   );

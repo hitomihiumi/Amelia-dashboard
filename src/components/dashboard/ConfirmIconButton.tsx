@@ -82,7 +82,7 @@ export function ConfirmIconButton({
       </Button>
       <Button
         size="s"
-        variant="danger"
+        tone="danger"
         onClick={(e: React.SyntheticEvent) => {
           stop(e);
           setPending(false);

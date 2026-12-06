@@ -3,7 +3,6 @@
 import {
   Button,
   Column,
-  Flex,
   Row,
   Text,
   Icon,
@@ -20,7 +19,7 @@ export function Footer() {
   const t = useT();
 
   return (
-    <Flex
+    <Row
       as={"footer"}
       fitHeight
       fillWidth
@@ -53,6 +52,6 @@ export function Footer() {
           </Text>
         </Row>
       </Row>
-    </Flex>
+    </Row>
   );
 }

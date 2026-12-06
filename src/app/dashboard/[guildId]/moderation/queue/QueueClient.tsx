@@ -8,7 +8,6 @@ import {
   Column,
   Feedback,
   Grid,
-  RevealFx,
   Row,
   SegmentedControl,
   Tag,
@@ -16,6 +15,7 @@ import {
   Textarea,
   useToast,
 } from "@once-ui-system/core";
+import { RevealFx } from "@once-ui-system/fx";
 import { useRouter } from "next/navigation";
 import type { ModerationSubmissionAnswer } from "@/lib/db/types";
 import type { GuildActionState } from "@/types/dashboard";
@@ -151,7 +151,7 @@ export function QueueClient({
                 },
               ]}
               value={kind}
-              onChange={(value) => setFilter({ kind: value })}
+              onValueChange={(value) => setFilter({ kind: value })}
             />
           </Column>
         </Row>
@@ -160,7 +160,7 @@ export function QueueClient({
       {items.length === 0 && (
         <RevealFx delay={200} translateY={-0.5} fillWidth>
           <Feedback
-            variant="info"
+            tone="info"
             title={t("moderation.queue.emptyTitle")}
             description={t("moderation.queue.emptyText")}
           />
@@ -171,7 +171,6 @@ export function QueueClient({
         <Grid
           fillWidth
           gap="8"
-          minWidth={0}
           className={styles.board}
           style={
             {
@@ -208,7 +207,6 @@ export function QueueClient({
                     padding="16"
                     radius="l"
                     fillWidth
-                    minWidth={0}
                   >
                     <Row
                       fillWidth
@@ -222,7 +220,6 @@ export function QueueClient({
                     <Row
                       fillWidth
                       wrap
-                      minWidth={0}
                       style={{
                         columnGap: "var(--static-space-8)",
                         overflowWrap: "anywhere",
@@ -288,7 +285,7 @@ export function QueueClient({
 function StatusTag({ status }: { status: string }) {
   const t = useT();
   return (
-    <Tag scheme={STATUS_VARIANT[status] ?? "neutral"}>
+    <Tag tone={STATUS_VARIANT[status] ?? "neutral"}>
       {isStatus(status) ? t(`moderation.queue.status.${status}`) : status}
     </Tag>
   );
@@ -459,7 +456,7 @@ function SubmissionDetail({
                 {t("moderation.queue.takeInReview")}
               </Button>
               <Button
-                variant="danger"
+                tone="danger"
                 disabled={pending}
                 onClick={() => act("rejected")}
               >

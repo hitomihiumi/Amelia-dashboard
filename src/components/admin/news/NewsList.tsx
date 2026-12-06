@@ -163,7 +163,7 @@ export function NewsList({
               fillWidth={false}
               aria-label={t("adminNews.list.filters.label")}
               value={filter}
-              onChange={(value) => setFilter(value as Filter)}
+              onValueChange={(value) => setFilter(value as Filter)}
               buttons={filters.map((item) => ({
                 value: item.id,
                 size: "m",
@@ -172,7 +172,7 @@ export function NewsList({
                   <Row vertical="center" gap="8">
                     {item.label}
                     <Row
-                      minWidth={1.25}
+                      minWidth="1.25rem"
                       paddingX="4"
                       radius="full"
                       center
@@ -263,8 +263,7 @@ export function NewsList({
                     }
                   >
                     <Grid
-                      fillWidth
-                      fillHeight
+                      fill
                       padding="12"
                       radius="l"
                       border="neutral-alpha-medium"
@@ -272,7 +271,7 @@ export function NewsList({
                       className={styles.row}
                     >
                       <Row
-                        border="neutral-alpha-weak"
+                        border
                         radius="m"
                         overflow="hidden"
                         className={styles.thumb}
@@ -290,7 +289,7 @@ export function NewsList({
 
                       <Column fillWidth gap="4">
                         <Row wrap vertical="center" gap="8">
-                          <Tag scheme={post.published ? "success" : "neutral"} size="s">
+                          <Tag tone={post.published ? "success" : "neutral"} size="s">
                             {post.published ? t("adminNews.status.published") : t("adminNews.status.draft")}
                           </Tag>
                           <Row vertical="center" gap="4" style={{ color: "var(--cat-text)" }}>
@@ -395,8 +394,8 @@ function EmptyState({
   return (
     <Column fillWidth horizontal="center" gap="12" paddingX="16" paddingY="32">
       <Row
-        width={3.5}
-        height={3.5}
+        width="3.5rem"
+        height="3.5rem"
         center
         radius="l"
         background="brand-alpha-weak"

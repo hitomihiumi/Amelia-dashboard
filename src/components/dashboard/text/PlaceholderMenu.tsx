@@ -59,7 +59,7 @@ export function PlaceholderMenu({
         </IconButton>
       }
       dropdown={
-        <Column gap="2" padding="4" minWidth={18} maxHeight={26} style={{ overflowY: "auto" }}>
+        <Column gap="2" padding="4" minWidth="18rem" maxHeight="26rem" style={{ overflowY: "auto" }}>
           <Text variant="body-default-xs" onBackground="neutral-weak" paddingX="8" paddingY="4">
             {urlOnly
               ? t("common.textTools.placeholders.urlHint")

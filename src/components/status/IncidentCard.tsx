@@ -2,7 +2,7 @@
 
 import React from "react";
 import classNames from "classnames";
-import { Column, Flex, Line, Row, Tag, Text } from "@once-ui-system/core";
+import { Column, Line, Row, Tag, Text } from "@once-ui-system/core";
 import { useT } from "@/i18n/client";
 import {
   COMPONENT_LABEL_KEYS,
@@ -59,9 +59,8 @@ export function IncidentCard({ incident, updates, titleMuted }: IncidentCardProp
   const showBody = incident.body && !updates.some((update) => update.body === incident.body);
 
   return (
-    <Flex
+    <Column
       as="article"
-      direction="column"
       fillWidth
       gap="12"
       padding="20"
@@ -78,8 +77,8 @@ export function IncidentCard({ incident, updates, titleMuted }: IncidentCardProp
           {incident.title}
         </Text>
         <Row gap="8" vertical="center" wrap>
-          <Tag scheme={severityTone(incident.severity)}>{severityLabel}</Tag>
-          <Tag scheme={statusTone(incident.status)}>{statusLabel(incident.status)}</Tag>
+          <Tag tone={severityTone(incident.severity)}>{severityLabel}</Tag>
+          <Tag tone={statusTone(incident.status)}>{statusLabel(incident.status)}</Tag>
         </Row>
       </Row>
 
@@ -89,7 +88,7 @@ export function IncidentCard({ incident, updates, titleMuted }: IncidentCardProp
           {resolvedOn && resolvedOn !== startedOn ? ` — ${resolvedOn}` : ""}
         </Text>
         {incident.component && isIncidentComponent(incident.component) && (
-          <Tag size="s" scheme="neutral">
+          <Tag size="s" tone="neutral">
             {t(COMPONENT_LABEL_KEYS[incident.component])}
           </Tag>
         )}
@@ -113,7 +112,7 @@ export function IncidentCard({ incident, updates, titleMuted }: IncidentCardProp
                 vertical="start"
                 className={tones[statusTone(update.status)]}
               >
-                <Flex aria-hidden className={styles.dot} />
+                <Row aria-hidden className={styles.dot} />
                 <Column gap="2" style={{ minWidth: 0 }}>
                   <Text variant="label-default-s">{statusLabel(update.status)}</Text>
                   <Text
@@ -132,6 +131,6 @@ export function IncidentCard({ incident, updates, titleMuted }: IncidentCardProp
           </Column>
         </>
       )}
-    </Flex>
+    </Column>
   );
 }

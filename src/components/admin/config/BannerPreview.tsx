@@ -1,7 +1,13 @@
 "use client";
 
 import React from "react";
-import { Banner, Column, Icon, Row, Text } from "@once-ui-system/core";
+import {
+  Column,
+  Icon,
+  Row,
+  Text,
+} from "@once-ui-system/core";
+import { Banner } from "@once-ui-system/blocks";
 import { useT } from "@/i18n/client";
 import styles from "./Config.module.scss";
 
@@ -58,8 +64,8 @@ export function BannerPreview({
 
         <Row fillWidth vertical="center" gap="12" paddingX="16" paddingY="12">
           <Row
-            width={1.5}
-            height={1.5}
+            width="1.5rem"
+            height="1.5rem"
             radius="full"
             background="brand-alpha-medium"
             border="brand-alpha-strong"
@@ -92,5 +98,5 @@ export function BannerPreview({
 
 /** A grey bar standing in for text in the sketch of the site. */
 function FakeLine({ width }: { width: number | `${number}%` }) {
-  return <Row width={width} height={0.5} radius="full" background="neutral-alpha-medium" />;
+  return <Row width={width} height="0.5rem" radius="full" background="neutral-alpha-medium" />;
 }

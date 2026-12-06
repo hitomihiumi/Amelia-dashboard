@@ -77,7 +77,7 @@ export function ButtonEditor({ value, onChange }: ButtonEditorProps) {
         <SegmentedControl
           fillWidth
           value={value.style}
-          onChange={(v) => update({ style: v as ButtonCustom["style"] })}
+          onValueChange={(v) => update({ style: v as ButtonCustom["style"] })}
           buttons={STYLES.map((s) => ({ label: t(BUTTON_STYLE_LABEL_KEY[s]), value: s }))}
         />
       </Column>
@@ -118,7 +118,7 @@ export function ButtonEditor({ value, onChange }: ButtonEditorProps) {
           label={t("builder.buttons.disabled")}
           description={t("builder.buttons.disabledHint")}
           checked={!!value.disabled}
-          onToggle={() => update({ disabled: !value.disabled })}
+          onCheckedChange={() => update({ disabled: !value.disabled })}
         />
       </Row>
     </EditorGrid>

@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useMemo, useCallback, useActionState } from "react";
 import {
-  Flex,
   Text,
   Row,
   Column,
@@ -149,7 +148,7 @@ export function PrivateForm({
         switcher={
           <Switch
             checked={joinToCreate.enabled}
-            onToggle={() => setJoinToCreate((prev) => ({ ...prev, enabled: !prev.enabled }))}
+            onCheckedChange={() => setJoinToCreate((prev) => ({ ...prev, enabled: !prev.enabled }))}
           />
         }
         icon="microphone"
@@ -165,7 +164,7 @@ export function PrivateForm({
             vertical="start"
           >
             <DashIcon name={"plane"} />
-            <Flex direction="column" gap="12" style={{ minWidth: 0, maxWidth: "60ch" }}>
+            <Column gap="12" style={{ minWidth: 0, maxWidth: "60ch" }}>
               <Text variant="body-strong-m">{t("settings.private.autoSetupTitle")}</Text>
               <Text variant="body-default-xs" onBackground="neutral-medium">
                 {t("settings.private.autoSetupDescription")}
@@ -177,7 +176,7 @@ export function PrivateForm({
                     : t("settings.private.autoSetupButton")}
                 </Button>
               </Row>
-            </Flex>
+            </Column>
           </Row>
         </form>
 
@@ -212,7 +211,7 @@ export function PrivateForm({
           <SegmentedControl
             fillWidth
             value={mode}
-            onChange={(value) =>
+            onValueChange={(value) =>
               setJoinToCreate((prev) => ({ ...prev, mode: value === "new" ? "new" : "return" }))
             }
             buttons={[

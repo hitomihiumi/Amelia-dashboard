@@ -87,22 +87,22 @@ export async function ScraperDetailView({ account }: { account: ScraperDetail })
                       {t(`adminScrapers.kinds.${item.kind}` as any)}
                     </Text>
                     {!item.automatic && (
-                      <Tag size="s" scheme="neutral">
+                      <Tag size="s" tone="neutral">
                         {t("adminScrapers.detail.manual")}
                       </Tag>
                     )}
                     {item.disputed && (
-                      <Tag size="s" scheme="warning">
+                      <Tag size="s" tone="warning">
                         {t("adminScrapers.detail.disputed")}
                       </Tag>
                     )}
                     {item.inactiveReason === "expired" && (
-                      <Tag size="s" scheme="neutral">
+                      <Tag size="s" tone="neutral">
                         {t("adminScrapers.detail.expired")}
                       </Tag>
                     )}
                     {item.inactiveReason === "before_clearing" && (
-                      <Tag size="s" scheme="neutral">
+                      <Tag size="s" tone="neutral">
                         {t("adminScrapers.detail.beforeClearing")}
                       </Tag>
                     )}
@@ -193,7 +193,7 @@ export async function ScraperDetailView({ account }: { account: ScraperDetail })
               account.appeals.map((appeal) => (
                 <Column key={appeal.id} gap="4" paddingY="8">
                   <Row gap="8" vertical="center">
-                    <Tag size="s" scheme={appeal.status === "pending" ? "warning" : "neutral"}>
+                    <Tag size="s" tone={appeal.status === "pending" ? "warning" : "neutral"}>
                       {t(`adminScrapers.detail.appealStatus.${appeal.status}` as any)}
                     </Tag>
                     <Text variant="body-default-xs" onBackground="neutral-weak">

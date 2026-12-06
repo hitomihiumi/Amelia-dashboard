@@ -1,6 +1,13 @@
 "use client";
 
-import { Column, Flex, Line, RevealFx, Row, Text } from "@once-ui-system/core";
+import {
+  Column,
+  Flex,
+  Line,
+  Row,
+  Text,
+} from "@once-ui-system/core";
+import { RevealFx } from "@once-ui-system/fx";
 import React from "react";
 import { DashIcon } from "@/components/dashboard/DashIcon";
 import { IconName } from "@/resources/icons";
@@ -47,7 +54,7 @@ export const Section: React.FC<SectionProps> = ({
         className={className}
         {...rest}
       >
-        <Flex gap="16" style={{ minWidth: 0 }}>
+        <Row gap="16" style={{ minWidth: 0 }}>
           {icon && <DashIcon name={icon} />}
           {/* Wraps: a long description next to the switch drops the switch below instead of squeezing the text. */}
           <Row
@@ -66,9 +73,9 @@ export const Section: React.FC<SectionProps> = ({
                 </Text>
               )}
             </Column>
-            {switcher && <Flex style={{ flexShrink: 0 }}>{switcher}</Flex>}
+            {switcher && <Row style={{ flexShrink: 0 }}>{switcher}</Row>}
           </Row>
-        </Flex>
+        </Row>
         <Line />
         {children}
       </Flex>

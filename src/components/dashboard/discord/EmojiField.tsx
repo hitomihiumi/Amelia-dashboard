@@ -2,7 +2,7 @@
 
 import { useT } from "@/i18n/client";
 import { type PickedEmoji, emojiToText, parseEmojiText } from "@/lib/discord/emojis-api";
-import { Column, Flex, IconButton, Input, Row, Text } from "@once-ui-system/core";
+import { Column, IconButton, Input, Row, Text } from "@once-ui-system/core";
 import type { ReactNode } from "react";
 import { LuX } from "react-icons/lu";
 import { EmojiGlyph } from "./EmojiPicker";
@@ -59,24 +59,24 @@ export function EmojiField({
   // so the button sits beside it instead of on top of it.
   if (multiline) {
     return (
-      <Column fillWidth minWidth={0}>
+      <Column fillWidth>
         {children}
-        <Flex position="absolute" top="8" right="8" zIndex={2}>
+        <Row position="absolute" top="8" right="8" zIndex={2}>
           {picker}
-        </Flex>
+        </Row>
       </Column>
     );
   }
 
   return (
-    <Row fillWidth minWidth={0} gap="4" vertical="start">
+    <Row fillWidth gap="4" vertical="start">
       <Column flex="1" minWidth={0}>
         {children}
       </Column>
       {/* The field is 56px tall, the button 32px. */}
-      <Flex marginTop="8" style={{ flexShrink: 0 }}>
+      <Row marginTop="8" style={{ flexShrink: 0 }}>
         {picker}
-      </Flex>
+      </Row>
     </Row>
   );
 }
@@ -109,8 +109,8 @@ export function EmojiValueField({
     <Row fillWidth vertical="stretch" gap="8" className={styles.valueField}>
       <Row
         center
-        width={3.5}
-        minHeight={3.5}
+        width="3.5rem"
+        minHeight="3.5rem"
         radius="m"
         border="neutral-medium"
         background="neutral-alpha-weak"

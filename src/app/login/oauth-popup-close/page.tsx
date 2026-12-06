@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Flex, Text, Spinner } from "@once-ui-system/core";
+import { Text, Spinner, Column } from "@once-ui-system/core";
 import { useT } from "@/i18n/client";
 
 export default function OAuthPopupClosePage() {
@@ -34,7 +34,7 @@ export default function OAuthPopupClosePage() {
   }, [nextRaw]);
 
   return (
-    <Flex direction="column" vertical="center" horizontal="center" fillWidth fillHeight gap="16">
+    <Column center fill gap="16">
       <Spinner size="l" />
       <Text variant="body-default-s" onBackground="neutral-strong">
         {t("common.auth.finishingLogin")}
@@ -46,6 +46,6 @@ export default function OAuthPopupClosePage() {
           original tab.
         </Text>
       )}
-    </Flex>
+    </Column>
   );
 }

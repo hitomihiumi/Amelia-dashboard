@@ -189,7 +189,7 @@ export function IncidentDetail({
             ) : (
               <Button
                 size="m"
-                variant="success"
+                tone="success"
                 prefixIcon="check"
                 onClick={resolve}
                 disabled={pending}
@@ -300,10 +300,10 @@ export function IncidentDetail({
                     </Row>
 
                     <Row fillWidth wrap vertical="center" gap="8">
-                      <Tag scheme={severityTone(incident.severity)}>{labels.severity(incident.severity)}</Tag>
+                      <Tag tone={severityTone(incident.severity)}>{labels.severity(incident.severity)}</Tag>
                       <StatusChip status={current} ongoing={!resolved} />
                       {incident.component && (
-                        <Tag scheme="neutral">{labels.component(incident.component)}</Tag>
+                        <Tag tone="neutral">{labels.component(incident.component)}</Tag>
                       )}
                       {incident.auto && <AutoBadge />}
                     </Row>
@@ -435,8 +435,8 @@ function ProgressStepper({ current, label }: { current: IncidentStatus; label: s
           >
             <Row
               center
-              width={2.25}
-              height={2.25}
+              width="2.25rem"
+              height="2.25rem"
               radius="full"
               border="neutral-alpha-strong"
               borderWidth={2}

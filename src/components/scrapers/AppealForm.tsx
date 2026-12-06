@@ -59,7 +59,7 @@ export function AppealForm({ evidence, min, max }: Props) {
               id={`dispute-${item.id}`}
               label={item.label}
               checked={disputed.includes(item.id)}
-              onToggle={() => toggle(item.id)}
+              onCheckedChange={() => toggle(item.id)}
             />
           ))}
         </Column>

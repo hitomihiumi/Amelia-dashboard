@@ -1,4 +1,11 @@
-import { Column, Grid, Icon, RevealFx, Row, Text } from "@once-ui-system/core";
+import {
+  Column,
+  Grid,
+  Icon,
+  Row,
+  Text,
+} from "@once-ui-system/core";
+import { RevealFx } from "@once-ui-system/fx";
 import styles from "@/components/profile/Profile.module.scss";
 import type { IconName } from "@/resources/icons";
 

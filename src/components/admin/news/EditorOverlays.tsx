@@ -245,8 +245,8 @@ export function SlashMenu({
             >
               <Row fillWidth vertical="center" gap="12">
                 <Row
-                  width={2}
-                  height={2}
+                  width="2rem"
+                  height="2rem"
                   center
                   radius="s"
                   border="neutral-alpha-medium"

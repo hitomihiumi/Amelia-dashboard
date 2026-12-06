@@ -1,5 +1,5 @@
 import React from "react";
-import { Flex } from "@once-ui-system/core";
+import { Column } from "@once-ui-system/core";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { prisma } from "@/lib/db/db";
 import { getT } from "@/i18n/server";
@@ -72,7 +72,7 @@ export default async function ModerationCasesPage({
   }));
 
   return (
-    <Flex direction="column" gap="24">
+    <Column gap="24">
       <PageHeader title={t("moderation.cases.title")} description={t("moderation.cases.description")} />
 
       <CasesClient
@@ -83,6 +83,6 @@ export default async function ModerationCasesPage({
         page={page}
         pages={Math.max(1, Math.ceil(total / PER_PAGE))}
       />
-    </Flex>
+    </Column>
   );
 }

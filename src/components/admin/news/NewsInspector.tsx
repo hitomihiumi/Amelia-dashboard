@@ -64,7 +64,7 @@ export function NewsInspector({
           <Column gap="4" style={{ minWidth: 0 }}>
             <Eyebrow as="label">{t("adminNews.inspector.status")}</Eyebrow>
             <Row gap="8" vertical="center">
-              <Tag scheme={meta.published ? "success" : "neutral"} size="m">
+              <Tag tone={meta.published ? "success" : "neutral"} size="m">
                 {meta.published ? t("adminNews.status.published") : t("adminNews.status.draft")}
               </Tag>
             </Row>
@@ -73,8 +73,8 @@ export function NewsInspector({
             checked={meta.published}
             loading={statusBusy}
             disabled={!meta.id || statusBusy}
-            ariaLabel={t("adminNews.inspector.publishedSwitch")}
-            onToggle={() => onTogglePublished(!meta.published)}
+            aria-label={t("adminNews.inspector.publishedSwitch")}
+            onCheckedChange={() => onTogglePublished(!meta.published)}
           />
         </Row>
         <Text variant="body-default-s" onBackground="neutral-weak">
@@ -87,7 +87,7 @@ export function NewsInspector({
               : t("adminNews.inspector.statusDraft")}
         </Text>
         {meta.id && (
-          <Row horizontal="between" vertical="center" paddingTop="12" borderTop="neutral-alpha-weak">
+          <Row horizontal="between" vertical="center" paddingTop="12" borderTop>
             <Text variant="body-default-s" onBackground="neutral-weak">
               {t("adminNews.inspector.deletePost")}
             </Text>
@@ -131,7 +131,7 @@ export function NewsInspector({
                 onClick={() => onCategory(category)}
               >
                 <Row fillWidth vertical="center" gap="12">
-                  <Row width={2} height={2} center radius="s" className={styles.chipIcon}>
+                  <Row width="2rem" height="2rem" center radius="s" className={styles.chipIcon}>
                     <CategoryIcon category={category} size={16} />
                   </Row>
                   <Column flex={1} align="start">
@@ -159,7 +159,7 @@ export function NewsInspector({
             {t("adminNews.inspector.slug")}
           </Eyebrow>
           {auto ? (
-            <Tag scheme="brand" size="s">
+            <Tag tone="brand" size="s">
               {t("adminNews.inspector.slugAuto")}
             </Tag>
           ) : (
@@ -246,7 +246,7 @@ export function NewsInspector({
             <Media key={cover} unoptimized src={cover} alt="" aspectRatio="16 / 9" radius="m" />
           )}
           <Row gap="8" vertical="center" wrap>
-            <Tag scheme="neutral">{categoryLabel(form.category)}</Tag>
+            <Tag tone="neutral">{categoryLabel(form.category)}</Tag>
             <Text variant="body-default-xs" onBackground="neutral-weak">
               {format.date(previewDate, { dateStyle: "long" })}
             </Text>

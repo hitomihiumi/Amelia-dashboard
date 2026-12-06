@@ -61,7 +61,7 @@ export default async function LeaderboardPage({
       <>
         <PageHeader title={t("profile.leaderboard.title")} actions={back} />
         <Feedback
-          variant="danger"
+          tone="danger"
           title={t("profile.overview.errors.title")}
           description={t(
             access.status === "session"

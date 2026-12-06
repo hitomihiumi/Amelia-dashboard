@@ -173,8 +173,8 @@ function TimelineEntry({
       <Column horizontal="center">
         <Row
           center
-          width={2.25}
-          height={2.25}
+          width="2.25rem"
+          height="2.25rem"
           radius="full"
           border={`${tone}-strong`}
           borderStyle={opened ? "dashed" : "solid"}
@@ -212,7 +212,7 @@ function EntryHead({ children }: { children: React.ReactNode }) {
       wrap
       vertical="center"
       gap="4"
-      minHeight={2.25}
+      minHeight="2.25rem"
       style={{ columnGap: "var(--static-space-12)" }}
     >
       {children}

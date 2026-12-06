@@ -21,7 +21,7 @@ export default async function SubmitIndexPage({
     <Column fillWidth gap="16">
       {!report.enabled && !appeal.enabled && (
         <Feedback
-          variant="info"
+          tone="info"
           title={t("site.submit.index.emptyTitle")}
           description={t("site.submit.index.emptyDescription")}
         />

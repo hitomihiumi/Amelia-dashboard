@@ -4,7 +4,7 @@ import React, { forwardRef } from "react";
 import classNames from "classnames";
 
 import { AvatarWFrame, AvatarWFrameProps } from "./AvatarWFrame";
-import { Flex, Text, Skeleton, Tag, TagProps, Column } from "@once-ui-system/core";
+import { Text, Skeleton, Tag, TagProps, Column, Row } from "@once-ui-system/core";
 
 interface UserProps {
   tag?: string;
@@ -20,7 +20,7 @@ const User = forwardRef<HTMLDivElement, UserProps>(
     const isEmpty = empty || (!src && !value);
 
     return (
-      <Flex ref={ref} vertical="center" gap="8" className={classNames(className)}>
+      <Row ref={ref} vertical="center" gap="8" className={classNames(className)}>
         <AvatarWFrame
           size="m"
           src={src}
@@ -29,7 +29,7 @@ const User = forwardRef<HTMLDivElement, UserProps>(
           loading={loading}
           {...restAvatarProps}
         />
-      </Flex>
+      </Row>
     );
   },
 );

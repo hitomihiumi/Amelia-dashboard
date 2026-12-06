@@ -47,7 +47,7 @@ export default async function StatusPage({
 
       {submissions.length === 0 && (
         <Feedback
-          variant="info"
+          tone="info"
           title={t("site.submit.status.emptyTitle")}
           description={t("site.submit.status.emptyDescription")}
         />
@@ -68,7 +68,7 @@ export default async function StatusPage({
               {submission.kind === "appeal" ? t("site.submit.kinds.appeal") : t("site.submit.kinds.report")}{" "}
               #{submission.number}
             </Text>
-            <Tag scheme={STATUS_VARIANT[submission.status] ?? "neutral"}>
+            <Tag tone={STATUS_VARIANT[submission.status] ?? "neutral"}>
               {STATUS_LABEL_KEYS[submission.status]
                 ? t(STATUS_LABEL_KEYS[submission.status])
                 : submission.status}

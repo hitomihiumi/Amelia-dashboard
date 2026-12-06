@@ -106,7 +106,7 @@ export function SelectMenuEditor({ value, guildId, onChange }: SelectMenuEditorP
           min={0}
           max={25}
           step={1}
-          onChange={(v) => update({ minValues: Number(v) || undefined })}
+          onValueChange={(v) => update({ minValues: Number(v) || undefined })}
         />
         <NumberInput
           id="select-max"
@@ -115,14 +115,14 @@ export function SelectMenuEditor({ value, guildId, onChange }: SelectMenuEditorP
           min={1}
           max={25}
           step={1}
-          onChange={(v) => update({ maxValues: Number(v) || undefined })}
+          onValueChange={(v) => update({ maxValues: Number(v) || undefined })}
         />
       </Row>
 
       <Switch
         label={t("builder.selectMenus.disabled")}
         checked={!!value.disabled}
-        onToggle={() => update({ disabled: !value.disabled })}
+        onCheckedChange={() => update({ disabled: !value.disabled })}
       />
 
       <Row fillWidth horizontal="between" vertical="center" gap="8">
@@ -199,7 +199,7 @@ function OptionEditor({
             disabled={!canDuplicate}
             onClick={onDuplicate}
           />
-          <IconButton icon="trash" variant="danger" tooltip={t("builder.selectMenus.deleteOption")} onClick={onDelete} />
+          <IconButton icon="trash" tone="danger" tooltip={t("builder.selectMenus.deleteOption")} onClick={onDelete} />
         </Row>
         <TextTools
           id={`opt-label-${option.value}`}
@@ -240,7 +240,7 @@ function OptionEditor({
         <Switch
           label={t("builder.selectMenus.defaultSelected")}
           checked={!!option.default}
-          onToggle={() => onChange({ default: !option.default })}
+          onCheckedChange={() => onChange({ default: !option.default })}
         />
       </Column>
     </Accordion>

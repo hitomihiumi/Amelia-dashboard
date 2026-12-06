@@ -1,7 +1,15 @@
 import React from "react";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
-import { Button, Column, Feedback, RevealFx, Row, Tag, Text } from "@once-ui-system/core";
+import {
+  Button,
+  Column,
+  Feedback,
+  Row,
+  Tag,
+  Text,
+} from "@once-ui-system/core";
+import { RevealFx } from "@once-ui-system/fx";
 import { authOptions } from "@/lib/auth";
 import { getFormatters, getT } from "@/i18n/server";
 import { APPEAL_TEXT, getStanding } from "@/lib/antiScraper/public";
@@ -64,7 +72,7 @@ export default async function StandingPage() {
       </RevealFx>
 
       {!standing ? (
-        <Feedback variant="danger" description={t("scrapers.standing.errors.failed")} />
+        <Feedback tone="danger" description={t("scrapers.standing.errors.failed")} />
       ) : (
         <>
           <Card>
@@ -80,7 +88,7 @@ export default async function StandingPage() {
               <Row gap="8" vertical="center" wrap>
                 <Text variant="heading-strong-m">{levels[standing.level]}</Text>
                 {standing.level === "cleared" && standing.clearedAt && (
-                  <Tag size="s" scheme="info">
+                  <Tag size="s" tone="info">
                     {t("scrapers.standing.clearedOn", { date: date(standing.clearedAt) })}
                   </Tag>
                 )}
@@ -105,7 +113,7 @@ export default async function StandingPage() {
                     <Row gap="8" vertical="center" wrap>
                       <Text variant="body-strong-s">{t(`scrapers.kinds.${item.kind}`)}</Text>
                       {item.disputed && (
-                        <Tag size="s" scheme="warning">
+                        <Tag size="s" tone="warning">
                           {t("scrapers.standing.disputed")}
                         </Tag>
                       )}
@@ -142,7 +150,7 @@ export default async function StandingPage() {
                 </>
               ) : (
                 <Feedback
-                  variant="info"
+                  tone="info"
                   description={t(`scrapers.standing.appeal.blocked.${standing.appealBlock}`, {
                     date: standing.cooldownUntil ? date(standing.cooldownUntil) : "",
                   })}
@@ -157,7 +165,7 @@ export default async function StandingPage() {
                       <Row gap="8" vertical="center">
                         <Tag
                           size="s"
-                          scheme={
+                          tone={
                             appeal.status === "approved"
                               ? "success"
                               : appeal.status === "rejected"

@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
-import { Button, Flex, Logo, NavIcon, Row, Kbar, useTheme, Animation } from "@once-ui-system/core";
+import { Button, Logo, NavIcon, Row, Kbar, useTheme, Animation } from "@once-ui-system/core";
 import { layout } from "@/resources";
 import { useT, useLocale } from "@/i18n/client";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
@@ -137,14 +137,13 @@ export function Header() {
 
   return (
     <>
-      <Flex
+      <Row
         as="header"
         background="page"
-        horizontal="center"
+        center
         position="sticky"
         zIndex={9}
         fillWidth
-        vertical="center"
         paddingY="12"
         paddingRight="16"
         paddingLeft="12"
@@ -169,7 +168,7 @@ export function Header() {
               }
             >
               <Row
-                width={24}
+                width="24rem"
                 style={{
                   height: "calc(100vh - var(--static-space-64))",
                   top: "3.25rem",
@@ -203,11 +202,11 @@ export function Header() {
               </Row>
             </Button>
           </Kbar>
-          <Row fillWidth horizontal="end" vertical="center" gap="8" data-border="rounded">
+          <Row fillWidth horizontal="end" vertical="center" gap="8" themeBorder="rounded">
             <LanguageSwitcher />
           </Row>
         </Row>
-      </Flex>
+      </Row>
     </>
   );
 }

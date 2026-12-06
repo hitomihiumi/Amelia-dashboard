@@ -28,10 +28,8 @@ import {
   Button,
   Column,
   Feedback,
-  Flex,
   IconButton,
   Input,
-  RevealFx,
   Row,
   SegmentedControl,
   Switch,
@@ -39,6 +37,7 @@ import {
   Text,
   useToast,
 } from "@once-ui-system/core";
+import { RevealFx } from "@once-ui-system/fx";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { sendGamesPanel, setupGamesChannels, updateGamesSettings } from "./actions";
@@ -222,8 +221,7 @@ export function GamesForm({ guildId, defaultSettings, textChannels, roles }: Gam
     <SectionGrid>
       <SectionGrid.Full>
         <RevealFx translateY={-0.5} fillWidth>
-          <Flex
-            direction="column"
+          <Column
             padding="20"
             border="neutral-medium"
             radius="l"
@@ -242,10 +240,10 @@ export function GamesForm({ guildId, defaultSettings, textChannels, roles }: Gam
               </Row>
               <Switch
                 checked={settings.enabled}
-                onToggle={() => update({ enabled: !settings.enabled })}
+                onCheckedChange={() => update({ enabled: !settings.enabled })}
               />
             </Row>
-          </Flex>
+          </Column>
         </RevealFx>
       </SectionGrid.Full>
 
@@ -257,7 +255,7 @@ export function GamesForm({ guildId, defaultSettings, textChannels, roles }: Gam
         span="full"
       >
         <Row fillWidth wrap gap="12" vertical="start">
-          <Column flex="1" gap="4" minWidth={16} style={{ flexBasis: 240 }}>
+          <Column flex="1" gap="4" minWidth="16rem" style={{ flexBasis: 240 }}>
             <ChannelSelect
               label={t("games.channels.panel")}
               id="games-panel-channel"
@@ -269,7 +267,7 @@ export function GamesForm({ guildId, defaultSettings, textChannels, roles }: Gam
               {t("games.channels.panelHint")}
             </Text>
           </Column>
-          <Column flex="1" gap="4" minWidth={16} style={{ flexBasis: 240 }}>
+          <Column flex="1" gap="4" minWidth="16rem" style={{ flexBasis: 240 }}>
             <ChannelSelect
               label={t("games.channels.requests")}
               id="games-requests-channel"
@@ -404,7 +402,7 @@ export function GamesForm({ guildId, defaultSettings, textChannels, roles }: Gam
                 <SegmentedControl
                   fillWidth
                   value={previewTab}
-                  onChange={(value) => setPreviewTab(value as PreviewTab)}
+                  onValueChange={(value) => setPreviewTab(value as PreviewTab)}
                   buttons={[
                     { label: t("games.preview.request"), value: "request" },
                     { label: t("games.preview.form"), value: "form" },
@@ -444,7 +442,7 @@ export function GamesForm({ guildId, defaultSettings, textChannels, roles }: Gam
             </Row>
 
             {settings.games.length === 0 ? (
-              <Feedback variant="info" description={t("games.list.empty")} />
+              <Feedback tone="info" description={t("games.list.empty")} />
             ) : (
               settings.games.map((game, index) => (
                 <Accordion
@@ -660,12 +658,12 @@ function FormPreview({ game }: { game: FindTeamGame }) {
         ];
 
   return (
-    <Flex fillWidth style={{ minHeight: 380 }}>
+    <Row fillWidth style={{ minHeight: 380 }}>
       <DiscordPreview
         message={{
           modal: { id: game.id, title: game.modal.title, fields },
         }}
       />
-    </Flex>
+    </Row>
   );
 }

@@ -26,13 +26,13 @@ import {
   Input,
   Line,
   NumberInput,
-  RevealFx,
   Row,
   SegmentedControl,
   Switch,
   Text,
   Textarea,
 } from "@once-ui-system/core";
+import { RevealFx } from "@once-ui-system/fx";
 import type React from "react";
 import { LuSlidersHorizontal } from "react-icons/lu";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -408,7 +408,7 @@ export function ScenarioEditor({
           label={t("builder.scenarios.useTrigger")}
           description={t("builder.scenarios.useTriggerHint")}
           checked={useTrigger}
-          onToggle={() =>
+          onCheckedChange={() =>
             updateMeta(
               useTrigger ? { trigger: null } : { trigger: { type: "button", componentId: "" } },
             )
@@ -421,7 +421,7 @@ export function ScenarioEditor({
             <SegmentedControl
               fillWidth
               value={triggerType}
-              onChange={(v) =>
+              onValueChange={(v) =>
                 updateMeta({ trigger: { type: v as ScenarioTriggerType, componentId: "" } })
               }
               buttons={TRIGGER_OPTIONS.map((o) => ({
@@ -447,7 +447,7 @@ export function ScenarioEditor({
           label={t("builder.scenarios.enabled")}
           description={t("builder.scenarios.enabledHint")}
           checked={scenario.enabled}
-          onToggle={() => updateMeta({ enabled: !scenario.enabled })}
+          onCheckedChange={() => updateMeta({ enabled: !scenario.enabled })}
         />
       </Column>
 
@@ -488,7 +488,7 @@ export function ScenarioEditor({
             <SegmentedControl
               fillWidth
               value={trigger.type}
-              onChange={(v) =>
+              onValueChange={(v) =>
                 updateExtraTrigger(trigger.id, {
                   type: v as ScenarioTriggerType,
                   componentId: "",
@@ -519,7 +519,7 @@ export function ScenarioEditor({
               label={t("builder.scenarios.countsAsRun")}
               description={t("builder.scenarios.countsAsRunHint")}
               checked={trigger.countsAsRun === true}
-              onToggle={() =>
+              onCheckedChange={() =>
                 updateExtraTrigger(trigger.id, { countsAsRun: !trigger.countsAsRun || undefined })
               }
             />
@@ -586,7 +586,7 @@ export function ScenarioEditor({
             max={86400}
             step={1}
             value={scenario.cooldown ?? 0}
-            onChange={(v) => updateMeta({ cooldown: Number(v) || undefined })}
+            onValueChange={(v) => updateMeta({ cooldown: Number(v) || undefined })}
           />
         </Column>
       </CommandAccordion>
@@ -614,7 +614,7 @@ export function ScenarioEditor({
         <SegmentedControl
           fillWidth
           value={inspector}
-          onChange={(v) => setInspector(v as "settings" | "step")}
+          onValueChange={(v) => setInspector(v as "settings" | "step")}
           buttons={[
             { label: t("builder.flow.scenarioSettings"), value: "settings" },
             { label: t("builder.workspace.stepTitle"), value: "step" },
@@ -645,7 +645,7 @@ export function ScenarioEditor({
             onUpdateMeta={(patch) => updateStepMeta(selectedStep.id, patch)}
           />
           <Button
-            variant="danger"
+            tone="danger"
             size="m"
             fillWidth
             prefixIcon="trash"
@@ -668,7 +668,6 @@ export function ScenarioEditor({
       <Workspace aside={inspectorPane} asideSize="narrow">
         <Column
           fillWidth
-          minWidth={0}
           overflow="hidden"
           border="neutral-medium"
           radius="l"

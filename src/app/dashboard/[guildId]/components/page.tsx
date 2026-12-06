@@ -15,7 +15,7 @@ import type { GuildChannelOption } from "@/lib/discord/channels-api";
 import type { DiscordRole } from "@/lib/discord/role-style";
 import { fetchGuildRoles } from "@/lib/discord/roles-api";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { Feedback, Flex } from "@once-ui-system/core";
+import { Column, Feedback } from "@once-ui-system/core";
 import { getServerSession } from "next-auth";
 import { ComponentsManager } from "./ComponentsManager";
 import { type ComponentsState, parseComponentsTab } from "./componentsTypes";
@@ -76,18 +76,18 @@ export default async function ComponentsPage({
     : [];
 
   return (
-    <Flex direction="column" gap="24">
+    <Column gap="24">
       <PageHeader title={t("builder.components.title")} description={t("builder.components.subtitle")} />
 
       {loadError &&
         (loadError === DISCORD_SESSION_EXPIRED_ERROR ? (
           <Feedback
-            variant="danger"
+            tone="danger"
             title={t("builder.shared.sessionExpiredTitle")}
             description={t("builder.shared.sessionExpiredText")}
           />
         ) : (
-          <Feedback variant="warning" title={t("builder.shared.partialDataTitle")} description={loadError} />
+          <Feedback tone="warning" title={t("builder.shared.partialDataTitle")} description={loadError} />
         ))}
 
       <ComponentsManager
@@ -98,6 +98,6 @@ export default async function ComponentsPage({
         scenarios={scenarios}
         initialTab={initialTab}
       />
-    </Flex>
+    </Column>
   );
 }

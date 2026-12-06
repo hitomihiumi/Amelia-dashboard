@@ -98,7 +98,7 @@ function Num({
       min={min}
       max={max}
       step={1}
-      onChange={(next) => {
+      onValueChange={(next) => {
         const typed = Number(next) || 0;
         const accepted = Math.round(clamp(typed, min, max));
         reported.current = accepted;
@@ -200,7 +200,7 @@ export function LayerForm({ layer, onChange }: LayerFormProps) {
           <SegmentedControl
             fillWidth
             value={layer.font}
-            onChange={(font) => onChange({ font })}
+            onValueChange={(font) => onChange({ font })}
             buttons={BANNER_FONTS.map((font) => ({ label: font, value: font }))}
           />
           <Fields>
@@ -216,7 +216,7 @@ export function LayerForm({ layer, onChange }: LayerFormProps) {
           <SegmentedControl
             fillWidth
             value={layer.align}
-            onChange={(align) => onChange({ align })}
+            onValueChange={(align) => onChange({ align })}
             buttons={[
               { label: t("banners.layer.text.left"), value: "left" },
               { label: t("banners.layer.text.center"), value: "center" },
@@ -233,7 +233,7 @@ export function LayerForm({ layer, onChange }: LayerFormProps) {
           <Switch
             label={t("banners.layer.text.shadow")}
             checked={layer.shadow}
-            onToggle={() => onChange({ shadow: !layer.shadow })}
+            onCheckedChange={() => onChange({ shadow: !layer.shadow })}
           />
         </Column>
       ) : null}
@@ -269,7 +269,7 @@ export function LayerForm({ layer, onChange }: LayerFormProps) {
           <Switch
             label={t("banners.layer.shape.stroke")}
             checked={Boolean(layer.stroke_color)}
-            onToggle={() =>
+            onCheckedChange={() =>
               onChange(
                 layer.stroke_color
                   ? { stroke_color: null, stroke_width: 0 }
@@ -338,7 +338,7 @@ export function LayerForm({ layer, onChange }: LayerFormProps) {
           <SegmentedControl
             fillWidth
             value={layer.source}
-            onChange={(source) => onChange({ source })}
+            onValueChange={(source) => onChange({ source })}
             buttons={[
               { label: t("banners.layer.avatar.guildIcon"), value: "guild_icon" },
               { label: t("banners.layer.avatar.topMember"), value: "top_member" },

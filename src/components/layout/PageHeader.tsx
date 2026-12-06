@@ -1,4 +1,10 @@
-import { Flex, RevealFx, Row, Text } from "@once-ui-system/core";
+import {
+  Column,
+  Flex,
+  Row,
+  Text,
+} from "@once-ui-system/core";
+import { RevealFx } from "@once-ui-system/fx";
 import type { ReactNode } from "react";
 
 /**
@@ -26,7 +32,7 @@ export function PageHeader({
         gap="24"
         s={{ direction: "column", horizontal: "stretch", gap: "16" }}
       >
-        <Flex direction="column" gap="8" minWidth={0}>
+        <Column gap="8" minWidth={0}>
           <Row gap="12" vertical="center" wrap>
             <Text variant="heading-strong-l">{title}</Text>
             {badge}
@@ -36,7 +42,7 @@ export function PageHeader({
               {description}
             </Text>
           )}
-        </Flex>
+        </Column>
         {actions && (
           <Row wrap vertical="center" gap="8" style={{ flexShrink: 0 }}>
             {actions}

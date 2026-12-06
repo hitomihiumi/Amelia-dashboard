@@ -1,7 +1,15 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import {Column, Flex, Grid, Icon, Line, Row, Text, RevealFx, CountFx} from "@once-ui-system/core";
+import {
+  Column,
+  Grid,
+  Icon,
+  Line,
+  Row,
+  Text,
+} from "@once-ui-system/core";
+import { RevealFx, CountFx } from "@once-ui-system/fx";
 import type { ServiceStatus, StatusSnapshot } from "@/lib/status/status";
 import type { IconName } from "@/resources/icons";
 import { useFormat, useT } from "@/i18n/client";
@@ -85,8 +93,7 @@ export function StatusView({
   return (
     <Column fillWidth gap="32">
       <RevealFx translateY={-0.5}>
-        <Flex
-          direction="column"
+        <Column
           fillWidth
           center
           gap="16"
@@ -95,7 +102,7 @@ export function StatusView({
           border="neutral-medium"
           background="surface"
         >
-          <Flex
+          <Row
             center
             padding="16"
             radius="l"
@@ -103,14 +110,14 @@ export function StatusView({
             style={{ color: STATUS_COLOR[overall] }}
           >
             <Icon name={HEADLINE_ICON[overall]} size="l" />
-          </Flex>
+          </Row>
           <Text as="h1" variant="display-strong-xs" align="center">
             {t(`site.status.headline.${overall}`)}
           </Text>
           <Text variant="body-default-m" onBackground="neutral-weak" align="center">
             {t("site.status.lastUpdated", { time: relativeTime(snapshot.checkedAt) })}
           </Text>
-        </Flex>
+        </Column>
       </RevealFx>
 
       <RevealFx delay={300} translateY={-0.5}>
@@ -152,8 +159,7 @@ export function StatusView({
       <RevealFx delay={600} translateY={-0.5}>
         <Column fillWidth gap="12">
           <Text variant="heading-strong-m">{t("site.status.servicesTitle")}</Text>
-          <Flex
-            direction="column"
+          <Column
             fillWidth
             radius="l"
             border="neutral-medium"
@@ -197,7 +203,7 @@ export function StatusView({
                 </Row>
               </React.Fragment>
             ))}
-          </Flex>
+          </Column>
         </Column>
       </RevealFx>
     </Column>
@@ -216,8 +222,7 @@ function MetricCard({
   description: string;
 }) {
   return (
-    <Flex
-      direction="column"
+    <Column
       fillWidth
       gap="12"
       padding="20"
@@ -239,7 +244,7 @@ function MetricCard({
       <Text variant="body-default-xs" onBackground="neutral-weak">
         {description}
       </Text>
-    </Flex>
+    </Column>
   );
 }
 

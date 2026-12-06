@@ -3,7 +3,7 @@
 import React from "react";
 
 import { ShopRole } from "@/lib/db/types";
-import { Button, Column, Flex, Row, Text } from "@once-ui-system/core";
+import { Button, Column, Row, Text } from "@once-ui-system/core";
 import { RolePill } from "@/components/dashboard/discord/RolePill";
 import { DiscordRole } from "@/lib/discord/role-style";
 import { useFormat, useT } from "@/i18n/client";
@@ -40,8 +40,7 @@ export const RoleCard: React.FC<RoleCardProps> = ({
       radius="m"
       border="neutral-medium"
       background={"surface"}
-      vertical="center"
-      horizontal="center"
+      center
       gap={"16"}
     >
       <Column center fill gap={"4"}>
@@ -85,7 +84,7 @@ export const RoleCard: React.FC<RoleCardProps> = ({
             </Column>
           )}
         </Row>
-        <Flex direction="row" gap="8" horizontal={"between"}>
+        <Row gap="8" horizontal={"between"}>
           <Button
             variant="secondary"
             onClick={() => {
@@ -96,14 +95,14 @@ export const RoleCard: React.FC<RoleCardProps> = ({
             {t("common.actions.edit")}
           </Button>
           <Button
-            variant="danger"
+            tone="danger"
             onClick={() => {
               setRoles((prev) => prev.filter((lRole) => lRole.role !== role.role));
             }}
           >
             {t("common.actions.remove")}
           </Button>
-        </Flex>
+        </Row>
       </Column>
     </Column>
   );

@@ -198,7 +198,7 @@ interface SectionData {
 const Section = memo(function Section({ section }: { section: SectionData }) {
   return (
     <Column as="section" className={styles.section} data-section={section.id}>
-      <Flex
+      <Row
         as="h3"
         position="sticky"
         top="0"
@@ -212,7 +212,7 @@ const Section = memo(function Section({ section }: { section: SectionData }) {
         className={styles.sectionTitle}
       >
         {section.title}
-      </Flex>
+      </Row>
       <Grid columns="9" gap="2" fillWidth role="grid" aria-label={section.title}>
         {section.entries.map((entry) => (
           <Cell key={entry.key} entry={entry} />
@@ -234,7 +234,7 @@ function Footer({ handle, hint }: { handle: React.Ref<FooterHandle>; hint: strin
     <Row
       vertical="center"
       gap="12"
-      minHeight={3.25}
+      minHeight="3.25rem"
       paddingX="16"
       paddingY="8"
       borderTop="neutral-medium"
@@ -244,7 +244,7 @@ function Footer({ handle, hint }: { handle: React.Ref<FooterHandle>; hint: strin
     >
       {entry ? (
         <>
-          <Row center width={2} height={2} style={{ flexShrink: 0 }}>
+          <Row center width="2rem" height="2rem" style={{ flexShrink: 0 }}>
             {entry.kind === "unicode" ? (
               <Text className={styles.footerGlyph}>{entry.unicode}</Text>
             ) : (
@@ -604,14 +604,14 @@ export function EmojiPicker({ guildId, onSelect, onClose, unicodeOnly, autoFocus
         )}
 
         {loading && (
-          <Column center fillWidth minHeight={10}>
+          <Column center fillWidth minHeight="10rem">
             <Spinner />
           </Column>
         )}
         {failed && <Notice>{t("common.emoji.unicodeFailed")}</Notice>}
 
         {!loading && sections.length === 0 && !failed && (
-          <Column center fillWidth minHeight={10}>
+          <Column center fillWidth minHeight="10rem">
             <Text variant="body-default-s" onBackground="neutral-weak">
               {t("common.emoji.noResults")}
             </Text>

@@ -13,7 +13,7 @@ import type {
 import type { GuildChannelOption } from "@/lib/discord/channels-api";
 import { fetchGuildTextChannels } from "@/lib/discord/channels-api";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { Feedback, Flex } from "@once-ui-system/core";
+import { Column, Feedback } from "@once-ui-system/core";
 import { getServerSession } from "next-auth";
 import type { ComponentsLibrary } from "../scenarios/scenariosTypes";
 import { SendComposer } from "./SendComposer";
@@ -49,25 +49,25 @@ export default async function SendPage({ params }: { params: Promise<{ guildId: 
   };
 
   return (
-    <Flex direction="column" gap="24">
+    <Column gap="24">
       <PageHeader title={t("send.title")} description={t("send.subtitle")} />
 
       {loadError &&
         (loadError === DISCORD_SESSION_EXPIRED_ERROR ? (
           <Feedback
-            variant="danger"
+            tone="danger"
             title={t("builder.shared.sessionExpiredTitle")}
             description={t("builder.scenarios.sessionExpiredText")}
           />
         ) : (
           <Feedback
-            variant="warning"
+            tone="warning"
             title={t("builder.shared.partialDataTitle")}
             description={loadError}
           />
         ))}
 
       <SendComposer guildId={guildId} library={library} channels={channels} />
-    </Flex>
+    </Column>
   );
 }

@@ -41,7 +41,7 @@ export default async function SlotsGamePage({
       <>
         <PageHeader title={t("slots.page.title")} actions={back} />
         <Feedback
-          variant="danger"
+          tone="danger"
           title={t("slots.page.loadError")}
           description={t("slots.page.sessionExpired")}
         />
@@ -58,7 +58,7 @@ export default async function SlotsGamePage({
       <>
         <PageHeader title={t("slots.page.title")} actions={back} />
         <Feedback
-          variant="danger"
+          tone="danger"
           title={t("slots.page.loadError")}
           description={t("slots.page.loadErrorHint")}
         />
@@ -105,7 +105,7 @@ export default async function SlotsGamePage({
         {header}
         <ResponsibleBanner t={t} />
         <Feedback
-          variant="info"
+          tone="info"
           title={t("slots.page.disabledTitle")}
           description={t("slots.page.disabledText")}
         />

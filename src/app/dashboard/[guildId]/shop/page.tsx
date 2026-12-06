@@ -1,7 +1,7 @@
 import { Guild } from "@/lib/db/Guild";
 import { early } from "@/lib/utils";
 import { ShopFrom } from "@/app/dashboard/[guildId]/shop/ShopForm";
-import { Feedback, Flex } from "@once-ui-system/core";
+import { Column, Feedback } from "@once-ui-system/core";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
@@ -65,19 +65,19 @@ export default async function GeneralSettingsPage({
   }
 
   return (
-    <Flex direction="column" gap="24">
+    <Column gap="24">
       <PageHeader title={t("settings.shop.title")} description={t("settings.shop.description")} />
 
       {loadError &&
         (loadError === DISCORD_SESSION_EXPIRED_ERROR ? (
           <Feedback
-            variant="danger"
+            tone="danger"
             title={t("settings.shared.sessionExpiredTitle")}
             description={t("settings.shared.sessionExpiredText")}
           />
         ) : (
           <Feedback
-            variant="danger"
+            tone="danger"
             title={t("settings.shared.errorTitle")}
             description={loadError}
           />
@@ -88,6 +88,6 @@ export default async function GeneralSettingsPage({
         defaultShop={{ roles: processedRoles }}
         guildRoles={roles}
       />
-    </Flex>
+    </Column>
   );
 }

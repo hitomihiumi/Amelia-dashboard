@@ -173,7 +173,7 @@ export function AuditForm({
                 {t(`moderation.audit.events.${event}`)}
                 <Switch
                   checked={eventConfig(event).enabled}
-                  onToggle={() =>
+                  onCheckedChange={() =>
                     updateEvent(event, {
                       enabled: !eventConfig(event).enabled,
                     })
@@ -235,14 +235,13 @@ export function AuditForm({
         switcher={
           <Switch
             checked={audit.enabled}
-            onToggle={() => update({ enabled: !audit.enabled })}
+            onCheckedChange={() => update({ enabled: !audit.enabled })}
           />
         }
       >
         <Grid
           fillWidth
           gap="24"
-          minWidth={0}
           style={{
             gridTemplateColumns:
               "repeat(auto-fit, minmax(min(100%, 340px), 1fr))",
@@ -289,7 +288,7 @@ export function AuditForm({
             <Row fillWidth gap="12" vertical="center">
               <Switch
                 checked={audit.ignore_bots}
-                onToggle={() => update({ ignore_bots: !audit.ignore_bots })}
+                onCheckedChange={() => update({ ignore_bots: !audit.ignore_bots })}
               />
               <Text variant="label-default-s">
                 {t("moderation.audit.general.skipBots")}
@@ -321,7 +320,7 @@ export function AuditForm({
             />
 
             <Feedback
-              variant="info"
+              tone="info"
               title={t("moderation.audit.general.permissionsTitle")}
               description={t("moderation.audit.general.permissionsText")}
             />
@@ -334,7 +333,6 @@ export function AuditForm({
           ref={catsRef}
           fillWidth
           gap="24"
-          minWidth={0}
           className={styles.cats}
           style={{
             gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,

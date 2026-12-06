@@ -16,7 +16,7 @@ import type { GuildChannelOption } from "@/lib/discord/channels-api";
 import type { DiscordRole } from "@/lib/discord/role-style";
 import { fetchGuildRoles } from "@/lib/discord/roles-api";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { Button, Feedback, Flex } from "@once-ui-system/core";
+import { Button, Column, Feedback } from "@once-ui-system/core";
 import { getServerSession } from "next-auth";
 import type { ComponentsLibrary } from "../scenariosTypes";
 import { ScenarioEditorPage } from "./ScenarioEditorPage";
@@ -75,7 +75,7 @@ export default async function ScenarioEditorRoute({
   const scenario = library.scenarios.find((s) => s.id === scenarioId) ?? null;
 
   return (
-    <Flex direction="column" gap="24" fillWidth>
+    <Column gap="24" fillWidth>
       <PageHeader
         title={scenario?.name || t("builder.scenarios.untitled")}
         actions={
@@ -92,11 +92,11 @@ export default async function ScenarioEditorRoute({
 
       {loadError &&
         (loadError === DISCORD_SESSION_EXPIRED_ERROR ? (
-          <Feedback variant="danger" title={t("builder.shared.sessionExpiredTitle")}
+          <Feedback tone="danger" title={t("builder.shared.sessionExpiredTitle")}
             description={t("builder.scenarios.sessionExpiredText")} />
         ) : (
           <Feedback
-            variant="warning"
+            tone="warning"
             title={t("builder.shared.partialDataTitle")}
             description={loadError}
           />
@@ -112,11 +112,11 @@ export default async function ScenarioEditorRoute({
         />
       ) : (
         <Feedback
-          variant="warning"
+          tone="warning"
           title={t("builder.scenarios.notFoundTitle")}
           description={t("builder.scenarios.notFoundText")}
         />
       )}
-    </Flex>
+    </Column>
   );
 }

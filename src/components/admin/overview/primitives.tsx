@@ -1,5 +1,5 @@
 import React, { type ReactNode } from "react";
-import { Card, Column, Flex, Icon, Line, Row, StatusIndicator, Tag, Text } from "@once-ui-system/core";
+import { Card, Column, Icon, Line, Row, StatusIndicator, Tag, Text } from "@once-ui-system/core";
 import type { IconName } from "@/resources/icons";
 import type { Tone } from "@/lib/admin/defaults";
 import { AdminCard } from "@/components/admin/AdminPage";
@@ -18,7 +18,7 @@ export function IconTile({
   const scheme = tone ?? "brand";
 
   return (
-    <Flex
+    <Row
       center
       radius="m"
       background={`${scheme}-alpha-weak`}
@@ -26,7 +26,7 @@ export function IconTile({
       style={{ width: size, height: size, flexShrink: 0 }}
     >
       <Icon name={name} size="s" onBackground={`${scheme}-strong`} />
-    </Flex>
+    </Row>
   );
 }
 
@@ -39,12 +39,12 @@ export const TONE_COLOR = {
 } as const;
 
 export function StatusDot({ tone }: { tone: Tone }) {
-  return <StatusIndicator aria-hidden ariaLabel="" size="m" color={TONE_COLOR[tone]} />;
+  return <StatusIndicator aria-hidden aria-label="" size="m" color={TONE_COLOR[tone]} />;
 }
 
 export function StatusPill({ tone, children }: { tone: Tone; children: ReactNode }) {
   return (
-    <Tag scheme={tone} size="m" radius="full">
+    <Tag tone={tone} size="m" radius="full">
       <Text variant="label-strong-s">{children}</Text>
     </Tag>
   );
@@ -63,7 +63,7 @@ export function RowLink({ href, children }: { href: string; children: ReactNode 
       paddingY="8"
       gap="12"
       vertical="center"
-      minHeight={2.75}
+      minHeight="2.75rem"
       className={styles.row}
     >
       {children}

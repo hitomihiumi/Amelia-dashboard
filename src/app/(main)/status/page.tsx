@@ -1,5 +1,10 @@
 import React from "react";
-import { Column, Flex, RevealFx, Text } from "@once-ui-system/core";
+import {
+  Column,
+  Row,
+  Text,
+} from "@once-ui-system/core";
+import { RevealFx } from "@once-ui-system/fx";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { evaluateIncidents, getIncidents, getStatusSnapshot } from "@/lib/status/status";
@@ -34,8 +39,8 @@ export default async function StatusPage() {
   const incidents = await getIncidents();
 
   return (
-    <Flex fillWidth horizontal="center" paddingY="40" paddingX="16">
-      <Column maxWidth="m" fillWidth gap="40">
+    <Row fillWidth horizontal="center" paddingY="40" paddingX="16">
+      <Column maxWidth="m" gap="40">
         <StatusView
           initialSnapshot={snapshot}
         />
@@ -77,6 +82,6 @@ export default async function StatusPage() {
           </Column>
         </RevealFx>
       </Column>
-    </Flex>
+    </Row>
   );
 }

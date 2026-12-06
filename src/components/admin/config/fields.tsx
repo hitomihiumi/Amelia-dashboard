@@ -98,7 +98,7 @@ export function TextField({
         vertical="center"
         gap="4"
         paddingX="4"
-        minHeight={1.5}
+        minHeight="1.5rem"
         style={{ columnGap: "var(--static-space-12)" }}
       >
         <Text
@@ -193,7 +193,7 @@ export function ChipPicker({
           <Row vertical="center" gap="8">
             <StatusIndicator
               aria-hidden
-              ariaLabel=""
+              aria-label=""
               size="m"
               color={TONE_COLOR[option.tone]}
               className={styles.chipDot}

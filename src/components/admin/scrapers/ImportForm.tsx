@@ -88,7 +88,7 @@ export function ImportForm({ max }: { max: number }) {
           fillWidth={false}
           aria-label={t("adminScrapers.import.weight")}
           value={String(weight)}
-          onChange={(value) => setWeight(Number(value))}
+          onValueChange={(value) => setWeight(Number(value))}
           buttons={IMPORT_WEIGHTS.map((value) => ({
             value: String(value),
             label: t(`adminScrapers.import.weights.w${value}`),

@@ -1,6 +1,6 @@
 import React from "react";
 import { getServerSession } from "next-auth";
-import { Column, Feedback, Flex, Row, Tag, Text } from "@once-ui-system/core";
+import { Column, Feedback, Row, Tag, Text } from "@once-ui-system/core";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { authOptions } from "@/lib/auth";
 import { Guild } from "@/lib/db/Guild";
@@ -57,19 +57,19 @@ export default async function AntiScraperPage({
   });
 
   return (
-    <Flex direction="column" gap="24">
+    <Column gap="24">
       <PageHeader title={t("scrapers.guild.title")} description={t("scrapers.guild.description")} />
 
       {discord.error &&
         (discord.error === DISCORD_SESSION_EXPIRED_ERROR ? (
           <Feedback
-            variant="danger"
+            tone="danger"
             title={t("moderation.errors.sessionExpiredTitle")}
             description={t("moderation.errors.sessionExpiredText")}
           />
         ) : (
           <Feedback
-            variant="danger"
+            tone="danger"
             title={t("moderation.errors.genericTitle")}
             description={discord.error}
           />
@@ -191,7 +191,7 @@ export default async function AntiScraperPage({
               </Text>
               <Tag
                 size="s"
-                scheme={LEVEL_SCHEME[row.level as keyof typeof LEVEL_SCHEME] ?? "neutral"}
+                tone={LEVEL_SCHEME[row.level as keyof typeof LEVEL_SCHEME] ?? "neutral"}
               >
                 {t(`scrapers.levels.${row.level}`)}
               </Tag>
@@ -199,6 +199,6 @@ export default async function AntiScraperPage({
           ))
         )}
       </Column>
-    </Flex>
+    </Column>
   );
 }

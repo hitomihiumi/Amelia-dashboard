@@ -1,5 +1,10 @@
 import React from "react";
-import { Column, RevealFx, Row, Tag } from "@once-ui-system/core";
+import {
+  Column,
+  Row,
+  Tag,
+} from "@once-ui-system/core";
+import { RevealFx } from "@once-ui-system/fx";
 import type { StatusSnapshot } from "@/lib/status/status";
 import { STATUS_TONE } from "@/lib/admin/defaults";
 import { AdminPage } from "@/components/admin/AdminPage";
@@ -37,7 +42,7 @@ export async function OverviewDashboard({ data }: { data: OverviewData }) {
       title={t("admin.overview.welcome", { name: data.adminName })}
       description={t("admin.overview.subtitle")}
       actions={
-        <Tag scheme={tone} size="l">
+        <Tag tone={tone} size="l">
           <Row gap="8" vertical="center">
             <StatusDot tone={tone} />
             {t(`admin.overview.overall.${data.snapshot.overall}`)}

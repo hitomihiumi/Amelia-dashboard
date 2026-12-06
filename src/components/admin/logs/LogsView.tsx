@@ -155,7 +155,7 @@ export function LogsView({ result, filters }: LogsViewProps) {
           fillWidth={false}
           aria-label={t("adminLogs.filters.period")}
           value={String(filters.hours)}
-          onChange={(value) => apply({ hours: Number(value) })}
+          onValueChange={(value) => apply({ hours: Number(value) })}
           buttons={HOURS.map((hours) => ({
             value: String(hours),
             label: t("adminLogs.filters.hours", { hours }),

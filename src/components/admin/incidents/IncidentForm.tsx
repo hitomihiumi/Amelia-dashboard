@@ -194,9 +194,9 @@ export function IncidentForm({ actions, basePath = INCIDENTS_PATH }: IncidentFor
                 {t("adminIncidents.form.previewHint")}
               </Text>
             </Column>
-            <Tag scheme="brand" size="m" radius="full">
+            <Tag tone="brand" size="m" radius="full">
               <Row vertical="center" gap="8">
-                <Row width={0.5} height={0.5} radius="full" solid="brand-strong" aria-hidden />
+                <Row width="0.5rem" height="0.5rem" radius="full" solid="brand-strong" aria-hidden />
                 <Text variant="label-strong-s">/status</Text>
               </Row>
             </Tag>

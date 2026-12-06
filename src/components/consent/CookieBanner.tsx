@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useId, useState } from "react";
-import { Button, Column, Flex, Grid, Row, SmartLink, Switch, Text } from "@once-ui-system/core";
+import { Button, Column, Grid, Row, SmartLink, Switch, Text } from "@once-ui-system/core";
 import { LuCookie } from "react-icons/lu";
 import classNames from "classnames";
 import { useT } from "@/i18n/client";
@@ -48,7 +48,7 @@ export function CookieBanner() {
       className={styles.banner}
     >
       <Row gap="12" vertical="start">
-        <Flex
+        <Row
           center
           aria-hidden="true"
           radius="m"
@@ -58,7 +58,7 @@ export function CookieBanner() {
           style={{ width: "2.25rem", height: "2.25rem", flexShrink: 0 }}
         >
           <LuCookie size={20} />
-        </Flex>
+        </Row>
         <Column gap="4" style={{ minWidth: 0 }}>
           <Text id={titleId} variant="heading-strong-s">
             {t("common.cookies.title")}
@@ -95,8 +95,8 @@ export function CookieBanner() {
             </Column>
             <Switch
               checked={analytics}
-              onToggle={() => setAnalytics((value) => !value)}
-              ariaLabel={t("common.cookies.analytics.title")}
+              onCheckedChange={() => setAnalytics((value) => !value)}
+              aria-label={t("common.cookies.analytics.title")}
             />
           </Row>
         </Column>

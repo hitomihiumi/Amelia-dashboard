@@ -8,6 +8,7 @@ import {
   IconButton,
   Input,
   type InputProps,
+  Row,
   Slider,
 } from "@once-ui-system/core";
 import React, { forwardRef, useCallback, useEffect, useRef, useState } from "react";
@@ -149,7 +150,7 @@ const ColorInput = forwardRef<HTMLInputElement, ColorInputProps>(
           }}
           {...props}
           prefix={
-            <Flex
+            <Row
               cursor="interactive"
               onClick={() => nativeColorRef.current?.click()}
               marginLeft="4"
@@ -157,16 +158,15 @@ const ColorInput = forwardRef<HTMLInputElement, ColorInputProps>(
               height="20"
               radius="xs"
               border="neutral-strong"
-              horizontal="center"
-              vertical="center"
+              center
               style={{ backgroundColor: hexValue || "transparent", flexShrink: 0 }}
             >
               {!hexValue && <Icon size="xs" name="eyeDropper" onBackground="neutral-medium" />}
-            </Flex>
+            </Row>
           }
           suffix={
             hexValue ? (
-              <Flex gap="4" vertical="center">
+              <Row gap="4" vertical="center">
                 {supportAlpha && (
                   <DropdownWrapper
                     open={alphaMenuOpen}
@@ -182,7 +182,7 @@ const ColorInput = forwardRef<HTMLInputElement, ColorInputProps>(
                       />
                     }
                     dropdown={
-                      <Column padding="16" gap="12" fillWidth minWidth={12}>
+                      <Column padding="16" gap="12" fillWidth minWidth="12rem">
                         <Slider
                           value={alpha}
                           onChange={handleAlphaChange}
@@ -204,12 +204,12 @@ const ColorInput = forwardRef<HTMLInputElement, ColorInputProps>(
                   tooltipPosition={supportAlpha ? "bottom" : "left"}
                   icon="close"
                 />
-              </Flex>
+              </Row>
             ) : undefined
           }
         />
         {presets && presets.length > 0 && (
-          <Flex wrap gap="4">
+          <Row wrap gap="4">
             {presets.map((preset) => {
               const presetHex = normalizeHex(preset) ?? preset;
               const active = hexValue.toLowerCase() === presetHex.toLowerCase();
@@ -233,7 +233,7 @@ const ColorInput = forwardRef<HTMLInputElement, ColorInputProps>(
                 />
               );
             })}
-          </Flex>
+          </Row>
         )}
       </Column>
     );

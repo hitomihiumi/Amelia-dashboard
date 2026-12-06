@@ -7,7 +7,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { fetchGuildTextVoiceAndCategories } from "@/lib/discord/channels-api";
 import { ChannelPickOption } from "@/lib/discord/channel-type";
-import { Feedback, Flex } from "@once-ui-system/core";
+import { Column, Feedback } from "@once-ui-system/core";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { DISCORD_SESSION_EXPIRED_ERROR } from "@/lib/auth-errors";
 import React from "react";
@@ -58,19 +58,19 @@ export default async function LevelsSettingsPage({
   };
 
   return (
-    <Flex direction="column" gap="24">
+    <Column gap="24">
       <PageHeader title={t("settings.levels.title")} description={t("settings.levels.description")} />
 
       {loadError &&
         (loadError === DISCORD_SESSION_EXPIRED_ERROR ? (
           <Feedback
-            variant="danger"
+            tone="danger"
             title={t("settings.shared.sessionExpiredTitle")}
             description={t("settings.shared.sessionExpiredText")}
           />
         ) : (
           <Feedback
-            variant="danger"
+            tone="danger"
             title={t("settings.shared.errorTitle")}
             description={loadError}
           />
@@ -84,6 +84,6 @@ export default async function LevelsSettingsPage({
         textChannels={textChannels}
         roles={roles}
       />
-    </Flex>
+    </Column>
   );
 }

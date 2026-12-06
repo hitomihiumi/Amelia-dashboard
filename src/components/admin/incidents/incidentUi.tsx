@@ -376,11 +376,11 @@ export function StatusChip({
   const tone = statusTone(status);
 
   return (
-    <Tag scheme={tone === "brand" ? "brand" : tone} size="m" radius="full">
+    <Tag tone={tone === "brand" ? "brand" : tone} size="m" radius="full">
       <Row vertical="center" gap="8" paddingRight="4">
         <StatusIndicator
           aria-hidden
-          ariaLabel=""
+          aria-label=""
           size="m"
           color={tone === "brand" ? "magenta" : TONE_COLOR[tone]}
           className={classNames(ongoing && styles.pulse, tones[tone])}
@@ -395,7 +395,7 @@ export function AutoBadge() {
   const t = useT();
 
   return (
-    <Tag scheme="brand" size="s" title={t("adminIncidents.meta.autoHint")}>
+    <Tag tone="brand" size="s" title={t("adminIncidents.meta.autoHint")}>
       <Row vertical="center" gap="4">
         <IoSparklesOutline aria-hidden />
         <Text variant="label-strong-xs" style={{ letterSpacing: "0.04em", textTransform: "uppercase" }}>

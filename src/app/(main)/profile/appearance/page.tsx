@@ -58,13 +58,13 @@ export default async function AppearancePage({
         {header}
         {loadError === "session" ? (
           <Feedback
-            variant="danger"
+            tone="danger"
             title={t("settings.shared.sessionExpiredTitle")}
             description={t("settings.shared.sessionExpiredText")}
           />
         ) : (
           <Feedback
-            variant="danger"
+            tone="danger"
             title={t("profile.overview.errors.title")}
             description={t(
               loadError === "rateLimit"

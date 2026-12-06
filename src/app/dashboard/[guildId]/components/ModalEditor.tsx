@@ -183,7 +183,7 @@ function FieldRow({
             disabled={!canDuplicate}
             onClick={onDuplicate}
           />
-          <IconButton icon="trash" variant="danger" tooltip={t("builder.modals.deleteField")} onClick={onDelete} />
+          <IconButton icon="trash" tone="danger" tooltip={t("builder.modals.deleteField")} onClick={onDelete} />
         </Row>
         <TextTools
           id={`field-${field.id}-name`}
@@ -220,7 +220,7 @@ function FieldRow({
         <SegmentedControl
           fillWidth
           value={field.type}
-          onChange={(v) => onChange({ type: v as "short" | "long" })}
+          onValueChange={(v) => onChange({ type: v as "short" | "long" })}
           buttons={[
             { label: t("builder.modals.short"), value: "short" },
             { label: t("builder.modals.paragraph"), value: "long" },
@@ -234,7 +234,7 @@ function FieldRow({
             min={0}
             max={4000}
             step={1}
-            onChange={(v) => onChange({ min: Number(v) || undefined })}
+            onValueChange={(v) => onChange({ min: Number(v) || undefined })}
           />
           <NumberInput
             id={`field-${field.id}-max`}
@@ -243,13 +243,13 @@ function FieldRow({
             min={1}
             max={4000}
             step={1}
-            onChange={(v) => onChange({ max: Number(v) || undefined })}
+            onValueChange={(v) => onChange({ max: Number(v) || undefined })}
           />
         </Row>
         <Switch
           label={t("builder.modals.required")}
           checked={field.required}
-          onToggle={() => onChange({ required: !field.required })}
+          onCheckedChange={() => onChange({ required: !field.required })}
         />
       </Column>
     </Accordion>

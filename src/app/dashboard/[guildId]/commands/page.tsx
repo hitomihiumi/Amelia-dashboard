@@ -1,6 +1,6 @@
 import { Guild } from "@/lib/db/Guild";
 import { early } from "@/lib/utils";
-import { Feedback, Flex } from "@once-ui-system/core";
+import { Column, Feedback } from "@once-ui-system/core";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
@@ -38,25 +38,25 @@ export default async function GeneralSettingsPage({
   const settings = await settingsPromise;
 
   return (
-    <Flex direction="column" gap="24">
+    <Column gap="24">
       <PageHeader title={t("settings.commands.title")} description={t("settings.commands.description")} />
 
       {loadError &&
         (loadError === DISCORD_SESSION_EXPIRED_ERROR ? (
           <Feedback
-            variant="danger"
+            tone="danger"
             title={t("settings.shared.sessionExpiredTitle")}
             description={t("settings.shared.sessionExpiredText")}
           />
         ) : (
           <Feedback
-            variant="danger"
+            tone="danger"
             title={t("settings.shared.errorTitle")}
             description={loadError}
           />
         ))}
 
       <CommandsFrom guildId={resolvedParams.guildId} permissions={settings} guildRoles={roles} />
-    </Flex>
+    </Column>
   );
 }

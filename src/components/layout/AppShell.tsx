@@ -1,4 +1,4 @@
-import { Column, Flex } from "@once-ui-system/core";
+import { Column, Row } from "@once-ui-system/core";
 import type { ReactNode } from "react";
 import styles from "./AppShell.module.scss";
 
@@ -23,12 +23,11 @@ export function AppShell({
 }) {
   return (
     // Grows with the page so the sticky sidebar has room to stay in view while it scrolls.
-    <Flex fillWidth vertical="start" minHeight="100vh" className={styles.shell}>
+    <Row fillWidth vertical="start" minHeight="100vh" className={styles.shell}>
       {sidebar}
-      <Flex flex="1" minWidth={0} horizontal="center">
+      <Row flex="1" minWidth={0} horizontal="center">
         <Column
           fillWidth
-          minWidth={0}
           paddingTop="32"
           paddingX="32"
           paddingBottom="40"
@@ -39,7 +38,7 @@ export function AppShell({
         >
           {children}
         </Column>
-      </Flex>
-    </Flex>
+      </Row>
+    </Row>
   );
 }

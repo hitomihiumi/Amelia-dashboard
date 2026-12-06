@@ -9,9 +9,9 @@ import {
   Line,
   Row,
   Select,
-  RevealFx,
   Tag,
 } from "@once-ui-system/core";
+import { RevealFx } from "@once-ui-system/fx";
 import styles from "./CommandsFrom.module.scss";
 import { useUnsavedChanges } from "@/contexts/UnsavedChangesContext";
 import { updateCommandPermissions } from "./actions";
@@ -358,7 +358,7 @@ export function CommandsFrom({
 
     return (
       <>
-        <Tag size="s" scheme="neutral" prefixIcon="shield">
+        <Tag size="s" tone="neutral" prefixIcon="shield">
           {cmd.permission === null
             ? t("settings.commands.defaultNone")
             : label
@@ -366,12 +366,12 @@ export function CommandsFrom({
               : cmd.permission.toString()}
         </Tag>
         {allowed > 0 && (
-          <Tag size="s" scheme="success">
+          <Tag size="s" tone="success">
             {t("settings.commands.allowedCount", { count: allowed })}
           </Tag>
         )}
         {denied > 0 && (
-          <Tag size="s" scheme="danger">
+          <Tag size="s" tone="danger">
             {t("settings.commands.deniedCount", { count: denied })}
           </Tag>
         )}
@@ -396,7 +396,7 @@ export function CommandsFrom({
           id={`${name}-perm`}
           options={permissionOptions}
           value={cmd.permission?.toString() || "null"}
-          onSelect={(val) =>
+          onValueChange={(val) =>
             updateCmd(name, { permission: val === "null" ? null : BigInt(String(val)) })
           }
         />
@@ -478,11 +478,11 @@ export function CommandsFrom({
         iconName={cmd.icon}
         meta={
           <>
-            <Tag size="s" scheme="neutral" prefixIcon="command">
+            <Tag size="s" tone="neutral" prefixIcon="command">
               {t("settings.commands.commandCount", { count: cmd.commands.length })}
             </Tag>
             {changed > 0 && (
-              <Tag size="s" scheme="brand">
+              <Tag size="s" tone="brand">
                 {t("settings.commands.changedCount", { count: changed })}
               </Tag>
             )}

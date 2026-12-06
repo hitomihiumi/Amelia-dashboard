@@ -41,7 +41,7 @@ export function LanguageSwitcher() {
         </Button>
       }
       dropdown={
-        <Column gap="2" padding="4" minWidth={10}>
+        <Column gap="2" padding="4" minWidth="10rem">
           {LOCALES.map((code) => (
             <Option
               key={code}

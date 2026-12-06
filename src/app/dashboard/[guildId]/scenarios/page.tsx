@@ -16,7 +16,7 @@ import type { GuildChannelOption } from "@/lib/discord/channels-api";
 import type { DiscordRole } from "@/lib/discord/role-style";
 import { fetchGuildRoles } from "@/lib/discord/roles-api";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { Feedback, Flex } from "@once-ui-system/core";
+import { Column, Feedback } from "@once-ui-system/core";
 import { getServerSession } from "next-auth";
 import { ScenariosManager } from "./ScenariosManager";
 import type { ComponentsLibrary } from "./scenariosTypes";
@@ -73,16 +73,16 @@ export default async function ScenariosPage({
   };
 
   return (
-    <Flex direction="column" gap="24">
+    <Column gap="24">
       <PageHeader title={t("builder.scenarios.title")} description={t("builder.scenarios.subtitle")} />
 
       {loadError &&
         (loadError === DISCORD_SESSION_EXPIRED_ERROR ? (
-          <Feedback variant="danger" title={t("builder.shared.sessionExpiredTitle")}
+          <Feedback tone="danger" title={t("builder.shared.sessionExpiredTitle")}
             description={t("builder.scenarios.sessionExpiredText")} />
         ) : (
           <Feedback
-            variant="warning"
+            tone="warning"
             title={t("builder.shared.partialDataTitle")}
             description={loadError}
           />
@@ -94,6 +94,6 @@ export default async function ScenariosPage({
         roles={roles}
         channels={channels}
       />
-    </Flex>
+    </Column>
   );
 }

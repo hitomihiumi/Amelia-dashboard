@@ -16,13 +16,13 @@ import {
   Column,
   Feedback,
   Grid,
-  RevealFx,
   Row,
   SegmentedControl,
   Switch,
   Text,
   Textarea,
 } from "@once-ui-system/core";
+import { RevealFx } from "@once-ui-system/fx";
 import { type CSSProperties, useDeferredValue, useMemo, useState, useTransition } from "react";
 import { PreviewPane, Workspace, WorkspaceCard } from "../components/Workspace";
 import { LayoutPicker, MultiReferences } from "../scenarios/ActionNodeForm";
@@ -178,7 +178,7 @@ export function SendComposer({ guildId, library, channels }: SendComposerProps) 
     <RevealFx delay={300} translateY={-0.5} fillWidth>
       <Workspace aside={previewPane}>
         <WorkspaceCard>
-          <Grid fillWidth minWidth={0} gap="16" style={FIELDS_GRID}>
+          <Grid fillWidth gap="16" style={FIELDS_GRID}>
             <Grid minWidth={0} gap="16" style={PAIR_GRID}>
               <Column gap="8" minWidth={0} center fill>
                 {channels.length === 0 ? (
@@ -207,7 +207,7 @@ export function SendComposer({ guildId, library, channels }: SendComposerProps) 
                 <SegmentedControl
                   fillWidth
                   value={mode}
-                  onChange={(value) => {
+                  onValueChange={(value) => {
                     setMode(value as Mode);
                     setResult(null);
                   }}
@@ -313,7 +313,7 @@ export function SendComposer({ guildId, library, channels }: SendComposerProps) 
                 label={t("send.mentions.label")}
                 description={t("send.mentions.description")}
                 checked={allowEveryone}
-                onToggle={() => setAllowEveryone((value) => !value)}
+                onCheckedChange={() => setAllowEveryone((value) => !value)}
               />
             </Column>
 
@@ -331,10 +331,10 @@ export function SendComposer({ guildId, library, channels }: SendComposerProps) 
           </Grid>
 
           <Column fillWidth gap="12" paddingTop="16" borderTop="neutral-weak">
-            {result?.ok === false && <Feedback variant="danger" description={result.error} />}
+            {result?.ok === false && <Feedback tone="danger" description={result.error} />}
             {result?.ok === true && (
               <Feedback
-                variant={result.warnings.length > 0 ? "warning" : "success"}
+                tone={result.warnings.length > 0 ? "warning" : "success"}
                 title={t(
                   result.warnings.length > 0
                     ? "send.result.warningsTitle"

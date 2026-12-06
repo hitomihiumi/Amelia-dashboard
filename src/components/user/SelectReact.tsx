@@ -12,7 +12,6 @@ import React, {
 import classNames from "classnames";
 import {
   DropdownWrapper,
-  Flex,
   Icon,
   IconButton,
   Option,
@@ -503,9 +502,9 @@ const SelectReact = forwardRef<HTMLDivElement, SelectProps>(
                   })}
 
                   {filteredOptions.length === 0 && (
-                    <Flex fillWidth center paddingX="16" paddingY="32">
+                    <Row fillWidth center paddingX="16" paddingY="32">
                       {emptyState ?? t("common.state.noResults")}
-                    </Flex>
+                    </Row>
                   )}
                 </Column>
               </ArrowNavigation>

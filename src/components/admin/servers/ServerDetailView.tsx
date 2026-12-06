@@ -40,7 +40,7 @@ export async function ServerDetailView({ server }: { server: ServerDetail }) {
         <Column gap="4" minWidth={0}>
           <Text variant="heading-strong-l">{server.name}</Text>
           <Row gap="8" vertical="center" wrap>
-            <Tag scheme={server.leftAt ? "neutral" : "success"}>
+            <Tag tone={server.leftAt ? "neutral" : "success"}>
               {t(server.leftAt ? "adminServers.status.left" : "adminServers.status.active")}
             </Tag>
             <Text variant="body-default-xs" onBackground="neutral-weak">
@@ -97,7 +97,7 @@ export async function ServerDetailView({ server }: { server: ServerDetail }) {
           {server.config ? (
             <Row wrap gap="8">
               {server.config.modules.map((module) => (
-                <Tag key={module.key} scheme={module.enabled ? "success" : "neutral"}>
+                <Tag key={module.key} tone={module.enabled ? "success" : "neutral"}>
                   {t(`adminServers.modules.${module.key}`)}
                 </Tag>
               ))}

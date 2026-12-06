@@ -1,4 +1,4 @@
-import { Card, Column, Flex, Icon, Row, Tag, Text } from "@once-ui-system/core";
+import { Card, Column, Icon, Row, Tag, Text } from "@once-ui-system/core";
 import styles from "@/components/profile/Profile.module.scss";
 import { AvatarWFrame } from "@/components/user/AvatarWFrame";
 import { getNextLevelXP } from "@/components/profile/cards/utils";
@@ -60,7 +60,7 @@ export function GuildStatsCard({
           </Column>
         </Row>
         {guild.rank !== null && (
-          <Tag size="m" scheme="brand" style={{ flexShrink: 0 }}>
+          <Tag size="m" tone="brand" style={{ flexShrink: 0 }}>
             {t("profile.overview.servers.rank", { rank: guild.rank, total: guild.ranked })}
           </Tag>
         )}
@@ -68,7 +68,7 @@ export function GuildStatsCard({
 
       <Row
         fillWidth
-        height={0.5}
+        height="0.5rem"
         radius="full"
         background="neutral-alpha-medium"
         overflow="hidden"
@@ -82,7 +82,7 @@ export function GuildStatsCard({
         />
       </Row>
 
-      <Flex horizontal="between" gap="16" wrap>
+      <Row horizontal="between" gap="16" wrap>
         <Row gap="8" vertical="center">
           <Icon name="actionMessage" size="xs" onBackground="neutral-weak" />
           <Text variant="body-strong-s" style={{ fontVariantNumeric: "tabular-nums" }}>
@@ -98,7 +98,7 @@ export function GuildStatsCard({
             {formatDuration(stats.voiceTime, units)}
           </Text>
         </Row>
-      </Flex>
+      </Row>
     </Card>
   );
 }

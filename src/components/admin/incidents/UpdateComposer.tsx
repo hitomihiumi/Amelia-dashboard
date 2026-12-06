@@ -130,7 +130,7 @@ export function UpdateComposer({
           <>
             <Button
               fillWidth
-              variant="success"
+              tone="success"
               prefixIcon="check"
               onClick={onResolve}
               disabled={pending || body.length > BODY_MAX}

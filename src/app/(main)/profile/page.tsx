@@ -1,4 +1,10 @@
-import { Column, Feedback, Grid, RevealFx, Text } from "@once-ui-system/core";
+import {
+  Column,
+  Feedback,
+  Grid,
+  Text,
+} from "@once-ui-system/core";
+import { RevealFx } from "@once-ui-system/fx";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import { GuildStatsCard } from "@/components/profile/overview/GuildStatsCard";
@@ -70,7 +76,7 @@ export default async function ProfileOverviewPage() {
       {loadError === "session" && (
         <RevealFx delay={900} translateY={-0.5}>
           <Feedback
-            variant="danger"
+            tone="danger"
             title={t("settings.shared.sessionExpiredTitle")}
             description={t("settings.shared.sessionExpiredText")}
           />
@@ -79,7 +85,7 @@ export default async function ProfileOverviewPage() {
       {(loadError === "rateLimit" || loadError === "generic") && (
         <RevealFx delay={900} translateY={-0.5}>
           <Feedback
-            variant="danger"
+            tone="danger"
             title={t("profile.overview.errors.title")}
             description={t(
               loadError === "rateLimit"

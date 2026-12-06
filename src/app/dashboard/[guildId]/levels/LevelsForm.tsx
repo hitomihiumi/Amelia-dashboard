@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import {
-  Flex,
   Text,
   Input,
   Column,
@@ -14,8 +13,8 @@ import {
   useToast,
   Line,
   NumberInput,
-  RevealFx,
 } from "@once-ui-system/core";
+import { RevealFx } from "@once-ui-system/fx";
 import { useUnsavedChanges } from "@/contexts/UnsavedChangesContext";
 import { updateLevelsSettings } from "./actions";
 import { ChannelSelect } from "@/components/dashboard/discord/ChannelSelect";
@@ -168,8 +167,7 @@ export function LevelsForm({
     <SectionGrid>
       <SectionGrid.Full>
         <RevealFx translateY={-0.5} fillWidth>
-          <Flex
-            direction="column"
+          <Column
             padding="20"
             border="neutral-medium"
             radius="l"
@@ -188,10 +186,10 @@ export function LevelsForm({
               </Row>
               <Switch
                 checked={levels.enabled}
-                onToggle={() => setLevels((p) => ({ ...p, enabled: !p.enabled }))}
+                onCheckedChange={() => setLevels((p) => ({ ...p, enabled: !p.enabled }))}
               />
             </Row>
-          </Flex>
+          </Column>
         </RevealFx>
       </SectionGrid.Full>
 
@@ -263,7 +261,7 @@ export function LevelsForm({
             <NumberInput
               id="new-reward-level"
               value={newLevel}
-              onChange={(value) => setNewLevel(value)}
+              onValueChange={(value) => setNewLevel(value)}
               placeholder="5"
               label={t("settings.levels.levelLabel")}
             />
@@ -298,7 +296,7 @@ export function LevelsForm({
         switcher={
           <Switch
             checked={levels.message.enabled}
-            onToggle={() =>
+            onCheckedChange={() =>
               setLevels((p) => ({
                 ...p,
                 message: { ...p.message, enabled: !p.message.enabled },
@@ -352,7 +350,7 @@ export function LevelsForm({
         switcher={
           <Switch
             checked={economy.enabled}
-            onToggle={() => setEconomy((p) => ({ ...p, enabled: !p.enabled }))}
+            onCheckedChange={() => setEconomy((p) => ({ ...p, enabled: !p.enabled }))}
           />
         }
       >
@@ -361,7 +359,7 @@ export function LevelsForm({
             id="eco-reward-amount"
             label={t("settings.levels.rewardAmount")}
             value={economy.amount}
-            onChange={(value) => setEconomy((p) => ({ ...p, amount: Number(value) }))}
+            onValueChange={(value) => setEconomy((p) => ({ ...p, amount: Number(value) }))}
           />
         </Fields>
       </Section>

@@ -3,14 +3,13 @@ import Link from "next/link";
 import {
   Button,
   Column,
-  Flex,
   Grid,
   Row,
   Tag,
   Text,
-  RevealFx,
   Card,
 } from "@once-ui-system/core";
+import { RevealFx } from "@once-ui-system/fx";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { getFormatters, getT } from "@/i18n/server";
@@ -64,8 +63,8 @@ export default async function NewsPage({
   };
 
   return (
-    <Flex fillWidth horizontal="center" paddingY="40" paddingX="16">
-      <Column maxWidth="l" fillWidth gap="32">
+    <Row fillWidth horizontal="center" paddingY="40" paddingX="16">
+      <Column maxWidth="l" gap="32">
         <RevealFx translateY={-0.5}>
           <Column gap="8">
             <Text as="h1" variant="display-strong-xs">{t("site.news.title")}</Text>
@@ -110,8 +109,7 @@ export default async function NewsPage({
             <RevealFx key={post.id} delay={900 + 100 * idx} translateY={-0.5}>
               <Card
                 direction="column"
-                fillWidth
-                fillHeight
+                fill
                 gap="12"
                 padding="16"
                 radius="l"
@@ -131,7 +129,7 @@ export default async function NewsPage({
                   />
                 )}
                 <Row gap="8" vertical="center" wrap>
-                  <Tag scheme="neutral">
+                  <Tag tone="neutral">
                     {isNewsCategory(post.category)
                       ? t(`site.news.categories.${post.category}`)
                       : post.category}
@@ -153,7 +151,7 @@ export default async function NewsPage({
 
         <RevealFx delay={1200} translateY={-0.5}>
           {pages > 1 && (
-            <Row fillWidth horizontal="center" gap="8" vertical="center">
+            <Row fillWidth center gap="8">
               <Button
                 size="s"
                 variant="secondary"
@@ -177,6 +175,6 @@ export default async function NewsPage({
           )}
         </RevealFx>
       </Column>
-    </Flex>
+    </Row>
   );
 }

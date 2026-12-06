@@ -1,7 +1,7 @@
 import { Guild } from "@/lib/db/Guild";
 import { early } from "@/lib/utils";
 import { PrivateForm } from "@/app/dashboard/[guildId]/private/PrivateForm";
-import { Feedback, Flex } from "@once-ui-system/core";
+import { Column, Feedback } from "@once-ui-system/core";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
@@ -43,19 +43,19 @@ export default async function GeneralSettingsPage({
   const settings = await settingsPromise;
 
   return (
-    <Flex direction="column" gap="24">
+    <Column gap="24">
       <PageHeader title={t("settings.private.title")} description={t("settings.private.description")} />
 
       {loadError &&
         (loadError === DISCORD_SESSION_EXPIRED_ERROR ? (
           <Feedback
-            variant="danger"
+            tone="danger"
             title={t("settings.shared.sessionExpiredTitle")}
             description={t("settings.shared.sessionExpiredText")}
           />
         ) : (
           <Feedback
-            variant="danger"
+            tone="danger"
             title={t("settings.shared.errorTitle")}
             description={loadError}
           />
@@ -67,6 +67,6 @@ export default async function GeneralSettingsPage({
         voiceChannels={voiceChannels}
         categories={categories}
       />
-    </Flex>
+    </Column>
   );
 }

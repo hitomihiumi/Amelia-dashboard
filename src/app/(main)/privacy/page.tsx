@@ -1,4 +1,12 @@
-import { Flex, Text, Column, Line, List, ListItem, RevealFx } from "@once-ui-system/core";
+import {
+  Text,
+  Column,
+  Line,
+  List,
+  ListItem,
+  Row,
+} from "@once-ui-system/core";
+import { RevealFx } from "@once-ui-system/fx";
 import type { Metadata } from "next";
 import { getFormatters, getT } from "@/i18n/server";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -19,8 +27,8 @@ export default async function PrivacyPolicyPage() {
   const format = await getFormatters();
 
   return (
-    <Flex fill center paddingX="l" paddingBottom="l">
-      <Column maxWidth="m" gap="24" fillWidth>
+    <Row fill center paddingX="l" paddingBottom="l">
+      <Column maxWidth="m" gap="24">
         <RevealFx translateY={-0.5}>
           <Column gap="8">
             <Text as="h1" variant="heading-strong-xl">{t("common.nav.privacy")}</Text>
@@ -156,6 +164,6 @@ export default async function PrivacyPolicyPage() {
           </Column>
         </RevealFx>
       </Column>
-    </Flex>
+    </Row>
   );
 }

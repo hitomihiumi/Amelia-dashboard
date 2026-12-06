@@ -114,14 +114,13 @@ export function ScrapersForm({
       switcher={
         <Switch
           checked={settings.enabled}
-          onToggle={() => update({ enabled: !settings.enabled })}
+          onCheckedChange={() => update({ enabled: !settings.enabled })}
         />
       }
     >
       <Grid
         fillWidth
         gap="24"
-        minWidth={0}
         style={{
           gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))",
           alignItems: "start",
@@ -134,7 +133,7 @@ export function ScrapersForm({
               fillWidth={false}
               aria-label={t("scrapers.guild.general.mode")}
               value={settings.mode}
-              onChange={(value) => update({ mode: value as AntiScraperMode })}
+              onValueChange={(value) => update({ mode: value as AntiScraperMode })}
               buttons={ANTI_SCRAPER_MODES.map((mode) => ({
                 value: mode,
                 label: t(`scrapers.guild.general.modes.${mode}`),
@@ -156,7 +155,7 @@ export function ScrapersForm({
             <Row gap="12" vertical="center">
               <Switch
                 checked={settings.share_to_global}
-                onToggle={() => update({ share_to_global: !settings.share_to_global })}
+                onCheckedChange={() => update({ share_to_global: !settings.share_to_global })}
               />
               <Text variant="label-default-s">{t("scrapers.guild.general.share")}</Text>
             </Row>

@@ -45,7 +45,7 @@ export function RollbackImport({ id }: { id: string }) {
             <Button variant="secondary" onClick={() => setOpen(false)}>
               {t("common.actions.cancel")}
             </Button>
-            <Button variant="danger" loading={busy} onClick={rollback}>
+            <Button tone="danger" loading={busy} onClick={rollback}>
               {t("adminScrapers.import.rollback")}
             </Button>
           </Row>

@@ -1,4 +1,13 @@
-import { Button, Card, Column, Feedback, Grid, RevealFx, Row, Text } from "@once-ui-system/core";
+import {
+  Button,
+  Card,
+  Column,
+  Feedback,
+  Grid,
+  Row,
+  Text,
+} from "@once-ui-system/core";
+import { RevealFx } from "@once-ui-system/fx";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
@@ -58,7 +67,7 @@ export default async function SlotsServersPage() {
 
       {loadError && (
         <Feedback
-          variant="danger"
+          tone="danger"
           title={t("slots.page.loadError")}
           description={t(
             loadError === "session" ? "slots.page.sessionExpired" : "slots.page.loadErrorHint",

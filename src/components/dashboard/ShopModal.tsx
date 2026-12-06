@@ -97,7 +97,7 @@ export const ShopModal: React.FC<ShopModalProps> = ({
             id={"price-set"}
             label={t("settings.shop.priceLabel")}
             value={shopRole.price}
-            onChange={(value) => setShopRole((prev) => ({ ...prev, price: Number(value) }))}
+            onValueChange={(value) => setShopRole((prev) => ({ ...prev, price: Number(value) }))}
             min={0}
             max={1000000}
             step={1}
@@ -111,7 +111,7 @@ export const ShopModal: React.FC<ShopModalProps> = ({
             id={"discount-amount"}
             label={t("settings.shop.discountAmount")}
             value={shopRole.discount.amount}
-            onChange={(value) =>
+            onValueChange={(value) =>
               setShopRole((prev) => ({
                 ...prev,
                 discount: { ...prev.discount, amount: Number(value) },

@@ -292,7 +292,7 @@ export function EmbedEditor({ value, onChange }: EmbedEditorProps) {
             label={t("builder.embeds.showTimestamp")}
             description={t("builder.embeds.showTimestampHint")}
             checked={!!value.timestamp}
-            onToggle={() => update({ timestamp: !value.timestamp })}
+            onCheckedChange={() => update({ timestamp: !value.timestamp })}
           />
         </Column>
       </Accordion>
@@ -388,7 +388,7 @@ function FieldEditor({
           />
           <IconButton
             icon="trash"
-            variant="danger"
+            tone="danger"
             tooltip={t("builder.embeds.deleteField")}
             onClick={onDelete}
           />
@@ -426,7 +426,7 @@ function FieldEditor({
         <Switch
           label={t("builder.embeds.inline")}
           checked={!!field.inline}
-          onToggle={() => onChange({ inline: !field.inline })}
+          onCheckedChange={() => onChange({ inline: !field.inline })}
         />
       </Column>
     </Accordion>

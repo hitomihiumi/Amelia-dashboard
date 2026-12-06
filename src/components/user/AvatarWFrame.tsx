@@ -2,7 +2,7 @@
 
 import React, { forwardRef } from "react";
 
-import { Skeleton, Icon, Text, StatusIndicator, Flex, Media } from "@once-ui-system/core";
+import { Skeleton, Icon, Text, StatusIndicator, Flex, Media, Row } from "@once-ui-system/core";
 import styles from "./AvatarWFrame.module.scss";
 import { useT } from "@/i18n/client";
 
@@ -128,12 +128,11 @@ const AvatarWFrame = forwardRef<HTMLDivElement, AvatarWFrameProps>(
     };
 
     return (
-      <Flex
+      <Row
         ref={ref}
         role="img"
         position="relative"
-        horizontal="center"
-        vertical="center"
+        center
         style={style}
         className={`${styles.avatar} ${styles[size]} ${className || ""}`}
       >
@@ -146,7 +145,7 @@ const AvatarWFrame = forwardRef<HTMLDivElement, AvatarWFrameProps>(
             aria-label={`Status: ${statusIndicator.color}`}
           />
         )}
-      </Flex>
+      </Row>
     );
   },
 );

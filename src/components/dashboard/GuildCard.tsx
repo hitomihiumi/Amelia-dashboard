@@ -3,7 +3,6 @@
 import {
   Button,
   Column,
-  Flex,
   Line,
   Row,
   Tag,
@@ -27,11 +26,10 @@ interface GuildCardProps {
 export const GuildCard: React.FC<GuildCardProps> = ({ name, id, icon, hasBot, inviteURL }) => {
   const t = useT();
   return (
-    <Flex
+    <Column
       padding={"24"}
       background={"surface"}
       radius={"l"}
-      direction={"column"}
       gap={"16"}
       fillWidth
       style={{
@@ -44,7 +42,7 @@ export const GuildCard: React.FC<GuildCardProps> = ({ name, id, icon, hasBot, in
         <AvatarWFrame src={icon || undefined} size={"xl"} radius={"full"} />
         <Column vertical={"between"}>
           <Text variant={"heading-strong-xs"}>{name}</Text>
-          <Tag size={"s"} scheme={hasBot ? "brand" : "neutral"}>
+          <Tag size={"s"} tone={hasBot ? "brand" : "neutral"}>
             {hasBot ? t("settings.guilds.botPresent") : t("settings.guilds.botMissing")}
           </Tag>
         </Column>
@@ -65,17 +63,16 @@ export const GuildCard: React.FC<GuildCardProps> = ({ name, id, icon, hasBot, in
           {t("settings.guilds.invite")}
         </Button>
       )}
-    </Flex>
+    </Column>
   );
 };
 
 export const SkeletonGuildCard = ({}) => {
   return (
-    <Flex
+    <Column
       padding={"24"}
       background={"surface"}
       radius={"l"}
-      direction={"column"}
       gap={"16"}
       fillWidth
       style={{
@@ -101,6 +98,6 @@ export const SkeletonGuildCard = ({}) => {
       </Row>
       <Line />
       <Skeleton shape="line" size="l" fillWidth delay={200} />
-    </Flex>
+    </Column>
   );
 };

@@ -56,7 +56,7 @@ export async function ScraperList({
                   <Row gap="8" vertical="center" minWidth={0}>
                     <span className={styles.name}>{name}</span>
                     {row.pendingAppeal && (
-                      <Tag size="s" scheme="warning">
+                      <Tag size="s" tone="warning">
                         {t("adminScrapers.appealTag")}
                       </Tag>
                     )}

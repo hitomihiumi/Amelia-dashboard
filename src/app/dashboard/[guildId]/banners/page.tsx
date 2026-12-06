@@ -3,7 +3,7 @@ import { getT } from "@/i18n/server";
 import { normalizeBannerSettings } from "@/lib/banners/normalize";
 import { loadBannerContext } from "@/lib/banners/server";
 import { Guild } from "@/lib/db/Guild";
-import { Flex } from "@once-ui-system/core";
+import { Column } from "@once-ui-system/core";
 import { BannersForm } from "./BannersForm";
 
 export default async function BannersSettingsPage({
@@ -20,13 +20,13 @@ export default async function BannersSettingsPage({
   ]);
 
   return (
-    <Flex direction="column" gap="24">
+    <Column gap="24">
       <PageHeader title={t("banners.title")} description={t("banners.description")} />
       <BannersForm
         guildId={guildId}
         defaultSettings={normalizeBannerSettings(stored)}
         context={context}
       />
-    </Flex>
+    </Column>
   );
 }

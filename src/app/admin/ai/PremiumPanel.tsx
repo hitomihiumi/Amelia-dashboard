@@ -103,7 +103,6 @@ export function PremiumPanel({ guilds }: { guilds: PremiumGuildRow[] }) {
         <Grid
           fillWidth
           gap="16"
-          minWidth={0}
           style={{
             gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
             alignItems: "start",
@@ -133,7 +132,7 @@ export function PremiumPanel({ guilds }: { guilds: PremiumGuildRow[] }) {
             label={t("adminAi.premium.noEnd")}
             description={t("adminAi.premium.untilHint")}
             checked={until === null}
-            onToggle={() => setUntil(until === null ? inAMonth() : null)}
+            onCheckedChange={() => setUntil(until === null ? inAMonth() : null)}
           />
           {until !== null && (
             <DateInput
@@ -195,7 +194,7 @@ export function PremiumPanel({ guilds }: { guilds: PremiumGuildRow[] }) {
                 </Row>
 
                 <Row gap="12" vertical="center">
-                  <Tag scheme={row.active ? "success" : "danger"} size="m">
+                  <Tag tone={row.active ? "success" : "danger"} size="m">
                     {row.active ? t("adminAi.premium.active") : t("adminAi.premium.expired")}
                   </Tag>
                   <Text variant="body-default-s" onBackground="neutral-weak">

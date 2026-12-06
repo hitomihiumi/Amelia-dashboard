@@ -1,5 +1,5 @@
 import React from "react";
-import { Column, Flex, Grid, Icon, Text } from "@once-ui-system/core";
+import { Column, Grid, Icon, Text } from "@once-ui-system/core";
 import type { IconName } from "@/resources/icons";
 import type { MessageKey } from "@/i18n/messages";
 import { getT } from "@/i18n/server";
@@ -57,11 +57,9 @@ export async function Features() {
 
       <Grid columns={3} m={{ columns: 2 }} s={{ columns: 1 }} gap="16" fillWidth>
         {FEATURES.map((feature) => (
-          <Flex
+          <Column
             key={feature.id}
-            direction="column"
-            fillWidth
-            fillHeight
+            fill
             gap="12"
             padding="20"
             radius="l"
@@ -73,7 +71,7 @@ export async function Features() {
             <Text variant="body-default-s" onBackground="neutral-weak">
               {t(feature.text)}
             </Text>
-          </Flex>
+          </Column>
         ))}
       </Grid>
     </Column>

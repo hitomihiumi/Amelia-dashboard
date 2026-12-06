@@ -1084,7 +1084,7 @@ export function SlotMachine({
             <Checkbox
               label={t("slots.gate.checkbox")}
               checked={acknowledged}
-              onToggle={() => setAcknowledged((value) => !value)}
+              onCheckedChange={() => setAcknowledged((value) => !value)}
             />
             <Row gap="12" wrap>
               <Button

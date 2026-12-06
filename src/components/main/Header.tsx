@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { signIn, signOut, useSession } from "next-auth/react";
-import { Button, Column, Flex, Icon, Line, Option, Row, SmartLink, Text } from "@once-ui-system/core";
+import { Button, Column, Icon, Line, Option, Row, SmartLink, Text } from "@once-ui-system/core";
 import classNames from "classnames";
 import { UserMenu } from "../user/UserMenu";
 import { openDiscordOAuthPopup } from "@/lib/discord/popup-signin";
@@ -85,8 +85,7 @@ export function Header() {
       s={{ paddingTop: "8", paddingX: "8" }}
     >
       <Row
-        fillWidth
-        maxWidth={72}
+        maxWidth="72rem"
         vertical="center"
         horizontal="between"
         gap="24"
@@ -147,7 +146,7 @@ export function Header() {
                   size: "l",
                 }}
                 dropdown={
-                  <Column gap="4" padding="4" minWidth={12}>
+                  <Column gap="4" padding="4" minWidth="12rem">
                     <Column horizontal={"center"} paddingY="8">
                       <Text variant="body-strong-s">{session.user?.name}</Text>
                       <Text onBackground="neutral-weak" variant="body-default-xs">
@@ -212,8 +211,8 @@ export function Header() {
             s={{ hide: false }}
             vertical="center"
             gap={0.3125}
-            width={2.5}
-            height={2.5}
+            width="2.5rem"
+            height="2.5rem"
             paddingX={0.625}
             radius="m"
             cursor="interactive"
@@ -223,9 +222,9 @@ export function Header() {
             aria-label={t("common.nav.menu")}
             onClick={() => setMenuOpen((open) => !open)}
           >
-            <Flex as="span" className={styles.burgerBar} />
-            <Flex as="span" className={styles.burgerBar} />
-            <Flex as="span" className={styles.burgerBar} />
+            <Row as="span" className={styles.burgerBar} />
+            <Row as="span" className={styles.burgerBar} />
+            <Row as="span" className={styles.burgerBar} />
           </Column>
         </Row>
       </Row>
@@ -233,8 +232,7 @@ export function Header() {
       {menuOpen && (
         <Column
           id="mobile-menu"
-          fillWidth
-          maxWidth={72}
+          maxWidth="72rem"
           marginTop="8"
           padding="12"
           gap="12"
@@ -259,7 +257,7 @@ export function Header() {
             ))}
           </Column>
 
-          <Column gap="8" paddingTop="12" borderTop="neutral-alpha-weak">
+          <Column gap="8" paddingTop="12" borderTop>
             {authenticated ? (
               <>
                 <Button href="/dashboard" variant="secondary" fillWidth prefixIcon="navGeneral">

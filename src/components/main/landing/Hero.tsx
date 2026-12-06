@@ -1,6 +1,14 @@
 "use client";
 
-import { Background, BlobFx, Button, Column, Media, Row, Text, TypeFx } from "@once-ui-system/core";
+import {
+  Background,
+  Button,
+  Column,
+  Media,
+  Row,
+  Text,
+} from "@once-ui-system/core";
+import { BlobFx, TypeFx } from "@once-ui-system/fx";
 import { signIn, useSession } from "next-auth/react";
 import { openDiscordOAuthPopup } from "@/lib/discord/popup-signin";
 import { useT } from "@/i18n/client";
@@ -77,7 +85,7 @@ export function Hero({
           </Button>
         </Row>
       </Column>
-      <Column fill height={12} width={12} s={{ hide: true }}>
+      <Column fill height="12rem" width="12rem" s={{ hide: true }}>
         <Row fill padding="2" radius="full" border="brand-medium" borderWidth="2">
           <Media fill src="/images/avatar.jpg" radius="full" alt="Amelia" />
         </Row>

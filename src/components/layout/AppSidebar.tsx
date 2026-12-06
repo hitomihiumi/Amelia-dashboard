@@ -4,7 +4,6 @@ import { type ReactNode, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import {
   Column,
-  Flex,
   Icon,
   NavIcon,
   Row,
@@ -85,7 +84,7 @@ export function AppSidebar({
         paddingTop="16"
         paddingBottom="8"
       >
-        <Flex
+        <Row
           fillWidth
           padding={"s"}
           vertical={"center"}
@@ -103,10 +102,10 @@ export function AppSidebar({
             {mobileTitle}
           </Text>
           <LanguageSwitcher />
-        </Flex>
+        </Row>
       </Row>
 
-      <Flex
+      <Row
         className={classNames(styles.overlay, isOpen && styles.open)}
         position="fixed"
         top="0"
@@ -118,15 +117,14 @@ export function AppSidebar({
         aria-hidden="true"
       />
 
-      <Flex
+      <Row
         className={classNames(styles.sidebarWrapper, isOpen && styles.open)}
         position="sticky"
         top="0"
         padding="16"
         zIndex={8}
       >
-        <Flex
-          direction="column"
+        <Column
           radius={"l"}
           border={"neutral-medium"}
           background="surface"
@@ -142,7 +140,7 @@ export function AppSidebar({
             paddingX="16"
             paddingTop="16"
             paddingBottom="12"
-            borderBottom="neutral-alpha-weak"
+            borderBottom
             style={{ flexShrink: 0 }}
           >
             {header}
@@ -177,7 +175,7 @@ export function AppSidebar({
                     const active = isActive(item);
 
                     return (
-                      <Flex as="li" key={item.href} fillWidth>
+                      <Row as="li" key={item.href} fillWidth>
                         <SmartLink
                           unstyled
                           fillWidth
@@ -208,8 +206,8 @@ export function AppSidebar({
                                 horizontal="center"
                                 radius="full"
                                 paddingX={0.375}
-                                minWidth={1.25}
-                                height={1.25}
+                                minWidth="1.25rem"
+                                height="1.25rem"
                                 background={
                                   active ? undefined : "neutral-alpha-medium"
                                 }
@@ -228,7 +226,7 @@ export function AppSidebar({
                               </Row>
                             )}
                         </SmartLink>
-                      </Flex>
+                      </Row>
                     );
                   })}
                 </Column>
@@ -240,7 +238,7 @@ export function AppSidebar({
             vertical="center"
             gap="8"
             padding="12"
-            borderTop="neutral-alpha-weak"
+            borderTop
             m={{ direction: "column", horizontal: "stretch" }}
             style={{ flexShrink: 0 }}
           >
@@ -257,8 +255,8 @@ export function AppSidebar({
             </SmartLink>
             <LanguageSwitcher />
           </Row>
-        </Flex>
-      </Flex>
+        </Column>
+      </Row>
     </>
   );
 }

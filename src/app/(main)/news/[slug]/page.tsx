@@ -1,6 +1,6 @@
 import React from "react";
 import { notFound } from "next/navigation";
-import { Button, Column, Flex, Row, Tag, Text } from "@once-ui-system/core";
+import { Button, Column, Row, Tag, Text } from "@once-ui-system/core";
 import type { Metadata } from "next";
 import { baseURL, schema } from "@/resources";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -56,7 +56,7 @@ export default async function NewsPostPage({ params }: { params: Promise<{ slug:
   const cover = post.coverUrl || ogCardUrl(post.title, post.summary || undefined);
 
   return (
-    <Flex fillWidth horizontal="center" paddingY="40" paddingX="16">
+    <Row fillWidth horizontal="center" paddingY="40" paddingX="16">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -71,14 +71,14 @@ export default async function NewsPostPage({ params }: { params: Promise<{ slug:
           publisher: { "@type": "Organization", name: schema.name, url: baseURL },
         }}
       />
-      <Column maxWidth="s" fillWidth gap="24">
+      <Column maxWidth="s" gap="24">
         <Button size="s" variant="secondary" prefixIcon="back" href="/news">
           {t("site.news.allNews")}
         </Button>
 
         <Column gap="12">
           <Row gap="8" vertical="center" wrap>
-            <Tag scheme="neutral">
+            <Tag tone="neutral">
               {isNewsCategory(post.category)
                 ? t(`site.news.categories.${post.category}`)
                 : post.category}
@@ -109,6 +109,6 @@ export default async function NewsPostPage({ params }: { params: Promise<{ slug:
           <Markdown source={post.content} />
         </Column>
       </Column>
-    </Flex>
+    </Row>
   );
 }

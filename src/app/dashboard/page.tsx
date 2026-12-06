@@ -10,8 +10,8 @@ import {
   Background,
   Feedback,
   useToast,
-  RevealFx,
 } from "@once-ui-system/core";
+import { RevealFx } from "@once-ui-system/fx";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { UserGuildCard } from "@/types/discord";
 import { GuildCard, SkeletonGuildCard } from "@/components/dashboard/GuildCard";
@@ -102,7 +102,7 @@ export default function Page() {
             color: "page-background",
           }}
         />
-        <Column fillWidth minHeight="100vh" maxWidth={"l"} padding="xl" gap={"xl"}>
+        <Column minHeight="100vh" maxWidth={"l"} padding="xl" gap={"xl"}>
           <RevealFx translateY={-0.5}>
             <Button prefixIcon={"back"} variant={"tertiary"} href={"/"}>
               {t("common.actions.backToHome")}
@@ -146,7 +146,7 @@ export default function Page() {
             color: "page-background",
           }}
         />
-        <Column fillWidth minHeight="100vh" maxWidth={"l"} padding="xl" gap={"xl"}>
+        <Column minHeight="100vh" maxWidth={"l"} padding="xl" gap={"xl"}>
           <RevealFx translateY={-0.5}>
             <Button prefixIcon={"back"} variant={"tertiary"} href={"/"}>
               {t("common.actions.backToHome")}
@@ -194,7 +194,7 @@ export default function Page() {
           color: "page-background",
         }}
       />
-      <Column fillWidth minHeight="100vh" maxWidth={"l"} padding="xl" gap={"xl"}>
+      <Column minHeight="100vh" maxWidth={"l"} padding="xl" gap={"xl"}>
         <RevealFx translateY={-0.5}>
           <Button prefixIcon={"back"} variant={"tertiary"} href={"/"}>
             {t("common.actions.backToHome")}
@@ -214,14 +214,14 @@ export default function Page() {
         {discordParam === "access" && (
           <RevealFx translateY={-0.5}>
             <Feedback
-              variant="danger"
+              tone="danger"
               title={t("settings.guilds.accessTitle")}
               description={t("settings.guilds.accessText")}
             />
           </RevealFx>
         )}
         {guildsWithBot.length > 0 && (
-          <Column gap={"m"} fillWidth maxWidth={"l"}>
+          <Column gap={"m"} maxWidth={"l"}>
             <RevealFx translateY={-0.5} direction="column" gap="m">
               <Heading variant={"heading-strong-xl"}>{t("settings.guilds.withBotTitle")}</Heading>
               <Text onBackground={"neutral-weak"}>{t("settings.guilds.withBotText")}</Text>
@@ -242,7 +242,7 @@ export default function Page() {
           </Column>
         )}
         {guildsWithoutBot.length > 0 && (
-          <Column gap={"m"} fillWidth maxWidth={"l"}>
+          <Column gap={"m"} maxWidth={"l"}>
             <RevealFx delay={300} translateY={-0.5} direction="column" gap="m">
               <Heading variant={"heading-strong-xl"}>
                 {t("settings.guilds.withoutBotTitle")}

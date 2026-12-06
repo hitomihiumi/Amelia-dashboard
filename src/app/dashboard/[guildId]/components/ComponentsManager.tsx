@@ -28,13 +28,13 @@ import {
   Grid,
   Icon,
   IconButton,
-  RevealFx,
   Row,
   SegmentedControl,
   Tag,
   Text,
   useToast,
 } from "@once-ui-system/core";
+import { RevealFx } from "@once-ui-system/fx";
 import { useRouter } from "next/navigation";
 import React, { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { BUTTON_STYLE_LABEL_KEY, ButtonEditor } from "./ButtonEditor";
@@ -389,7 +389,7 @@ export function ComponentsManager({
             <SegmentedControl
               fillWidth
               value={tab}
-              onChange={(val) => setTab(val as TabValue)}
+              onValueChange={(val) => setTab(val as TabValue)}
               buttons={[
                 { label: t(TAB_LABEL_KEYS.buttons), value: "buttons" },
                 { label: t(TAB_LABEL_KEYS.modals), value: "modals" },
@@ -421,7 +421,7 @@ export function ComponentsManager({
 
           {items.length === 0 ? (
             <Feedback
-              variant="info"
+              tone="info"
               title={t("builder.components.emptyTitle")}
               description={t(EMPTY_TEXT_KEYS[tab])}
             />
@@ -642,7 +642,6 @@ function ComponentItem({
           paddingTop="8"
           paddingX="16"
           paddingBottom="16"
-          minWidth="0"
           className={styles.itemBody}
         >
           <Row fillWidth wrap horizontal="end" gap="8">
@@ -676,7 +675,7 @@ function ComponentItem({
             ) : (
               <IconButton
                 icon="trash"
-                variant="danger"
+                tone="danger"
                 tooltip={t("builder.components.deleteComponent")}
                 onClick={onDelete}
               />

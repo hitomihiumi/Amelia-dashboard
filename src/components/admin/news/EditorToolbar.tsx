@@ -166,7 +166,7 @@ export function EditorToolbar({
       gap="8"
       paddingX="12"
       paddingY="8"
-      borderBottom="neutral-alpha-weak"
+      borderBottom
       background="surface"
       role="toolbar"
       aria-label={t("adminNews.toolbar.label")}
@@ -330,7 +330,7 @@ export function EditorToolbar({
           vertical="center"
           gap="8"
           paddingTop="8"
-          borderTop="neutral-alpha-weak"
+          borderTop
           borderStyle="dashed"
           role="group"
           aria-label={t("adminNews.toolbar.tableTools")}
@@ -494,7 +494,7 @@ function LinkPopover({ editor, onClose }: { editor: Editor; onClose: () => void 
       )}
       <Row fillWidth vertical="center" gap="8">
         {existing && (
-          <Button type="button" size="s" variant="danger" onClick={remove}>
+          <Button type="button" size="s" tone="danger" onClick={remove}>
             {t("adminNews.toolbar.linkRemove")}
           </Button>
         )}

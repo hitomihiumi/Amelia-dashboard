@@ -59,7 +59,6 @@ function SubCard({ children }: { children: ReactNode }) {
       border="neutral-medium"
       radius="m"
       background="neutral-alpha-weak"
-      minWidth="0"
     >
       {children}
     </Column>
@@ -113,14 +112,14 @@ export function SeparatorEditor({
         label={t("layouts.separator.divider")}
         description={t("layouts.separator.dividerHint")}
         checked={block.divider}
-        onToggle={() => onChange({ ...block, divider: !block.divider })}
+        onCheckedChange={() => onChange({ ...block, divider: !block.divider })}
       />
       <Column gap="8">
         <Text variant="label-default-s">{t("layouts.separator.spacing")}</Text>
         <SegmentedControl
           fillWidth
           value={block.spacing}
-          onChange={(spacing) => onChange({ ...block, spacing: spacing as LayoutSeparator["spacing"] })}
+          onValueChange={(spacing) => onChange({ ...block, spacing: spacing as LayoutSeparator["spacing"] })}
           buttons={[
             { label: t("layouts.separator.small"), value: "small" },
             { label: t("layouts.separator.large"), value: "large" },
@@ -222,7 +221,7 @@ export function GalleryEditor({
           <Switch
             label={t("layouts.media.spoiler")}
             checked={Boolean(item.spoiler)}
-            onToggle={() => patch(i, { spoiler: !item.spoiler })}
+            onCheckedChange={() => patch(i, { spoiler: !item.spoiler })}
           />
         </SubCard>
       ))}
@@ -309,7 +308,7 @@ export function SectionEditor({
         <SegmentedControl
           fillWidth
           value={accessory.kind}
-          onChange={switchAccessory}
+          onValueChange={switchAccessory}
           buttons={[
             { label: t("layouts.section.thumbnail"), value: "thumbnail" },
             { label: t("layouts.section.button"), value: "button" },
@@ -347,7 +346,7 @@ export function SectionEditor({
             <Switch
               label={t("layouts.media.spoiler")}
               checked={Boolean(accessory.spoiler)}
-              onToggle={() => onChange({ ...block, accessory: { ...accessory, spoiler: !accessory.spoiler } })}
+              onCheckedChange={() => onChange({ ...block, accessory: { ...accessory, spoiler: !accessory.spoiler } })}
             />
           </SubCard>
         ) : library.buttons.length === 0 ? (
@@ -416,7 +415,7 @@ export function ActionsEditor({
       <SegmentedControl
         fillWidth
         value={mode}
-        onChange={switchMode}
+        onValueChange={switchMode}
         buttons={[
           { label: t("layouts.actions.modeButtons"), value: "buttons" },
           { label: t("layouts.actions.modeSelect"), value: "select" },
@@ -446,7 +445,6 @@ export function ActionsEditor({
                   border="neutral-medium"
                   radius="s"
                   background="neutral-alpha-weak"
-                  minWidth="0"
                 >
                   {button ? <ButtonSwatch style={button.style} /> : null}
                   <Text
@@ -570,7 +568,7 @@ export function ContainerSettings({
         label={t("layouts.container.spoiler")}
         description={t("layouts.container.spoilerHint")}
         checked={Boolean(block.spoiler)}
-        onToggle={() => onChange({ ...block, spoiler: !block.spoiler })}
+        onCheckedChange={() => onChange({ ...block, spoiler: !block.spoiler })}
       />
     </Column>
   );

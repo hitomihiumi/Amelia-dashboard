@@ -32,10 +32,10 @@ export function NewsPreview({ title, summary, content, category, coverUrl, date 
       background="page"
       bottomRadius="l"
     >
-      <Column maxWidth="s" fillWidth gap="24">
+      <Column maxWidth="s" gap="24">
         <Column gap="12">
           <Row gap="8" vertical="center" wrap>
-            <Tag scheme="neutral">
+            <Tag tone="neutral">
               {isNewsCategory(category) ? t(`adminNews.categories.${category}`) : category}
             </Tag>
             <Text variant="body-default-xs" onBackground="neutral-weak">

@@ -1,7 +1,15 @@
 "use client";
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
-import { Flex, Text, useToast, Button, Column, Grid, Row, RevealFx } from "@once-ui-system/core";
+import {
+  Text,
+  useToast,
+  Button,
+  Column,
+  Grid,
+  Row,
+} from "@once-ui-system/core";
+import { RevealFx } from "@once-ui-system/fx";
 import { useUnsavedChanges } from "@/contexts/UnsavedChangesContext";
 
 import type { GuildSchema, ShopRole } from "@/lib/db/types";
@@ -105,7 +113,7 @@ export function ShopFrom({
   return (
     <Column gap="24" fillWidth>
       <RevealFx delay={300} translateY={-0.5} fillWidth>
-        <Flex
+        <Row
           padding="24"
           border="neutral-medium"
           radius="l"
@@ -137,7 +145,7 @@ export function ShopFrom({
           >
             {t("settings.shop.addButton")}
           </Button>
-        </Flex>
+        </Row>
       </RevealFx>
 
       {roles.length > 0 ? (

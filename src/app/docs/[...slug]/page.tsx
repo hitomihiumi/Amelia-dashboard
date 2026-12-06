@@ -135,7 +135,7 @@ export default async function Docs({ params }: { params: Promise<{ slug: string[
           <Row gap="16" fillWidth horizontal="between" s={{ direction: "column" }}>
             {prevPage ? (
               <Row fillWidth>
-                <Row maxWidth={20}>
+                <Row maxWidth="20rem">
                   <Card
                     fillWidth
                     border="neutral-alpha-medium"
@@ -168,7 +168,7 @@ export default async function Docs({ params }: { params: Promise<{ slug: string[
             )}
             {nextPage ? (
               <Row fillWidth horizontal="end">
-                <Row maxWidth={20}>
+                <Row maxWidth="20rem">
                   <Card
                     fillWidth
                     border="neutral-alpha-medium"

@@ -6,7 +6,6 @@ import {
   Dialog,
   Flex,
   Media,
-  RevealFx,
   Row,
   SegmentedControl,
   Slider,
@@ -14,6 +13,7 @@ import {
   Textarea,
   useToast,
 } from "@once-ui-system/core";
+import { RevealFx } from "@once-ui-system/fx";
 import { MediaUpload } from "@once-ui-system/core/media";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { saveAppearance, type CardPatch } from "@/app/(main)/profile/actions";
@@ -331,7 +331,7 @@ export function AppearanceEditor({
               fillWidth={false}
               aria-label={t("profile.appearance.cardLabel")}
               value={kind}
-              onChange={(value) => setKind(value as CardKind)}
+              onValueChange={(value) => setKind(value as CardKind)}
               buttons={CARD_KINDS.map((k) => ({
                 value: k,
                 label: t(`profile.appearance.cards.${k}`),
@@ -427,7 +427,7 @@ export function AppearanceEditor({
                       })
                     }
                   />
-                  <Flex>
+                  <Row>
                     <Button
                       variant="secondary"
                       prefixIcon="trash"
@@ -439,7 +439,7 @@ export function AppearanceEditor({
                     >
                       {t("profile.appearance.background.remove")}
                     </Button>
-                  </Flex>
+                  </Row>
                 </>
               ) : null}
             </Column>
@@ -500,7 +500,7 @@ export function AppearanceEditor({
             </>
           )}
 
-          <Flex gap="8" wrap>
+          <Row gap="8" wrap>
             <Button variant="secondary" prefixIcon="redo" onClick={reset}>
               {t("profile.appearance.actions.reset")}
             </Button>
@@ -512,7 +512,7 @@ export function AppearanceEditor({
             >
               {t("profile.appearance.actions.applyAll")}
             </Button>
-          </Flex>
+          </Row>
         </Column>
 
         <Section

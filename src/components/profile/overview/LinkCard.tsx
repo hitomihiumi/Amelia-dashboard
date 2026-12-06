@@ -41,7 +41,7 @@ export function LinkCard({
           <Row gap="8" vertical="center" wrap>
             <Text variant="heading-strong-s">{title}</Text>
             {note && (
-              <Tag size="s" scheme="neutral">
+              <Tag size="s" tone="neutral">
                 {note}
               </Tag>
             )}

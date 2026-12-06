@@ -85,7 +85,7 @@ export function IncidentsList({
           fillWidth={false}
           aria-label={t("adminIncidents.list.tabsLabel")}
           value={tab}
-          onChange={(value) => selectTab(value as Tab)}
+          onValueChange={(value) => selectTab(value as Tab)}
           buttons={tabs.map(({ id, label, count }) => ({
             value: id,
             id: `incidents-tab-${id}`,
@@ -96,7 +96,7 @@ export function IncidentsList({
               <Row vertical="center" gap="8">
                 {label}
                 <Row
-                  minWidth={1.5}
+                  minWidth="1.5rem"
                   paddingX="8"
                   radius="full"
                   center
@@ -157,8 +157,8 @@ function EmptyState({ tab, basePath }: { tab: Tab; basePath: string }) {
       borderStyle="dashed"
     >
       <Row
-        width={4}
-        height={4}
+        width="4rem"
+        height="4rem"
         center
         radius="full"
         border={`${tone}-alpha-strong`}
@@ -237,9 +237,9 @@ function IncidentRow({
         </Row>
 
         <Row wrap vertical="center" gap="8">
-          <Tag scheme={tone}>{labels.severity(incident.severity)}</Tag>
+          <Tag tone={tone}>{labels.severity(incident.severity)}</Tag>
           <StatusChip status={status} ongoing={!resolved} />
-          {incident.component && <Tag scheme="neutral">{labels.component(incident.component)}</Tag>}
+          {incident.component && <Tag tone="neutral">{labels.component(incident.component)}</Tag>}
           {incident.auto && <AutoBadge />}
         </Row>
 

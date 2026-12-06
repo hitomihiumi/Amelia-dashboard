@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Button, Column, Flex, Media, Row, Text } from "@once-ui-system/core";
+import { Button, Column, Media, Row, Text } from "@once-ui-system/core";
 import { CONFIG_DEFAULTS } from "@/lib/admin/defaults";
 import { useT } from "@/i18n/client";
 import { isDefaultCopy } from "./form";
@@ -45,8 +45,8 @@ export function HeroPreview({ tagline, text }: { tagline: string; text: string }
       pointerEvents="none"
       aria-hidden
     >
-      <Flex position="absolute" top="0" left="0" fill pointerEvents="none" className={styles.heroGlow} />
-      <Column center gap="8" maxWidth={28} style={{ minWidth: 0, textAlign: "center" }}>
+      <Row position="absolute" top="0" left="0" fill pointerEvents="none" className={styles.heroGlow} />
+      <Column center gap="8" maxWidth="28rem" style={{ minWidth: 0, textAlign: "center" }}>
         <Text variant="heading-strong-xs" onBackground="brand-medium" className={styles.wrapText}>
           {words[0] ?? CONFIG_DEFAULTS.heroTagline}
         </Text>
@@ -66,8 +66,8 @@ export function HeroPreview({ tagline, text }: { tagline: string; text: string }
         </Row>
       </Column>
       <Row
-        width={7}
-        height={7}
+        width="7rem"
+        height="7rem"
         radius="full"
         border="brand-alpha-strong"
         borderWidth={2}

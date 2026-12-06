@@ -43,7 +43,7 @@ export async function LookupResult({ account, mine }: { account: PublicAccount; 
             </Text>
           )}
         </Column>
-        <Tag size="l" scheme={STATUS_SCHEME[account.status]}>
+        <Tag size="l" tone={STATUS_SCHEME[account.status]}>
           {t(`scrapers.lookup.status.${account.status}`)}
         </Tag>
       </Row>
@@ -65,7 +65,7 @@ export async function LookupResult({ account, mine }: { account: PublicAccount; 
                 value: account.confirmedAt ? date(account.confirmedAt) : "—",
               },
             ].map((stat) => (
-              <Column key={stat.label} gap="4" padding="16" radius="m" border="neutral-alpha-weak">
+              <Column key={stat.label} gap="4" padding="16" radius="m" border>
                 <Text variant="label-default-s" onBackground="neutral-weak">
                   {stat.label}
                 </Text>
@@ -89,7 +89,7 @@ export async function LookupResult({ account, mine }: { account: PublicAccount; 
       )}
 
       {mine && account.status !== "none" && (
-        <Feedback variant="info" description={t("scrapers.lookup.mine")}>
+        <Feedback tone="info" description={t("scrapers.lookup.mine")}>
           <Row paddingTop="8">
             <Button href="/profile/standing" size="s" variant="secondary" prefixIcon="shield">
               {t("scrapers.lookup.myStanding")}

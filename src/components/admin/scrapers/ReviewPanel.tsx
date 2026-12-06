@@ -92,7 +92,7 @@ export function ReviewPanel({ userId, status, canConfirm, note: savedNote, last 
           <>
             <Button
               fillWidth
-              variant="danger"
+              tone="danger"
               disabled={!canConfirm || pending}
               loading={busy === "confirm"}
               onClick={() => decide("confirm", t("adminScrapers.review.confirmed"))}
@@ -145,7 +145,7 @@ export function ReviewPanel({ userId, status, canConfirm, note: savedNote, last 
               {t("common.actions.cancel")}
             </Button>
             <Button
-              variant="danger"
+              tone="danger"
               loading={busy === "delete"}
               onClick={() =>
                 run(

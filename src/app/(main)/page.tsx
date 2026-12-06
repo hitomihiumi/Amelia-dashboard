@@ -1,5 +1,12 @@
 import React from "react";
-import { Button, Column, Flex, Line, RevealFx, Row, Text } from "@once-ui-system/core";
+import {
+  Button,
+  Column,
+  Line,
+  Row,
+  Text,
+} from "@once-ui-system/core";
+import { RevealFx } from "@once-ui-system/fx";
 import { CONFIG_DEFAULTS, getGlobalConfig } from "@/lib/admin/config";
 import { getStatusSnapshot } from "@/lib/status/status";
 import { getPublishedPosts } from "@/lib/news/news";
@@ -64,7 +71,7 @@ export default async function Home() {
     config.heroText && config.heroText !== CONFIG_DEFAULTS.heroText ? config.heroText : null;
 
   return (
-    <Flex fill horizontal="center" paddingY="32" paddingX="16">
+    <Row fill horizontal="center" paddingY="32" paddingX="16">
       <JsonLd data={STRUCTURED_DATA} />
       <Column maxWidth="l" fill gap="xl">
         <RevealFx translateY={-0.5}>
@@ -114,6 +121,6 @@ export default async function Home() {
           <LatestNews posts={news.posts} />
         </RevealFx>
       </Column>
-    </Flex>
+    </Row>
   );
 }

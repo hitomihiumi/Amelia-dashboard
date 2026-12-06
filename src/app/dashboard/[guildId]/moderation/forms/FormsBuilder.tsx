@@ -244,7 +244,7 @@ function FormEditor({
       switcher={
         <Switch
           checked={form.enabled}
-          onToggle={() => update({ enabled: !form.enabled })}
+          onCheckedChange={() => update({ enabled: !form.enabled })}
         />
       }
     >
@@ -263,7 +263,6 @@ function FormEditor({
       <Grid
         fillWidth
         gap="16"
-        minWidth={0}
         className={styles.labels}
         style={FIELDS_GRID_WIDE}
       >
@@ -282,7 +281,6 @@ function FormEditor({
       <Grid
         fillWidth
         gap="16"
-        minWidth={0}
         className={styles.labels}
         style={FIELDS_GRID_WIDE}
       >
@@ -292,7 +290,7 @@ function FormEditor({
           value={form.cooldown}
           min={0}
           max={2592000}
-          onChange={(value: number) => update({ cooldown: Number(value) || 0 })}
+          onValueChange={(value: number) => update({ cooldown: Number(value) || 0 })}
         />
         <NumberInput
           id={`${kind}-max-pending`}
@@ -300,7 +298,7 @@ function FormEditor({
           value={form.max_pending}
           min={1}
           max={20}
-          onChange={(value: number) =>
+          onValueChange={(value: number) =>
             update({ max_pending: Number(value) || 1 })
           }
         />
@@ -311,7 +309,7 @@ function FormEditor({
           <Row fillWidth gap="12" vertical="center">
             <Switch
               checked={form.require_target}
-              onToggle={() => update({ require_target: !form.require_target })}
+              onCheckedChange={() => update({ require_target: !form.require_target })}
             />
             <Text variant="label-default-s">
               {t("moderation.forms.requireTarget")}
@@ -320,7 +318,7 @@ function FormEditor({
           <Row fillWidth gap="12" vertical="center">
             <Switch
               checked={form.allow_anonymous}
-              onToggle={() =>
+              onCheckedChange={() =>
                 update({ allow_anonymous: !form.allow_anonymous })
               }
             />
@@ -340,7 +338,7 @@ function FormEditor({
         <Row fillWidth gap="12" vertical="center">
           <Switch
             checked={form.allow_banned}
-            onToggle={() => update({ allow_banned: !form.allow_banned })}
+            onCheckedChange={() => update({ allow_banned: !form.allow_banned })}
           />
           <Text variant="label-default-s">
             {t("moderation.forms.allowBanned")}
@@ -373,7 +371,7 @@ function FormEditor({
       )}
 
       {form.fields.length > 0 && (
-        <Column fillWidth gap="8" minWidth={0}>
+        <Column fillWidth gap="8">
           {form.fields.map((field, index) => (
             <Accordion key={field.id} title={`${index + 1}. ${field.label}`}>
               <FieldEditor
@@ -390,7 +388,7 @@ function FormEditor({
 
       <Line />
 
-      <Column fillWidth gap="16" minWidth={0}>
+      <Column fillWidth gap="16">
         <Textarea
           id={`${kind}-success`}
           label={t("moderation.forms.successMessage")}
@@ -449,7 +447,6 @@ function FieldEditor({
       <Grid
         fillWidth
         gap="16"
-        minWidth={0}
         className={styles.labels}
         style={FIELDS_GRID_WIDE}
       >
@@ -477,7 +474,7 @@ function FieldEditor({
           label: t(`moderation.forms.types.${type}`),
         }))}
         value={field.type}
-        onChange={(value) =>
+        onValueChange={(value) =>
           onChange({ type: value as ModerationFormFieldType })
         }
       />
@@ -488,7 +485,6 @@ function FieldEditor({
         <Grid
           fillWidth
           gap="16"
-          minWidth={0}
           className={styles.labels}
           style={FIELDS_GRID}
         >
@@ -501,7 +497,7 @@ function FieldEditor({
             }
             value={field.min ?? 0}
             min={0}
-            onChange={(value: number) =>
+            onValueChange={(value: number) =>
               onChange({ min: Number(value) || null })
             }
           />
@@ -514,7 +510,7 @@ function FieldEditor({
             }
             value={field.max ?? 0}
             min={0}
-            onChange={(value: number) =>
+            onValueChange={(value: number) =>
               onChange({ max: Number(value) || null })
             }
           />
@@ -585,7 +581,7 @@ function FieldEditor({
               </Column>
               <IconButton
                 icon="trash"
-                variant="danger"
+                tone="danger"
                 onClick={() =>
                   onChange({
                     options: field.options.filter((_, index) => index !== i),
@@ -601,7 +597,7 @@ function FieldEditor({
         <Switch
           label={t("moderation.forms.field.required")}
           checked={field.required}
-          onToggle={() => onChange({ required: !field.required })}
+          onCheckedChange={() => onChange({ required: !field.required })}
         />
         <Row gap="8" vertical="center">
           <IconButton
@@ -618,7 +614,7 @@ function FieldEditor({
           />
           <IconButton
             icon="trash"
-            variant="danger"
+            tone="danger"
             onClick={onDelete}
             tooltip={t("moderation.forms.field.delete")}
           />

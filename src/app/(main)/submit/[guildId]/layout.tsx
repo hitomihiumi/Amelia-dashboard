@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import { notFound } from "next/navigation";
-import { Avatar, Column, Flex, Row, Text } from "@once-ui-system/core";
+import { Avatar, Column, Row, Text } from "@once-ui-system/core";
 import { fetchGuildBrief } from "@/lib/discord/rest";
 import { getT } from "@/i18n/server";
 import { PRIVATE_METADATA } from "@/lib/seo/metadata";
@@ -27,8 +27,8 @@ export default async function SubmitLayout({
   if (!guild) notFound();
 
   return (
-    <Flex fillWidth horizontal="center" paddingY="32" paddingX="16">
-      <Column fillWidth maxWidth="s" gap="24">
+    <Row fillWidth horizontal="center" paddingY="32" paddingX="16">
+      <Column maxWidth="s" gap="24">
         <Row gap="12" vertical="center">
           <Avatar src={guild.iconUrl || undefined} size="l" border={false} />
           <Column gap="2" style={{ minWidth: 0 }}>
@@ -41,6 +41,6 @@ export default async function SubmitLayout({
 
         {children}
       </Column>
-    </Flex>
+    </Row>
   );
 }

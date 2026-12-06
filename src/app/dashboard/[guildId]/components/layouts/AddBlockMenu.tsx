@@ -34,7 +34,7 @@ export function AddBlockMenu({
         </Button>
       }
       dropdown={
-        <Column gap="2" padding="4" minWidth={18} maxHeight={28} style={{ overflowY: "auto" }}>
+        <Column gap="2" padding="4" minWidth="18rem" maxHeight="28rem" style={{ overflowY: "auto" }}>
           {ADD_GROUPS.map((group) => {
             const kinds = group.kinds.filter((kind) => !(nested && kind === "container"));
             if (kinds.length === 0) return null;

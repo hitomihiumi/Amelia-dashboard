@@ -159,7 +159,7 @@ export function ActionNodeForm({
         label={t("builder.actions.stopOnFailure")}
         description={t("builder.actions.stopOnFailureHint")}
         checked={!!step.stopOnFailure}
-        onToggle={() => onUpdateMeta({ stopOnFailure: !step.stopOnFailure })}
+        onCheckedChange={() => onUpdateMeta({ stopOnFailure: !step.stopOnFailure })}
       />
     </Column>
   );
@@ -270,7 +270,7 @@ function ActionBody({
           <Switch
             label={t("builder.actions.unpin")}
             checked={!!action.unpin}
-            onToggle={() => update({ unpin: !action.unpin || undefined })}
+            onCheckedChange={() => update({ unpin: !action.unpin || undefined })}
           />
           <Text variant="body-default-s" onBackground="neutral-weak">
             {t("builder.actions.pinHint")}
@@ -287,7 +287,7 @@ function ActionBody({
           max={SCENARIO_LIMITS.MAX_WAIT_SECONDS}
           step={1}
           value={action.waitSeconds ?? 1}
-          onChange={(v) => update({ waitSeconds: Number(v) || 1 })}
+          onValueChange={(v) => update({ waitSeconds: Number(v) || 1 })}
         />
       );
     case "random":
@@ -300,7 +300,7 @@ function ActionBody({
             max={SCENARIO_LIMITS.MAX_RANDOM_BRANCHES}
             step={1}
             value={action.branches ?? SCENARIO_LIMITS.MIN_RANDOM_BRANCHES}
-            onChange={(v) => update({ branches: Number(v) || SCENARIO_LIMITS.MIN_RANDOM_BRANCHES })}
+            onValueChange={(v) => update({ branches: Number(v) || SCENARIO_LIMITS.MIN_RANDOM_BRANCHES })}
           />
           <Text variant="body-default-s" onBackground="neutral-weak">
             {t("builder.actions.randomHint")}
@@ -332,7 +332,7 @@ function ActionBody({
           <SegmentedControl
             fillWidth
             value={String(action.autoArchiveDuration ?? 1440)}
-            onChange={(v) => update({ autoArchiveDuration: Number(v) as any })}
+            onValueChange={(v) => update({ autoArchiveDuration: Number(v) as any })}
             buttons={[
               { label: t("builder.actions.archive1h"), value: "60" },
               { label: t("builder.actions.archive24h"), value: "1440" },
@@ -379,7 +379,7 @@ function ActionBody({
           <Switch
             label={t("builder.actions.deleteOriginal")}
             checked={!!action.deleteOriginal}
-            onToggle={() => update({ deleteOriginal: !action.deleteOriginal })}
+            onCheckedChange={() => update({ deleteOriginal: !action.deleteOriginal })}
           />
           <NumberInput
             id={`${guildId}-delete-delay`}
@@ -388,7 +388,7 @@ function ActionBody({
             max={60000}
             step={100}
             value={action.deleteDelay ?? 0}
-            onChange={(v) => update({ deleteDelay: Number(v) || undefined })}
+            onValueChange={(v) => update({ deleteDelay: Number(v) || undefined })}
           />
         </>
       );
@@ -435,7 +435,7 @@ function MessageActionFields({
       label={t("builder.actions.ephemeral")}
       description={t(ephemeralHint)}
       checked={!!action.ephemeral}
-      onToggle={() => update({ ephemeral: !action.ephemeral })}
+      onCheckedChange={() => update({ ephemeral: !action.ephemeral })}
     />
   ) : null;
 
@@ -454,7 +454,7 @@ function MessageActionFields({
         <SegmentedControl
           fillWidth
           value={isLayout ? "layout" : "classic"}
-          onChange={(v) =>
+          onValueChange={(v) =>
             update({ layoutId: v === "layout" ? (action.layoutId ?? "") : undefined })
           }
           buttons={[
@@ -481,7 +481,7 @@ function MessageActionFields({
           />
           {action.type === "edit_message" && (
             <Feedback
-              variant="info"
+              tone="info"
               title={t("builder.actions.layout.editRuleTitle")}
               description={t("builder.actions.layout.editRuleText")}
             />
@@ -669,7 +669,7 @@ export function LayoutPicker({
       />
 
       {layoutId && !selected && (
-        <Feedback variant="warning" description={t("builder.actions.layout.gone")} />
+        <Feedback tone="warning" description={t("builder.actions.layout.gone")} />
       )}
 
       {selected && summary && (
@@ -724,14 +724,14 @@ export function LayoutPicker({
 
       {problems && problems.missingRefs > 0 && (
         <Feedback
-          variant="warning"
+          tone="warning"
           title={t("builder.actions.layout.missingRefs", { count: problems.missingRefs })}
           description={t("builder.actions.layout.fixInLayouts")}
         />
       )}
       {problems && problems.other > 0 && (
         <Feedback
-          variant="warning"
+          tone="warning"
           title={t("builder.actions.layout.otherIssues", { count: problems.other })}
           description={t("builder.actions.layout.fixInLayouts")}
         />
@@ -874,7 +874,7 @@ function ConditionsEditor({
         <SegmentedControl
           fillWidth
           value={logic}
-          onChange={(v) => onUpdate({ conditionLogic: v as "and" | "or" })}
+          onValueChange={(v) => onUpdate({ conditionLogic: v as "and" | "or" })}
           buttons={[
             { label: t("builder.conditions.logicAnd"), value: "and" },
             { label: t("builder.conditions.logicOr"), value: "or" },

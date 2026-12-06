@@ -1,7 +1,7 @@
 "use client";
 
 import { useUnsavedChanges } from "@/contexts/UnsavedChangesContext";
-import { Flex, Text, Button } from "@once-ui-system/core";
+import { Flex, Text, Button, Row } from "@once-ui-system/core";
 import { useEffect, useState } from "react";
 
 import styles from "./UnsavedBar.module.scss";
@@ -45,7 +45,7 @@ export function UnsavedBar() {
   }
 
   return (
-    <Flex
+    <Row
       position="fixed"
       bottom="0"
       left="0"
@@ -64,7 +64,6 @@ export function UnsavedBar() {
         vertical="center"
         horizontal="between"
         gap={"8"}
-        fillWidth
         maxWidth={"s"}
         style={{
           boxShadow: "0 8px 32px rgba(0, 0, 0, 0.12)",
@@ -77,15 +76,15 @@ export function UnsavedBar() {
           {t("common.unsaved.message")}
         </Text>
 
-        <Flex gap="16" className={styles.buttonRow}>
+        <Row gap="16" className={styles.buttonRow}>
           <Button variant="secondary" onClick={runCancel} disabled={isSaving} fillWidth>
             {t("common.actions.cancel")}
           </Button>
           <Button variant="primary" onClick={runSave} disabled={isSaving} fillWidth>
             {isSaving ? t("common.actions.saving") : t("common.actions.saveChanges")}
           </Button>
-        </Flex>
+        </Row>
       </Flex>
-    </Flex>
+    </Row>
   );
 }

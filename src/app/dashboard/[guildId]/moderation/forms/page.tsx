@@ -1,6 +1,6 @@
 import React from "react";
 import { getServerSession } from "next-auth";
-import { Feedback, Flex } from "@once-ui-system/core";
+import { Column, Feedback } from "@once-ui-system/core";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { authOptions } from "@/lib/auth";
 import { Guild } from "@/lib/db/Guild";
@@ -44,7 +44,7 @@ export default async function ModerationFormsPage({
   );
 
   return (
-    <Flex direction="column" gap="24">
+    <Column gap="24">
       <PageHeader
         title={t("moderation.forms.title")}
         description={t("moderation.forms.description")}
@@ -53,13 +53,13 @@ export default async function ModerationFormsPage({
       {loadError &&
         (loadError === DISCORD_SESSION_EXPIRED_ERROR ? (
           <Feedback
-            variant="danger"
+            tone="danger"
             title={t("moderation.errors.sessionExpiredTitle")}
             description={t("moderation.errors.sessionExpiredText")}
           />
         ) : (
           <Feedback
-            variant="danger"
+            tone="danger"
             title={t("moderation.errors.genericTitle")}
             description={loadError}
           />
@@ -72,6 +72,6 @@ export default async function ModerationFormsPage({
         defaultAppeal={appeal}
         textChannels={textChannels}
       />
-    </Flex>
+    </Column>
   );
 }

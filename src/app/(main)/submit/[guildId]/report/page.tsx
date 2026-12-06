@@ -21,7 +21,7 @@ export default async function ReportPage({
   if (!form.enabled) {
     return (
       <Feedback
-        variant="info"
+        tone="info"
         title={t("site.submit.report.closedTitle")}
         description={t("site.submit.report.closedDescription")}
       />
@@ -41,7 +41,7 @@ export default async function ReportPage({
   if (!access.allowed) {
     return (
       <Feedback
-        variant="danger"
+        tone="danger"
         title={t("site.submit.report.deniedTitle")}
         description={t("site.submit.report.deniedDescription")}
       />

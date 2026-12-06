@@ -112,7 +112,7 @@ export function BudgetBar({
       />
       {issueCount === undefined ? null : (
         <Tag
-          scheme={issueCount > 0 ? "danger" : "success"}
+          tone={issueCount > 0 ? "danger" : "success"}
           size="m"
           prefixIcon={issueCount > 0 ? "danger" : "check"}
           label={

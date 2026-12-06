@@ -43,11 +43,11 @@ export async function AttentionPanel({
       description={t("admin.overview.attention.description")}
       aside={
         total === 0 ? (
-          <Tag scheme="success" size="m">
+          <Tag tone="success" size="m">
             {t("admin.overview.attention.allClear")}
           </Tag>
         ) : (
-          <Tag scheme="warning" size="m">
+          <Tag tone="warning" size="m">
             {t("admin.overview.attention.items", { count: total })}
           </Tag>
         )

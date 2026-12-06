@@ -1,6 +1,6 @@
 import React from "react";
 import { getServerSession } from "next-auth";
-import { Feedback, Flex } from "@once-ui-system/core";
+import { Column, Feedback } from "@once-ui-system/core";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { authOptions } from "@/lib/auth";
 import { Guild } from "@/lib/db/Guild";
@@ -122,7 +122,7 @@ export default async function ModerationSettingsPage({
   const autoModOn = AUTOMOD_KINDS.some((kind) => autoModeration[kind]?.enabled);
 
   return (
-    <Flex direction="column" gap="24">
+    <Column gap="24">
       <PageHeader
         title={t("moderation.settings.title")}
         description={t("moderation.settings.description")}
@@ -131,13 +131,13 @@ export default async function ModerationSettingsPage({
       {loadError &&
         (loadError === DISCORD_SESSION_EXPIRED_ERROR ? (
           <Feedback
-            variant="danger"
+            tone="danger"
             title={t("moderation.errors.sessionExpiredTitle")}
             description={t("moderation.errors.sessionExpiredText")}
           />
         ) : (
           <Feedback
-            variant="danger"
+            tone="danger"
             title={t("moderation.errors.genericTitle")}
             description={loadError}
           />
@@ -145,7 +145,7 @@ export default async function ModerationSettingsPage({
 
       {autoModError === "permissions" && autoModOn && (
         <Feedback
-          variant="warning"
+          tone="warning"
           title={t("moderation.settings.autoMod.permissionsTitle")}
           description={t("moderation.settings.autoMod.permissionsText")}
         />
@@ -159,6 +159,6 @@ export default async function ModerationSettingsPage({
         textChannels={textChannels}
         roles={roles}
       />
-    </Flex>
+    </Column>
   );
 }

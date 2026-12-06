@@ -95,7 +95,7 @@ function BackgroundForm({
       <SegmentedControl
         fillWidth
         value={background.type}
-        onChange={(type) => {
+        onValueChange={(type) => {
           if (type === background.type) return;
           const next = BACKGROUND_DEFAULTS[type as BannerBackground["type"]];
           // The colour the author picked carries over to the new kind.
@@ -333,7 +333,7 @@ export function BannerEditor({ guildId, banner, stats, onChange }: BannerEditorP
                   </Button>
                 }
                 dropdown={
-                  <Column gap="2" padding="4" minWidth={14}>
+                  <Column gap="2" padding="4" minWidth="14rem">
                     {LAYER_TYPES.map((type) => (
                       <Option
                         key={type}
@@ -490,7 +490,7 @@ export function BannerEditor({ guildId, banner, stats, onChange }: BannerEditorP
     >
       <Column fillWidth gap="16">
         <Row fillWidth gap="12" wrap vertical="start">
-          <Column flex="2" minWidth={16} style={{ flexBasis: 240 }}>
+          <Column flex="2" minWidth="16rem" style={{ flexBasis: 240 }}>
             <Input
               id="banner-name"
               label={t("banners.editor.name")}
@@ -499,7 +499,7 @@ export function BannerEditor({ guildId, banner, stats, onChange }: BannerEditorP
               onChange={(e) => update({ name: e.target.value })}
             />
           </Column>
-          <Column flex="1" minWidth={16} style={{ flexBasis: 200 }}>
+          <Column flex="1" minWidth="16rem" style={{ flexBasis: 200 }}>
             <LabelSelect
               id="banner-timezone"
               label={t("banners.editor.timezone")}

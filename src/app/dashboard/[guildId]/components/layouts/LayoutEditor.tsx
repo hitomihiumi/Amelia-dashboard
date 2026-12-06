@@ -353,7 +353,7 @@ export function LayoutEditor({
           className={styles.editor}
           onDrop={commitDrop}
           onDragOver={(e) => {
-            // The gaps between blocks keep the last valid drop target.
+            // The gaps vertical="between" blocks keep the last valid drop target.
             if (dragRef.current && dropRef.current) e.preventDefault();
           }}
           onDragLeave={(e) => {

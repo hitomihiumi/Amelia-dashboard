@@ -248,7 +248,6 @@ export function ModerationForm({
           <Grid
             fillWidth
             gap="16"
-            minWidth={0}
             className={styles.labels}
             style={FIELDS_GRID}
           >
@@ -286,7 +285,7 @@ export function ModerationForm({
           <Row fillWidth gap="12" vertical="center">
             <Switch
               checked={settings.dm_notify}
-              onToggle={() =>
+              onCheckedChange={() =>
                 setSettings((prev) => ({ ...prev, dm_notify: !prev.dm_notify }))
               }
             />
@@ -313,7 +312,7 @@ export function ModerationForm({
             value={settings.warn_expiry}
             min={0}
             max={365}
-            onChange={(value: number) =>
+            onValueChange={(value: number) =>
               setSettings((prev) => ({
                 ...prev,
                 warn_expiry: Number(value) || 0,
@@ -326,7 +325,6 @@ export function ModerationForm({
               <Grid
                 fillWidth
                 gap="12"
-                minWidth={0}
                 style={{
                   gridTemplateColumns:
                     "repeat(auto-fill, minmax(min(100%, 300px), 1fr))",
@@ -350,7 +348,7 @@ export function ModerationForm({
                       </Text>
                       <IconButton
                         icon="trash"
-                        variant="danger"
+                        tone="danger"
                         size="s"
                         onClick={() => removeThreshold(index)}
                         tooltip={t("moderation.settings.escalation.removeRule")}
@@ -367,7 +365,7 @@ export function ModerationForm({
                         value={rule.count}
                         min={1}
                         max={100}
-                        onChange={(value: number) =>
+                        onValueChange={(value: number) =>
                           updateThreshold(index, { count: Number(value) || 1 })
                         }
                       />
@@ -377,7 +375,7 @@ export function ModerationForm({
                         value={rule.punishment.time}
                         min={0}
                         max={2419200}
-                        onChange={(value: number) =>
+                        onValueChange={(value: number) =>
                           updateThreshold(index, {
                             punishment: {
                               ...rule.punishment,
@@ -394,7 +392,7 @@ export function ModerationForm({
                         label: option.label,
                       }))}
                       value={rule.punishment.type}
-                      onChange={(value) =>
+                      onValueChange={(value) =>
                         updateThreshold(index, {
                           punishment: {
                             ...rule.punishment,
@@ -615,7 +613,7 @@ function AutoModerationSection({
       switcher={
         <Row gap="12" vertical="center">
           {rule.enabled && state && (
-            <Tag scheme={STATE_SCHEME[state]} size="s" radius="full">
+            <Tag tone={STATE_SCHEME[state]} size="s" radius="full">
               <Text variant="label-default-xs">
                 {t(`moderation.automod.state.${state}`)}
               </Text>
@@ -623,7 +621,7 @@ function AutoModerationSection({
           )}
           <Switch
             checked={rule.enabled}
-            onToggle={() => update({ enabled: !rule.enabled })}
+            onCheckedChange={() => update({ enabled: !rule.enabled })}
           />
         </Row>
       }
@@ -645,11 +643,11 @@ function AutoModerationSection({
       {children && <Line />}
 
       <Column fillWidth gap="8">
-        <Grid fillWidth minWidth={0} style={TOGGLES_GRID}>
+        <Grid fillWidth style={TOGGLES_GRID}>
           <Row fillWidth gap="12" vertical="center">
             <Switch
               checked={rule.delete_message}
-              onToggle={() => update({ delete_message: !rule.delete_message })}
+              onCheckedChange={() => update({ delete_message: !rule.delete_message })}
             />
             <Text variant="label-default-s">
               {t("moderation.settings.autoMod.deleteMessage")}
@@ -659,7 +657,7 @@ function AutoModerationSection({
           <Row fillWidth gap="12" vertical="center">
             <Switch
               checked={rule.moderation_immune}
-              onToggle={() =>
+              onCheckedChange={() =>
                 update({ moderation_immune: !rule.moderation_immune })
               }
             />
@@ -677,7 +675,6 @@ function AutoModerationSection({
       <Grid
         fillWidth
         gap="16"
-        minWidth={0}
         className={styles.labels}
         style={FIELDS_GRID}
       >
@@ -714,7 +711,6 @@ function AutoModerationSection({
       <Grid
         fillWidth
         gap="16"
-        minWidth={0}
         className={styles.labels}
         style={FIELDS_GRID}
       >
@@ -765,7 +761,7 @@ function AutoModerationSection({
             label: option.label,
           }))}
           value={rule.punishment.type}
-          onChange={(value) =>
+          onValueChange={(value) =>
             update({
               punishment: { ...rule.punishment, type: value as PunishmentType },
             })
@@ -774,7 +770,6 @@ function AutoModerationSection({
         <Grid
           fillWidth
           gap="16"
-          minWidth={0}
           className={styles.labels}
           style={FIELDS_GRID}
         >
@@ -784,7 +779,7 @@ function AutoModerationSection({
             value={rule.punishment.time}
             min={0}
             max={2419200}
-            onChange={(value: number) =>
+            onValueChange={(value: number) =>
               update({
                 punishment: { ...rule.punishment, time: Number(value) || 0 },
               })
@@ -1033,12 +1028,12 @@ function ProfanityEditors({
         <Text variant="label-default-s">
           {t("moderation.settings.profanity.presets")}
         </Text>
-        <Grid fillWidth minWidth={0} style={TOGGLES_GRID}>
+        <Grid fillWidth style={TOGGLES_GRID}>
           {PRESETS.map((preset) => (
             <Checkbox
               key={preset}
               checked={rule.presets.includes(preset)}
-              onToggle={() => toggle(preset)}
+              onCheckedChange={() => toggle(preset)}
               label={t(`moderation.settings.profanity.preset.${preset}.title`)}
               description={t(
                 `moderation.settings.profanity.preset.${preset}.description`,
@@ -1083,7 +1078,7 @@ function MentionSpamEditors({
           value={rule.limit}
           min={1}
           max={AUTOMOD_LIMITS.mentionLimit}
-          onChange={(value: number) =>
+          onValueChange={(value: number) =>
             onChange({
               limit: Math.min(
                 Math.max(Math.floor(Number(value)) || 1, 1),
@@ -1102,7 +1097,7 @@ function MentionSpamEditors({
       <Row fillWidth gap="12" vertical="center">
         <Switch
           checked={rule.raid_protection}
-          onToggle={() => onChange({ raid_protection: !rule.raid_protection })}
+          onCheckedChange={() => onChange({ raid_protection: !rule.raid_protection })}
         />
         <Column gap="4">
           <Text variant="label-default-s">
@@ -1269,7 +1264,7 @@ function LinkWhitelist({
       {probe.trim() &&
         (probeMatch ? (
           <Feedback
-            variant="success"
+            tone="success"
             title={t("moderation.settings.whitelist.allowedTitle")}
             description={t("moderation.settings.whitelist.allowedText", {
               pattern: probeMatch,
@@ -1277,7 +1272,7 @@ function LinkWhitelist({
           />
         ) : (
           <Feedback
-            variant="warning"
+            tone="warning"
             title={t("moderation.settings.whitelist.moderatedTitle")}
             description={t("moderation.settings.whitelist.moderatedText")}
           />

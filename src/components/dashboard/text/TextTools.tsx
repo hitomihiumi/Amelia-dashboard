@@ -1,6 +1,6 @@
 "use client";
 
-import { Column, Flex, Row } from "@once-ui-system/core";
+import { Column, Row } from "@once-ui-system/core";
 import type { ReactNode } from "react";
 import { applyToField, type ApplyEdit } from "./applyEdit";
 import { EmojiMenu, TextToolbar } from "./TextToolbar";
@@ -51,7 +51,7 @@ export function TextTools({
 
   if (multiline) {
     return (
-      <Column fillWidth minWidth={0} gap="4">
+      <Column fillWidth gap="4">
         <TextToolbar
           apply={apply}
           format={format}
@@ -68,12 +68,12 @@ export function TextTools({
 
   // A one-line input keeps its character count on the right, so the tools sit beside it.
   return (
-    <Row fillWidth minWidth={0} gap="4" vertical="start">
+    <Row fillWidth gap="4" vertical="start">
       <Column flex="1" minWidth={0}>
         {children}
       </Column>
       {/* The field is 56px tall, the buttons 32px. */}
-      <Flex marginTop="8" gap="2" style={{ flexShrink: 0 }}>
+      <Row marginTop="8" gap="2" style={{ flexShrink: 0 }}>
         {placeholders ? (
           <PlaceholderMenu
             apply={apply}
@@ -84,7 +84,7 @@ export function TextTools({
           />
         ) : null}
         {emoji ? <EmojiMenu apply={apply} guildId={guildId} unicodeOnly={emoji === "unicode"} size="m" /> : null}
-      </Flex>
+      </Row>
     </Row>
   );
 }

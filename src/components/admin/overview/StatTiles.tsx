@@ -1,5 +1,11 @@
 import React from "react";
-import { Column, Grid, RevealFx, Row, Text } from "@once-ui-system/core";
+import {
+  Column,
+  Grid,
+  Row,
+  Text,
+} from "@once-ui-system/core";
+import { RevealFx } from "@once-ui-system/fx";
 import type { StatusMetrics } from "@/lib/status/status";
 import type { IconName } from "@/resources/icons";
 import { getFormatters, getT } from "@/i18n/server";

@@ -1,6 +1,6 @@
 import { Guild } from "@/lib/db/Guild";
 import { GeneralForm } from "./GeneralForm";
-import { Flex } from "@once-ui-system/core";
+import { Column } from "@once-ui-system/core";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { getT } from "@/i18n/server";
 
@@ -16,7 +16,7 @@ export default async function GeneralSettingsPage({
   const settings = await guild.get("settings");
 
   return (
-    <Flex direction="column" gap="24">
+    <Column gap="24">
       <PageHeader title={t("settings.general.title")} description={t("settings.general.description")} />
 
       <GeneralForm
@@ -24,6 +24,6 @@ export default async function GeneralSettingsPage({
         defaultPrefix={settings.prefix}
         defaultLanguage={settings.language}
       />
-    </Flex>
+    </Column>
   );
 }

@@ -89,7 +89,7 @@ const BlockCard = memo(function BlockCard({
       className={`${styles.card} ${block.type === "container" ? styles.containerCard : ""}`}
       style={accent ? ({ "--layout-accent": accent } as React.CSSProperties) : undefined}
       onFocus={(e) => {
-        // Only the innermost card claims the focus, not the container around it.
+        // Only the innermost card claims the focus, not the container vertical="around" it.
         if (!selected && (e.target as HTMLElement).closest("[data-block-card]") === e.currentTarget) {
           actions.select(block.id);
         }
@@ -159,7 +159,7 @@ const BlockCard = memo(function BlockCard({
             ) : null}
           </Column>
           {issues.length > 0 ? (
-            <Tag scheme="danger" size="s" prefixIcon="danger" label={String(issues.length)} />
+            <Tag tone="danger" size="s" prefixIcon="danger" label={String(issues.length)} />
           ) : null}
         </Row>
 
@@ -210,7 +210,7 @@ const BlockCard = memo(function BlockCard({
       </Row>
 
       {collapsed ? null : (
-        <Column fillWidth gap="12" paddingTop="4" paddingX="12" paddingBottom="12" minWidth="0">
+        <Column fillWidth gap="12" paddingTop="4" paddingX="12" paddingBottom="12">
           {issues.length > 0 ? <IssueList issues={issues} context={issueContext} /> : null}
 
           {block.type === "text" && <TextBlockEditor block={block} invalid={invalid} onChange={onChange} />}
@@ -279,7 +279,7 @@ export function BlockList({
     ) : null;
 
   return (
-    <Column fillWidth gap="8" minWidth="0">
+    <Column fillWidth gap="8">
       {rows.map(({ block, visibleIndex }, index) => (
         <Fragment key={block.id}>
           {block.id !== dragId ? indicator(visibleIndex) : null}

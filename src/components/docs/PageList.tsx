@@ -98,7 +98,7 @@ export async function PageList({
             padding="2"
             gap="16"
             s={{ direction: "column" }}
-            border="neutral-alpha-weak"
+            border
             fillWidth
             {...rest}
           >
@@ -106,7 +106,7 @@ export async function PageList({
               <Media
                 priority
                 sizes="480px"
-                border="neutral-alpha-weak"
+                border
                 cursor="interactive"
                 radius="m"
                 src={page.metadata.image}

@@ -10,12 +10,12 @@ import {
   Grid,
   IconButton,
   Input,
-  RevealFx,
   Row,
   Tag,
   Text,
   useToast,
 } from "@once-ui-system/core";
+import { RevealFx } from "@once-ui-system/fx";
 import { useRouter } from "next/navigation";
 import type { GuildActionState } from "@/types/dashboard";
 import { revokeModerationCase } from "../actions";
@@ -172,7 +172,7 @@ export function CasesClient({
       {items.length === 0 && (
         <RevealFx delay={200} translateY={-0.5} fillWidth>
           <Feedback
-            variant="info"
+            tone="info"
             title={t("moderation.cases.emptyTitle")}
             description={t("moderation.cases.emptyText")}
           />
@@ -182,7 +182,6 @@ export function CasesClient({
       {items.length > 0 && (
         <Grid
           fillWidth
-          minWidth={0}
           className={styles.board}
           style={
             {
@@ -225,10 +224,9 @@ export function CasesClient({
                     padding="0"
                     radius="l"
                     fillWidth
-                    minWidth={0}
                     className={styles.card}
                   >
-                    <Grid fillWidth minWidth={0} className={styles.row}>
+                    <Grid fillWidth className={styles.row}>
                       <Text
                         style={{ gridArea: "num" }}
                         variant="heading-strong-s"
@@ -236,7 +234,7 @@ export function CasesClient({
                         #{item.caseNumber}
                       </Text>
                       <Tag
-                        scheme={TYPE_SCHEME[item.type] ?? "neutral"}
+                        tone={TYPE_SCHEME[item.type] ?? "neutral"}
                         style={{ gridArea: "type", justifySelf: "start" }}
                       >
                         {item.typeLabel}
@@ -280,7 +278,7 @@ export function CasesClient({
                         {format.dateTime(item.createdAt, COMPACT_DATE)}
                       </Text>
                       <Tag
-                        scheme={item.active ? "danger" : "neutral"}
+                        tone={item.active ? "danger" : "neutral"}
                         className={styles.status}
                         style={{ gridArea: "status" }}
                       >
@@ -319,8 +317,7 @@ export function CasesClient({
         <RevealFx delay={200} translateY={-0.5} fillWidth>
           <Row
             wrap
-            vertical="center"
-            horizontal="center"
+            center
             style={{ gap: "var(--static-space-8) var(--static-space-16)" }}
           >
             <Button
@@ -431,7 +428,7 @@ function CaseDetail({
             type: item.typeLabel,
           })}
         </Text>
-        <Tag scheme={item.active ? "danger" : "neutral"}>
+        <Tag tone={item.active ? "danger" : "neutral"}>
           {item.active
             ? t("moderation.cases.active")
             : t("moderation.cases.closed")}
@@ -473,7 +470,7 @@ function CaseDetail({
             onChange={(e) => setReason(e.target.value)}
           />
           <Row horizontal="end" className={styles.revokeActions}>
-            <Button variant="danger" disabled={pending} onClick={revoke}>
+            <Button tone="danger" disabled={pending} onClick={revoke}>
               {t("moderation.cases.revoke")}
             </Button>
           </Row>

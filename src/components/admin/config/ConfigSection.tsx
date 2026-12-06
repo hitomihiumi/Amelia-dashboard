@@ -90,7 +90,7 @@ export function SectionIndex({ entries, dirty }: { entries: IndexEntry[]; dirty:
       as="nav"
       position="sticky"
       top="24"
-      width={13.5}
+      width="13.5rem"
       gap="8"
       aria-label={t("admin.config.index")}
       className={styles.index}
@@ -120,8 +120,8 @@ export function SectionIndex({ entries, dirty }: { entries: IndexEntry[]; dirty:
                 </Text>
                 {dirty.has(entry.id) && (
                   <Row
-                    width={0.5}
-                    height={0.5}
+                    width="0.5rem"
+                    height="0.5rem"
                     radius="full"
                     solid="warning-strong"
                     role="img"

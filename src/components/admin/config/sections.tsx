@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Column, Flex, Icon, IconButton, Row, Switch, Text } from "@once-ui-system/core";
+import { Column, Icon, IconButton, Row, Switch, Text } from "@once-ui-system/core";
 import {
   BANNER_VARIANTS,
   CONFIG_DEFAULTS,
@@ -74,9 +74,9 @@ export function BannerSection({ state, update }: SectionProps) {
             {t("admin.config.banner.show")}
           </Text>
           <Switch
-            ariaLabel={t("admin.config.banner.show")}
+            aria-label={t("admin.config.banner.show")}
             checked={state.bannerEnabled}
-            onToggle={() => update({ bannerEnabled: !state.bannerEnabled })}
+            onCheckedChange={() => update({ bannerEnabled: !state.bannerEnabled })}
           />
         </Row>
       }
@@ -335,9 +335,9 @@ export function StatusSection({ state, update }: SectionProps) {
           </Text>
         </Column>
         <Switch
-          ariaLabel={t("admin.config.status.maintenance")}
+          aria-label={t("admin.config.status.maintenance")}
           checked={state.maintenance}
-          onToggle={() => update({ maintenance: !state.maintenance })}
+          onCheckedChange={() => update({ maintenance: !state.maintenance })}
         />
       </Row>
 
@@ -403,10 +403,10 @@ export function StatusSection({ state, update }: SectionProps) {
               <Row fillWidth vertical="center" gap="12" wrap>
                 <Row flex={1} gap="12" vertical="center">
                   {tone === "neutral" ? (
-                    <Flex
+                    <Row
                       aria-hidden
-                      width={0.5}
-                      height={0.5}
+                      width="0.5rem"
+                      height="0.5rem"
                       radius="full"
                       border="neutral-strong"
                     />

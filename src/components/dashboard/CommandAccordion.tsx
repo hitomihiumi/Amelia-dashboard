@@ -108,7 +108,7 @@ const CommandAccordion = forwardRef<AccordionHandle, CommandAccordionProps>(
           role="button"
         >
           <Row center gap={"16"} style={{ minWidth: 0 }}>
-            <Flex
+            <Row
               background={"neutral-alpha-weak"}
               style={{ flexShrink: 0 }}
               padding={"8"}
@@ -129,7 +129,7 @@ const CommandAccordion = forwardRef<AccordionHandle, CommandAccordionProps>(
                 size={size === "s" ? "xs" : "s"}
                 onBackground={"brand-strong"}
               />
-            </Flex>
+            </Row>
             <Column center style={{ minWidth: 0 }}>
               <Row fillWidth textVariant="body-strong-s">
                 {title}

@@ -9,7 +9,7 @@ import type { Translator } from "@/i18n/translate";
 export const ResponsibleBanner = memo(function ResponsibleBanner({ t }: { t: Translator }) {
   return (
     <Feedback
-      variant="warning"
+      tone="warning"
       icon="warning"
       title={t("slots.banner.title")}
       description={t("slots.banner.text")}

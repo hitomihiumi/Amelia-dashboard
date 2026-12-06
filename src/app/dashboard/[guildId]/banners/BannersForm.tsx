@@ -20,16 +20,15 @@ import {
   Column,
   DropdownWrapper,
   Feedback,
-  Flex,
   Grid,
   Option,
-  RevealFx,
   Row,
   SegmentedControl,
   Switch,
   Text,
   useToast,
 } from "@once-ui-system/core";
+import { RevealFx } from "@once-ui-system/fx";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { requestBannerRefresh, updateBannerSettings } from "./actions";
@@ -181,8 +180,7 @@ export function BannersForm({ guildId, defaultSettings, context }: BannersFormPr
       <SectionGrid>
         <SectionGrid.Full>
           <RevealFx translateY={-0.5} fillWidth>
-            <Flex
-              direction="column"
+            <Column
               padding="20"
               border="neutral-medium"
               radius="l"
@@ -201,10 +199,10 @@ export function BannersForm({ guildId, defaultSettings, context }: BannersFormPr
                 </Row>
                 <Switch
                   checked={draft.enabled}
-                  onToggle={() => update({ enabled: !draft.enabled })}
+                  onCheckedChange={() => update({ enabled: !draft.enabled })}
                 />
               </Row>
-            </Flex>
+            </Column>
           </RevealFx>
         </SectionGrid.Full>
 
@@ -217,20 +215,20 @@ export function BannersForm({ guildId, defaultSettings, context }: BannersFormPr
         >
           {context.canHaveBanner === false ? (
             <Feedback
-              variant="warning"
+              tone="warning"
               title={t("banners.status.boostTitle")}
               description={t("banners.status.boostText", { tier: context.boostTier ?? 0 })}
             />
           ) : null}
           {status.error ? (
             <Feedback
-              variant="danger"
+              tone="danger"
               title={errorText(status.error_code)}
               description={status.error}
             />
           ) : status.last_ok ? (
             <Feedback
-              variant="success"
+              tone="success"
               description={t("banners.status.lastOk", {
                 time: format.dateTime(new Date(status.last_ok), {
                   dateStyle: "medium",
@@ -241,7 +239,7 @@ export function BannersForm({ guildId, defaultSettings, context }: BannersFormPr
           ) : null}
 
           <Row fillWidth gap="16" wrap vertical="start">
-            <Column flex="1" minWidth={16} style={{ flexBasis: 220 }}>
+            <Column flex="1" minWidth="16rem" style={{ flexBasis: 220 }}>
               <LabelSelect
                 id="banner-interval"
                 label={t("banners.delivery.interval")}
@@ -258,12 +256,12 @@ export function BannersForm({ guildId, defaultSettings, context }: BannersFormPr
                 {t("banners.delivery.intervalHint")}
               </Text>
             </Column>
-            <Column flex="1" gap="4" minWidth={16} style={{ flexBasis: 220 }}>
+            <Column flex="1" gap="4" minWidth="16rem" style={{ flexBasis: 220 }}>
               <Text variant="label-default-s">{t("banners.delivery.window")}</Text>
               <SegmentedControl
                 fillWidth
                 value={String(draft.activity_window)}
-                onChange={(value) => update({ activity_window: Number(value) })}
+                onValueChange={(value) => update({ activity_window: Number(value) })}
                 buttons={[
                   { label: t("banners.delivery.hours", { count: 1 }), value: "60" },
                   { label: t("banners.delivery.hours", { count: 2 }), value: "120" },
@@ -343,7 +341,7 @@ export function BannersForm({ guildId, defaultSettings, context }: BannersFormPr
             <>
               <Row fillWidth horizontal="between" vertical="center" gap="8" wrap>
                 <Feedback
-                  variant="info"
+                  tone="info"
                   description={t("banners.editor.sampleNote")}
                   style={{ flex: "1 1 320px" }}
                 />
@@ -358,7 +356,7 @@ export function BannersForm({ guildId, defaultSettings, context }: BannersFormPr
                       </Button>
                     }
                     dropdown={
-                      <Column gap="2" padding="4" minWidth={18}>
+                      <Column gap="2" padding="4" minWidth="18rem">
                         <Text
                           variant="body-default-xs"
                           onBackground="neutral-weak"

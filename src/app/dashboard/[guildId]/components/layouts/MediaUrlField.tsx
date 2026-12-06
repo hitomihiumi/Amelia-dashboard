@@ -101,7 +101,7 @@ export function MediaUrlField({
   const hasPlaceholder = /\{[a-zA-Z][\w.]*\}/.test(value);
 
   return (
-    <Row fillWidth gap="12" minWidth="0" vertical="start">
+    <Row fillWidth gap="12" vertical="start">
       <MediaThumb url={value} />
       <Column flex="1" gap="8" minWidth="0">
         <TextTools

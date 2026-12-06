@@ -57,14 +57,14 @@ export function ServersFilters({ search, status, sort }: Props) {
         fillWidth={false}
         aria-label={t("adminServers.filters.status")}
         value={status}
-        onChange={(value) => apply({ status: value as ServerStatus })}
+        onValueChange={(value) => apply({ status: value as ServerStatus })}
         buttons={STATUSES.map((value) => ({ value, label: t(`adminServers.status.${value}`) }))}
       />
       <SegmentedControl
         fillWidth={false}
         aria-label={t("adminServers.filters.sort")}
         value={sort}
-        onChange={(value) => apply({ sort: value as ServerSort })}
+        onValueChange={(value) => apply({ sort: value as ServerSort })}
         buttons={SORTS.map((value) => ({ value, label: t(`adminServers.sort.${value}`) }))}
       />
     </Row>

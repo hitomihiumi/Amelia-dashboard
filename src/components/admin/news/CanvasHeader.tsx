@@ -68,7 +68,6 @@ export function CanvasHeader({
   return (
     <Column
       as="header"
-      fillWidth
       maxWidth="s"
       gap="12"
       paddingX="24"
@@ -260,7 +259,7 @@ function CoverBlock({
           fillWidth
           center
           gap="8"
-          height={3.5}
+          height="3.5rem"
           radius="l"
           background="transparent"
           border="neutral-alpha-strong"

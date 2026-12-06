@@ -23,7 +23,6 @@ export function SectionGrid({
   return (
     <Grid
       fillWidth
-      minWidth={0}
       gap={gap}
       className={`${styles.grid} ${styles[`cols${columns}`]}`}
     >

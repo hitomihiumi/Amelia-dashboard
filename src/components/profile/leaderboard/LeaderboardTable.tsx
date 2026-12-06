@@ -85,7 +85,7 @@ export function LeaderboardTable({
                 {name}
               </Text>
               {isViewer && (
-                <Tag size="s" scheme="brand" style={{ flexShrink: 0 }}>
+                <Tag size="s" tone="brand" style={{ flexShrink: 0 }}>
                   {labels.you}
                 </Tag>
               )}

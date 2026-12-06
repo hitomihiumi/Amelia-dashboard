@@ -5,14 +5,13 @@ import {
   Button,
   Column,
   Feedback,
-  Flex,
   Icon,
   Input,
-  RevealFx,
   Row,
   Tag,
   Text,
 } from "@once-ui-system/core";
+import { RevealFx } from "@once-ui-system/fx";
 import { authOptions } from "@/lib/auth";
 import { getT } from "@/i18n/server";
 import { PRIVATE_METADATA } from "@/lib/seo/metadata";
@@ -92,8 +91,8 @@ export default async function ScraperLookupPage({
   }
 
   return (
-    <Flex fillWidth horizontal="center" paddingY="40" paddingX="16">
-      <Column maxWidth="l" fillWidth gap="24">
+    <Row fillWidth horizontal="center" paddingY="40" paddingX="16">
+      <Column maxWidth="l" gap="24">
         <RevealFx translateY={-0.5}>
           <Row fillWidth horizontal="between" vertical="center" gap="16" wrap>
             <Row gap="16" vertical="center">
@@ -174,7 +173,7 @@ export default async function ScraperLookupPage({
                 )}
                 {outcome.kind === "error" && (
                   <Feedback
-                    variant={outcome.message === "noResults" ? "info" : "danger"}
+                    tone={outcome.message === "noResults" ? "info" : "danger"}
                     description={t(`scrapers.lookup.${outcome.message}`)}
                   />
                 )}
@@ -196,7 +195,7 @@ export default async function ScraperLookupPage({
                   {STATUSES.map((status) => (
                     <Column key={status} gap="8">
                       <Row>
-                        <Tag size="s" scheme={STATUS_SCHEME[status]}>
+                        <Tag size="s" tone={STATUS_SCHEME[status]}>
                           {t(`scrapers.lookup.status.${status}`)}
                         </Tag>
                       </Row>
@@ -219,6 +218,6 @@ export default async function ScraperLookupPage({
           </>
         )}
       </Column>
-    </Flex>
+    </Row>
   );
 }
