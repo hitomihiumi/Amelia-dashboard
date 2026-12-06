@@ -95,6 +95,18 @@ export function buildPreviewForStep(
           ? t("builder.preview.roleRemoved", { role: `<@&${role.id}>` })
           : t("builder.preview.roleRemovedGeneric"),
       };
+    case "toggle_role":
+      return {
+        content: role
+          ? t("builder.preview.roleToggled", { role: `<@&${role.id}>` })
+          : t("builder.preview.roleToggledGeneric"),
+      };
+    case "set_nickname":
+      return {
+        content: action.nickname
+          ? t("builder.preview.nicknameSet", { nickname: action.nickname })
+          : t("builder.preview.nicknameReset"),
+      };
     case "create_thread":
       return {
         embeds: [

@@ -2,6 +2,12 @@ import type { IconName as CoreIconName } from "@once-ui-system/core";
 import { IconType } from "react-icons";
 
 import {
+  IoSwapHorizontalOutline,
+  IoIdCardOutline,
+  IoHappyOutline,
+  IoPinOutline,
+  IoTimerOutline,
+  IoShuffleOutline,
   IoLogOut,
   IoChevronBack,
   IoFolderOpen,
@@ -144,6 +150,12 @@ export const iconLibrary = {
   actionDelete: IoTrashOutline,
   actionReply: IoChatboxEllipsesOutline,
   actionBroadcast: IoMegaphoneOutline,
+  actionRoleToggle: IoSwapHorizontalOutline,
+  actionNickname: IoIdCardOutline,
+  actionReaction: IoHappyOutline,
+  actionPin: IoPinOutline,
+  actionWait: IoTimerOutline,
+  actionRandom: IoShuffleOutline,
   trigger: IoPlayForwardOutline,
   play: IoPlayOutline,
   redo: IoArrowRedoOutline,
@@ -244,6 +256,12 @@ declare module "@once-ui-system/core" {
     actionDelete: true;
     actionReply: true;
     actionBroadcast: true;
+    actionRoleToggle: true;
+    actionNickname: true;
+    actionReaction: true;
+    actionPin: true;
+    actionWait: true;
+    actionRandom: true;
     trigger: true;
     play: true;
     redo: true;

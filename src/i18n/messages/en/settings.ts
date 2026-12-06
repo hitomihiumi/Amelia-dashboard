@@ -254,6 +254,15 @@ export const settings = {
     namePlaceholder: "Private Room",
     nameHintBefore: "Use",
     nameHintAfter: "to include user name in the channel name.",
+    modeTitle: "WHEN THE OWNER JOINS AGAIN",
+    modeDescription:
+      'What happens when someone who already owns a room joins the "Join to Create" channel again.',
+    modeReturn: "Back to their room",
+    modeNew: "New room",
+    modeReturnHint:
+      "The owner is moved back into the room they already own, as long as it still exists. A new room is only created when they have none.",
+    modeNewHint:
+      "The owner always gets a new room. Their old room is handed to a random member who is still in it, or deleted when it is empty.",
     errors: {
       nameEmpty: "Default room name cannot be empty.",
       nameTooLong: "Default room name is too long (max 100 characters).",
@@ -262,6 +271,7 @@ export const settings = {
       missingGuild: "Missing guild ID.",
       invalidIds: "Auto-setup created channels but returned invalid IDs.",
       autoSetupInternal: "Internal server error during auto-setup.",
+      modeInvalid: "Unknown room mode.",
     },
   },
   commands: {
@@ -273,6 +283,27 @@ export const settings = {
     blacklist: "Blacklisted Roles (Always Denied)",
     allowedCount: "Allowed: {count}",
     deniedCount: "Denied: {count}",
+    commandCount: "{count, plural, one {# command} other {# commands}}",
+    changedCount: "{count, plural, one {# changed} other {# changed}}",
+    syncFailed:
+      "Saved, but the commands on the server could not be updated: the bot applies the new permissions the next time it starts.",
+    perCommandHint:
+      "Each moderation command has its own settings. By default a command needs the Discord permission that matches what it does: /purge — Manage Messages, /ban and /unban — Ban Members, /kick — Kick Members, /slowmode — Manage Channels, the rest — Moderate Members. The bot applies the required permission to the command on your server: Discord shows it only to members who hold it.",
+    mod: {
+      warn: "Warn a member.",
+      unwarn: "Revoke an active case by its number.",
+      mute: "Time out a member.",
+      unmute: "Remove the time out from a member.",
+      kick: "Kick a member from the server.",
+      ban: "Ban a user, permanently or for a limited time.",
+      unban: "Lift a ban.",
+      purge: "Bulk delete recent messages in a channel.",
+      slowmode: "Set the slowmode of a channel.",
+      note: "Attach a private note to a user.",
+      case: "Show a moderation case by its number.",
+      cases: "Moderation history of a user or of the server.",
+      link: "Post the links to the report and appeal forms.",
+    },
     saved: "Permissions updated successfully",
     saveFailed: "Update failed",
     items: {
@@ -290,7 +321,7 @@ export const settings = {
       },
       mod: {
         label: "Moderation",
-        description: "Commands for moderation like ban, kick, and mute.",
+        description: "Moderation commands: each one with its own permissions.",
       },
       setting: {
         label: "Settings Control",

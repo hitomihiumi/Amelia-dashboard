@@ -1,7 +1,17 @@
 "use client";
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
-import { Text, useToast, Column, Grid, Line, Row, Select, RevealFx, Tag } from "@once-ui-system/core";
+import {
+  Text,
+  useToast,
+  Column,
+  Grid,
+  Line,
+  Row,
+  Select,
+  RevealFx,
+  Tag,
+} from "@once-ui-system/core";
 import styles from "./CommandsFrom.module.scss";
 import { useUnsavedChanges } from "@/contexts/UnsavedChangesContext";
 import { updateCommandPermissions } from "./actions";
@@ -18,12 +28,95 @@ import type { MessageKey } from "@/i18n/messages";
 
 type Form = GuildSchema["permissions"]["commands"];
 
+interface SingleCommand {
+  name: string;
+  description: MessageKey;
+  defaultPermission: bigint | null;
+}
+
+/** The moderation category: every command has its own settings, saved under its own name. */
+const MODERATION_CATEGORY = "mod";
+/** What the whole category used to require: an old category entry with it counts as untouched. */
+const MODERATION_CATEGORY_DEFAULT = permissionType.ModerateMembers;
+/** The same, as an earlier dashboard saved it (the number 40 instead of bit 40). */
+const LEGACY_MODERATE_MEMBERS = BigInt(40);
+
+const moderationCommands: SingleCommand[] = [
+  {
+    name: "warn",
+    description: "settings.commands.mod.warn",
+    defaultPermission: permissionType.ModerateMembers,
+  },
+  {
+    name: "unwarn",
+    description: "settings.commands.mod.unwarn",
+    defaultPermission: permissionType.ModerateMembers,
+  },
+  {
+    name: "mute",
+    description: "settings.commands.mod.mute",
+    defaultPermission: permissionType.ModerateMembers,
+  },
+  {
+    name: "unmute",
+    description: "settings.commands.mod.unmute",
+    defaultPermission: permissionType.ModerateMembers,
+  },
+  {
+    name: "kick",
+    description: "settings.commands.mod.kick",
+    defaultPermission: permissionType.KickMembers,
+  },
+  {
+    name: "ban",
+    description: "settings.commands.mod.ban",
+    defaultPermission: permissionType.BanMembers,
+  },
+  {
+    name: "unban",
+    description: "settings.commands.mod.unban",
+    defaultPermission: permissionType.BanMembers,
+  },
+  {
+    name: "purge",
+    description: "settings.commands.mod.purge",
+    defaultPermission: permissionType.ManageMessages,
+  },
+  {
+    name: "slowmode",
+    description: "settings.commands.mod.slowmode",
+    defaultPermission: permissionType.ManageChannels,
+  },
+  {
+    name: "note",
+    description: "settings.commands.mod.note",
+    defaultPermission: permissionType.ModerateMembers,
+  },
+  {
+    name: "case",
+    description: "settings.commands.mod.case",
+    defaultPermission: permissionType.ModerateMembers,
+  },
+  {
+    name: "cases",
+    description: "settings.commands.mod.cases",
+    defaultPermission: permissionType.ModerateMembers,
+  },
+  {
+    name: "link",
+    description: "settings.commands.mod.link",
+    defaultPermission: permissionType.ModerateMembers,
+  },
+];
+
 const commandList: {
   name: string;
   label: MessageKey;
   description: MessageKey;
   icon: IconName;
   defaultPermission: bigint | null;
+  /** Commands of the category with settings of their own (the category has none then). */
+  commands?: SingleCommand[];
 }[] = [
   {
     name: "bot",
@@ -51,7 +144,8 @@ const commandList: {
     label: "settings.commands.items.mod.label",
     description: "settings.commands.items.mod.description",
     icon: "shield",
-    defaultPermission: permissionType.ModerateMembers,
+    defaultPermission: MODERATION_CATEGORY_DEFAULT,
+    commands: moderationCommands,
   },
   {
     name: "setting",
@@ -118,6 +212,31 @@ const normalizePermission = (
   };
 };
 
+/**
+ * Settings of one moderation command that has none of its own yet: the old settings of the whole
+ * category carry over (roles always, the permission only when it was changed), as the bot does.
+ */
+const fromCategory = (
+  category: CommandPermission | undefined,
+  cmd: SingleCommand,
+): CommandPermission => {
+  if (!category) return normalizePermission(undefined, cmd.name, cmd.defaultPermission);
+  const raw = category.permission;
+  const value = raw === undefined || raw === null ? raw : BigInt(raw);
+  const untouched =
+    value === undefined ||
+    value === MODERATION_CATEGORY_DEFAULT ||
+    value === LEGACY_MODERATE_MEMBERS;
+  return {
+    name: cmd.name,
+    permission: untouched ? cmd.defaultPermission : (value ?? null),
+    roles: category.roles || [],
+  };
+};
+
+const permissionLabel = (permission: bigint | null) =>
+  permission === null ? null : (permissionLabelKeys[permission.toString()] ?? null);
+
 export function CommandsFrom({
   guildId,
   permissions,
@@ -130,8 +249,24 @@ export function CommandsFrom({
 
   const initialData = useMemo(() => {
     const data: Form = {};
+    // Commands set up elsewhere (the /permissions command in Discord) are kept as they are
+    for (const [name, entry] of Object.entries(permissions ?? {})) {
+      if (name !== MODERATION_CATEGORY && entry) data[name] = entry;
+    }
     commandList.forEach((cmd) => {
-      data[cmd.name] = normalizePermission(permissions[cmd.name], cmd.name, cmd.defaultPermission);
+      if (cmd.commands) {
+        for (const single of cmd.commands) {
+          data[single.name] = permissions?.[single.name]
+            ? normalizePermission(permissions[single.name], single.name, single.defaultPermission)
+            : fromCategory(permissions?.[cmd.name], single);
+        }
+        return;
+      }
+      data[cmd.name] = normalizePermission(
+        permissions?.[cmd.name],
+        cmd.name,
+        cmd.defaultPermission,
+      );
     });
     return data;
   }, [permissions]);
@@ -167,6 +302,7 @@ export function CommandsFrom({
     if (result.ok) {
       setBaseline(perms);
       addToast({ message: t("settings.commands.saved"), variant: "success" });
+      if (result.warning) addToast({ message: result.warning, variant: "danger" });
       router.refresh();
     } else {
       addToast({ message: result.error || t("settings.commands.saveFailed"), variant: "danger" });
@@ -214,102 +350,172 @@ export function CommandsFrom({
     [t],
   );
 
-  const renderCommandSettings = (
-    name: string,
-    label: string,
-    description: string,
-    icon: IconName,
-  ) => {
+  const renderMeta = (name: string) => {
+    const cmd = perms[name];
+    const allowed = cmd.roles.filter((r) => r.type === "allow").length;
+    const denied = cmd.roles.filter((r) => r.type === "deny").length;
+    const label = permissionLabel(cmd.permission);
+
+    return (
+      <>
+        <Tag size="s" scheme="neutral" prefixIcon="shield">
+          {cmd.permission === null
+            ? t("settings.commands.defaultNone")
+            : label
+              ? t(label)
+              : cmd.permission.toString()}
+        </Tag>
+        {allowed > 0 && (
+          <Tag size="s" scheme="success">
+            {t("settings.commands.allowedCount", { count: allowed })}
+          </Tag>
+        )}
+        {denied > 0 && (
+          <Tag size="s" scheme="danger">
+            {t("settings.commands.deniedCount", { count: denied })}
+          </Tag>
+        )}
+      </>
+    );
+  };
+
+  const renderFields = (name: string) => {
     const cmd = perms[name];
     const allowedIds = cmd.roles.filter((r) => r.type === "allow").map((r) => r.id);
     const deniedIds = cmd.roles.filter((r) => r.type === "deny").map((r) => r.id);
 
     return (
+      <Grid
+        fillWidth
+        gap="16"
+        className={styles.fields}
+        style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))" }}
+      >
+        <Select
+          label={t("settings.commands.requiredPermission")}
+          id={`${name}-perm`}
+          options={permissionOptions}
+          value={cmd.permission?.toString() || "null"}
+          onSelect={(val) =>
+            updateCmd(name, { permission: val === "null" ? null : BigInt(String(val)) })
+          }
+        />
+
+        <RoleSelect
+          label={t("settings.commands.whitelist")}
+          id={`${name}-allow`}
+          multiple
+          options={roleOptions}
+          selectedRole={allowedIds}
+          setSelectedRole={(ids) => {
+            const others = cmd.roles.filter((r) => r.type !== "allow");
+            const updated = [
+              ...others,
+              ...(ids as string[]).map((id) => ({ id, type: "allow" as const })),
+            ];
+            updateCmd(name, { roles: updated });
+          }}
+        />
+
+        <RoleSelect
+          label={t("settings.commands.blacklist")}
+          id={`${name}-deny`}
+          multiple
+          options={roleOptions}
+          selectedRole={deniedIds}
+          setSelectedRole={(ids) => {
+            const others = cmd.roles.filter((r) => r.type !== "deny");
+            const updated = [
+              ...others,
+              ...(ids as string[]).map((id) => ({ id, type: "deny" as const })),
+            ];
+            updateCmd(name, { roles: updated });
+          }}
+        />
+      </Grid>
+    );
+  };
+
+  const renderCommandTitle = (label: string, name: string) => (
+    <Row center gap={"8"} wrap>
+      <Text variant="body-strong-m">{label}</Text>
+      <Text variant="body-default-s" onBackground={"brand-weak"}>
+        /{name}
+      </Text>
+    </Row>
+  );
+
+  const renderCategory = (cmd: (typeof commandList)[number]) => {
+    const label = t(cmd.label);
+    const description = t(cmd.description);
+
+    if (!cmd.commands) {
+      return (
+        <CommandAccordion
+          key={cmd.name}
+          iconName={cmd.icon}
+          meta={renderMeta(cmd.name)}
+          title={renderCommandTitle(label, cmd.name)}
+          subline={description}
+          fillWidth
+        >
+          <Column gap="16" paddingBottom="12">
+            <Line />
+            {renderFields(cmd.name)}
+          </Column>
+        </CommandAccordion>
+      );
+    }
+
+    const changed = cmd.commands.filter((single) => {
+      const entry = perms[single.name];
+      return entry.permission !== single.defaultPermission || entry.roles.length > 0;
+    }).length;
+
+    return (
       <CommandAccordion
-        key={name}
-        iconName={icon}
+        key={cmd.name}
+        iconName={cmd.icon}
         meta={
           <>
-            <Tag size="s" scheme="neutral" prefixIcon="shield">
-              {cmd.permission !== null
-                ? permissionLabelKeys[cmd.permission.toString()]
-                  ? t(permissionLabelKeys[cmd.permission.toString()])
-                  : cmd.permission.toString()
-                : t("settings.commands.defaultNone")}
+            <Tag size="s" scheme="neutral" prefixIcon="command">
+              {t("settings.commands.commandCount", { count: cmd.commands.length })}
             </Tag>
-            {allowedIds.length > 0 && (
-              <Tag size="s" scheme="success">
-                {t("settings.commands.allowedCount", { count: allowedIds.length })}
-              </Tag>
-            )}
-            {deniedIds.length > 0 && (
-              <Tag size="s" scheme="danger">
-                {t("settings.commands.deniedCount", { count: deniedIds.length })}
+            {changed > 0 && (
+              <Tag size="s" scheme="brand">
+                {t("settings.commands.changedCount", { count: changed })}
               </Tag>
             )}
           </>
         }
-        title={
-          <Row center gap={"8"} wrap>
-            <Text variant="body-strong-m">{label}</Text>
-            <Text variant="body-default-s" onBackground={"brand-weak"}>
-              /{name}
-            </Text>
-          </Row>
-        }
+        title={<Text variant="body-strong-m">{label}</Text>}
         subline={description}
         fillWidth
       >
-        <Column gap="16" paddingBottom="12">
+        <Column gap="12" paddingBottom="12">
           <Line />
-          <Grid
-            fillWidth
-            gap="16"
-            className={styles.fields}
-            style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))" }}
-          >
-            <Select
-              label={t("settings.commands.requiredPermission")}
-              id={`${name}-perm`}
-              options={permissionOptions}
-              value={cmd.permission?.toString() || "null"}
-              onSelect={(val) =>
-                updateCmd(name, { permission: val === "null" ? null : BigInt(String(val)) })
+          <Text variant="body-default-s" onBackground="neutral-weak">
+            {t("settings.commands.perCommandHint")}
+          </Text>
+          {cmd.commands.map((single) => (
+            <CommandAccordion
+              key={single.name}
+              iconName={cmd.icon}
+              meta={renderMeta(single.name)}
+              title={
+                <Text variant="body-strong-m" onBackground="brand-weak">
+                  /{single.name}
+                </Text>
               }
-            />
-
-            <RoleSelect
-              label={t("settings.commands.whitelist")}
-              id={`${name}-allow`}
-              multiple
-              options={roleOptions}
-              selectedRole={allowedIds}
-              setSelectedRole={(ids) => {
-                const others = cmd.roles.filter((r) => r.type !== "allow");
-                const updated = [
-                  ...others,
-                  ...(ids as string[]).map((id) => ({ id, type: "allow" as const })),
-                ];
-                updateCmd(name, { roles: updated });
-              }}
-            />
-
-            <RoleSelect
-              label={t("settings.commands.blacklist")}
-              id={`${name}-deny`}
-              multiple
-              options={roleOptions}
-              selectedRole={deniedIds}
-              setSelectedRole={(ids) => {
-                const others = cmd.roles.filter((r) => r.type !== "deny");
-                const updated = [
-                  ...others,
-                  ...(ids as string[]).map((id) => ({ id, type: "deny" as const })),
-                ];
-                updateCmd(name, { roles: updated });
-              }}
-            />
-          </Grid>
+              subline={t(single.description)}
+              fillWidth
+            >
+              <Column gap="16" paddingBottom="12">
+                <Line />
+                {renderFields(single.name)}
+              </Column>
+            </CommandAccordion>
+          ))}
         </Column>
       </CommandAccordion>
     );
@@ -325,7 +531,7 @@ export function CommandsFrom({
           fillWidth
           style={{ minWidth: 0 }}
         >
-          {renderCommandSettings(cmd.name, t(cmd.label), t(cmd.description), cmd.icon)}
+          {renderCategory(cmd)}
         </RevealFx>
       ))}
     </Grid>

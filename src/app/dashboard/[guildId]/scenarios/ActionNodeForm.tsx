@@ -31,7 +31,8 @@ import React from "react";
 import { LuLayoutTemplate } from "react-icons/lu";
 import { layoutReferenceProblems, summarizeLayout } from "./layoutSummary";
 import { ACTION_LABELS } from "./scenarioGraph";
-import { awaitedComponents } from "./scenarioInteractions";
+import { actionOutcomes, awaitedComponents } from "./scenarioInteractions";
+import { SCENARIO_LIMITS } from "@/lib/db/types";
 import type { ComponentsLibrary } from "./scenariosTypes";
 
 const CONDITION_OPERATOR_LABEL: Record<ScenarioConditionOperator, MessageKey> = {
@@ -114,6 +115,7 @@ export function ActionNodeForm({
   const action = step.action;
   const update = (patch: Partial<ScenarioAction>) => onUpdate({ ...action, ...patch });
   const answers = awaitedComponents(action, library);
+  const outcomes = actionOutcomes(action);
 
   return (
     <Column gap="12" fillWidth padding="12" border="neutral-weak" radius="m" background="surface">
@@ -140,6 +142,11 @@ export function ActionNodeForm({
       {answers.length > 0 && (
         <Text variant="body-default-s" onBackground="neutral-weak">
           {t("builder.flow.answerHint")}
+        </Text>
+      )}
+      {outcomes.length > 0 && (
+        <Text variant="body-default-s" onBackground="neutral-weak">
+          {t("builder.flow.outcomeHint")}
         </Text>
       )}
 
@@ -210,6 +217,95 @@ function ActionBody({
           value={action.roleId ?? ""}
           onChange={(v) => update({ roleId: v })}
         />
+      );
+    case "toggle_role":
+      return (
+        <>
+          <ReferenceField
+            label={t("builder.actions.role")}
+            options={roles.map((r) => ({ value: r.id, label: r.name }))}
+            value={action.roleId ?? ""}
+            onChange={(v) => update({ roleId: v })}
+          />
+          <Text variant="body-default-s" onBackground="neutral-weak">
+            {t("builder.actions.toggleRoleHint")}
+          </Text>
+        </>
+      );
+    case "set_nickname":
+      return (
+        <TextTools
+          id={`${guildId}-nickname`}
+          value={action.nickname ?? ""}
+          onValueChange={(nickname) => update({ nickname })}
+          format="none"
+          emoji={false}
+        >
+          <Input
+            id={`${guildId}-nickname`}
+            label={t("builder.actions.nickname")}
+            description={t("builder.actions.nicknameHint")}
+            value={action.nickname ?? ""}
+            onChange={(e) => update({ nickname: e.target.value })}
+            maxLength={32}
+            characterCount
+          />
+        </TextTools>
+      );
+    case "add_reaction":
+      return (
+        <Input
+          id={`${guildId}-reaction`}
+          label={t("builder.actions.emoji")}
+          description={t("builder.actions.emojiHint")}
+          placeholder="👍"
+          value={action.emoji ?? ""}
+          onChange={(e) => update({ emoji: e.target.value })}
+          maxLength={100}
+        />
+      );
+    case "pin_message":
+      return (
+        <>
+          <Switch
+            label={t("builder.actions.unpin")}
+            checked={!!action.unpin}
+            onToggle={() => update({ unpin: !action.unpin || undefined })}
+          />
+          <Text variant="body-default-s" onBackground="neutral-weak">
+            {t("builder.actions.pinHint")}
+          </Text>
+        </>
+      );
+    case "wait":
+      return (
+        <NumberInput
+          id={`${guildId}-wait`}
+          label={t("builder.actions.waitSeconds")}
+          description={t("builder.actions.waitHint")}
+          min={1}
+          max={SCENARIO_LIMITS.MAX_WAIT_SECONDS}
+          step={1}
+          value={action.waitSeconds ?? 1}
+          onChange={(v) => update({ waitSeconds: Number(v) || 1 })}
+        />
+      );
+    case "random":
+      return (
+        <>
+          <NumberInput
+            id={`${guildId}-random`}
+            label={t("builder.actions.branches")}
+            min={SCENARIO_LIMITS.MIN_RANDOM_BRANCHES}
+            max={SCENARIO_LIMITS.MAX_RANDOM_BRANCHES}
+            step={1}
+            value={action.branches ?? SCENARIO_LIMITS.MIN_RANDOM_BRANCHES}
+            onChange={(v) => update({ branches: Number(v) || SCENARIO_LIMITS.MIN_RANDOM_BRANCHES })}
+          />
+          <Text variant="body-default-s" onBackground="neutral-weak">
+            {t("builder.actions.randomHint")}
+          </Text>
+        </>
       );
     case "create_thread":
       return (

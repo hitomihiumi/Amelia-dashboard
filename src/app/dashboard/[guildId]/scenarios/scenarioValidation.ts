@@ -1,6 +1,6 @@
 import type { builder as enBuilder } from "@/i18n/messages/en/builder";
 import type { Translator } from "@/i18n/translate";
-import type { ScenarioActionType, ScenarioStep } from "@/lib/db/types";
+import { SCENARIO_LIMITS, type ScenarioActionType, type ScenarioStep } from "@/lib/db/types";
 
 // Pure validation helpers of the scenarios server actions. They live outside `actions.ts`
 // because a "use server" module may only export async functions.
@@ -17,6 +17,12 @@ export const ACTION_TYPES = new Set<ScenarioActionType>([
   "set_variable",
   "edit_message",
   "delete_message",
+  "toggle_role",
+  "set_nickname",
+  "add_reaction",
+  "pin_message",
+  "wait",
+  "random",
 ]);
 
 /** Actions that post or edit a message and can therefore send a layout instead of classic content. */
@@ -95,7 +101,39 @@ export function validateAction(
       break;
     case "add_role":
     case "remove_role":
+    case "toggle_role":
       if (!a.roleId) report("roleRequired", sctx, { type: a.type });
+      break;
+    case "set_nickname":
+      if (a.nickname != null && typeof a.nickname !== "string") report("contentNotString", sctx);
+      else if ((a.nickname ?? "").length > 32) report("nicknameTooLong", sctx);
+      break;
+    case "add_reaction":
+      if (typeof a.emoji !== "string" || !a.emoji.trim()) report("emojiRequired", sctx);
+      break;
+    case "pin_message":
+      break;
+    case "wait":
+      if (
+        typeof a.waitSeconds !== "number" ||
+        a.waitSeconds < 1 ||
+        a.waitSeconds > SCENARIO_LIMITS.MAX_WAIT_SECONDS
+      ) {
+        report("waitInvalid", sctx, { max: SCENARIO_LIMITS.MAX_WAIT_SECONDS });
+      }
+      break;
+    case "random":
+      if (
+        typeof a.branches !== "number" ||
+        !Number.isInteger(a.branches) ||
+        a.branches < SCENARIO_LIMITS.MIN_RANDOM_BRANCHES ||
+        a.branches > SCENARIO_LIMITS.MAX_RANDOM_BRANCHES
+      ) {
+        report("branchesInvalid", sctx, {
+          min: SCENARIO_LIMITS.MIN_RANDOM_BRANCHES,
+          max: SCENARIO_LIMITS.MAX_RANDOM_BRANCHES,
+        });
+      }
       break;
     case "create_thread":
       if (!a.threadName) report("threadNameRequired", sctx);

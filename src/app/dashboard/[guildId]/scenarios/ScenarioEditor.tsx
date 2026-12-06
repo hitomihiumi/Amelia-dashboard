@@ -9,11 +9,13 @@ import { RoleSelect } from "@/components/dashboard/discord/RoleSelect";
 import { DiscordPreview } from "@/components/dashboard/discord/preview/DiscordPreview";
 import { useT } from "@/i18n/client";
 import { generateID } from "@/lib/db/generateID";
-import type {
-  ScenarioAction,
-  ScenarioCustom,
-  ScenarioStep,
-  ScenarioTriggerType,
+import {
+  SCENARIO_LIMITS,
+  type ScenarioAction,
+  type ScenarioCustom,
+  type ScenarioEntryTrigger,
+  type ScenarioStep,
+  type ScenarioTriggerType,
 } from "@/lib/db/types";
 import type { GuildChannelOption } from "@/lib/discord/channels-api";
 import type { DiscordRole } from "@/lib/discord/role-style";
@@ -39,11 +41,17 @@ import { ActionNodeForm } from "./ActionNodeForm";
 import { type ScenarioEdge, ScenarioFlow, type ScenarioNode } from "./ScenarioFlow";
 import styles from "./ScenarioEditor.module.scss";
 import { buildPreviewForStep } from "./previewBuild";
-import { awaitedComponents } from "./scenarioInteractions";
+import { actionOutcomes, awaitedComponents } from "./scenarioInteractions";
 import {
+  ACTION_LABELS,
   TRIGGER_TYPE_OPTION_LABEL,
   type StepFactory,
   TRIGGER_NODE_ID,
+  canvasEdge,
+  defaultActionFor,
+  extraTriggerIdOfNode,
+  extraTriggerNodeId,
+  extraTriggerStarts,
   nodesEdgesToSteps,
   stepsToNodesEdges,
 } from "./scenarioGraph";
@@ -109,7 +117,14 @@ export function ScenarioEditor({
   // this effect by calling onChange directly without touching nodes/edges.
   useEffect(() => {
     const steps = nodesEdgesToSteps(nodes, edges, stepFactory);
-    onChange({ ...scenarioRef.current, steps });
+    // Where each extra trigger starts is drawn on the canvas, like every other link
+    const starts = extraTriggerStarts(edges);
+    const current = scenarioRef.current;
+    const extraTriggers = current.extraTriggers?.map((trigger) => ({
+      ...trigger,
+      stepId: starts[trigger.id] ?? "",
+    }));
+    onChange({ ...current, steps, ...(extraTriggers ? { extraTriggers } : {}) });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [nodes, edges]);
 
@@ -128,25 +143,14 @@ export function ScenarioEditor({
         ),
       );
       // Picking another modal, or taking a button off the message, removes the answer links
-      // that hung off what is no longer shown
+      // that hung off what is no longer shown; fewer random branches remove the extra outcomes
       const shown = new Set(awaitedComponents(action, library).map((component) => component.id));
-      setEdges((prev) =>
-        prev.some(
-          (e) =>
-            e.source === stepId &&
-            e.data?.branch === "interaction" &&
-            !shown.has(e.data.componentId ?? ""),
-        )
-          ? prev.filter(
-              (e) =>
-                !(
-                  e.source === stepId &&
-                  e.data?.branch === "interaction" &&
-                  !shown.has(e.data.componentId ?? "")
-                ),
-            )
-          : prev,
-      );
+      const outcomes = new Set(actionOutcomes(action));
+      const stale = (e: ScenarioEdge) =>
+        e.source === stepId &&
+        ((e.data?.branch === "interaction" && !shown.has(e.data.componentId ?? "")) ||
+          (e.data?.branch === "outcome" && !outcomes.has(e.data.outcome ?? "")));
+      setEdges((prev) => (prev.some(stale) ? prev.filter((e) => !stale(e)) : prev));
     },
     [library],
   );
@@ -169,7 +173,11 @@ export function ScenarioEditor({
         id,
         type: "scenarioStep",
         position: { x: stepX, y: 60 + Math.round(Math.random() * 120) },
-        data: { kind: "step", actionType, step: { id, order: 0, action: { type: actionType } } },
+        data: {
+          kind: "step",
+          actionType,
+          step: { id, order: 0, action: defaultActionFor(actionType) },
+        },
       };
       setNodes((prev) => [...prev, node]);
       setSelectedNodeId(id);
@@ -228,6 +236,14 @@ export function ScenarioEditor({
           }
           continue;
         }
+        const extraId = extraTriggerIdOfNode(e.source);
+        if (extraId) {
+          const extra = scenario.extraTriggers?.find((x) => x.id === extraId);
+          if (extra?.type === "modal_submit") {
+            return { fields: library.modals.find((m) => m.id === extra.componentId)?.fields };
+          }
+          continue;
+        }
         const source = stepOf(e.source);
         if (
           e.data?.branch === "interaction" &&
@@ -243,7 +259,106 @@ export function ScenarioEditor({
       }
     }
     return null;
-  }, [selectedStep, nodes, edges, scenario.trigger, library.modals]);
+  }, [selectedStep, nodes, edges, scenario.trigger, scenario.extraTriggers, library.modals]);
+
+  // ----- Extra triggers: more components that start this scenario, each at its own step -----
+  const extraTriggers = scenario.extraTriggers ?? [];
+
+  const addExtraTrigger = useCallback(() => {
+    const current = scenarioRef.current.extraTriggers ?? [];
+    if (current.length >= SCENARIO_LIMITS.MAX_EXTRA_TRIGGERS) return;
+    const trigger: ScenarioEntryTrigger = {
+      id: generateID(guildId, "trigger"),
+      type: "modal_submit",
+      componentId: "",
+      stepId: "",
+    };
+    onChange({ ...scenarioRef.current, extraTriggers: [...current, trigger] });
+    setNodes((prev) => [
+      ...prev,
+      {
+        id: extraTriggerNodeId(trigger.id),
+        type: "scenarioTrigger",
+        position: { x: 0, y: 340 + current.length * 110 },
+        data: { kind: "trigger", triggerId: trigger.id },
+        deletable: false,
+      },
+    ]);
+  }, [guildId, onChange]);
+
+  const removeExtraTrigger = useCallback(
+    (triggerId: string) => {
+      const nodeId = extraTriggerNodeId(triggerId);
+      onChange({
+        ...scenarioRef.current,
+        extraTriggers: (scenarioRef.current.extraTriggers ?? []).filter((x) => x.id !== triggerId),
+      });
+      setNodes((prev) => prev.filter((n) => n.id !== nodeId));
+      setEdges((prev) => prev.filter((e) => e.source !== nodeId));
+    },
+    [onChange],
+  );
+
+  const updateExtraTrigger = useCallback(
+    (triggerId: string, patch: Partial<ScenarioEntryTrigger>) => {
+      onChange({
+        ...scenarioRef.current,
+        extraTriggers: (scenarioRef.current.extraTriggers ?? []).map((x) =>
+          x.id === triggerId ? { ...x, ...patch } : x,
+        ),
+      });
+    },
+    [onChange],
+  );
+
+  /** Same as drawing the link on the canvas: one start step per trigger. */
+  const setExtraTriggerStart = useCallback((triggerId: string, stepId: string) => {
+    const source = extraTriggerNodeId(triggerId);
+    setEdges((prev) => {
+      const next = prev.filter((e) => e.source !== source);
+      if (stepId) {
+        next.push(
+          canvasEdge({ source, target: stepId, sourceHandle: "success", targetHandle: "in" }),
+        );
+      }
+      return next;
+    });
+  }, []);
+
+  const stepOptions = useMemo(
+    () =>
+      nodes
+        .filter((n) => n.data?.kind === "step")
+        .map((n, i) => {
+          const step = n.data.step as ScenarioStep | undefined;
+          const type = step?.action.type ?? n.data.actionType;
+          const label = step?.name || (type ? t(ACTION_LABELS[type]) : t("builder.flow.step"));
+          return { value: n.id, label: `${i + 1}. ${label}` };
+        }),
+    [nodes, t],
+  );
+
+  const componentOptions = useCallback(
+    (type: ScenarioTriggerType) => {
+      if (type === "button")
+        return library.buttons.map((b) => ({ value: b.id, label: b.name || b.label }));
+      if (type === "select_menu")
+        return library.selectMenus.map((m) => ({
+          value: m.id,
+          label: m.name || m.placeholder || t("builder.fallback.menu"),
+        }));
+      return library.modals.map((m) => ({
+        value: m.id,
+        label: m.title || t("builder.fallback.modal"),
+      }));
+    },
+    [library, t],
+  );
+
+  const flowTriggers = useMemo(
+    () => ({ trigger: scenario.trigger, extraTriggers: scenario.extraTriggers }),
+    [scenario.trigger, scenario.extraTriggers],
+  );
 
   const useTrigger = scenario.trigger != null;
   const triggerType = scenario.trigger?.type ?? "button";
@@ -334,6 +449,91 @@ export function ScenarioEditor({
           checked={scenario.enabled}
           onToggle={() => updateMeta({ enabled: !scenario.enabled })}
         />
+      </Column>
+
+      <Column
+        gap="12"
+        fillWidth
+        padding="16"
+        border="neutral-weak"
+        radius="m"
+        background="neutral-alpha-weak"
+      >
+        <Text variant="label-strong-s">{t("builder.scenarios.extraTriggers")}</Text>
+        <Text variant="body-default-s" onBackground="neutral-weak">
+          {t("builder.scenarios.extraTriggersHint")}
+        </Text>
+        {extraTriggers.map((trigger, index) => (
+          <Column
+            key={trigger.id}
+            gap="8"
+            fillWidth
+            padding="12"
+            border="neutral-weak"
+            radius="m"
+            background="surface"
+          >
+            <Row fillWidth vertical="center" horizontal="between">
+              <Text variant="label-default-s">
+                {t("builder.flow.extraTrigger", { n: index + 2 })}
+              </Text>
+              <IconButton
+                icon="trash"
+                variant="ghost"
+                size="s"
+                tooltip={t("builder.scenarios.removeTrigger")}
+                onClick={() => removeExtraTrigger(trigger.id)}
+              />
+            </Row>
+            <SegmentedControl
+              fillWidth
+              value={trigger.type}
+              onChange={(v) =>
+                updateExtraTrigger(trigger.id, {
+                  type: v as ScenarioTriggerType,
+                  componentId: "",
+                })
+              }
+              buttons={TRIGGER_OPTIONS.map((o) => ({
+                label: t(TRIGGER_TYPE_OPTION_LABEL[o]),
+                value: o,
+              }))}
+            />
+            <LabelSelect
+              id={`extra-trigger-component-${trigger.id}`}
+              label={t("builder.scenarios.triggerComponent")}
+              selectedValue={trigger.componentId}
+              setSelectedValue={(v) =>
+                updateExtraTrigger(trigger.id, { componentId: (v as string) ?? "" })
+              }
+              options={componentOptions(trigger.type)}
+            />
+            <LabelSelect
+              id={`extra-trigger-step-${trigger.id}`}
+              label={t("builder.scenarios.triggerStartStep")}
+              selectedValue={trigger.stepId}
+              setSelectedValue={(v) => setExtraTriggerStart(trigger.id, (v as string) ?? "")}
+              options={stepOptions}
+            />
+            <Switch
+              label={t("builder.scenarios.countsAsRun")}
+              description={t("builder.scenarios.countsAsRunHint")}
+              checked={trigger.countsAsRun === true}
+              onToggle={() =>
+                updateExtraTrigger(trigger.id, { countsAsRun: !trigger.countsAsRun || undefined })
+              }
+            />
+          </Column>
+        ))}
+        {extraTriggers.length < SCENARIO_LIMITS.MAX_EXTRA_TRIGGERS ? (
+          <Button variant="secondary" size="s" prefixIcon="plus" onClick={addExtraTrigger}>
+            {t("builder.scenarios.addTrigger")}
+          </Button>
+        ) : (
+          <Text variant="body-default-s" onBackground="neutral-weak">
+            {t("builder.scenarios.extraTriggerLimit", { max: SCENARIO_LIMITS.MAX_EXTRA_TRIGGERS })}
+          </Text>
+        )}
       </Column>
 
       <CommandAccordion
@@ -489,6 +689,7 @@ export function ScenarioEditor({
             library={library}
             roles={roles}
             channels={channels}
+            triggers={flowTriggers}
           />
         </Column>
       </Workspace>

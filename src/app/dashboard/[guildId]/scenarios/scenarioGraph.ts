@@ -11,19 +11,40 @@ import type { Edge, Node } from "@xyflow/react";
 import type { IconName } from "@/resources/icons";
 import {
   type InteractionLibrary,
+  actionOutcomes,
   awaitedComponents,
   componentIdOfHandle,
   continuationTargetIds,
   interactionHandleId,
+  outcomeHandleId,
+  outcomeOfHandle,
 } from "./scenarioInteractions";
 
 /** Node id reserved for the trigger source (always rendered as a visual entry point). */
 export const TRIGGER_NODE_ID = "__trigger__";
 
+/** Node ids of the extra triggers (`scenario.extraTriggers`): `__trigger__:<trigger id>`. */
+const EXTRA_TRIGGER_PREFIX = `${TRIGGER_NODE_ID}:`;
+
+export function extraTriggerNodeId(triggerId: string): string {
+  return `${EXTRA_TRIGGER_PREFIX}${triggerId}`;
+}
+
+export function extraTriggerIdOfNode(nodeId: string): string | null {
+  return nodeId.startsWith(EXTRA_TRIGGER_PREFIX) ? nodeId.slice(EXTRA_TRIGGER_PREFIX.length) : null;
+}
+
+/** The main trigger node or the node of an extra trigger. */
+export function isTriggerNodeId(nodeId: string): boolean {
+  return nodeId === TRIGGER_NODE_ID || nodeId.startsWith(EXTRA_TRIGGER_PREFIX);
+}
+
 export type ScenarioNodeData = {
   kind: "trigger" | "step";
   actionType?: ScenarioActionType;
   step?: ScenarioStep;
+  /** Trigger nodes: the extra trigger the node stands for; absent on the main trigger. */
+  triggerId?: string;
 };
 
 export type ScenarioEdgeData = {
@@ -32,12 +53,15 @@ export type ScenarioEdgeData = {
    * "interaction" = the answer to a modal / button / select menu a step showed → the step that
    * continues from it (stored in `onInteraction[componentId]`).
    */
-  branch: "success" | "fail" | "default" | "interaction";
+  branch: "success" | "fail" | "default" | "interaction" | "outcome";
   /** Only for "interaction": the modal / button / select menu whose answer this edge carries. */
   componentId?: string;
+  /** Only for "outcome": the outcome of the action this edge carries (stored in `onOutcome`). */
+  outcome?: string;
 };
 
 const ANSWER_EDGE_COLOR = "#4c8dff";
+const OUTCOME_EDGE_COLOR = "#d99a2b";
 
 const ARROW_MARKER = { type: MarkerType.ArrowClosed as const, width: 16, height: 16 };
 
@@ -78,8 +102,22 @@ export function stepsToNodesEdges(scenario: ScenarioCustom): {
 
   const edges: Edge<ScenarioEdgeData>[] = [];
   const targeted = new Set<string>();
-  const explicitLinksOnly = continuationTargetIds(sortedSteps).size > 0;
+  const explicitLinksOnly = continuationTargetIds(sortedSteps, scenario.extraTriggers).size > 0;
   const stepIds = new Set(sortedSteps.map((s) => s.id));
+
+  // Extra triggers: one node each below the main trigger, linked to the step it starts at
+  const extraNodes: Node<ScenarioNodeData>[] = (scenario.extraTriggers ?? []).map((trigger, i) => ({
+    id: extraTriggerNodeId(trigger.id),
+    type: "scenarioTrigger",
+    position: { x: 0, y: 340 + i * 110 },
+    data: { kind: "trigger", triggerId: trigger.id },
+    deletable: false,
+  }));
+  for (const trigger of scenario.extraTriggers ?? []) {
+    if (!trigger.stepId || !stepIds.has(trigger.stepId)) continue;
+    edges.push(makeTriggerEdge(extraTriggerNodeId(trigger.id), trigger.stepId));
+    targeted.add(trigger.stepId);
+  }
 
   for (let i = 0; i < sortedSteps.length; i++) {
     const step = sortedSteps[i];
@@ -88,6 +126,13 @@ export function stepsToNodesEdges(scenario: ScenarioCustom): {
     for (const [componentId, target] of Object.entries(step.onInteraction ?? {})) {
       if (!stepIds.has(target)) continue;
       edges.push(makeInteractionEdge(step.id, target, componentId));
+      targeted.add(target);
+    }
+
+    const outcomes = new Set(actionOutcomes(step.action));
+    for (const [outcome, target] of Object.entries(step.onOutcome ?? {})) {
+      if (!stepIds.has(target) || !outcomes.has(outcome)) continue;
+      edges.push(makeOutcomeEdge(step.id, target, outcome));
       targeted.add(target);
     }
 
@@ -109,21 +154,48 @@ export function stepsToNodesEdges(scenario: ScenarioCustom): {
   // Wire the trigger to the first step nothing else points to, so the entry
   // point is visible even though it's never actually stored anywhere.
   const entryStep = sortedSteps.find((s) => !targeted.has(s.id)) ?? sortedSteps[0];
-  if (entryStep) {
-    edges.push({
-      id: `e-${TRIGGER_NODE_ID}-${entryStep.id}-default`,
-      source: TRIGGER_NODE_ID,
-      target: entryStep.id,
-      sourceHandle: "success",
-      targetHandle: "in",
-      type: "smoothstep",
-      data: { branch: "default" },
-      markerEnd: ARROW_MARKER,
-      className: "scenario-edge scenario-edge-default",
-    });
-  }
+  if (entryStep) edges.push(makeTriggerEdge(TRIGGER_NODE_ID, entryStep.id));
 
-  return { nodes: [triggerNode, ...stepNodes], edges };
+  return { nodes: [triggerNode, ...extraNodes, ...stepNodes], edges };
+}
+
+function makeTriggerEdge(source: string, target: string): Edge<ScenarioEdgeData> {
+  return {
+    id: `e-${source}-${target}-default`,
+    source,
+    target,
+    sourceHandle: "success",
+    targetHandle: "in",
+    type: "smoothstep",
+    data: { branch: "default" },
+    markerEnd: ARROW_MARKER,
+    className: "scenario-edge scenario-edge-default",
+  };
+}
+
+function makeOutcomeEdge(source: string, target: string, outcome: string): Edge<ScenarioEdgeData> {
+  return {
+    id: `e-${source}-${target}-outcome-${outcome}`,
+    source,
+    target,
+    sourceHandle: outcomeHandleId(outcome),
+    targetHandle: "in",
+    type: "smoothstep",
+    data: { branch: "outcome", outcome },
+    markerEnd: { ...ARROW_MARKER, color: OUTCOME_EDGE_COLOR },
+    style: { stroke: OUTCOME_EDGE_COLOR },
+    className: "scenario-edge scenario-edge-outcome",
+  };
+}
+
+/** Where each extra trigger starts, read from the canvas: `{ [trigger id]: step id }`. */
+export function extraTriggerStarts(edges: Edge<ScenarioEdgeData>[]): Record<string, string> {
+  const starts: Record<string, string> = {};
+  for (const e of edges) {
+    const triggerId = extraTriggerIdOfNode(e.source);
+    if (triggerId) starts[triggerId] = e.target;
+  }
+  return starts;
 }
 
 function makeEdge(
@@ -172,18 +244,22 @@ export function canvasEdge(conn: {
   targetHandle: string | null;
 }): Edge<ScenarioEdgeData> {
   const handle = conn.sourceHandle ?? undefined;
+  const fromTrigger = isTriggerNodeId(conn.source);
   const componentId = componentIdOfHandle(handle);
-  if (componentId && conn.source !== TRIGGER_NODE_ID) {
+  if (componentId && !fromTrigger) {
     return makeInteractionEdge(conn.source, conn.target, componentId);
   }
-  const branch: ScenarioEdgeData["branch"] =
-    conn.source === TRIGGER_NODE_ID
-      ? "default"
-      : handle === "fail"
-        ? "fail"
-        : handle === "success"
-          ? "success"
-          : "default";
+  const outcome = outcomeOfHandle(handle);
+  if (outcome && !fromTrigger) {
+    return makeOutcomeEdge(conn.source, conn.target, outcome);
+  }
+  const branch: ScenarioEdgeData["branch"] = fromTrigger
+    ? "default"
+    : handle === "fail"
+      ? "fail"
+      : handle === "success"
+        ? "success"
+        : "default";
   return {
     id: `e-${conn.source}-${conn.target}-${branch}`,
     source: conn.source,
@@ -239,9 +315,14 @@ export function nodesEdgesToSteps(
   const orderedIds: string[] = [];
   const queue: string[] = [];
 
-  // Seed queue with steps directly reachable from the trigger (entry edges).
-  for (const e of edges) {
-    if (e.source === TRIGGER_NODE_ID && byId.has(e.target) && !visited.has(e.target)) {
+  // Seed queue with steps directly reachable from the trigger (entry edges), the main trigger
+  // first: its entry has to stay the first step in order.
+  const seeds = [
+    ...edges.filter((e) => e.source === TRIGGER_NODE_ID),
+    ...edges.filter((e) => e.source !== TRIGGER_NODE_ID && isTriggerNodeId(e.source)),
+  ];
+  for (const e of seeds) {
+    if (byId.has(e.target) && !visited.has(e.target)) {
       queue.push(e.target);
       visited.add(e.target);
       orderedIds.push(e.target);
@@ -256,7 +337,15 @@ export function nodesEdgesToSteps(
       const aBranch = edges.find((e) => e.source === cur && e.target === a)?.data?.branch ?? "";
       const bBranch = edges.find((e) => e.source === cur && e.target === b)?.data?.branch ?? "";
       const w = (br: string) =>
-        br === "success" ? 0 : br === "fail" ? 1 : br === "interaction" ? 2 : 3;
+        br === "success"
+          ? 0
+          : br === "outcome"
+            ? 1
+            : br === "fail"
+              ? 2
+              : br === "interaction"
+                ? 3
+                : 4;
       return w(aBranch) - w(bBranch);
     });
     for (const t of ordered) {
@@ -278,6 +367,7 @@ export function nodesEdgesToSteps(
   const successEdges = new Map<string, string | undefined>();
   const failEdges = new Map<string, string | undefined>();
   const answerEdges = new Map<string, Record<string, string>>();
+  const outcomeEdges = new Map<string, Record<string, string>>();
   for (const e of edges) {
     if (!byId.has(e.source) || !byId.has(e.target)) continue;
     if (e.data?.branch === "success") successEdges.set(e.source, e.target);
@@ -286,6 +376,10 @@ export function nodesEdgesToSteps(
       const componentId = e.data.componentId ?? componentIdOfHandle(e.sourceHandle);
       if (!componentId) continue;
       answerEdges.set(e.source, { ...answerEdges.get(e.source), [componentId]: e.target });
+    } else if (e.data?.branch === "outcome") {
+      const outcome = e.data.outcome ?? outcomeOfHandle(e.sourceHandle);
+      if (!outcome) continue;
+      outcomeEdges.set(e.source, { ...outcomeEdges.get(e.source), [outcome]: e.target });
     }
   }
 
@@ -306,7 +400,14 @@ export function nodesEdgesToSteps(
     );
     const onInteraction = Object.keys(answers).length > 0 ? answers : undefined;
 
-    return { ...base, id, order, onSuccess, onFailure, onInteraction };
+    // Only outcomes the action still has (a random step with fewer branches drops the rest)
+    const outcomes = new Set(actionOutcomes(base.action));
+    const branches = Object.fromEntries(
+      Object.entries(outcomeEdges.get(id) ?? {}).filter(([outcome]) => outcomes.has(outcome)),
+    );
+    const onOutcome = Object.keys(branches).length > 0 ? branches : undefined;
+
+    return { ...base, id, order, onSuccess, onFailure, onInteraction, onOutcome };
   });
 }
 
@@ -318,8 +419,16 @@ function sanitizeTarget(
   return target;
 }
 
+/** The action of a newly added step: the fields that cannot be left empty get a usable value. */
 export function defaultActionFor(type: ScenarioActionType): ScenarioStep["action"] {
-  return { type } as ScenarioStep["action"];
+  switch (type) {
+    case "wait":
+      return { type, waitSeconds: 5 };
+    case "random":
+      return { type, branches: 2 };
+    default:
+      return { type } as ScenarioStep["action"];
+  }
 }
 
 export const ACTION_TYPES: ScenarioActionType[] = [
@@ -334,6 +443,12 @@ export const ACTION_TYPES: ScenarioActionType[] = [
   "set_variable",
   "edit_message",
   "delete_message",
+  "toggle_role",
+  "set_nickname",
+  "add_reaction",
+  "pin_message",
+  "wait",
+  "random",
 ];
 
 /** Dictionary keys for each action's label; components translate them with `t(ACTION_LABELS[type])`. */
@@ -349,6 +464,12 @@ export const ACTION_LABELS: Record<ScenarioActionType, MessageKey> = {
   set_variable: "builder.actions.labels.set_variable",
   edit_message: "builder.actions.labels.edit_message",
   delete_message: "builder.actions.labels.delete_message",
+  toggle_role: "builder.actions.labels.toggle_role",
+  set_nickname: "builder.actions.labels.set_nickname",
+  add_reaction: "builder.actions.labels.add_reaction",
+  pin_message: "builder.actions.labels.pin_message",
+  wait: "builder.actions.labels.wait",
+  random: "builder.actions.labels.random",
 };
 
 /** Long trigger-type names (scenario cards). */
@@ -377,6 +498,12 @@ export const ACTION_icons: Record<ScenarioActionType, IconName> = {
   set_variable: "actionVar",
   edit_message: "actionEdit",
   delete_message: "actionDelete",
+  toggle_role: "actionRoleToggle",
+  set_nickname: "actionNickname",
+  add_reaction: "actionReaction",
+  pin_message: "actionPin",
+  wait: "actionWait",
+  random: "actionRandom",
 };
 
 export function defaultCondition(): ScenarioCondition {
