@@ -382,7 +382,8 @@ function TableButton({
       type="button"
       size="s"
       rounded
-      variant={danger ? "danger" : "secondary"}
+      variant="secondary"
+      tone={danger ? "danger" : undefined}
       disabled={disabled}
       onMouseDown={(event: React.MouseEvent) => event.preventDefault()}
       onClick={onClick}

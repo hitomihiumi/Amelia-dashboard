@@ -51,13 +51,12 @@ const AvatarWFrame = forwardRef<HTMLDivElement, AvatarWFrameProps>(
     if (loading) {
       return (
         <Skeleton
-          {...rest}
           style={{
             border: "1px solid var(--neutral-border-medium)",
           }}
           shape="circle"
-          width={size}
-          height={size}
+          width={sizeMapping[size] / 16 + "rem" as `${number}rem`}
+          height={sizeMapping[size] / 16 + "rem" as `${number}rem`}
           className={`${styles.avatar} ${className}`}
           aria-busy="true"
           aria-label={t("common.avatar.loading")}

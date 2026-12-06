@@ -216,9 +216,9 @@ export function LevelAnnouncement({
           selectedChannel={value.channel || ""}
           setSelectedChannel={(val) => onChange({ ...value, channel: (val as string) || null })}
         />
-        <Text variant="body-default-xs" onBackground="neutral-weak" paddingX="4">
+        <Column paddingX="4"><Text variant="body-default-xs" onBackground="neutral-weak" >
           {t("levelAnnounce.delivery.channelHint")}
-        </Text>
+        </Text></Column>
         <Switch
           label={t("levelAnnounce.delivery.reply")}
           description={t("levelAnnounce.delivery.replyHint")}

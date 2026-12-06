@@ -104,7 +104,7 @@ export const SettingsBar = ({ access, guildId }: SettingsBarProps) => {
       footerLink={{ href: "/dashboard", icon: "navBack", label: t("settings.nav.backToList") }}
       header={
         <>
-          <Avatar src={access.guildIconUrl || undefined} size={"l"} border={false} />
+          <Avatar src={access.guildIconUrl || undefined} size={"l"} />
           <Column style={{ minWidth: 0 }} gap="2">
             <Text variant="heading-strong-s" className={styles.truncate}>
               {access.guildName}

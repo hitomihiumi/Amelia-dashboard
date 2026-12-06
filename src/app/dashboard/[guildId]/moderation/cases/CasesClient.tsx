@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import {
   Button,
   Card,
-  Chip,
   Column,
   Feedback,
   Grid,
@@ -140,7 +139,7 @@ export function CasesClient({
         >
           <Row wrap gap="8" minWidth={0} role="group">
             {TYPE_FILTERS.map((value) => (
-              <Chip
+              <Tag interactive
                 key={value}
                 selected={type === value}
                 label={t(`moderation.cases.filters.${value}`)}

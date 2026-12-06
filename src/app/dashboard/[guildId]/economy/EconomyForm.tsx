@@ -304,7 +304,7 @@ export function EconomyForm({
                 </Row>
                 <Slider
                   value={income.rob.punishment.fail_chance}
-                  onChange={(value) => setRobPunishment({ fail_chance: value })}
+                  onValueChange={(value) => setRobPunishment({ fail_chance: value })}
                   min={5}
                   max={95}
                   step={1}

@@ -54,15 +54,15 @@ export async function OverviewDashboard({ data }: { data: OverviewData }) {
 
       <Column gap="16" className={styles.body}>
         <Column className={styles.column}>
-          <RevealFx fillWidth className={styles.orderServices} delay={reveal(0)} speed="fast" translateY="8">
+          <RevealFx fillWidth className={styles.orderServices} delay={reveal(0)} duration={500} translateY="8">
             <ServicesPanel snapshot={data.snapshot} />
           </RevealFx>
-          <RevealFx fillWidth className={styles.orderRecent} delay={reveal(2)} speed="fast" translateY="8">
+          <RevealFx fillWidth className={styles.orderRecent} delay={reveal(2)} duration={500} translateY="8">
             <RecentPosts posts={data.recent} />
           </RevealFx>
         </Column>
         <Column className={styles.column}>
-          <RevealFx fillWidth className={styles.orderAttention} delay={reveal(1)} speed="fast" translateY="8">
+          <RevealFx fillWidth className={styles.orderAttention} delay={reveal(1)} duration={500} translateY="8">
             <AttentionPanel
               maintenance={data.maintenance}
               incidents={data.incidents}
@@ -71,7 +71,7 @@ export async function OverviewDashboard({ data }: { data: OverviewData }) {
               draftCount={data.draftCount}
             />
           </RevealFx>
-          <RevealFx fillWidth className={styles.orderActions} delay={reveal(3)} speed="fast" translateY="8">
+          <RevealFx fillWidth className={styles.orderActions} delay={reveal(3)} duration={500} translateY="8">
             <QuickActions />
           </RevealFx>
         </Column>

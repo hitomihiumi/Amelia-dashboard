@@ -160,16 +160,15 @@ export function AppSidebar({
           >
             {groups.map((group) => (
               <Column gap="4" key={group.id}>
-                <Text
+                <Column paddingX="12"><Text
                   as="p"
                   family="label"
                   weight="strong"
                   onBackground="neutral-weak"
-                  paddingX="12"
                   className={styles.groupLabel}
                 >
                   {group.label}
-                </Text>
+                </Text></Column>
                 <Column as="ul" gap="2" margin="0" padding="0">
                   {group.items.map((item) => {
                     const active = isActive(item);

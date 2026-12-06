@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState, type ReactNode } from "react";
 import classNames from "classnames";
-import { Chip, Column, Grid, Row, StatusIndicator, Tag, Text, ToggleButton } from "@once-ui-system/core";
+import { Column, Grid, Row, StatusIndicator, Tag, Text, ToggleButton } from "@once-ui-system/core";
 import {
   IoAppsOutline,
   IoCheckmark,
@@ -445,7 +445,7 @@ export function TemplateChips({
         {label}
       </Text>
       {templates.map((template) => (
-        <Chip
+        <Tag interactive
           key={template.key}
           selected={false}
           prefixIcon="sparkle"

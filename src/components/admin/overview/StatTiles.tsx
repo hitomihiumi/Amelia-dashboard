@@ -88,7 +88,7 @@ export async function StatTiles({ metrics }: { metrics: StatusMetrics }) {
   return (
     <Grid className={styles.tiles}>
       {tiles.map((tile, index) => (
-        <RevealFx key={tile.key} fillWidth delay={index * 60} speed="fast" translateY="8">
+        <RevealFx key={tile.key} fillWidth delay={index * 60} duration={500} translateY="8">
           <Column
             fillWidth
             gap="16"

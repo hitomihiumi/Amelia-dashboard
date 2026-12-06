@@ -11,20 +11,17 @@ import React, {
 } from "react";
 import classNames from "classnames";
 import {
-  DropdownWrapper,
   Icon,
   IconButton,
   Option,
   OptionProps,
-  DropdownWrapperProps,
   Column,
-  ArrowNavigation,
-  useArrowNavigationContext,
   Input,
   InputProps,
   Row,
   Text,
 } from "@once-ui-system/core";
+import { Popover, type PopoverProps } from "@/components/ui/Popover";
 import inputStyles from "./DummyInput.module.scss";
 import styles from "./SelectReact.module.scss";
 import { SelectDisplayContext, nodeText } from "./selectDisplay";
@@ -35,8 +32,7 @@ import { DummyInput } from "./DummyInput";
 
 type SelectOptionType = Omit<OptionProps, "selected">;
 
-// Derived from once-ui so this file does not depend on @floating-ui directly.
-type Placement = NonNullable<DropdownWrapperProps["placement"]>;
+type Placement = NonNullable<PopoverProps["placement"]>;
 
 /** A focus this soon after the list closed is the dropdown restoring focus, not a click. */
 const FOCUS_RESTORE_WINDOW_MS = 250;
@@ -66,7 +62,7 @@ export interface SelectProps
       | "placeholder"
     >,
     Omit<React.HTMLAttributes<HTMLDivElement>, "onSelect" | "prefix" | "placeholder" | "content" | "id">,
-    Pick<DropdownWrapperProps, "minHeight" | "minWidth" | "maxWidth"> {
+    Pick<PopoverProps, "minHeight" | "minWidth" | "maxWidth"> {
   options: SelectOptionType[];
   value?: string | string[];
   emptyState?: ReactNode;
@@ -79,7 +75,6 @@ export interface SelectProps
   multiple?: boolean;
 }
 
-// Inner component that uses the arrow navigation context
 const SearchInput: React.FC<{
   searchInputId: string;
   searchQuery: string;
@@ -98,8 +93,6 @@ const SearchInput: React.FC<{
   selectRef,
 }) => {
   const t = useT();
-  const { handleKeyDown: navKeyDown } = useArrowNavigationContext();
-
   return (
     <Input
       data-scaling="90"
@@ -131,11 +124,9 @@ const SearchInput: React.FC<{
         setIsDropdownOpen(true);
       }}
       onKeyDown={(e) => {
-        // Handle arrow keys and Enter for navigation
-        if (["ArrowDown", "ArrowUp", "Enter", "Home", "End"].includes(e.key)) {
-          navKeyDown(e as any);
-          return;
-        }
+        // The dropdown walks the options with the arrow keys; the field only has to keep
+        // its own caret keys (Home, End, Enter) for typing.
+        if (["Home", "End"].includes(e.key)) return;
 
         if (e.key === "Escape") {
           e.preventDefault();
@@ -393,7 +384,7 @@ const SelectReact = forwardRef<HTMLDivElement, SelectProps>(
     );
 
     return (
-      <DropdownWrapper
+      <Popover
         fillWidth={fillWidth}
         minWidth={minWidth}
         maxWidth={maxWidth}
@@ -406,9 +397,6 @@ const SelectReact = forwardRef<HTMLDivElement, SelectProps>(
         onOpenChange={setIsDropdownOpen}
         placement={placement}
         closeAfterClick={false}
-        // The list below runs its own ArrowNavigation; a second one from the wrapper
-        // would steal focus from the search field once the panel is positioned.
-        handleArrowNavigation={false}
         disableTriggerClick={true}
         style={{
           ...style,
@@ -444,19 +432,7 @@ const SelectReact = forwardRef<HTMLDivElement, SelectProps>(
               data-dropdown="true"
               style={{ minWidth: triggerWidth || undefined }}
             >
-              <ArrowNavigation
-                layout="column"
-                itemCount={filteredOptions.length}
-                onSelect={(index) => {
-                  if (index >= 0 && index < filteredOptions.length) {
-                    handleSelect(filteredOptions[index].value);
-                  }
-                }}
-                onEscape={() => setIsDropdownOpen(false)}
-                autoFocus={!searchable}
-                disabled={false}
-              >
-                {searchable && (
+                              {searchable && (
                   <SearchInput
                     searchInputId={searchInputId}
                     searchQuery={searchQuery}
@@ -507,7 +483,6 @@ const SelectReact = forwardRef<HTMLDivElement, SelectProps>(
                     </Row>
                   )}
                 </Column>
-              </ArrowNavigation>
 
               {multiple && selectedValues.length > 0 && (
                 <Row

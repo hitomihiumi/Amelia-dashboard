@@ -27,7 +27,6 @@ import type { IconName } from "@/resources/icons";
 import {
   Button,
   Column,
-  DropdownWrapper,
   Grid,
   Icon,
   IconButton,
@@ -38,6 +37,7 @@ import {
   Slider,
   Text,
 } from "@once-ui-system/core";
+import { Popover } from "@/components/ui/Popover";
 import { useMemo, useRef, useState } from "react";
 import { PreviewPane, Workspace } from "../components/Workspace";
 import { LayerForm } from "./LayerForm";
@@ -151,7 +151,7 @@ function BackgroundForm({
             step={5}
             showValue
             value={background.angle}
-            onChange={(angle) => onChange({ ...background, angle: Math.round(angle) })}
+            onValueChange={(angle) => onChange({ ...background, angle: Math.round(angle) })}
           />
         </>
       ) : null}
@@ -165,9 +165,9 @@ function BackgroundForm({
             value={background.src}
             onChange={(src) => onChange({ ...background, src })}
           />
-          <Text variant="body-default-xs" onBackground="neutral-weak" paddingX="4">
+          <Column paddingX="4"><Text variant="body-default-xs" onBackground="neutral-weak" >
             {t("banners.background.imageHint")}
-          </Text>
+          </Text></Column>
           <ColorInput
             id="banner-bg-dim-color"
             label={t("banners.background.dimColor")}
@@ -182,7 +182,7 @@ function BackgroundForm({
             step={1}
             showValue
             value={background.dim}
-            onChange={(dim) => onChange({ ...background, dim: Math.round(dim) })}
+            onValueChange={(dim) => onChange({ ...background, dim: Math.round(dim) })}
           />
           <Slider
             id="banner-bg-blur"
@@ -192,7 +192,7 @@ function BackgroundForm({
             step={1}
             showValue
             value={background.blur}
-            onChange={(blur) => onChange({ ...background, blur: Math.round(blur) })}
+            onValueChange={(blur) => onChange({ ...background, blur: Math.round(blur) })}
           />
         </>
       ) : null}
@@ -323,7 +323,7 @@ export function BannerEditor({ guildId, banner, stats, onChange }: BannerEditorP
                   max: BANNER_LIMITS.layers,
                 })}
               </Text>
-              <DropdownWrapper
+              <Popover
                 open={addOpen}
                 onOpenChange={setAddOpen}
                 placement="bottom-end"

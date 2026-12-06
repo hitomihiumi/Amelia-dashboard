@@ -1,5 +1,5 @@
 import React, { type CSSProperties, type ReactNode } from "react";
-import { Text } from "@once-ui-system/core";
+import { Column, Text } from "@once-ui-system/core";
 
 /** Small uppercase caption above a group of rows or fields. */
 export function Eyebrow({
@@ -21,17 +21,16 @@ export function Eyebrow({
   paddingX?: "4" | "8" | "12" | "16";
 }) {
   return (
-    <Text
+    <Column paddingX={paddingX}><Text
       as={as}
       id={id}
       variant="label-strong-xs"
       onBackground="neutral-weak"
-      paddingX={paddingX}
       className={className}
       style={{ textTransform: "uppercase", letterSpacing: "0.06em", ...style }}
       {...(htmlFor ? { htmlFor } : {})}
     >
       {children}
-    </Text>
+    </Text></Column>
   );
 }

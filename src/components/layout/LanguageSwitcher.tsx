@@ -2,7 +2,12 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Button, Column, DropdownWrapper, Option } from "@once-ui-system/core";
+import {
+  Button,
+  Column,
+  Option,
+} from "@once-ui-system/core";
+import { Popover } from "@/components/ui/Popover";
 import { LOCALES, LOCALE_META, type Locale } from "@/i18n/config";
 import { setLocaleAction } from "@/i18n/actions";
 import { useLocale, useT } from "@/i18n/client";
@@ -26,7 +31,7 @@ export function LanguageSwitcher() {
   };
 
   return (
-    <DropdownWrapper
+    <Popover
       open={open}
       onOpenChange={setOpen}
       placement="bottom-end"

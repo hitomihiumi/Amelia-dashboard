@@ -421,7 +421,7 @@ export function AppearanceEditor({
                     step={1}
                     showValue
                     value={background.dim}
-                    onChange={(value) =>
+                    onValueChange={(value) =>
                       update((next) => {
                         next[kind].background.dim = Math.round(value);
                       })
@@ -490,7 +490,7 @@ export function AppearanceEditor({
                   step={1}
                   showValue
                   value={draft.profile.iconsPadding}
-                  onChange={(value) =>
+                  onValueChange={(value) =>
                     update((next) => {
                       next.profile.iconsPadding = Math.round(value);
                     })

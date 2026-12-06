@@ -2,7 +2,11 @@
 
 import { useT } from "@/i18n/client";
 import type { PickedEmoji } from "@/lib/discord/emojis-api";
-import { Button, DropdownWrapper, IconButton } from "@once-ui-system/core";
+import {
+  Button,
+  IconButton,
+} from "@once-ui-system/core";
+import { Popover } from "@/components/ui/Popover";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { LuSmilePlus } from "react-icons/lu";
@@ -16,7 +20,7 @@ export interface EmojiPickerDropdownProps {
   trigger?: ReactNode;
   /** Offer only standard emojis. */
   unicodeOnly?: boolean;
-  placement?: React.ComponentProps<typeof DropdownWrapper>["placement"];
+  placement?: React.ComponentProps<typeof Popover>["placement"];
   onOpenChange?: (open: boolean) => void;
 }
 
@@ -38,7 +42,7 @@ export function EmojiPickerDropdown({
   };
 
   return (
-    <DropdownWrapper
+    <Popover
       open={open}
       onOpenChange={change}
       placement={placement}

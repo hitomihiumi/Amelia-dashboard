@@ -133,9 +133,9 @@ export async function AttentionPanel({
                 ))}
               </PlainList>
               {incidentCount > incidents.length && (
-                <Text variant="body-default-xs" onBackground="neutral-weak" paddingX="12">
+                <Column paddingX="12"><Text variant="body-default-xs" onBackground="neutral-weak" >
                   {t("admin.overview.attention.more", { count: incidentCount - incidents.length })}
-                </Text>
+                </Text></Column>
               )}
             </Column>
           )}
@@ -171,9 +171,9 @@ export async function AttentionPanel({
                 ))}
               </PlainList>
               {draftCount > drafts.length && (
-                <Text variant="body-default-xs" onBackground="neutral-weak" paddingX="12">
+                <Column paddingX="12"><Text variant="body-default-xs" onBackground="neutral-weak" >
                   {t("admin.overview.attention.more", { count: draftCount - drafts.length })}
-                </Text>
+                </Text></Column>
               )}
             </Column>
           )}

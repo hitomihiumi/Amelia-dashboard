@@ -118,7 +118,7 @@ export function EmojiValueField({
         style={{ flexShrink: 0 }}
         aria-hidden
       >
-        {parsed ? <EmojiGlyph value={parsed} size={30} /> : <Text size="xs">—</Text>}
+        {parsed ? <EmojiGlyph value={parsed} size={30} /> : <Text textVariant="body-default-xs">—</Text>}
       </Row>
       <Column minWidth={0} className={styles.valueInput}>
         <Input

@@ -3,7 +3,7 @@ import {
   Button,
   Column,
   DateRange,
-  DateRangeInput,
+  DateInput,
   Dialog,
   Input,
   NumberInput, Row,
@@ -122,7 +122,8 @@ export const ShopModal: React.FC<ShopModalProps> = ({
             step={1}
           />
           <Row center gap={"8"} fillWidth>
-            <DateRangeInput
+            <DateInput
+                range
                 id="basic-date-range-example"
                 startLabel={t("settings.shop.startDate")}
                 endLabel={t("settings.shop.endDate")}
@@ -134,7 +135,7 @@ export const ShopModal: React.FC<ShopModalProps> = ({
                       ? new Date(shopRole.discount.expires_at)
                       : undefined,
                 }}
-                onChange={handleChange}
+                onValueChange={handleChange}
             />
           </Row>
         </Column>

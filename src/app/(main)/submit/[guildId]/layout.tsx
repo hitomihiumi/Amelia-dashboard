@@ -30,7 +30,7 @@ export default async function SubmitLayout({
     <Row fillWidth horizontal="center" paddingY="32" paddingX="16">
       <Column maxWidth="s" gap="24">
         <Row gap="12" vertical="center">
-          <Avatar src={guild.iconUrl || undefined} size="l" border={false} />
+          <Avatar src={guild.iconUrl || undefined} size="l" />
           <Column gap="2" style={{ minWidth: 0 }}>
             <Text variant="heading-strong-m">{guild.name}</Text>
             <Text variant="body-default-s" onBackground="neutral-weak">

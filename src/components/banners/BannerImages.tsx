@@ -305,12 +305,12 @@ function ImageLibrary({
         }}
         style={{ maxHeight: 160 }}
       />
-      <Text variant="body-default-xs" onBackground="neutral-weak" paddingX="4">
+      <Column paddingX="4"><Text variant="body-default-xs" onBackground="neutral-weak" >
         {t(`banners.images.hint.${purpose}`, {
           max: Math.round(BANNER_IMAGE_LIMITS.maxBytes / 1_000_000),
           count: BANNER_IMAGE_LIMITS.maxCount,
         })}
-      </Text>
+      </Text></Column>
 
       {missing ? <Feedback tone="warning" description={t("banners.images.missing")} /> : null}
 

@@ -8,17 +8,17 @@ import { Column, Row } from "@once-ui-system/core";
 export function PlainList({
   children,
   ...rest
-}: ComponentProps<typeof Column>) {
+}: Omit<ComponentProps<typeof Column>, "ref">) {
   return (
-    <Column as="ul" fillWidth margin="0" padding="0" {...rest}>
+    <Column as="ul" fillWidth margin="0" padding="0" {...(rest as object)}>
       {children}
     </Column>
   );
 }
 
-export function PlainItem({ children, ...rest }: ComponentProps<typeof Row>) {
+export function PlainItem({ children, ...rest }: Omit<ComponentProps<typeof Row>, "ref">) {
   return (
-    <Row as="li" {...rest}>
+    <Row as="li" {...(rest as object)}>
       {children}
     </Row>
   );

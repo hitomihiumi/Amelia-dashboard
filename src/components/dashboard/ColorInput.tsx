@@ -2,7 +2,6 @@
 
 import {
   Column,
-  DropdownWrapper,
   Flex,
   Icon,
   IconButton,
@@ -11,6 +10,7 @@ import {
   Row,
   Slider,
 } from "@once-ui-system/core";
+import { Popover } from "@/components/ui/Popover";
 import React, { forwardRef, useCallback, useEffect, useRef, useState } from "react";
 import { useT } from "@/i18n/client";
 
@@ -24,7 +24,7 @@ export interface ColorInputProps extends Omit<InputProps, "onChange" | "value" |
 }
 
 // `Flex` does not type native button attributes; a swatch must never submit a surrounding form.
-const BUTTON_TYPE = { type: "button" };
+const BUTTON_TYPE = { type: "button" } as const;
 
 function clamp(n: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, n));
@@ -168,7 +168,7 @@ const ColorInput = forwardRef<HTMLInputElement, ColorInputProps>(
             hexValue ? (
               <Row gap="4" vertical="center">
                 {supportAlpha && (
-                  <DropdownWrapper
+                  <Popover
                     open={alphaMenuOpen}
                     onOpenChange={setAlphaMenuOpen}
                     placement="top-end"
@@ -185,7 +185,7 @@ const ColorInput = forwardRef<HTMLInputElement, ColorInputProps>(
                       <Column padding="16" gap="12" fillWidth minWidth="12rem">
                         <Slider
                           value={alpha}
-                          onChange={handleAlphaChange}
+                          onValueChange={handleAlphaChange}
                           min={0}
                           max={100}
                           step={1}
@@ -214,7 +214,7 @@ const ColorInput = forwardRef<HTMLInputElement, ColorInputProps>(
               const presetHex = normalizeHex(preset) ?? preset;
               const active = hexValue.toLowerCase() === presetHex.toLowerCase();
               return (
-                <Flex
+                <Row
                   as="button"
                   key={preset}
                   {...BUTTON_TYPE}

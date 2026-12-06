@@ -129,7 +129,7 @@ export function StatusView({
                   <CountFx
                       variant="display-strong-xs"
                       value={ping}
-                      speed={5000}
+                      duration={5000}
                       effect="wheel"
                       easing="ease-out"
                       children={` ${t("site.status.units.ms")}`}
@@ -263,7 +263,7 @@ function formatUptime(
     <CountFx
         variant="display-strong-xs"
         value={days}
-        speed={5000}
+        duration={5000}
         effect="wheel"
         easing="ease-out"
         children={unit.day}
@@ -271,7 +271,7 @@ function formatUptime(
     <CountFx
         variant="display-strong-xs"
         value={hours}
-        speed={5000}
+        duration={5000}
         effect="wheel"
         easing="ease-out"
         children={unit.hour}
@@ -281,7 +281,7 @@ function formatUptime(
     <CountFx
         variant="display-strong-xs"
         value={hours}
-        speed={5000}
+        duration={5000}
         effect="wheel"
         easing="ease-out"
         children={unit.hour}
@@ -289,11 +289,11 @@ function formatUptime(
     <CountFx
         variant="display-strong-xs"
         value={minutes}
-        speed={5000}
+        duration={5000}
         effect="wheel"
         easing="ease-out"
         children={unit.minute}
     />
   </Row>;
-  return <CountFx variant="display-strong-xs" value={minutes} speed={5000} effect="wheel" easing="ease-out" children={unit.minute} />;
+  return <CountFx variant="display-strong-xs" value={minutes} duration={5000} effect="wheel" easing="ease-out" children={unit.minute} />;
 }

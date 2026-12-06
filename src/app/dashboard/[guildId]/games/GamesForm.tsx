@@ -263,9 +263,9 @@ export function GamesForm({ guildId, defaultSettings, textChannels, roles }: Gam
               selectedChannel={settings.channel ?? ""}
               setSelectedChannel={(value) => update({ channel: (value as string) || null })}
             />
-            <Text variant="body-default-xs" onBackground="neutral-weak" paddingX="4">
+            <Column paddingX="4"><Text variant="body-default-xs" onBackground="neutral-weak" >
               {t("games.channels.panelHint")}
-            </Text>
+            </Text></Column>
           </Column>
           <Column flex="1" gap="4" minWidth="16rem" style={{ flexBasis: 240 }}>
             <ChannelSelect
@@ -276,9 +276,9 @@ export function GamesForm({ guildId, defaultSettings, textChannels, roles }: Gam
               setSelectedChannel={(value) => update({ send_channel: (value as string) || null })}
               error={settings.enabled && !settings.send_channel}
             />
-            <Text variant="body-default-xs" onBackground="neutral-weak" paddingX="4">
+            <Column paddingX="4"><Text variant="body-default-xs" onBackground="neutral-weak" >
               {t("games.channels.requestsHint")}
-            </Text>
+            </Text></Column>
           </Column>
         </Row>
         <Row fillWidth vertical="center" gap="12" wrap>
@@ -568,9 +568,9 @@ function GameEditor({
           selectedRole={game.role ?? ""}
           setSelectedRole={(value) => onChange({ role: (value as string) || null })}
         />
-        <Text variant="body-default-xs" onBackground="neutral-weak" paddingX="4">
+        <Column paddingX="4"><Text variant="body-default-xs" onBackground="neutral-weak" >
           {t("games.game.roleHint")}
-        </Text>
+        </Text></Column>
       </Column>
 
       <Text variant="label-strong-m">{t("games.game.form")}</Text>

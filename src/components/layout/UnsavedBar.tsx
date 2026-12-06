@@ -1,7 +1,7 @@
 "use client";
 
 import { useUnsavedChanges } from "@/contexts/UnsavedChangesContext";
-import { Flex, Text, Button, Row } from "@once-ui-system/core";
+import { Column, Flex, Text, Button, Row } from "@once-ui-system/core";
 import { useEffect, useState } from "react";
 
 import styles from "./UnsavedBar.module.scss";
@@ -72,9 +72,9 @@ export function UnsavedBar() {
           direction: "column",
         }}
       >
-        <Text variant="body-strong-m" paddingX={"s"}>
+        <Column paddingX={"s"}><Text variant="body-strong-m" >
           {t("common.unsaved.message")}
-        </Text>
+        </Text></Column>
 
         <Row gap="16" className={styles.buttonRow}>
           <Button variant="secondary" onClick={runCancel} disabled={isSaving} fillWidth>

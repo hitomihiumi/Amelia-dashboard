@@ -2,14 +2,18 @@
 
 import React from "react";
 import classNames from "classnames";
-import { DropdownWrapper, DropdownWrapperProps, Column, Placement } from "@once-ui-system/core";
+import {
+  Column,
+  Placement,
+} from "@once-ui-system/core";
+import { Popover, PopoverProps } from "@/components/ui/Popover";
 import { User, UserProps } from "./User";
 
 import styles from "./UserMenu.module.scss";
 
 interface UserMenuProps
   extends UserProps,
-    Pick<DropdownWrapperProps, "minHeight" | "minWidth" | "maxWidth"> {
+    Pick<PopoverProps, "minHeight" | "minWidth" | "maxWidth"> {
   name?: string;
   subline?: React.ReactNode;
   selected?: boolean;
@@ -34,7 +38,7 @@ const UserMenu: React.FC<UserMenuProps> = ({
   ...userProps
 }) => {
   return (
-    <DropdownWrapper
+    <Popover
       minWidth={minWidth}
       maxWidth={maxWidth}
       minHeight={minHeight}

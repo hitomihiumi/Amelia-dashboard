@@ -208,7 +208,6 @@ export function SlashMenu({
         background="page"
         shadow="xl"
         overflowY="auto"
-        textType="body"
         role="listbox"
         aria-label={t("adminNews.slash.title")}
         style={{
@@ -415,7 +414,6 @@ export function BubbleToolbar({ editor }: Props) {
         border="neutral-alpha-strong"
         background="page"
         shadow="xl"
-        textType="body"
         role="toolbar"
         aria-label={t("adminNews.toolbar.label")}
         style={{

@@ -140,7 +140,7 @@ export function PremiumPanel({ guilds }: { guilds: PremiumGuildRow[] }) {
               label={t("adminAi.premium.until")}
               value={until}
               minDate={new Date()}
-              onChange={(date: Date) => setUntil(date)}
+              onValueChange={(date: Date) => setUntil(date)}
               style={{ minWidth: 220 }}
             />
           )}

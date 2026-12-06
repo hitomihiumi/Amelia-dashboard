@@ -18,7 +18,6 @@ import type { GuildActionState } from "@/types/dashboard";
 import {
   Button,
   Column,
-  DropdownWrapper,
   Feedback,
   Grid,
   Option,
@@ -28,6 +27,7 @@ import {
   Text,
   useToast,
 } from "@once-ui-system/core";
+import { Popover } from "@/components/ui/Popover";
 import { RevealFx } from "@once-ui-system/fx";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -247,14 +247,12 @@ export function BannersForm({ guildId, defaultSettings, context }: BannersFormPr
                 selectedValue={String(draft.interval)}
                 setSelectedValue={(value) => update({ interval: Number(value) })}
               />
-              <Text
+              <Column paddingX="4" paddingTop="4"><Text
                 variant="body-default-xs"
                 onBackground="neutral-weak"
-                paddingX="4"
-                paddingTop="4"
-              >
+                >
                 {t("banners.delivery.intervalHint")}
-              </Text>
+              </Text></Column>
             </Column>
             <Column flex="1" gap="4" minWidth="16rem" style={{ flexBasis: 220 }}>
               <Text variant="label-default-s">{t("banners.delivery.window")}</Text>
@@ -267,9 +265,9 @@ export function BannersForm({ guildId, defaultSettings, context }: BannersFormPr
                   { label: t("banners.delivery.hours", { count: 2 }), value: "120" },
                 ]}
               />
-              <Text variant="body-default-xs" onBackground="neutral-weak" paddingX="4">
+              <Column paddingX="4"><Text variant="body-default-xs" onBackground="neutral-weak" >
                 {t("banners.delivery.windowHint")}
-              </Text>
+              </Text></Column>
             </Column>
           </Row>
 
@@ -346,7 +344,7 @@ export function BannersForm({ guildId, defaultSettings, context }: BannersFormPr
                   style={{ flex: "1 1 320px" }}
                 />
                 <Row gap="8" vertical="center">
-                  <DropdownWrapper
+                  <Popover
                     open={templateOpen}
                     onOpenChange={setTemplateOpen}
                     placement="bottom-end"
@@ -357,14 +355,12 @@ export function BannersForm({ guildId, defaultSettings, context }: BannersFormPr
                     }
                     dropdown={
                       <Column gap="2" padding="4" minWidth="18rem">
-                        <Text
+                        <Column paddingX="8" paddingY="4"><Text
                           variant="body-default-xs"
                           onBackground="neutral-weak"
-                          paddingX="8"
-                          paddingY="4"
-                        >
+                          >
                           {t("banners.editor.replaceHint")}
-                        </Text>
+                        </Text></Column>
                         {BANNER_TEMPLATES.map((template) => (
                           <Option
                             key={template}

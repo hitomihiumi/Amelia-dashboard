@@ -171,7 +171,7 @@ export function LayerForm({ layer, onChange }: LayerFormProps) {
           step={1}
           showValue
           value={layer.opacity}
-          onChange={(opacity) => onChange({ opacity: Math.round(opacity) })}
+          onValueChange={(opacity) => onChange({ opacity: Math.round(opacity) })}
         />
       </Column>
 
@@ -194,9 +194,9 @@ export function LayerForm({ layer, onChange }: LayerFormProps) {
               onChange={(e) => onChange({ text: e.target.value })}
             />
           </TextTools>
-          <Text variant="body-default-xs" onBackground="neutral-weak" paddingX="4">
+          <Column paddingX="4"><Text variant="body-default-xs" onBackground="neutral-weak" >
             {t("banners.layer.text.hint")}
-          </Text>
+          </Text></Column>
           <SegmentedControl
             fillWidth
             value={layer.font}
@@ -344,11 +344,11 @@ export function LayerForm({ layer, onChange }: LayerFormProps) {
               { label: t("banners.layer.avatar.topMember"), value: "top_member" },
             ]}
           />
-          <Text variant="body-default-xs" onBackground="neutral-weak" paddingX="4">
+          <Column paddingX="4"><Text variant="body-default-xs" onBackground="neutral-weak" >
             {layer.source === "top_member"
               ? t("banners.layer.avatar.topHint")
               : t("banners.layer.avatar.iconHint")}
-          </Text>
+          </Text></Column>
           <Row fillWidth gap="8" vertical="end">
             <Column flex="1" minWidth={0}>
               <Num

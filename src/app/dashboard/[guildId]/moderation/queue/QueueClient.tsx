@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import {
   Button,
   Card,
-  Chip,
   Column,
   Feedback,
   Grid,
@@ -121,7 +120,7 @@ export function QueueClient({
         >
           <Row wrap gap="8" minWidth={0} role="group">
             {statusFilters.map((filter) => (
-              <Chip
+              <Tag interactive
                 key={filter.value}
                 // The label and the count render together as children.
                 label=""
@@ -134,7 +133,7 @@ export function QueueClient({
                     <Tag size="s">{counts[filter.value]}</Tag>
                   )}
                 </Row>
-              </Chip>
+              </Tag>
             ))}
           </Row>
           <Column style={{ flex: "0 1 380px", minWidth: "min(100%, 260px)" }}>

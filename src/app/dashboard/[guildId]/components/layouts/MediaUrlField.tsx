@@ -126,9 +126,9 @@ export function MediaUrlField({
           />
         </TextTools>
         {hasPlaceholder ? (
-          <Text variant="body-default-xs" onBackground="neutral-weak" paddingX="4">
+          <Column paddingX="4"><Text variant="body-default-xs" onBackground="neutral-weak" >
             {t("layouts.media.placeholderNote")}
-          </Text>
+          </Text></Column>
         ) : null}
       </Column>
     </Row>

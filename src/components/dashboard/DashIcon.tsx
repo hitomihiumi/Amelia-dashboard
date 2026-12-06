@@ -1,14 +1,12 @@
 "use client";
 
 import React, { ReactNode } from "react";
-import { Icon, type ColorWeight, type ColorScheme, Flex } from "@once-ui-system/core";
+import { Icon, type TShirtSizes } from "@once-ui-system/core";
 import { IconName } from "@/resources/icons";
 
-export interface DashIconProps extends React.ComponentProps<typeof Flex> {
+export interface DashIconProps {
   name: IconName;
-  onBackground?: `${ColorScheme}-${ColorWeight}`;
-  onSolid?: `${ColorScheme}-${ColorWeight}`;
-  size?: "xs" | "s" | "m" | "l" | "xl";
+  size?: TShirtSizes;
   decorative?: boolean;
   tooltip?: ReactNode;
   tooltipPosition?: "top" | "bottom" | "left" | "right";
@@ -16,6 +14,7 @@ export interface DashIconProps extends React.ComponentProps<typeof Flex> {
   style?: React.CSSProperties;
 }
 
+/** The tinted brand square that leads a settings section. */
 export const DashIcon = ({
   name,
   size = "m",
@@ -24,28 +23,16 @@ export const DashIcon = ({
   tooltipPosition = "top",
   className,
   style,
-  ...rest
-}: DashIconProps) => {
-  return (
-    <Icon
-      name={name}
-      size={size}
-      decorative={decorative}
-      title={tooltip ? String(tooltip) : undefined}
-      aria-label={tooltip ? String(tooltip) : undefined}
-      data-tooltip-position={tooltipPosition}
-      className={className}
-      style={{
-        borderColor: "var(--scheme-brand-500)",
-        borderWidth: "1px",
-        borderStyle: "solid",
-        backgroundColor: "var(--scheme-brand-500-30)",
-        color: "var(--scheme-brand-600)",
-        ...style,
-      }}
-      padding={"xs"}
-      radius={"s"}
-      {...rest}
-    />
-  );
-};
+}: DashIconProps) => (
+  <Icon
+    name={name}
+    size={size}
+    box="outline"
+    tone="brand"
+    decorative={decorative}
+    tooltip={tooltip}
+    tooltipPosition={tooltipPosition}
+    className={className}
+    style={style}
+  />
+);
