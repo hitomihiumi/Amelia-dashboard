@@ -144,7 +144,7 @@ export default async function SlotsGamePage({
       />
       {wallet < guild.slotsMinBet && (
         <Row horizontal="center">
-          <Text variant="body-default-s" onBackground="neutral-weak" align="center">
+          <Text textVariant="body-default-s" onBackground="neutral-weak" align="center">
             {t("slots.page.walletEmpty")}
           </Text>
         </Row>

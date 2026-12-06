@@ -77,7 +77,7 @@ export function NewsInspector({
             onCheckedChange={() => onTogglePublished(!meta.published)}
           />
         </Row>
-        <Text variant="body-default-s" onBackground="neutral-weak">
+        <Text textVariant="body-default-s" onBackground="neutral-weak">
           {!meta.id
             ? t("adminNews.inspector.statusNew")
             : meta.published
@@ -88,7 +88,7 @@ export function NewsInspector({
         </Text>
         {meta.id && (
           <Row horizontal="between" vertical="center" paddingTop="12" borderTop>
-            <Text variant="body-default-s" onBackground="neutral-weak">
+            <Text textVariant="body-default-s" onBackground="neutral-weak">
               {t("adminNews.inspector.deletePost")}
             </Text>
             <ConfirmIconButton
@@ -135,8 +135,8 @@ export function NewsInspector({
                     <CategoryIcon category={category} size={16} />
                   </Row>
                   <Column flex={1} align="start">
-                    <Text variant="body-strong-s">{categoryLabel(category)}</Text>
-                    <Text variant="label-default-xs" onBackground="neutral-weak" align="left">
+                    <Text textVariant="body-strong-s">{categoryLabel(category)}</Text>
+                    <Text textVariant="label-default-xs" onBackground="neutral-weak" align="left">
                       {t(`adminNews.categoryHints.${category}`)}
                     </Text>
                   </Column>
@@ -146,7 +146,7 @@ export function NewsInspector({
           })}
         </Column>
         {errors.category && (
-          <Text as="p" variant="label-default-s" onBackground="danger-strong">
+          <Text as="p" textVariant="label-default-s" onBackground="danger-strong">
             {errors.category}
           </Text>
         )}
@@ -179,7 +179,7 @@ export function NewsInspector({
           autoCorrect="off"
           placeholder={t("adminNews.inspector.slugPlaceholder")}
           prefix={
-            <Text variant="body-default-s" onBackground="neutral-weak" family="code" aria-hidden>
+            <Text textVariant="body-default-s" onBackground="neutral-weak" family="code" aria-hidden>
               /news/
             </Text>
           }
@@ -191,10 +191,10 @@ export function NewsInspector({
           onChange={(event) => onSlugInput(event.target.value)}
         />
         <Column id="news-slug-url" gap="2">
-          <Text variant="label-default-xs" onBackground="neutral-weak">
+          <Text textVariant="label-default-xs" onBackground="neutral-weak">
             {t("adminNews.inspector.publicUrl")}
           </Text>
-          <Text variant="label-default-s" onBackground="neutral-medium" family="code" className={styles.wrap}>
+          <Text textVariant="label-default-s" onBackground="neutral-medium" family="code" className={styles.wrap}>
             {origin}/news/{effectiveSlug || "…"}
           </Text>
         </Column>
@@ -247,15 +247,15 @@ export function NewsInspector({
           )}
           <Row gap="8" vertical="center" wrap>
             <Tag tone="neutral">{categoryLabel(form.category)}</Tag>
-            <Text variant="body-default-xs" onBackground="neutral-weak">
+            <Text textVariant="body-default-xs" onBackground="neutral-weak">
               {format.date(previewDate, { dateStyle: "long" })}
             </Text>
           </Row>
-          <Text variant="heading-strong-s" className={styles.clamp2}>
+          <Text textVariant="heading-strong-s" className={styles.clamp2}>
             {form.title.trim() || t("adminNews.untitled")}
           </Text>
           {form.summary.trim() && (
-            <Text variant="body-default-s" onBackground="neutral-weak" className={styles.clamp3}>
+            <Text textVariant="body-default-s" onBackground="neutral-weak" className={styles.clamp3}>
               {form.summary.trim()}
             </Text>
           )}

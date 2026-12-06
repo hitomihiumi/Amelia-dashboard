@@ -54,7 +54,7 @@ const RolePill = forwardRef<HTMLDivElement, RolePillProps>(
           }}
         />
         <Text
-          variant="label-default-s"
+          textVariant="label-default-s"
           style={{ color, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}
         >
           {label || children}

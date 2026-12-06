@@ -66,9 +66,9 @@ export const Section: React.FC<SectionProps> = ({
             style={{ minWidth: 0 }}
           >
             <Column gap="8" style={{ flex: "1 1 220px", minWidth: 0 }}>
-              <Text variant="body-strong-l">{title}</Text>
+              <Text textVariant="body-strong-l">{title}</Text>
               {description && (
-                <Text variant="body-default-s" onBackground="neutral-medium">
+                <Text textVariant="body-default-s" onBackground="neutral-medium">
                   {description}
                 </Text>
               )}

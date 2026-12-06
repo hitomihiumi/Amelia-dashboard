@@ -249,14 +249,14 @@ export function IncidentDetail({
                     </Column>
 
                     <Column gap="8">
-                      <Text variant="label-default-s" onBackground="neutral-weak">
+                      <Text textVariant="label-default-s" onBackground="neutral-weak">
                         {t("adminIncidents.form.severity")}
                       </Text>
                       <SeverityPicker value={draftSeverity} onChange={setDraftSeverity} compact />
                     </Column>
 
                     <Column gap="8">
-                      <Text variant="label-default-s" onBackground="neutral-weak">
+                      <Text textVariant="label-default-s" onBackground="neutral-weak">
                         {t("adminIncidents.form.component")}
                       </Text>
                       <ComponentPicker
@@ -265,7 +265,7 @@ export function IncidentDetail({
                         disabled={incident.auto}
                       />
                       {incident.auto && (
-                        <Text variant="body-default-xs" onBackground="neutral-weak">
+                        <Text textVariant="body-default-xs" onBackground="neutral-weak">
                           {t("adminIncidents.detail.autoComponentLocked")}
                         </Text>
                       )}
@@ -284,7 +284,7 @@ export function IncidentDetail({
                   <>
                     <Row fillWidth vertical="start" horizontal="between" gap="12">
                       <Text
-                        variant="heading-strong-l"
+                        textVariant="heading-strong-l"
                         as="h1"
                         style={{ minWidth: 0, overflowWrap: "anywhere" }}
                       >
@@ -367,10 +367,10 @@ export function IncidentDetail({
               <AdminCard padding="20" gap="16">
                 <Row fillWidth wrap vertical="center" horizontal="between" gap="12">
                   <Column flex={1} gap="2" style={{ minWidth: 0 }}>
-                    <Text variant="heading-strong-s" as="h2">
+                    <Text textVariant="heading-strong-s" as="h2">
                       {t("adminIncidents.detail.danger.title")}
                     </Text>
-                    <Text variant="body-default-xs" onBackground="neutral-weak">
+                    <Text textVariant="body-default-xs" onBackground="neutral-weak">
                       {t("adminIncidents.detail.danger.text")}
                     </Text>
                   </Column>
@@ -451,7 +451,7 @@ function ProgressStepper({ current, label }: { current: IncidentStatus; label: s
                 STATUS_ICON[step]
               )}
             </Row>
-            <Text variant="label-default-s" onBackground="neutral-weak" truncate className={styles.stepLabel}>
+            <Text textVariant="label-default-s" onBackground="neutral-weak" truncate className={styles.stepLabel}>
               {labels.status(step)}
             </Text>
           </Column>

@@ -97,7 +97,7 @@ export function NothingStored({
       background="neutral-alpha-weak"
       horizontal="start"
     >
-      <Text variant="body-default-s" onBackground="neutral-medium">
+      <Text textVariant="body-default-s" onBackground="neutral-medium">
         {kind === "buttons" ? t("layouts.pickers.noButtons") : t("layouts.pickers.noSelectMenus")}
       </Text>
       {onGoto ? (

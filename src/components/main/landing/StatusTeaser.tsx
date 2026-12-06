@@ -27,10 +27,10 @@ export async function StatusTeaser({ status }: { status: ServiceStatus }) {
       >
         <Row gap="8" vertical="center">
           <StatusIndicator size="s" color={STATUS_COLOR[status]} aria-hidden />
-          <Text variant="body-default-m">{t(`site.status.headline.${status}`)}</Text>
+          <Text textVariant="body-default-m">{t(`site.status.headline.${status}`)}</Text>
         </Row>
         <Row gap="4" vertical="center">
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {t("site.landing.statusTeaser.statusPage")}
           </Text>
           <Icon name="chevronRight" size="xs" onBackground="neutral-weak" />

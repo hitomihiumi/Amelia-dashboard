@@ -33,10 +33,10 @@ export function ConfigSection({
         <Row fillWidth gap="12" vertical="center" wrap>
           <IconTile name={icon} />
           <Column flex={1} gap="2" style={{ minWidth: "11rem" }}>
-            <Text variant="body-strong-l" as="h2" id={`${id}-title`}>
+            <Text textVariant="body-strong-l" as="h2" id={`${id}-title`}>
               {title}
             </Text>
-            <Text variant="body-default-s" onBackground="neutral-weak">
+            <Text textVariant="body-default-s" onBackground="neutral-weak">
               {description}
             </Text>
           </Column>
@@ -115,7 +115,7 @@ export function SectionIndex({ entries, dirty }: { entries: IndexEntry[]; dirty:
             >
               <Row fillWidth vertical="center" gap="12">
                 <IndexIcon name={entry.icon} />
-                <Text variant="body-default-s" truncate style={{ flex: 1, textAlign: "left" }}>
+                <Text textVariant="body-default-s" truncate style={{ flex: 1, textAlign: "left" }}>
                   {entry.label}
                 </Text>
                 {dirty.has(entry.id) && (

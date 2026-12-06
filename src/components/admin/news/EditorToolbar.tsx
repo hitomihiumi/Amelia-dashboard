@@ -464,7 +464,7 @@ function LinkPopover({ editor, onClose }: { editor: Editor; onClose: () => void 
 
   return (
     <Popover label={t("adminNews.toolbar.link")}>
-      <Text as="label" variant="label-default-s" onBackground="neutral-weak" htmlFor="news-link-url">
+      <Text as="label" textVariant="label-default-s" onBackground="neutral-weak" htmlFor="news-link-url">
         {t("adminNews.toolbar.linkUrl")}
       </Text>
       <Input
@@ -489,7 +489,7 @@ function LinkPopover({ editor, onClose }: { editor: Editor; onClose: () => void 
         }}
       />
       {invalid && (
-        <Text as="p" variant="label-default-s" onBackground="danger-strong">
+        <Text as="p" textVariant="label-default-s" onBackground="danger-strong">
           {t("adminNews.toolbar.linkInvalid")}
         </Text>
       )}
@@ -539,7 +539,7 @@ function ImagePopover({ editor, onClose }: { editor: Editor; onClose: () => void
 
   return (
     <Popover label={t("adminNews.toolbar.image")}>
-      <Text as="label" variant="label-default-s" onBackground="neutral-weak" htmlFor="news-image-url">
+      <Text as="label" textVariant="label-default-s" onBackground="neutral-weak" htmlFor="news-image-url">
         {t("adminNews.toolbar.imageUrl")}
       </Text>
       <Input
@@ -558,7 +558,7 @@ function ImagePopover({ editor, onClose }: { editor: Editor; onClose: () => void
           }
         }}
       />
-      <Text as="label" variant="label-default-s" onBackground="neutral-weak" htmlFor="news-image-alt">
+      <Text as="label" textVariant="label-default-s" onBackground="neutral-weak" htmlFor="news-image-alt">
         {t("adminNews.toolbar.imageAlt")}
       </Text>
       <Input

@@ -119,6 +119,9 @@ export default async function RootLayout({
           <Column
             as="body"
             background="page"
+            // Once UI 3 text without its own variant inherits, so the page sets the base.
+            textVariant="body-default-m"
+            onBackground="neutral-strong"
             fillWidth
             margin="0"
             padding="0"

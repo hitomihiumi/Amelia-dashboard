@@ -213,7 +213,7 @@ export function QueueClient({
                       horizontal="between"
                       gap="8"
                     >
-                      <Text variant="heading-strong-s">{title}</Text>
+                      <Text textVariant="heading-strong-s">{title}</Text>
                       <StatusTag status={item.status} />
                     </Row>
                     <Row
@@ -225,14 +225,14 @@ export function QueueClient({
                       }}
                     >
                       <Text
-                        variant="code-default-xs"
+                        textVariant="code-default-xs"
                         onBackground="neutral-weak"
                       >
                         {item.authorId}
                       </Text>
                       {item.targetId && (
                         <Text
-                          variant="body-default-xs"
+                          textVariant="body-default-xs"
                           onBackground="neutral-weak"
                         >
                           → {item.targetId}
@@ -241,14 +241,14 @@ export function QueueClient({
                     </Row>
                     {snippet && (
                       <Text
-                        variant="body-default-s"
+                        textVariant="body-default-s"
                         onBackground="neutral-medium"
                         className={styles.snippet}
                       >
                         {snippet}
                       </Text>
                     )}
-                    <Text variant="body-default-xs" onBackground="neutral-weak">
+                    <Text textVariant="body-default-xs" onBackground="neutral-weak">
                       {format.dateTime(item.createdAt)}
                     </Text>
                   </Card>
@@ -270,7 +270,7 @@ export function QueueClient({
 
           {!selected && (
             <Column center minWidth={0} className={styles.placeholder}>
-              <Text variant="body-default-m" onBackground="neutral-weak">
+              <Text textVariant="body-default-m" onBackground="neutral-weak">
                 {t("moderation.queue.selectHint")}
               </Text>
             </Column>
@@ -363,7 +363,7 @@ function SubmissionDetail({
         className={styles.head}
         style={{ gap: "var(--static-space-8) var(--static-space-16)" }}
       >
-        <Text variant="heading-strong-m">
+        <Text textVariant="heading-strong-m">
           {t("moderation.queue.cardTitle", {
             kind: t(
               item.kind === "appeal"
@@ -386,7 +386,7 @@ function SubmissionDetail({
         }}
       >
         {facts.map((fact) => (
-          <Text key={fact} variant="body-default-s" onBackground="neutral-weak">
+          <Text key={fact} textVariant="body-default-s" onBackground="neutral-weak">
             {fact}
           </Text>
         ))}
@@ -415,8 +415,8 @@ function SubmissionDetail({
                     : null),
                 }}
               >
-                <Text variant="label-default-s">{answer.label}</Text>
-                <Text variant="body-default-s" onBackground="neutral-medium">
+                <Text textVariant="label-default-s">{answer.label}</Text>
+                <Text textVariant="body-default-s" onBackground="neutral-medium">
                   {value}
                 </Text>
               </Column>
@@ -427,10 +427,10 @@ function SubmissionDetail({
         {resolved ? (
           item.response && (
             <Column gap="12" minWidth={0} className={styles.reply}>
-              <Text variant="label-default-s">
+              <Text textVariant="label-default-s">
                 {t("moderation.queue.response")}
               </Text>
-              <Text variant="body-default-s" onBackground="neutral-medium">
+              <Text textVariant="body-default-s" onBackground="neutral-medium">
                 {item.response}
               </Text>
             </Column>

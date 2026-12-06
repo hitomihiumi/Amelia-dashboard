@@ -110,7 +110,7 @@ export default function Page() {
           </RevealFx>
           <RevealFx delay={300} translateY={-0.5} center>
             <Column center gap={"16"} fill>
-              <Heading variant={"display-strong-l"}>
+              <Heading textVariant={"display-strong-l"}>
                 {t("settings.guilds.loginRequiredTitle")}
               </Heading>
               <Row maxWidth={"s"}>
@@ -154,7 +154,7 @@ export default function Page() {
           </RevealFx>
           <RevealFx delay={300} translateY={-0.5} center>
             <Column center gap={"16"}>
-              <Heading variant={"display-strong-l"}>{t("settings.guilds.title")}</Heading>
+              <Heading textVariant={"display-strong-l"}>{t("settings.guilds.title")}</Heading>
               <Row maxWidth={"s"}>
                 <Text onBackground={"neutral-weak"} align={"center"}>
                   {t("settings.guilds.description")}
@@ -202,7 +202,7 @@ export default function Page() {
         </RevealFx>
         <RevealFx delay={300} translateY={-0.5} center>
           <Column center gap={"16"}>
-            <Heading variant={"display-strong-l"}>{t("settings.guilds.title")}</Heading>
+            <Heading textVariant={"display-strong-l"}>{t("settings.guilds.title")}</Heading>
             <Row maxWidth={"s"}>
               <Text onBackground={"neutral-weak"} align={"center"}>
                 {t("settings.guilds.description")}
@@ -223,7 +223,7 @@ export default function Page() {
         {guildsWithBot.length > 0 && (
           <Column gap={"m"} maxWidth={"l"}>
             <RevealFx translateY={-0.5} direction="column" gap="m">
-              <Heading variant={"heading-strong-xl"}>{t("settings.guilds.withBotTitle")}</Heading>
+              <Heading textVariant={"heading-strong-xl"}>{t("settings.guilds.withBotTitle")}</Heading>
               <Text onBackground={"neutral-weak"}>{t("settings.guilds.withBotText")}</Text>
             </RevealFx>
             <Grid columns={3} m={{ columns: 2 }} s={{ columns: 1 }} gap="m" fillWidth>
@@ -244,7 +244,7 @@ export default function Page() {
         {guildsWithoutBot.length > 0 && (
           <Column gap={"m"} maxWidth={"l"}>
             <RevealFx delay={300} translateY={-0.5} direction="column" gap="m">
-              <Heading variant={"heading-strong-xl"}>
+              <Heading textVariant={"heading-strong-xl"}>
                 {t("settings.guilds.withoutBotTitle")}
               </Heading>
               <Text onBackground={"neutral-weak"}>{t("settings.guilds.withoutBotText")}</Text>

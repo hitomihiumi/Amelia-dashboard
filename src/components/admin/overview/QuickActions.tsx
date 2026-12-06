@@ -55,8 +55,8 @@ export async function QuickActions() {
             >
               <IconTile name={action.icon} tone={action.tone} />
               <Column flex={1} gap="2">
-                <Text variant="body-strong-s">{action.title}</Text>
-                <Text variant="body-default-xs" onBackground="neutral-weak">
+                <Text textVariant="body-strong-s">{action.title}</Text>
+                <Text textVariant="body-default-xs" onBackground="neutral-weak">
                   {action.hint}
                 </Text>
               </Column>

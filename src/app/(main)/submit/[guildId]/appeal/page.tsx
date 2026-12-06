@@ -74,8 +74,8 @@ export default async function AppealPage({
   return (
     <Column fillWidth gap="20">
       <Column gap="8">
-        <Text variant="heading-strong-l">{t("site.submit.appeal.title")}</Text>
-        <Text variant="body-default-m" onBackground="neutral-medium">
+        <Text textVariant="heading-strong-l">{t("site.submit.appeal.title")}</Text>
+        <Text textVariant="body-default-m" onBackground="neutral-medium">
           {t("site.submit.appeal.intro")}
         </Text>
       </Column>

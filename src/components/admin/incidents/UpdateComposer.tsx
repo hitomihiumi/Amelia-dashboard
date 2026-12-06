@@ -51,7 +51,7 @@ export function UpdateComposer({
 
   return (
     <AdminCard padding="20" gap="16">
-      <Text variant="heading-strong-s" as="h2">
+      <Text textVariant="heading-strong-s" as="h2">
         {t("adminIncidents.detail.composer.title")}
       </Text>
 
@@ -81,7 +81,7 @@ export function UpdateComposer({
       )}
 
       <Column gap="8">
-        <Text variant="label-default-s" onBackground="neutral-weak">
+        <Text textVariant="label-default-s" onBackground="neutral-weak">
           {t("adminIncidents.detail.composer.status")}
         </Text>
         <StatusPicker
@@ -137,7 +137,7 @@ export function UpdateComposer({
             >
               {t("adminIncidents.detail.composer.resolve")}
             </Button>
-            <Text variant="body-default-xs" onBackground="neutral-weak" align="center">
+            <Text textVariant="body-default-xs" onBackground="neutral-weak" align="center">
               {t("adminIncidents.detail.composer.resolveHint")}
             </Text>
           </>
@@ -155,7 +155,7 @@ export function UpdateComposer({
           onBackground="neutral-medium"
         >
           <IoInformationCircleOutline aria-hidden size={14} style={{ flexShrink: 0, marginTop: "0.1rem" }} />
-          <Text variant="body-default-xs">{t("adminIncidents.detail.autoNotice")}</Text>
+          <Text textVariant="body-default-xs">{t("adminIncidents.detail.autoNotice")}</Text>
         </Row>
       )}
     </AdminCard>

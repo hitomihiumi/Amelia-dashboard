@@ -47,7 +47,7 @@ export function AppealAnswer({ appealId }: { appealId: string }) {
         value={response}
         onChange={(event) => setResponse(event.target.value)}
       />
-      <Text variant="body-default-xs" onBackground="neutral-weak">
+      <Text textVariant="body-default-xs" onBackground="neutral-weak">
         {t("adminScrapers.answer.responseHint")}
       </Text>
       <Row gap="8" wrap>

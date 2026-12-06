@@ -221,11 +221,11 @@ export function RadioCards<V extends string>({
           {option.icon}
         </Row>
         <Column flex={1} gap="2" align="start" style={{ minWidth: 0 }}>
-          <Text variant="body-strong-s" className={styles.optionLabel}>
+          <Text textVariant="body-strong-s" className={styles.optionLabel}>
             {option.label}
           </Text>
           {option.description && (
-            <Text variant="body-default-xs" onBackground="neutral-weak" align="left">
+            <Text textVariant="body-default-xs" onBackground="neutral-weak" align="left">
               {option.description}
             </Text>
           )}
@@ -385,7 +385,7 @@ export function StatusChip({
           color={tone === "brand" ? "magenta" : TONE_COLOR[tone]}
           className={classNames(ongoing && styles.pulse, tones[tone])}
         />
-        <Text variant="label-strong-s">{labels.status(status)}</Text>
+        <Text textVariant="label-strong-s">{labels.status(status)}</Text>
       </Row>
     </Tag>
   );
@@ -398,7 +398,7 @@ export function AutoBadge() {
     <Tag tone="brand" size="s" title={t("adminIncidents.meta.autoHint")}>
       <Row vertical="center" gap="4">
         <IoSparklesOutline aria-hidden />
-        <Text variant="label-strong-xs" style={{ letterSpacing: "0.04em", textTransform: "uppercase" }}>
+        <Text textVariant="label-strong-xs" style={{ letterSpacing: "0.04em", textTransform: "uppercase" }}>
           {t("adminIncidents.meta.auto")}
         </Text>
       </Row>
@@ -411,7 +411,7 @@ export function CharCounter({ count, max }: { count: number; max: number }) {
 
   return (
     <Text
-      variant="body-default-xs"
+      textVariant="body-default-xs"
       onBackground={count > max ? "danger-strong" : count >= max * 0.9 ? "warning-strong" : "neutral-weak"}
       style={{ flexShrink: 0, fontVariantNumeric: "tabular-nums" }}
     >
@@ -441,7 +441,7 @@ export function TemplateChips({
 }) {
   return (
     <Row fillWidth wrap vertical="center" gap="8" role="group" aria-label={label}>
-      <Text variant="body-default-xs" onBackground="neutral-weak">
+      <Text textVariant="body-default-xs" onBackground="neutral-weak">
         {label}
       </Text>
       {templates.map((template) => (

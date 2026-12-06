@@ -60,10 +60,10 @@ export function Hero({
       />
       <Column center gap="8">
         <Column gap="8" center paddingLeft="12">
-          <Text variant="heading-strong-xs" onBackground="brand-medium">
+          <Text textVariant="heading-strong-xs" onBackground="brand-medium">
             <TypeFx words={words} charDuration={80} hold={2000} trigger="instant" />
           </Text>
-          <Text as="h1" variant="display-strong-l" onBackground="brand-weak">
+          <Text as="h1" textVariant="display-strong-l" onBackground="brand-weak">
             Amelia
           </Text>
         </Column>

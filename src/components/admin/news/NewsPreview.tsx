@@ -38,13 +38,13 @@ export function NewsPreview({ title, summary, content, category, coverUrl, date 
             <Tag tone="neutral">
               {isNewsCategory(category) ? t(`adminNews.categories.${category}`) : category}
             </Tag>
-            <Text variant="body-default-xs" onBackground="neutral-weak">
+            <Text textVariant="body-default-xs" onBackground="neutral-weak">
               {format.date(date, { dateStyle: "long" })}
             </Text>
           </Row>
-          <Text variant="display-strong-xs">{title.trim() || t("adminNews.untitled")}</Text>
+          <Text textVariant="display-strong-xs">{title.trim() || t("adminNews.untitled")}</Text>
           {summary.trim() && (
-            <Text variant="body-default-m" onBackground="neutral-medium">
+            <Text textVariant="body-default-m" onBackground="neutral-medium">
               {summary.trim()}
             </Text>
           )}
@@ -59,7 +59,7 @@ export function NewsPreview({ title, summary, content, category, coverUrl, date 
           {content.trim() ? (
             <Markdown source={content} />
           ) : (
-            <Text variant="body-default-m" onBackground="neutral-weak">
+            <Text textVariant="body-default-m" onBackground="neutral-weak">
               {t("adminNews.preview.empty")}
             </Text>
           )}

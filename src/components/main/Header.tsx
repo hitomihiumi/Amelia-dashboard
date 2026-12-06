@@ -102,7 +102,7 @@ export function Header() {
           <Row padding="2" border="brand-alpha-medium" borderWidth={2} radius="full" className={styles.logo}>
             <AvatarWFrame size="l" src="/images/avatar.jpg" radius="full" />
           </Row>
-          <Text variant="heading-strong-l" className={styles.brandName}>
+          <Text textVariant="heading-strong-l" className={styles.brandName}>
             Amelia
           </Text>
         </SmartLink>
@@ -148,8 +148,8 @@ export function Header() {
                 dropdown={
                   <Column gap="4" padding="4" minWidth="12rem">
                     <Column horizontal={"center"} paddingY="8">
-                      <Text variant="body-strong-s">{session.user?.name}</Text>
-                      <Text onBackground="neutral-weak" variant="body-default-xs">
+                      <Text textVariant="body-strong-s">{session.user?.name}</Text>
+                      <Text onBackground="neutral-weak" textVariant="body-default-xs">
                         Discord
                       </Text>
                     </Column>

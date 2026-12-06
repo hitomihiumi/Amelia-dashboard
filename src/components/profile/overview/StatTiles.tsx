@@ -43,17 +43,17 @@ export function StatTiles({ items, start = 0 }: { items: StatTileData[]; start: 
             <Row gap="8" vertical="center">
               <Icon name={item.icon} size="s" onBackground="neutral-weak" />
               <Text
-                variant="label-default-s"
+                textVariant="label-default-s"
                 onBackground="neutral-weak"
                 className={styles.eyebrow}
               >
                 {item.label}
               </Text>
             </Row>
-            <Text variant="heading-strong-xl" style={{ fontVariantNumeric: "tabular-nums" }}>
+            <Text textVariant="heading-strong-xl" style={{ fontVariantNumeric: "tabular-nums" }}>
               {item.value}
             </Text>
-            <Text variant="body-default-xs" onBackground="neutral-weak">
+            <Text textVariant="body-default-xs" onBackground="neutral-weak">
               {item.hint}
             </Text>
           </Column>

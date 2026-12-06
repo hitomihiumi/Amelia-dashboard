@@ -298,7 +298,7 @@ export function EmbedEditor({ value, onChange }: EmbedEditorProps) {
       </Accordion>
 
       <Row fillWidth horizontal="between" vertical="center" gap="8">
-        <Text variant="label-default-s">
+        <Text textVariant="label-default-s">
           {t("builder.embeds.fieldsCount", {
             count: value.fields?.length ?? 0,
             max: MAX_FIELDS,
@@ -353,7 +353,7 @@ function FieldEditor({
     <Accordion
       title={
         <Row horizontal="between" vertical="center" gap="8">
-          <Text variant="body-strong-s" style={{ wordBreak: "break-word" }}>
+          <Text textVariant="body-strong-s" style={{ wordBreak: "break-word" }}>
             {field.name || t("builder.fallback.unnamedField")}
           </Text>
         </Row>

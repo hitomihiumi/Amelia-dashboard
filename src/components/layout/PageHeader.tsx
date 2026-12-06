@@ -34,11 +34,11 @@ export function PageHeader({
       >
         <Column gap="8" minWidth={0}>
           <Row gap="12" vertical="center" wrap>
-            <Text variant="heading-strong-l">{title}</Text>
+            <Text textVariant="heading-strong-l">{title}</Text>
             {badge}
           </Row>
           {description && (
-            <Text variant="body-default-m" onBackground="neutral-medium" style={{ maxWidth: "72ch" }}>
+            <Text textVariant="body-default-m" onBackground="neutral-medium" style={{ maxWidth: "72ch" }}>
               {description}
             </Text>
           )}

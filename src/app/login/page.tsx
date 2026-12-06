@@ -16,11 +16,11 @@ function LoginContent() {
 
   return (
     <Column fill center gap="16" paddingX="s">
-      <Heading variant="heading-strong-l">
+      <Heading textVariant="heading-strong-l">
         {error ? t("common.auth.failedTitle") : t("common.nav.login")}
       </Heading>
       {error && (
-        <Text variant="body-default-s" onBackground="neutral-weak">
+        <Text textVariant="body-default-s" onBackground="neutral-weak">
           {t("common.auth.failedText")} ({error})
         </Text>
       )}

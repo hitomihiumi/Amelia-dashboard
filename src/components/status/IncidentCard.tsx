@@ -71,7 +71,7 @@ export function IncidentCard({ incident, updates, titleMuted }: IncidentCardProp
     >
       <Row fillWidth horizontal="between" vertical="center" gap="8" wrap>
         <Text
-          variant="heading-strong-s"
+          textVariant="heading-strong-s"
           className={classNames(styles.title, titleMuted && styles.muted)}
         >
           {incident.title}
@@ -83,7 +83,7 @@ export function IncidentCard({ incident, updates, titleMuted }: IncidentCardProp
       </Row>
 
       <Row gap="8" vertical="center" wrap>
-        <Text variant="body-default-xs" onBackground="neutral-weak">
+        <Text textVariant="body-default-xs" onBackground="neutral-weak">
           {startedOn}
           {resolvedOn && resolvedOn !== startedOn ? ` — ${resolvedOn}` : ""}
         </Text>
@@ -95,7 +95,7 @@ export function IncidentCard({ incident, updates, titleMuted }: IncidentCardProp
       </Row>
 
       {showBody && (
-        <Text variant="body-default-s" onBackground="neutral-medium" className={styles.updateBody}>
+        <Text textVariant="body-default-s" onBackground="neutral-medium" className={styles.updateBody}>
           {incident.body}
         </Text>
       )}
@@ -114,15 +114,15 @@ export function IncidentCard({ incident, updates, titleMuted }: IncidentCardProp
               >
                 <Row aria-hidden className={styles.dot} />
                 <Column gap="2" style={{ minWidth: 0 }}>
-                  <Text variant="label-default-s">{statusLabel(update.status)}</Text>
+                  <Text textVariant="label-default-s">{statusLabel(update.status)}</Text>
                   <Text
-                    variant="body-default-s"
+                    textVariant="body-default-s"
                     onBackground="neutral-medium"
                     className={styles.updateBody}
                   >
                     {update.body}
                   </Text>
-                  <Text variant="body-default-xs" onBackground="neutral-weak">
+                  <Text textVariant="body-default-xs" onBackground="neutral-weak">
                     {format.date(update.createdAt, { dateStyle: "long" })}
                   </Text>
                 </Column>

@@ -67,8 +67,8 @@ export default async function NewsPage({
       <Column maxWidth="l" gap="32">
         <RevealFx translateY={-0.5}>
           <Column gap="8">
-            <Text as="h1" variant="display-strong-xs">{t("site.news.title")}</Text>
-            <Text variant="body-default-m" onBackground="neutral-medium">
+            <Text as="h1" textVariant="display-strong-xs">{t("site.news.title")}</Text>
+            <Text textVariant="body-default-m" onBackground="neutral-medium">
               {t("site.news.subtitle")}
             </Text>
           </Column>
@@ -98,7 +98,7 @@ export default async function NewsPage({
 
         <RevealFx delay={600} translateY={-0.5}>
           {posts.length === 0 && (
-            <Text variant="body-default-m" onBackground="neutral-weak">
+            <Text textVariant="body-default-m" onBackground="neutral-weak">
               {t("site.news.empty")}
             </Text>
           )}
@@ -134,13 +134,13 @@ export default async function NewsPage({
                       ? t(`site.news.categories.${post.category}`)
                       : post.category}
                   </Tag>
-                  <Text variant="body-default-xs" onBackground="neutral-weak">
+                  <Text textVariant="body-default-xs" onBackground="neutral-weak">
                     {format.date(post.publishedAt ?? post.createdAt, { dateStyle: "long" })}
                   </Text>
                 </Row>
-                <Text as="h2" variant="heading-strong-s">{post.title}</Text>
+                <Text as="h2" textVariant="heading-strong-s">{post.title}</Text>
                 {post.summary && (
-                  <Text variant="body-default-s" onBackground="neutral-weak">
+                  <Text textVariant="body-default-s" onBackground="neutral-weak">
                     {post.summary}
                   </Text>
                 )}
@@ -160,7 +160,7 @@ export default async function NewsPage({
               >
                 {t("site.news.previous")}
               </Button>
-              <Text variant="body-default-s" onBackground="neutral-weak">
+              <Text textVariant="body-default-s" onBackground="neutral-weak">
                 {t("site.news.page", { page, pages })}
               </Text>
               <Button

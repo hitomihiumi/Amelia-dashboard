@@ -114,7 +114,7 @@ const AvatarWFrame = forwardRef<HTMLDivElement, AvatarWFrameProps>(
           <Text
             as="span"
             onBackground="neutral-weak"
-            variant={`body-default-${size}`}
+            textVariant={`body-default-${size}`}
             className={styles.value}
             aria-label={`Avatar with initials ${value}`}
           >

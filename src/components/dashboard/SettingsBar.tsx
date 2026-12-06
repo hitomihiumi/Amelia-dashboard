@@ -106,10 +106,10 @@ export const SettingsBar = ({ access, guildId }: SettingsBarProps) => {
         <>
           <Avatar src={access.guildIconUrl || undefined} size={"l"} />
           <Column style={{ minWidth: 0 }} gap="2">
-            <Text variant="heading-strong-s" className={styles.truncate}>
+            <Text textVariant="heading-strong-s" className={styles.truncate}>
               {access.guildName}
             </Text>
-            <Text variant="body-default-xs" onBackground="neutral-weak" className={styles.truncate}>
+            <Text textVariant="body-default-xs" onBackground="neutral-weak" className={styles.truncate}>
               {guildId}
             </Text>
           </Column>

@@ -65,7 +65,7 @@ export async function AttentionPanel({
           borderStyle="dashed"
         >
           <Icon name="check" size="m" onBackground="success-strong" />
-          <Text variant="body-default-s" onBackground="neutral-medium">
+          <Text textVariant="body-default-s" onBackground="neutral-medium">
             {t("admin.overview.attention.allClearText")}
           </Text>
         </Row>
@@ -84,8 +84,8 @@ export async function AttentionPanel({
             >
               <Icon name="warning" size="m" onBackground="warning-strong" />
               <Column flex={1} gap="2">
-                <Text variant="body-strong-s">{t("admin.overview.attention.maintenanceTitle")}</Text>
-                <Text variant="body-default-xs" onBackground="neutral-medium">
+                <Text textVariant="body-strong-s">{t("admin.overview.attention.maintenanceTitle")}</Text>
+                <Text textVariant="body-default-xs" onBackground="neutral-medium">
                   {t("admin.overview.attention.maintenanceText")}
                 </Text>
               </Column>
@@ -115,10 +115,10 @@ export async function AttentionPanel({
                     <RowLink href={`/admin/incidents/${incident.id}`}>
                       <StatusDot tone={SEVERITY_TONE[incident.severity] ?? "info"} />
                       <Column flex={1} gap="2">
-                        <Text variant="body-strong-s" truncate>
+                        <Text textVariant="body-strong-s" truncate>
                           {incident.title || t("admin.overview.attention.untitled")}
                         </Text>
-                        <Text variant="body-default-xs" onBackground="neutral-weak">
+                        <Text textVariant="body-default-xs" onBackground="neutral-weak">
                           {t(`admin.severity.${incident.severity as "minor"}`)}
                           {" · "}
                           {incident.auto ? `${t("admin.overview.attention.automatic")} · ` : ""}
@@ -133,7 +133,7 @@ export async function AttentionPanel({
                 ))}
               </PlainList>
               {incidentCount > incidents.length && (
-                <Column paddingX="12"><Text variant="body-default-xs" onBackground="neutral-weak" >
+                <Column paddingX="12"><Text textVariant="body-default-xs" onBackground="neutral-weak" >
                   {t("admin.overview.attention.more", { count: incidentCount - incidents.length })}
                 </Text></Column>
               )}
@@ -156,10 +156,10 @@ export async function AttentionPanel({
                     <RowLink href={`/admin/news/${draft.id}`}>
                       <Icon name="edit" size="s" onBackground="neutral-weak" />
                       <Column flex={1} gap="2">
-                        <Text variant="body-strong-s" truncate>
+                        <Text textVariant="body-strong-s" truncate>
                           {draft.title || t("admin.overview.attention.untitled")}
                         </Text>
-                        <Text variant="body-default-xs" onBackground="neutral-weak">
+                        <Text textVariant="body-default-xs" onBackground="neutral-weak">
                           {t(`admin.newsCategory.${draft.category as "update"}`)}
                           {" · "}
                           {t("admin.overview.attention.edited", { time: relative(draft.updatedAt) })}
@@ -171,7 +171,7 @@ export async function AttentionPanel({
                 ))}
               </PlainList>
               {draftCount > drafts.length && (
-                <Column paddingX="12"><Text variant="body-default-xs" onBackground="neutral-weak" >
+                <Column paddingX="12"><Text textVariant="body-default-xs" onBackground="neutral-weak" >
                   {t("admin.overview.attention.more", { count: draftCount - drafts.length })}
                 </Text></Column>
               )}

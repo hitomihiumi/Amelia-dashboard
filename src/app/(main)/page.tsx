@@ -93,10 +93,10 @@ export default async function Home() {
         <RevealFx delay={400} translateY={-0.5}>
           <Column fill gap="16">
             <Column gap="4" horizontal="center">
-              <Text variant="label-default-s" onBackground="brand-medium">
+              <Text textVariant="label-default-s" onBackground="brand-medium">
                 {t("site.landing.stats.eyebrow")}
               </Text>
-              <Text as="h2" variant="heading-strong-l" align="center">
+              <Text as="h2" textVariant="heading-strong-l" align="center">
                 {t("site.landing.stats.title")}
               </Text>
             </Column>

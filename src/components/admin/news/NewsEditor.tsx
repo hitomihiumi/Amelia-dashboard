@@ -584,7 +584,7 @@ export function NewsEditor({ post, actions }: { post: NewsPostDTO | null; action
               data-state={stateKey}
               aria-hidden
             />
-            <Text variant="body-default-s" onBackground="neutral-medium" truncate className={styles.stateText}>
+            <Text textVariant="body-default-s" onBackground="neutral-medium" truncate className={styles.stateText}>
               {t(`adminNews.editor.state.${stateKey}`)}
               {savedAgo && (
                 <Text as="span" onBackground="neutral-weak">
@@ -662,7 +662,7 @@ export function NewsEditor({ post, actions }: { post: NewsPostDTO | null; action
           role="alert"
         >
           <Text
-            variant="body-default-s"
+            textVariant="body-default-s"
             onBackground="neutral-strong"
             style={{ flex: "1 1 16rem", minWidth: 0 }}
           >
@@ -808,7 +808,7 @@ export function NewsEditor({ post, actions }: { post: NewsPostDTO | null; action
             )}
           </Column>
           {errors.content && (
-            <Text as="p" variant="label-default-s" onBackground="danger-strong">
+            <Text as="p" textVariant="label-default-s" onBackground="danger-strong">
               {errors.content}
             </Text>
           )}

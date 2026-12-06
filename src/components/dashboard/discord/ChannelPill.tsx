@@ -51,7 +51,7 @@ const ChannelPill = forwardRef<HTMLDivElement, ChannelPillProps>(
       >
         <Icon size="xs" name={channelIcon(channel.type)} onBackground="neutral-weak" />
         <Text
-          variant="label-default-s"
+          textVariant="label-default-s"
           onBackground="neutral-strong"
           style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}
         >

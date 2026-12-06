@@ -30,8 +30,8 @@ export default async function TermsOfServicePage() {
       <Column maxWidth="m" gap="24">
         <RevealFx translateY={-0.5}>
           <Column gap="8">
-            <Text as="h1" variant="heading-strong-xl">{t("common.nav.terms")}</Text>
-            <Text variant="body-default-m" onBackground="neutral-weak">
+            <Text as="h1" textVariant="heading-strong-xl">{t("common.nav.terms")}</Text>
+            <Text textVariant="body-default-m" onBackground="neutral-weak">
               {t("site.legal.lastUpdated", {
                 date: format.date("2026-05-09", { dateStyle: "long", timeZone: "UTC" }),
               })}
@@ -45,8 +45,8 @@ export default async function TermsOfServicePage() {
 
         <RevealFx delay={400} translateY={-0.5}>
           <Column gap="16">
-            <Text variant="heading-strong-m">{t("site.legal.terms.s1.title")}</Text>
-            <Text variant="body-default-m" onBackground="neutral-medium">
+            <Text textVariant="heading-strong-m">{t("site.legal.terms.s1.title")}</Text>
+            <Text textVariant="body-default-m" onBackground="neutral-medium">
               {t("site.legal.terms.s1.text")}
             </Text>
           </Column>
@@ -54,8 +54,8 @@ export default async function TermsOfServicePage() {
 
         <RevealFx delay={700} translateY={-0.5}>
           <Column gap="16">
-            <Text variant="heading-strong-m">{t("site.legal.terms.s2.title")}</Text>
-            <Text variant="body-default-m" onBackground="neutral-medium">
+            <Text textVariant="heading-strong-m">{t("site.legal.terms.s2.title")}</Text>
+            <Text textVariant="body-default-m" onBackground="neutral-medium">
               {t("site.legal.terms.s2.text")}
             </Text>
           </Column>
@@ -63,8 +63,8 @@ export default async function TermsOfServicePage() {
 
         <RevealFx delay={1000} translateY={-0.5}>
           <Column gap="16">
-            <Text variant="heading-strong-m">{t("site.legal.terms.s3.title")}</Text>
-            <Text variant="body-default-m" onBackground="neutral-medium">
+            <Text textVariant="heading-strong-m">{t("site.legal.terms.s3.title")}</Text>
+            <Text textVariant="body-default-m" onBackground="neutral-medium">
               {t("site.legal.terms.s3.introBefore")}{" "}
               <strong>{t("site.legal.terms.s3.introEmphasis")}</strong>{" "}
               {t("site.legal.terms.s3.introAfter")}
@@ -79,8 +79,8 @@ export default async function TermsOfServicePage() {
 
         <RevealFx delay={1300} translateY={-0.5}>
           <Column gap="16">
-            <Text variant="heading-strong-m">{t("site.legal.terms.s4.title")}</Text>
-            <Text variant="body-default-m" onBackground="neutral-medium">
+            <Text textVariant="heading-strong-m">{t("site.legal.terms.s4.title")}</Text>
+            <Text textVariant="body-default-m" onBackground="neutral-medium">
               {t("site.legal.terms.s4.text")}
             </Text>
           </Column>
@@ -88,8 +88,8 @@ export default async function TermsOfServicePage() {
 
         <RevealFx delay={1600} translateY={-0.5}>
           <Column gap="16">
-            <Text variant="heading-strong-m">{t("site.legal.terms.s5.title")}</Text>
-            <Text variant="body-default-m" onBackground="neutral-medium">
+            <Text textVariant="heading-strong-m">{t("site.legal.terms.s5.title")}</Text>
+            <Text textVariant="body-default-m" onBackground="neutral-medium">
               {t("site.legal.terms.s5.text")}
             </Text>
           </Column>

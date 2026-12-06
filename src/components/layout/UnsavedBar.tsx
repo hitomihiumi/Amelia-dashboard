@@ -72,7 +72,7 @@ export function UnsavedBar() {
           direction: "column",
         }}
       >
-        <Column paddingX={"s"}><Text variant="body-strong-m" >
+        <Column paddingX={"s"}><Text textVariant="body-strong-m" >
           {t("common.unsaved.message")}
         </Text></Column>
 

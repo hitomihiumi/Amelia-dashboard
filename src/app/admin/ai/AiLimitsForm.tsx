@@ -133,7 +133,7 @@ export function AiLimitsForm({ config }: { config: AiGlobalConfig }) {
         >
           {AI_MODEL_KEYS.map((model) => (
             <Column key={model} gap="16" minWidth={0}>
-              <Text variant="heading-strong-s">{t(`adminAi.models.${model}`)}</Text>
+              <Text textVariant="heading-strong-s">{t(`adminAi.models.${model}`)}</Text>
               {QUOTA_FIELDS.map((field) => {
                 const { min, max } = AI_QUOTA_BOUNDS[field];
                 const bad = outOfRange(state.quota[model][field], min, max);

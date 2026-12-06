@@ -94,7 +94,7 @@ export function SelectMenuEditor({ value, guildId, onChange }: SelectMenuEditorP
           />
         </TextTools>
       </EditorGrid>
-      <Text variant="body-default-s" onBackground="neutral-weak">
+      <Text textVariant="body-default-s" onBackground="neutral-weak">
         {t("builder.shared.customId")} <InlineCode>{value.id}</InlineCode>
       </Text>
 
@@ -126,7 +126,7 @@ export function SelectMenuEditor({ value, guildId, onChange }: SelectMenuEditorP
       />
 
       <Row fillWidth horizontal="between" vertical="center" gap="8">
-        <Text variant="label-default-s">
+        <Text textVariant="label-default-s">
           {t("builder.selectMenus.optionsCount", { count: value.options.length, max: MAX_OPTIONS })}
         </Text>
         <Button prefixIcon="plus" onClick={addOption} disabled={value.options.length >= MAX_OPTIONS}>
@@ -171,7 +171,7 @@ function OptionEditor({
     <Accordion
       title={
         <Row horizontal="between" vertical="center" gap="8">
-          <Text variant="body-strong-s" style={{ wordBreak: "break-word" }}>
+          <Text textVariant="body-strong-s" style={{ wordBreak: "break-word" }}>
             {option.label || t("builder.fallback.unnamedOption")}
           </Text>
         </Row>

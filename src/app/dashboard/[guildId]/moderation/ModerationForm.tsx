@@ -290,10 +290,10 @@ export function ModerationForm({
               }
             />
             <Column gap="4">
-              <Text variant="label-default-s">
+              <Text textVariant="label-default-s">
                 {t("moderation.settings.general.dmNotify")}
               </Text>
-              <Text variant="body-default-xs" onBackground="neutral-weak">
+              <Text textVariant="body-default-xs" onBackground="neutral-weak">
                 {t("moderation.settings.general.dmNotifyHint")}
               </Text>
             </Column>
@@ -341,7 +341,7 @@ export function ModerationForm({
                     background="neutral-alpha-weak"
                   >
                     <Row horizontal="between" vertical="center" gap="8">
-                      <Text variant="label-strong-s">
+                      <Text textVariant="label-strong-s">
                         {t("moderation.settings.escalation.rule", {
                           number: index + 1,
                         })}
@@ -407,7 +407,7 @@ export function ModerationForm({
             )}
 
             {settings.warn_thresholds.length === 0 && (
-              <Text variant="body-default-s" onBackground="neutral-weak">
+              <Text textVariant="body-default-s" onBackground="neutral-weak">
                 {t("moderation.settings.escalation.empty")}
               </Text>
             )}
@@ -590,7 +590,7 @@ function AutoModerationSection({
   const alertOptions = [
     {
       label: (
-        <Text variant="body-default-m" onBackground="neutral-weak">
+        <Text textVariant="body-default-m" onBackground="neutral-weak">
           {t("moderation.settings.autoMod.alertNone")}
         </Text>
       ),
@@ -614,7 +614,7 @@ function AutoModerationSection({
         <Row gap="12" vertical="center">
           {rule.enabled && state && (
             <Tag tone={STATE_SCHEME[state]} size="s" radius="full">
-              <Text variant="label-default-xs">
+              <Text textVariant="label-default-xs">
                 {t(`moderation.automod.state.${state}`)}
               </Text>
             </Tag>
@@ -627,7 +627,7 @@ function AutoModerationSection({
       }
     >
       {stateHint && (
-        <Text variant="body-default-xs" onBackground="neutral-weak">
+        <Text textVariant="body-default-xs" onBackground="neutral-weak">
           {stateHint}
         </Text>
       )}
@@ -635,7 +635,7 @@ function AutoModerationSection({
       {children}
 
       {rule.enabled && issue && (
-        <Text variant="body-default-xs" onBackground="danger-medium">
+        <Text textVariant="body-default-xs" onBackground="danger-medium">
           {issue}
         </Text>
       )}
@@ -649,7 +649,7 @@ function AutoModerationSection({
               checked={rule.delete_message}
               onCheckedChange={() => update({ delete_message: !rule.delete_message })}
             />
-            <Text variant="label-default-s">
+            <Text textVariant="label-default-s">
               {t("moderation.settings.autoMod.deleteMessage")}
             </Text>
           </Row>
@@ -661,13 +661,13 @@ function AutoModerationSection({
                 update({ moderation_immune: !rule.moderation_immune })
               }
             />
-            <Text variant="label-default-s">
+            <Text textVariant="label-default-s">
               {t("moderation.settings.autoMod.moderatorsExempt")}
             </Text>
           </Row>
         </Grid>
 
-        <Text variant="body-default-xs" onBackground="neutral-weak">
+        <Text textVariant="body-default-xs" onBackground="neutral-weak">
           {t("moderation.settings.autoMod.actionsHint")}
         </Text>
       </Column>
@@ -743,10 +743,10 @@ function AutoModerationSection({
 
       <Column fillWidth gap="12">
         <Column fillWidth gap="4">
-          <Text variant="label-default-s">
+          <Text textVariant="label-default-s">
             {t("moderation.settings.autoMod.punishment")}
           </Text>
-          <Text variant="body-default-xs" onBackground="neutral-weak">
+          <Text textVariant="body-default-xs" onBackground="neutral-weak">
             {t(
               nativeTimeout
                 ? "moderation.settings.autoMod.punishmentNative"
@@ -832,7 +832,7 @@ function ValueChips({
           minWidth={0}
           border={highlight === item ? "success-medium" : "neutral-medium"}
         >
-          <Text variant="body-default-xs" style={{ overflowWrap: "anywhere" }}>
+          <Text textVariant="body-default-xs" style={{ overflowWrap: "anywhere" }}>
             {item}
           </Text>
           <IconButton
@@ -934,7 +934,7 @@ function WordListEditor({
         </Button>
       </Row>
 
-      <Text variant="body-default-xs" onBackground="neutral-weak">
+      <Text textVariant="body-default-xs" onBackground="neutral-weak">
         {hint}
       </Text>
 
@@ -1025,7 +1025,7 @@ function ProfanityEditors({
   return (
     <Column fillWidth gap="24">
       <Column fillWidth gap="12">
-        <Text variant="label-default-s">
+        <Text textVariant="label-default-s">
           {t("moderation.settings.profanity.presets")}
         </Text>
         <Grid fillWidth style={TOGGLES_GRID}>
@@ -1087,7 +1087,7 @@ function MentionSpamEditors({
             })
           }
         />
-        <Text variant="body-default-xs" onBackground="neutral-weak">
+        <Text textVariant="body-default-xs" onBackground="neutral-weak">
           {t("moderation.settings.mention_spam.limitHint", {
             max: AUTOMOD_LIMITS.mentionLimit,
           })}
@@ -1100,10 +1100,10 @@ function MentionSpamEditors({
           onCheckedChange={() => onChange({ raid_protection: !rule.raid_protection })}
         />
         <Column gap="4">
-          <Text variant="label-default-s">
+          <Text textVariant="label-default-s">
             {t("moderation.settings.mention_spam.raidProtection")}
           </Text>
-          <Text variant="body-default-xs" onBackground="neutral-weak">
+          <Text textVariant="body-default-xs" onBackground="neutral-weak">
             {t("moderation.settings.mention_spam.raidProtectionHint")}
           </Text>
         </Column>
@@ -1188,13 +1188,13 @@ function LinkWhitelist({
   return (
     <Column fillWidth gap="12">
       <Column fillWidth gap="4">
-        <Text variant="label-default-s">
+        <Text textVariant="label-default-s">
           {t("moderation.settings.whitelist.title", {
             count: used,
             max: AUTOMOD_LIMITS.allow,
           })}
         </Text>
-        <Text variant="body-default-xs" onBackground="neutral-weak">
+        <Text textVariant="body-default-xs" onBackground="neutral-weak">
           {t("moderation.settings.whitelist.entriesHint", {
             max: AUTOMOD_LIMITS.allow,
           })}
@@ -1229,13 +1229,13 @@ function LinkWhitelist({
 
       <Accordion title={t("moderation.settings.whitelist.howTitle")}>
         <Column fillWidth gap="8">
-          <Text variant="body-default-s" onBackground="neutral-medium">
+          <Text textVariant="body-default-s" onBackground="neutral-medium">
             {t("moderation.settings.whitelist.howText")}
           </Text>
           {PATTERN_EXAMPLES.map(([pattern, meaning]) => (
             <Row key={pattern} fillWidth gap="8" vertical="center" wrap>
               <InlineCode>{pattern}</InlineCode>
-              <Text variant="body-default-s" onBackground="neutral-weak">
+              <Text textVariant="body-default-s" onBackground="neutral-weak">
                 {t(`moderation.settings.whitelist.examples.${meaning}`)}
               </Text>
             </Row>

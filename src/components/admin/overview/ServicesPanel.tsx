@@ -18,7 +18,7 @@ export async function ServicesPanel({ snapshot }: { snapshot: StatusSnapshot }) 
       title={t("admin.overview.services.title")}
       description={t("admin.overview.services.description")}
       aside={
-        <Text variant="label-default-s" onBackground="neutral-weak" align="right">
+        <Text textVariant="label-default-s" onBackground="neutral-weak" align="right">
           {t("admin.overview.services.checked", { time: relative(snapshot.checkedAt) })}
         </Text>
       }
@@ -51,9 +51,9 @@ export async function ServicesPanel({ snapshot }: { snapshot: StatusSnapshot }) 
             >
               <StatusDot tone={tone} />
               <Column flex={1} gap="2">
-                <Text variant="body-strong-s">{t(`admin.components.${service.key}`)}</Text>
+                <Text textVariant="body-strong-s">{t(`admin.components.${service.key}`)}</Text>
                 {note && (
-                  <Text variant="body-default-xs" onBackground="neutral-weak" truncate>
+                  <Text textVariant="body-default-xs" onBackground="neutral-weak" truncate>
                     {note}
                   </Text>
                 )}

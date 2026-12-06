@@ -21,14 +21,14 @@ export function Tiles({ items }: { items: TileData[] }) {
           background="surface"
           minWidth={0}
         >
-          <Text variant="label-default-s" onBackground="neutral-weak">
+          <Text textVariant="label-default-s" onBackground="neutral-weak">
             {item.label}
           </Text>
-          <Text variant="heading-strong-l" style={{ fontVariantNumeric: "tabular-nums" }}>
+          <Text textVariant="heading-strong-l" style={{ fontVariantNumeric: "tabular-nums" }}>
             {item.value}
           </Text>
           {item.hint && (
-            <Text variant="body-default-xs" onBackground="neutral-weak">
+            <Text textVariant="body-default-xs" onBackground="neutral-weak">
               {item.hint}
             </Text>
           )}

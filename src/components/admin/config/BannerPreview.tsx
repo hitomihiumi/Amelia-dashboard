@@ -70,7 +70,7 @@ export function BannerPreview({
             background="brand-alpha-medium"
             border="brand-alpha-strong"
           />
-          <Text variant="label-strong-s">Amelia</Text>
+          <Text textVariant="label-strong-s">Amelia</Text>
           <Row fitWidth gap="8" style={{ marginLeft: "auto" }}>
             <FakeLine width={2.25} />
             <FakeLine width={1.75} />
@@ -87,7 +87,7 @@ export function BannerPreview({
       {note && (
         <Row gap="8" vertical="center" paddingTop="8">
           <Icon name="info" size="xs" onBackground="neutral-weak" />
-          <Text variant="body-default-s" onBackground="neutral-weak" role="status">
+          <Text textVariant="body-default-s" onBackground="neutral-weak" role="status">
             {note}
           </Text>
         </Row>

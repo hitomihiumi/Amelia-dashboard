@@ -43,7 +43,7 @@ export default async function StatusPage({
 
   return (
     <Column fillWidth gap="16">
-      <Text variant="heading-strong-l">{t("site.submit.status.title")}</Text>
+      <Text textVariant="heading-strong-l">{t("site.submit.status.title")}</Text>
 
       {submissions.length === 0 && (
         <Feedback
@@ -64,7 +64,7 @@ export default async function StatusPage({
           background="surface"
         >
           <Row fillWidth horizontal="between" vertical="center" gap="8">
-            <Text variant="label-default-m">
+            <Text textVariant="label-default-m">
               {submission.kind === "appeal" ? t("site.submit.kinds.appeal") : t("site.submit.kinds.report")}{" "}
               #{submission.number}
             </Text>
@@ -75,14 +75,14 @@ export default async function StatusPage({
             </Tag>
           </Row>
 
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {t("site.submit.status.sent", { date: format.dateTime(submission.createdAt) })}
           </Text>
 
           {submission.response && (
             <Column gap="4">
-              <Text variant="label-default-s">{t("site.submit.status.response")}</Text>
-              <Text variant="body-default-s" onBackground="neutral-medium">
+              <Text textVariant="label-default-s">{t("site.submit.status.response")}</Text>
+              <Text textVariant="body-default-s" onBackground="neutral-medium">
                 {submission.response}
               </Text>
             </Column>

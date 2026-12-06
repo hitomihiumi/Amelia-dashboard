@@ -47,10 +47,10 @@ export default async function StatusPage() {
 
         <RevealFx delay={900} translateY={-0.5}>
           <Column fillWidth gap="16">
-            <Text variant="heading-strong-m">{t("site.status.history.title")}</Text>
+            <Text textVariant="heading-strong-m">{t("site.status.history.title")}</Text>
 
             {incidents.length === 0 && (
-              <Text variant="body-default-m" onBackground="neutral-weak">
+              <Text textVariant="body-default-m" onBackground="neutral-weak">
                 {t("site.status.history.empty")}
               </Text>
             )}

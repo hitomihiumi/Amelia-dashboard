@@ -254,12 +254,12 @@ function Footer({ handle, hint }: { handle: React.Ref<FooterHandle>; hint: strin
               />
             )}
           </Row>
-          <Text variant="body-strong-s" truncate>
+          <Text textVariant="body-strong-s" truncate>
             {entry.kind === "unicode" ? entry.label : `:${entry.emoji.name}:`}
           </Text>
         </>
       ) : (
-        <Text variant="body-default-xs" onBackground="neutral-weak">
+        <Text textVariant="body-default-xs" onBackground="neutral-weak">
           {hint}
         </Text>
       )}
@@ -612,7 +612,7 @@ export function EmojiPicker({ guildId, onSelect, onClose, unicodeOnly, autoFocus
 
         {!loading && sections.length === 0 && !failed && (
           <Column center fillWidth minHeight="10rem">
-            <Text variant="body-default-s" onBackground="neutral-weak">
+            <Text textVariant="body-default-s" onBackground="neutral-weak">
               {t("common.emoji.noResults")}
             </Text>
           </Column>
@@ -631,7 +631,7 @@ export function EmojiPicker({ guildId, onSelect, onClose, unicodeOnly, autoFocus
 function Notice({ children }: { children: React.ReactNode }) {
   return (
     <Column marginTop="8" marginX="4" paddingX="12" paddingY="8" radius="m" background="neutral-alpha-weak">
-      <Text variant="body-default-xs" onBackground="neutral-medium">
+      <Text textVariant="body-default-xs" onBackground="neutral-medium">
         {children}
       </Text>
     </Column>

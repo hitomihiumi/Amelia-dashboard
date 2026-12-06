@@ -255,8 +255,8 @@ export function SlashMenu({
                   <ItemIcon size={16} aria-hidden />
                 </Row>
                 <Column flex={1} align="start">
-                  <Text variant="label-strong-s">{label(item)}</Text>
-                  <Text variant="label-default-s" onBackground="neutral-weak" truncate>
+                  <Text textVariant="label-strong-s">{label(item)}</Text>
+                  <Text textVariant="label-default-s" onBackground="neutral-weak" truncate>
                     {t(`adminNews.slash.hints.${item.id}`)}
                   </Text>
                 </Column>

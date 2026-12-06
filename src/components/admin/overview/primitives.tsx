@@ -45,7 +45,7 @@ export function StatusDot({ tone }: { tone: Tone }) {
 export function StatusPill({ tone, children }: { tone: Tone; children: ReactNode }) {
   return (
     <Tag tone={tone} size="m" radius="full">
-      <Text variant="label-strong-s">{children}</Text>
+      <Text textVariant="label-strong-s">{children}</Text>
     </Tag>
   );
 }
@@ -90,11 +90,11 @@ export function Panel({
       <Row fillWidth gap="12" vertical="center" wrap>
         <IconTile name={icon} />
         <Column flex={1} gap="2" style={{ minWidth: "11rem" }}>
-          <Text variant="body-strong-l" as="h2">
+          <Text textVariant="body-strong-l" as="h2">
             {title}
           </Text>
           {description && (
-            <Text variant="body-default-s" onBackground="neutral-weak">
+            <Text textVariant="body-default-s" onBackground="neutral-weak">
               {description}
             </Text>
           )}

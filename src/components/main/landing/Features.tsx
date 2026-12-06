@@ -49,8 +49,8 @@ export async function Features() {
   return (
     <Column fillWidth gap="16">
       <Column gap="8">
-        <Text as="h2" variant="heading-strong-l">{t("site.landing.features.title")}</Text>
-        <Text variant="body-default-m" onBackground="neutral-medium">
+        <Text as="h2" textVariant="heading-strong-l">{t("site.landing.features.title")}</Text>
+        <Text textVariant="body-default-m" onBackground="neutral-medium">
           {t("site.landing.features.subtitle")}
         </Text>
       </Column>
@@ -67,8 +67,8 @@ export async function Features() {
             background="surface"
           >
             <Icon name={feature.icon} size="m" onBackground="brand-medium" />
-            <Text as="h3" variant="heading-strong-s">{t(feature.title)}</Text>
-            <Text variant="body-default-s" onBackground="neutral-weak">
+            <Text as="h3" textVariant="heading-strong-s">{t(feature.title)}</Text>
+            <Text textVariant="body-default-s" onBackground="neutral-weak">
               {t(feature.text)}
             </Text>
           </Column>

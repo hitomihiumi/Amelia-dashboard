@@ -33,7 +33,7 @@ function heading(as: "h1" | "h2" | "h3" | "h4" | "h5" | "h6"): Components["h1"] 
   } as const;
 
   const Component: Components["h1"] = ({ children }) => (
-    <Heading as={as} id={anchor(textOf(children))} variant={variants[as]} marginTop="24" marginBottom="12">
+    <Heading as={as} id={anchor(textOf(children))} textVariant={variants[as]} marginTop="24" marginBottom="12">
       {children}
     </Heading>
   );
@@ -51,7 +51,7 @@ const components: Components = {
   p: ({ children }) => (
     <Text
       as="p"
-      variant="body-default-m"
+      textVariant="body-default-m"
       onBackground="neutral-medium"
       marginTop="8"
       marginBottom="12"

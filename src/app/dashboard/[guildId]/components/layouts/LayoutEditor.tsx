@@ -385,11 +385,11 @@ export function LayoutEditor({
               radius="m"
             >
               <LuLayoutTemplate size={28} aria-hidden />
-              <Text variant="body-strong-m" align="center">
+              <Text textVariant="body-strong-m" align="center">
                 {t("layouts.empty.title")}
               </Text>
               <Text
-                variant="body-default-s"
+                textVariant="body-default-s"
                 onBackground="neutral-weak"
                 align="center"
                 style={{ maxWidth: 360 }}

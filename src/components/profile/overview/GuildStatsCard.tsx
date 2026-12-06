@@ -47,10 +47,10 @@ export function GuildStatsCard({
             radius="full"
           />
           <Column gap="2" minWidth={0}>
-            <Text variant="heading-strong-s" truncate>
+            <Text textVariant="heading-strong-s" truncate>
               {guild.name}
             </Text>
-            <Text variant="body-default-s" onBackground="neutral-weak">
+            <Text textVariant="body-default-s" onBackground="neutral-weak">
               {t("profile.overview.servers.levelLine", {
                 level: stats.level,
                 xp: format.number(stats.xp),
@@ -85,16 +85,16 @@ export function GuildStatsCard({
       <Row horizontal="between" gap="16" wrap>
         <Row gap="8" vertical="center">
           <Icon name="actionMessage" size="xs" onBackground="neutral-weak" />
-          <Text variant="body-strong-s" style={{ fontVariantNumeric: "tabular-nums" }}>
+          <Text textVariant="body-strong-s" style={{ fontVariantNumeric: "tabular-nums" }}>
             {format.number(stats.messageCount)}
           </Text>
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {t("profile.overview.servers.messagesShort")}
           </Text>
         </Row>
         <Row gap="8" vertical="center">
           <Icon name="navPrivate" size="xs" onBackground="neutral-weak" />
-          <Text variant="body-strong-s" style={{ fontVariantNumeric: "tabular-nums" }}>
+          <Text textVariant="body-strong-s" style={{ fontVariantNumeric: "tabular-nums" }}>
             {formatDuration(stats.voiceTime, units)}
           </Text>
         </Row>

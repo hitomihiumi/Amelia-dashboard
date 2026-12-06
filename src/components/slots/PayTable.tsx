@@ -85,7 +85,7 @@ function LineDiagram({
           strokeLinejoin="round"
         />
       </svg>
-      <Text variant="label-default-xs" onBackground="neutral-weak">
+      <Text textVariant="label-default-xs" onBackground="neutral-weak">
         {n}
       </Text>
     </Column>
@@ -146,8 +146,8 @@ export const PayTable = memo(function PayTable({
     <Column gap="24" fillWidth>
       <Column gap="16" fillWidth>
         <Column gap="4">
-          <Text variant="heading-strong-m">{t("slots.paytable.title")}</Text>
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="heading-strong-m">{t("slots.paytable.title")}</Text>
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {t("slots.paytable.description")}
           </Text>
         </Column>
@@ -158,13 +158,13 @@ export const PayTable = memo(function PayTable({
               <div className={styles.paySymbols}>
                 <SlotSymbolIcon symbol={symbol} className={styles.paySymbol} />
               </div>
-              <Text variant="body-default-s">
+              <Text textVariant="body-default-s">
                 {t(`slots.symbols.${symbol}`)} · {t("slots.paytable.inARow", { counts: runs })}
               </Text>
-              <Text variant="body-default-xs" onBackground="neutral-weak">
+              <Text textVariant="body-default-xs" onBackground="neutral-weak">
                 {t("slots.paytable.chance", { n: format.number(odds.run[symbol]) })}
               </Text>
-              <Text variant="body-strong-m" className={styles.payMultiplier}>
+              <Text textVariant="body-strong-m" className={styles.payMultiplier}>
                 {pays(symbol)}
               </Text>
             </div>
@@ -173,11 +173,11 @@ export const PayTable = memo(function PayTable({
             <div className={styles.paySymbols}>
               <SlotSymbolIcon symbol="cherry" className={styles.paySymbol} />
             </div>
-            <Text variant="body-default-s">{t("slots.paytable.twoCherries")}</Text>
-            <Text variant="body-default-xs" onBackground="neutral-weak">
+            <Text textVariant="body-default-s">{t("slots.paytable.twoCherries")}</Text>
+            <Text textVariant="body-default-xs" onBackground="neutral-weak">
               {t("slots.paytable.chance", { n: format.number(odds.pair) })}
             </Text>
-            <Text variant="body-strong-m" className={styles.payMultiplier}>
+            <Text textVariant="body-strong-m" className={styles.payMultiplier}>
               {t("slots.paytable.pays", { multiplier: format.number(SLOT_PAIR_CHERRY_MULTIPLIER) })}
             </Text>
           </div>
@@ -185,13 +185,13 @@ export const PayTable = memo(function PayTable({
             <div className={styles.paySymbols}>
               <SlotSymbolIcon symbol="scatter" className={styles.paySymbol} />
             </div>
-            <Text variant="body-default-s">
+            <Text textVariant="body-default-s">
               {t("slots.paytable.scatterRow", { min: minScatters })}
             </Text>
-            <Text variant="body-default-xs" onBackground="neutral-weak">
+            <Text textVariant="body-default-xs" onBackground="neutral-weak">
               {t("slots.paytable.chance", { n: format.number(odds.scatter) })}
             </Text>
-            <Text variant="body-strong-m" className={styles.payMultiplier}>
+            <Text textVariant="body-strong-m" className={styles.payMultiplier}>
               {t("slots.paytable.scatterPays", { count: freeSpinsFor(reels, minScatters) })}
             </Text>
           </div>
@@ -199,8 +199,8 @@ export const PayTable = memo(function PayTable({
       </Column>
 
       <Column gap="12" fillWidth>
-        <Text variant="heading-strong-s">{t("slots.paytable.linesTitle")}</Text>
-        <Text variant="body-default-s" onBackground="neutral-weak">
+        <Text textVariant="heading-strong-s">{t("slots.paytable.linesTitle")}</Text>
+        <Text textVariant="body-default-s" onBackground="neutral-weak">
           {t("slots.paytable.linesText")}
         </Text>
         <Row gap="12" wrap>
@@ -214,7 +214,7 @@ export const PayTable = memo(function PayTable({
             />
           ))}
         </Row>
-        <Text variant="body-default-s" onBackground="neutral-weak">
+        <Text textVariant="body-default-s" onBackground="neutral-weak">
           {t("slots.paytable.freeText", {
             min: minScatters,
             b: minScatters + 1,
@@ -226,18 +226,18 @@ export const PayTable = memo(function PayTable({
       </Column>
 
       <Column gap="8">
-        <Text variant="body-default-s">
+        <Text textVariant="body-default-s">
           {t("slots.paytable.returnLine", {
             rtp: format.number(odds.returnPercent, { maximumFractionDigits: 1 }),
           })}
         </Text>
-        <Text variant="body-default-s" onBackground="neutral-weak">
+        <Text textVariant="body-default-s" onBackground="neutral-weak">
           {t("slots.paytable.hitLine", { n: format.number(odds.hit) })}
         </Text>
-        <Text variant="body-default-s" onBackground="neutral-weak">
+        <Text textVariant="body-default-s" onBackground="neutral-weak">
           {t("slots.paytable.freeLine", { n: format.number(odds.scatter) })}
         </Text>
-        <Text variant="body-default-s" onBackground="neutral-weak">
+        <Text textVariant="body-default-s" onBackground="neutral-weak">
           {t("slots.paytable.fairLine")}
         </Text>
       </Column>

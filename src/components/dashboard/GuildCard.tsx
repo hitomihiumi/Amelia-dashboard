@@ -41,7 +41,7 @@ export const GuildCard: React.FC<GuildCardProps> = ({ name, id, icon, hasBot, in
       <Row gap={"12"}>
         <AvatarWFrame src={icon || undefined} size={"xl"} radius={"full"} />
         <Column vertical={"between"}>
-          <Text variant={"heading-strong-xs"}>{name}</Text>
+          <Text textVariant={"heading-strong-xs"}>{name}</Text>
           <Tag size={"s"} tone={hasBot ? "brand" : "neutral"}>
             {hasBot ? t("settings.guilds.botPresent") : t("settings.guilds.botMissing")}
           </Tag>

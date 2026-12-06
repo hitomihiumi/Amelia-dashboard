@@ -438,8 +438,8 @@ export function CommandsFrom({
 
   const renderCommandTitle = (label: string, name: string) => (
     <Row center gap={"8"} wrap>
-      <Text variant="body-strong-m">{label}</Text>
-      <Text variant="body-default-s" onBackground={"brand-weak"}>
+      <Text textVariant="body-strong-m">{label}</Text>
+      <Text textVariant="body-default-s" onBackground={"brand-weak"}>
         /{name}
       </Text>
     </Row>
@@ -488,13 +488,13 @@ export function CommandsFrom({
             )}
           </>
         }
-        title={<Text variant="body-strong-m">{label}</Text>}
+        title={<Text textVariant="body-strong-m">{label}</Text>}
         subline={description}
         fillWidth
       >
         <Column gap="12" paddingBottom="12">
           <Line />
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {t("settings.commands.perCommandHint")}
           </Text>
           {cmd.commands.map((single) => (
@@ -503,7 +503,7 @@ export function CommandsFrom({
               iconName={cmd.icon}
               meta={renderMeta(single.name)}
               title={
-                <Text variant="body-strong-m" onBackground="brand-weak">
+                <Text textVariant="body-strong-m" onBackground="brand-weak">
                   /{single.name}
                 </Text>
               }

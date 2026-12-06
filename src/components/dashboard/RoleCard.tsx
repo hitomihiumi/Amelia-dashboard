@@ -49,7 +49,7 @@ export const RoleCard: React.FC<RoleCardProps> = ({
           label={discordRole?.name || t("common.select.unknownRole")}
         />
         {role.discount.amount > 0 && (
-          <Text variant="body-default-s" onBackground={"neutral-weak"}>
+          <Text textVariant="body-default-s" onBackground={"neutral-weak"}>
             {t("settings.shop.onSale", { dates: saleDate ?? "" })}
           </Text>
         )}
@@ -57,28 +57,28 @@ export const RoleCard: React.FC<RoleCardProps> = ({
       <Column gap={"16"} fillWidth>
         <Row horizontal="between">
           <Column center>
-            <Text variant="body-default-s" onBackground={"neutral-weak"}>
+            <Text textVariant="body-default-s" onBackground={"neutral-weak"}>
               {t("settings.shop.price")}
             </Text>
             {role.discount.amount > 0 ? (
               <Row gap={"4"} vertical="center">
-                <Text as="s" variant="body-default-m" onBackground={"neutral-weak"}>
+                <Text as="s" textVariant="body-default-m" onBackground={"neutral-weak"}>
                   {role.price}
                 </Text>
-                <Text variant="body-default-m">
+                <Text textVariant="body-default-m">
                   {Math.floor(role.price * (1 - role.discount.amount / 100))}
                 </Text>
               </Row>
             ) : (
-              <Text variant="body-default-m">{role.price}</Text>
+              <Text textVariant="body-default-m">{role.price}</Text>
             )}
           </Column>
           {role.discount.amount > 0 && (
             <Column center>
-              <Text variant="body-default-s" onBackground={"neutral-weak"}>
+              <Text textVariant="body-default-s" onBackground={"neutral-weak"}>
                 {t("settings.shop.discount")}
               </Text>
-              <Text variant="body-default-m" onBackground={"brand-weak"}>
+              <Text textVariant="body-default-m" onBackground={"brand-weak"}>
                 {role.discount.amount}%
               </Text>
             </Column>

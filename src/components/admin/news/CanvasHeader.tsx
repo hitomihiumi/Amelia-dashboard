@@ -93,7 +93,7 @@ export function CanvasHeader({
             </Button>
           }
         />
-        <Text variant="body-default-xs" onBackground="neutral-weak">
+        <Text textVariant="body-default-xs" onBackground="neutral-weak">
           {format.date(date, { dateStyle: "long" })}
         </Text>
       </Row>
@@ -121,7 +121,7 @@ export function CanvasHeader({
           }}
         />
         {errors.title && (
-          <Text as="p" variant="label-default-s" onBackground="danger-strong">
+          <Text as="p" textVariant="label-default-s" onBackground="danger-strong">
             {errors.title}
           </Text>
         )}
@@ -147,7 +147,7 @@ export function CanvasHeader({
         />
         <Row fillWidth vertical="center" horizontal="between">
           {errors.summary ? (
-            <Text as="p" variant="label-default-s" onBackground="danger-strong">
+            <Text as="p" textVariant="label-default-s" onBackground="danger-strong">
               {errors.summary}
             </Text>
           ) : (
@@ -155,7 +155,7 @@ export function CanvasHeader({
           )}
           {showCounter && (
             <Text
-              variant="label-default-s"
+              textVariant="label-default-s"
               onBackground={
                 summary.length >= SUMMARY_MAX
                   ? "danger-strong"
@@ -269,10 +269,10 @@ function CoverBlock({
           onClick={open}
         >
           <LuImagePlus aria-hidden />
-          <Text variant="body-default-s">{t("adminNews.canvas.addCover")}</Text>
+          <Text textVariant="body-default-s">{t("adminNews.canvas.addCover")}</Text>
         </Card>
         {(error || (trimmed && !valid(trimmed))) && (
-          <Text as="p" variant="label-default-s" onBackground="danger-strong">
+          <Text as="p" textVariant="label-default-s" onBackground="danger-strong">
             {error ?? t("adminNews.errors.coverInvalid")}
           </Text>
         )}

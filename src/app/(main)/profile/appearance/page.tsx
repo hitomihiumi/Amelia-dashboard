@@ -89,7 +89,7 @@ export default async function AppearancePage({
           background="surface"
           horizontal="center"
         >
-          <Text variant="body-strong-m" align="center">
+          <Text textVariant="body-strong-m" align="center">
             {t("profile.appearance.noServers")}
           </Text>
         </Column>

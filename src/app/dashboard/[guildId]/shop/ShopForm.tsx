@@ -126,7 +126,7 @@ export function ShopFrom({
         >
           <Row vertical="center" gap="16" style={{ minWidth: 0 }}>
             <DashIcon name={"cart"} />
-            <Text variant="body-strong-l">{t("settings.shop.addTitle")}</Text>
+            <Text textVariant="body-strong-l">{t("settings.shop.addTitle")}</Text>
           </Row>
           <Button
             prefixIcon={"plus"}
@@ -194,11 +194,11 @@ export function ShopFrom({
             borderStyle="dashed"
             radius="l"
           >
-            <Text variant="body-strong-m" align="center" style={{ maxWidth: "52ch" }}>
+            <Text textVariant="body-strong-m" align="center" style={{ maxWidth: "52ch" }}>
               {t("settings.shop.emptyTitle")}
             </Text>
             <Text
-              variant="body-default-s"
+              textVariant="body-default-s"
               onBackground="neutral-weak"
               align="center"
               style={{ maxWidth: "52ch" }}

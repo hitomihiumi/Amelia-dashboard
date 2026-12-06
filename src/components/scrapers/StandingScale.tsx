@@ -30,7 +30,7 @@ export function StandingScale({
           <span className={styles.bar} />
           <Row horizontal="center">
             <Text
-              variant={i === index ? "label-strong-s" : "label-default-s"}
+              textVariant={i === index ? "label-strong-s" : "label-default-s"}
               onBackground={i === index ? "neutral-strong" : "neutral-weak"}
             >
               {labels[step]}

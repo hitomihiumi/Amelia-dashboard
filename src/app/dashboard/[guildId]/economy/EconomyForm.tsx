@@ -152,7 +152,7 @@ export function EconomyForm({
                 />
               </Row>
             </Row>
-            <Text variant="body-default-s" onBackground="neutral-weak">
+            <Text textVariant="body-default-s" onBackground="neutral-weak">
               {t("settings.economy.currencyHint")}
             </Text>
           </Column>
@@ -211,7 +211,7 @@ export function EconomyForm({
               enabled={income.rob.enabled}
               onToggle={() => setRob({ enabled: !income.rob.enabled })}
             >
-              <Text variant="label-default-xs" onBackground="neutral-weak" className={styles.groupLabel}>
+              <Text textVariant="label-default-xs" onBackground="neutral-weak" className={styles.groupLabel}>
                 {t("settings.economy.income")}
               </Text>
               <SegmentedControl
@@ -252,7 +252,7 @@ export function EconomyForm({
                 />
               </Fields>
               <Line />
-              <Text variant="label-default-xs" onBackground="neutral-weak" className={styles.groupLabel}>
+              <Text textVariant="label-default-xs" onBackground="neutral-weak" className={styles.groupLabel}>
                 {t("settings.economy.punishmentGroup")}
               </Text>
               <SegmentedControl
@@ -286,18 +286,18 @@ export function EconomyForm({
               <Column gap="4" paddingX="4">
                 <Row horizontal="between" vertical="center" gap="16">
                   <Column center>
-                    <Text variant="body-strong-xl" onBackground="brand-weak">
+                    <Text textVariant="body-strong-xl" onBackground="brand-weak">
                       {income.rob.punishment.fail_chance}%
                     </Text>
-                    <Text variant="body-default-xs" onBackground="neutral-weak">
+                    <Text textVariant="body-default-xs" onBackground="neutral-weak">
                       {t("settings.economy.failChance")}
                     </Text>
                   </Column>
                   <Column center>
-                    <Text variant="body-strong-xl" onBackground="neutral-weak">
+                    <Text textVariant="body-strong-xl" onBackground="neutral-weak">
                       {100 - income.rob.punishment.fail_chance}%
                     </Text>
-                    <Text variant="body-default-xs" onBackground="neutral-weak">
+                    <Text textVariant="body-default-xs" onBackground="neutral-weak">
                       {t("settings.economy.winChance")}
                     </Text>
                   </Column>
@@ -434,7 +434,7 @@ export function EconomyForm({
                   step={1}
                 />
               </Fields>
-              <Text variant="body-default-xs" onBackground="neutral-weak">
+              <Text textVariant="body-default-xs" onBackground="neutral-weak">
                 {t("settings.economy.slotsHint", {
                   rtp: (theoreticalReturn() * 100).toFixed(1),
                 })}
@@ -488,8 +488,8 @@ function IncomeCard({
     >
       <Row horizontal="between" vertical="start" gap="16">
         <Column gap="4" style={{ minWidth: 0, maxWidth: "60ch" }}>
-          <Text variant="body-strong-m">{title}</Text>
-          <Text variant="body-default-xs" onBackground="neutral-weak">
+          <Text textVariant="body-strong-m">{title}</Text>
+          <Text textVariant="body-default-xs" onBackground="neutral-weak">
             {description}
           </Text>
         </Column>

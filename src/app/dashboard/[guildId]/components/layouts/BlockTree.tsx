@@ -151,9 +151,9 @@ const BlockCard = memo(function BlockCard({
             {meta.icon(16)}
           </Row>
           <Column minWidth="0">
-            <Text variant="body-strong-s">{t(meta.label)}</Text>
+            <Text textVariant="body-strong-s">{t(meta.label)}</Text>
             {collapsed ? (
-              <Text variant="body-default-xs" onBackground="neutral-weak" truncate>
+              <Text textVariant="body-default-xs" onBackground="neutral-weak" truncate>
                 {summarize(block, t, env.library)}
               </Text>
             ) : null}
@@ -310,7 +310,7 @@ export function BlockList({
         data-over={over}
         onDragOver={(e) => actions.dragOverEnd(e, { parentId, visibleCount })}
       >
-        <Text variant="label-default-s">{t("layouts.block.dropHere")}</Text>
+        <Text textVariant="label-default-s">{t("layouts.block.dropHere")}</Text>
       </Row>
     </Column>
   );
@@ -342,7 +342,7 @@ export function IssueList({
       {issues.map((issue, i) => (
         <Row as="li" key={`${issue.code}-${i}`} gap="8" vertical="start">
           <LuCircleAlert size={14} aria-hidden style={{ flexShrink: 0, marginTop: 3 }} />
-          <Text variant="body-default-s">{formatIssue(t, issue, context)}</Text>
+          <Text textVariant="body-default-s">{formatIssue(t, issue, context)}</Text>
         </Row>
       ))}
     </Column>

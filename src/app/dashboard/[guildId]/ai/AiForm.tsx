@@ -202,7 +202,7 @@ export function AiForm({
             value: choice,
           }))}
         />
-        <Text variant="body-default-s" onBackground="neutral-weak">
+        <Text textVariant="body-default-s" onBackground="neutral-weak">
           {t(`ai.model.hints.${ai.model}`)}
         </Text>
       </Section>
@@ -241,7 +241,7 @@ export function AiForm({
               );
             })}
           </Grid>
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {t("ai.limits.note")}
           </Text>
         </Column>
@@ -266,7 +266,7 @@ export function AiForm({
           ))}
 
           <Row fillWidth gap="12" vertical="center" wrap>
-            <Text variant="body-default-s" onBackground="neutral-weak">
+            <Text textVariant="body-default-s" onBackground="neutral-weak">
               {t("ai.memory.stored", { count: memoryCount })}
             </Text>
             {memoryCount > 0 && (
@@ -300,7 +300,7 @@ export function AiForm({
             onChange={(e) => update({ persona: e.target.value || null })}
           />
           <Row fillWidth>
-            <Text variant="body-default-s" onBackground="neutral-weak">
+            <Text textVariant="body-default-s" onBackground="neutral-weak">
               {t("ai.persona.hint")}
             </Text>
           </Row>

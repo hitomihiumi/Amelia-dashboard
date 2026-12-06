@@ -283,7 +283,7 @@ const SelectReact = forwardRef<HTMLDivElement, SelectProps>(
     const renderContent = (): ReactNode => {
       if (selectedValues.length === 0) {
         return placeholder ? (
-          <Text variant="body-default-m" onBackground="neutral-weak">
+          <Text textVariant="body-default-m" onBackground="neutral-weak">
             {placeholder}
           </Text>
         ) : undefined;
@@ -328,7 +328,7 @@ const SelectReact = forwardRef<HTMLDivElement, SelectProps>(
             ))}
             {hidden > 0 && (
               <span className={`${styles.chip} ${styles.chipStatic}`}>
-                <Text variant="label-default-s" onBackground="neutral-weak">
+                <Text textVariant="label-default-s" onBackground="neutral-weak">
                   {t("common.select.more", { count: hidden })}
                 </Text>
               </span>
@@ -494,7 +494,7 @@ const SelectReact = forwardRef<HTMLDivElement, SelectProps>(
                   marginTop="4"
                   className={styles.footer}
                 >
-                  <Text variant="body-default-xs" onBackground="neutral-weak">
+                  <Text textVariant="body-default-xs" onBackground="neutral-weak">
                     {t("common.select.selectedCount", { count: selectedValues.length })}
                   </Text>
                   <button

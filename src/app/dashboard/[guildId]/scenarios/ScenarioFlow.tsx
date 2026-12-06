@@ -412,10 +412,10 @@ function TriggerNode({ data }: NodeProps<ScenarioNode>) {
     >
       <DashIcon name="trigger" size="s" style={{ flexShrink: 0 }} />
       <Column gap="4" style={{ minWidth: 0 }}>
-        <Text variant="label-strong-s">{title}</Text>
+        <Text textVariant="label-strong-s">{title}</Text>
         {trigger && (
           <Text
-            variant="body-default-s"
+            textVariant="body-default-s"
             onBackground={component ? "neutral-weak" : "warning-medium"}
             style={{ wordBreak: "break-word" }}
           >
@@ -560,10 +560,10 @@ function StepNode({ id, data, selected }: NodeProps<ScenarioNode>) {
       )}
 
       <Column gap="4" style={{ minWidth: 0, flex: 1 }}>
-        <Text variant="label-strong-s">{label}</Text>
+        <Text textVariant="label-strong-s">{label}</Text>
         {step?.name && (
           <Text
-            variant="body-default-s"
+            textVariant="body-default-s"
             onBackground="neutral-weak"
             style={{ wordBreak: "break-word" }}
           >
@@ -572,7 +572,7 @@ function StepNode({ id, data, selected }: NodeProps<ScenarioNode>) {
         )}
         {target && (
           <Text
-            variant="body-default-s"
+            textVariant="body-default-s"
             onBackground="neutral-weak"
             style={{ wordBreak: "break-word", fontStyle: "italic" }}
           >
@@ -586,13 +586,13 @@ function StepNode({ id, data, selected }: NodeProps<ScenarioNode>) {
             onBackground={layoutLine.warn ? "warning-medium" : "brand-medium"}
           >
             <LuLayoutTemplate size={13} aria-hidden style={{ flexShrink: 0 }} />
-            <Text variant="label-default-s" style={{ wordBreak: "break-word" }}>
+            <Text textVariant="label-default-s" style={{ wordBreak: "break-word" }}>
               {layoutLine.label}
             </Text>
           </Row>
         )}
         {hasConditions && (
-          <Text variant="label-default-s" onBackground="warning-medium">
+          <Text textVariant="label-default-s" onBackground="warning-medium">
             ⚡ {t("builder.flow.conditionsCount", { count: step?.conditions?.length ?? 0 })}
           </Text>
         )}
@@ -610,7 +610,7 @@ function StepNode({ id, data, selected }: NodeProps<ScenarioNode>) {
             }}
           >
             <Text
-              variant="label-default-s"
+              textVariant="label-default-s"
               style={{ color: ANSWER_HANDLE_COLOR, wordBreak: "break-word" }}
             >
               ↩{" "}
@@ -639,7 +639,7 @@ function StepNode({ id, data, selected }: NodeProps<ScenarioNode>) {
               borderTop: "1px dashed var(--neutral-border-medium)",
             }}
           >
-            <Text variant="label-default-s" style={{ color: OUTCOME_HANDLE_COLOR }}>
+            <Text textVariant="label-default-s" style={{ color: OUTCOME_HANDLE_COLOR }}>
               ⑂ {outcomeLabel(outcome, t)}
             </Text>
             <Handle

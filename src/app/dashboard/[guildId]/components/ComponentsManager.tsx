@@ -359,7 +359,7 @@ export function ComponentsManager({
       meta={
         editing && liveItem ? (
           <>
-            <Text variant="body-default-s" onBackground="neutral-medium" truncate>
+            <Text textVariant="body-default-s" onBackground="neutral-medium" truncate>
               {componentName(editing.kind, liveItem, t)}
             </Text>
             <Tag label={t(TAB_LABEL_KEYS[editing.kind])} size="s" />
@@ -409,8 +409,8 @@ export function ComponentsManager({
             style={{ columnGap: "var(--static-space-16)" }}
           >
             <Row fitWidth gap="12" minWidth="0" style={{ alignItems: "baseline" }}>
-              <Text variant="heading-strong-s">{t(TAB_LABEL_KEYS[tab])}</Text>
-              <Text variant="body-default-s" onBackground="neutral-weak">
+              <Text textVariant="heading-strong-s">{t(TAB_LABEL_KEYS[tab])}</Text>
+              <Text textVariant="body-default-s" onBackground="neutral-weak">
                 {items.length}
               </Text>
             </Row>
@@ -614,14 +614,14 @@ function ComponentItem({
           <Icon name={tabIcon(tab)} size="s" onBackground="brand-strong" />
         </Row>
         <Column gap="2" flex="1" minWidth="0" className={styles.itemText}>
-          <Text variant="body-strong-s">{name}</Text>
+          <Text textVariant="body-strong-s">{name}</Text>
           {subtitle && (
-            <Text variant="body-default-s" onBackground="neutral-weak">
+            <Text textVariant="body-default-s" onBackground="neutral-weak">
               {subtitle}
             </Text>
           )}
           {usage && (
-            <Text variant="body-default-xs" onBackground="brand-medium">
+            <Text textVariant="body-default-xs" onBackground="brand-medium">
               {tab === "layouts"
                 ? t("layouts.tab.usedIn", { count: usage.length })
                 : t("builder.components.usedIn", { count: usage.length })}

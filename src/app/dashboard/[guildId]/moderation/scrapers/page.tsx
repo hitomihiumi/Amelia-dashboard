@@ -86,19 +86,19 @@ export default async function AntiScraperPage({
         background="surface"
       >
         <Column gap="4">
-          <Text variant="heading-strong-s" as="h2">
+          <Text textVariant="heading-strong-s" as="h2">
             {t("scrapers.guild.trap.title")}
           </Text>
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {t("scrapers.guild.trap.description")}
           </Text>
         </Column>
 
         {!trap ? (
-          <Text variant="body-default-s">{t("scrapers.guild.trap.none")}</Text>
+          <Text textVariant="body-default-s">{t("scrapers.guild.trap.none")}</Text>
         ) : (
           <Column gap="12">
-            <Text variant="body-default-s">
+            <Text textVariant="body-default-s">
               {t("scrapers.guild.trap.channel")}: #
               {discord.channels.find((channel) => channel.id === trap.channelId)?.name ??
                 trap.channelId}
@@ -107,32 +107,32 @@ export default async function AntiScraperPage({
             </Text>
 
             <Column gap="4">
-              <Text variant="label-strong-s">{t("scrapers.guild.trap.beacon")}</Text>
-              <Text variant="body-default-xs" onBackground="neutral-weak">
+              <Text textVariant="label-strong-s">{t("scrapers.guild.trap.beacon")}</Text>
+              <Text textVariant="body-default-xs" onBackground="neutral-weak">
                 {t("scrapers.guild.trap.beaconHint")}
               </Text>
             </Column>
 
             {!trap.beacon ? (
-              <Text variant="body-default-s" onBackground="neutral-weak">
+              <Text textVariant="body-default-s" onBackground="neutral-weak">
                 {t("scrapers.guild.trap.noBeacon")}
               </Text>
             ) : (
               <Column gap="8">
-                <Text variant="heading-strong-m">
+                <Text textVariant="heading-strong-m">
                   {t("scrapers.guild.trap.hits", { count: trap.beacon.hits30 })}
                 </Text>
                 {trap.beacon.last.length === 0 ? (
-                  <Text variant="body-default-s" onBackground="neutral-weak">
+                  <Text textVariant="body-default-s" onBackground="neutral-weak">
                     {t("scrapers.guild.trap.noHits")}
                   </Text>
                 ) : (
                   <Column gap="4">
-                    <Text variant="label-default-s" onBackground="neutral-weak">
+                    <Text textVariant="label-default-s" onBackground="neutral-weak">
                       {t("scrapers.guild.trap.lastHits")}
                     </Text>
                     {trap.beacon.last.map((hit) => (
-                      <Text key={hit.at} variant="body-default-xs">
+                      <Text key={hit.at} textVariant="body-default-xs">
                         {dateTime(hit.at)} · {t("scrapers.guild.trap.browser")}:{" "}
                         {hit.browser ?? t("scrapers.guild.trap.unknown")} ·{" "}
                         {t("scrapers.guild.trap.from")}:{" "}
@@ -156,16 +156,16 @@ export default async function AntiScraperPage({
         background="surface"
       >
         <Column gap="4">
-          <Text variant="heading-strong-s" as="h2">
+          <Text textVariant="heading-strong-s" as="h2">
             {t("scrapers.guild.seen.title")}
           </Text>
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {t("scrapers.guild.seen.description")}
           </Text>
         </Column>
 
         {sightings.length === 0 ? (
-          <Text variant="body-default-s">{t("scrapers.guild.seen.empty")}</Text>
+          <Text textVariant="body-default-s">{t("scrapers.guild.seen.empty")}</Text>
         ) : (
           sightings.map((row) => (
             <Row
@@ -178,15 +178,15 @@ export default async function AntiScraperPage({
               style={{ borderTop: "1px solid var(--neutral-alpha-weak)" }}
             >
               <Column gap="2" flex={1} minWidth={0} style={{ minWidth: "12rem" }}>
-                <Text variant="body-strong-s">{row.username ?? row.userId}</Text>
-                <Text variant="body-default-xs" onBackground="neutral-weak">
+                <Text textVariant="body-strong-s">{row.username ?? row.userId}</Text>
+                <Text textVariant="body-default-xs" onBackground="neutral-weak">
                   {row.userId} · {t("scrapers.guild.seen.lastSeen")} {relative(row.lastSeenAt)}
                 </Text>
-                <Text variant="body-default-xs" onBackground="neutral-weak">
+                <Text textVariant="body-default-xs" onBackground="neutral-weak">
                   {row.kinds.map((kind) => t(`scrapers.kinds.${kind}`)).join(" · ")}
                 </Text>
               </Column>
-              <Text variant="body-default-s" style={{ fontVariantNumeric: "tabular-nums" }}>
+              <Text textVariant="body-default-s" style={{ fontVariantNumeric: "tabular-nums" }}>
                 {number(row.score)}
               </Text>
               <Tag

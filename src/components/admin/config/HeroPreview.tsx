@@ -47,10 +47,10 @@ export function HeroPreview({ tagline, text }: { tagline: string; text: string }
     >
       <Row position="absolute" top="0" left="0" fill pointerEvents="none" className={styles.heroGlow} />
       <Column center gap="8" maxWidth="28rem" style={{ minWidth: 0, textAlign: "center" }}>
-        <Text variant="heading-strong-xs" onBackground="brand-medium" className={styles.wrapText}>
+        <Text textVariant="heading-strong-xs" onBackground="brand-medium" className={styles.wrapText}>
           {words[0] ?? CONFIG_DEFAULTS.heroTagline}
         </Text>
-        <Text variant="display-strong-l" onBackground="brand-weak">
+        <Text textVariant="display-strong-l" onBackground="brand-weak">
           Amelia
         </Text>
         <Text align="center" onBackground="neutral-medium" className={styles.wrapText}>

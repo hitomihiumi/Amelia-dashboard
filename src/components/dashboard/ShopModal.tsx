@@ -104,7 +104,7 @@ export const ShopModal: React.FC<ShopModalProps> = ({
           />
         </Column>
         <Column gap={"8"} fillWidth>
-          <Text variant={"body-default-s"} onBackground={"neutral-weak"}>
+          <Text textVariant={"body-default-s"} onBackground={"neutral-weak"}>
             {t("settings.shop.discountHint")}
           </Text>
           <NumberInput

@@ -75,10 +75,10 @@ export function AdminSidebar({ adminName, counts }: AdminSidebarProps) {
             <Icon name="navAdminPanel" size="m" onBackground="brand-strong" />
           </Row>
           <Column style={{ minWidth: 0 }} gap="2">
-            <Text variant="heading-strong-s" className={styles.truncate}>
+            <Text textVariant="heading-strong-s" className={styles.truncate}>
               {t("admin.nav.panelTitle")}
             </Text>
-            <Text variant="body-default-xs" onBackground="neutral-weak" className={styles.truncate}>
+            <Text textVariant="body-default-xs" onBackground="neutral-weak" className={styles.truncate}>
               {adminName}
             </Text>
           </Column>

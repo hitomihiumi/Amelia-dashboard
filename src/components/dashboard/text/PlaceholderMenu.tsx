@@ -67,7 +67,7 @@ export function PlaceholderMenu({
       }
       dropdown={
         <Column gap="2" padding="4" minWidth="18rem" maxHeight="26rem" style={{ overflowY: "auto" }}>
-          <Column paddingX="8" paddingY="4"><Text variant="body-default-xs" onBackground="neutral-weak" >
+          <Column paddingX="8" paddingY="4"><Text textVariant="body-default-xs" onBackground="neutral-weak" >
             {urlOnly
               ? t("common.textTools.placeholders.urlHint")
               : t("common.textTools.placeholders.hint", { token: "{user.name}" })}
@@ -76,11 +76,11 @@ export function PlaceholderMenu({
             <Fragment key={group.id}>
               {index > 0 ? <Line background="neutral-alpha-weak" marginY="4" /> : null}
               <Column gap="2" paddingX="8" paddingTop="4">
-                <Text variant="label-default-xs" onBackground="neutral-medium">
+                <Text textVariant="label-default-xs" onBackground="neutral-medium">
                   {t(group.labelKey)}
                 </Text>
                 {group.hintKey ? (
-                  <Text variant="body-default-xs" onBackground="neutral-weak">
+                  <Text textVariant="body-default-xs" onBackground="neutral-weak">
                     {t(group.hintKey)}
                   </Text>
                 ) : null}

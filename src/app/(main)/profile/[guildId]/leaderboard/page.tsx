@@ -116,11 +116,11 @@ export default async function LeaderboardPage({
 
       <Column gap="16" fillWidth>
         <Row horizontal="between" vertical="center" gap="16" wrap>
-          <Text variant="label-default-s" onBackground="neutral-weak" className={styles.eyebrow}>
+          <Text textVariant="label-default-s" onBackground="neutral-weak" className={styles.eyebrow}>
             {t(`profile.leaderboard.titles.${sort}`)}
           </Text>
           {board.viewerPosition !== null && (
-            <Text variant="label-strong-s" onBackground="brand-medium">
+            <Text textVariant="label-strong-s" onBackground="brand-medium">
               {t("profile.leaderboard.yourPlace", { position: board.viewerPosition })}
             </Text>
           )}
@@ -144,7 +144,7 @@ export default async function LeaderboardPage({
         />
 
         <Row horizontal="between" vertical="center" gap="16" wrap>
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {t("profile.leaderboard.footer", {
               page: board.page,
               pages: board.pages,

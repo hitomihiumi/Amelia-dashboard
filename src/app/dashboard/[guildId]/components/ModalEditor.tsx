@@ -92,7 +92,7 @@ export function ModalEditor({
           maxLength={45}
         />
       </TextTools>
-      <Text variant="body-default-s" onBackground="neutral-weak">
+      <Text textVariant="body-default-s" onBackground="neutral-weak">
         {showCustomId ? (
           <>
             {t("builder.shared.customId")} <InlineCode>{value.id}</InlineCode>.{" "}
@@ -101,7 +101,7 @@ export function ModalEditor({
         {t("builder.modals.limitHint", { max: MAX_FIELDS })}
       </Text>
       <Row fillWidth horizontal="between" vertical="center" gap="8">
-        <Text variant="label-default-s">
+        <Text textVariant="label-default-s">
           {t("builder.modals.fieldsCount", { count: value.fields.length, max: MAX_FIELDS })}
         </Text>
         <Button prefixIcon="plus" onClick={addField} disabled={value.fields.length >= MAX_FIELDS}>
@@ -110,7 +110,7 @@ export function ModalEditor({
       </Row>
 
       {value.fields.length === 0 && (
-        <Text variant="body-default-s" onBackground="neutral-weak">
+        <Text textVariant="body-default-s" onBackground="neutral-weak">
           {t("builder.modals.noFields", { max: MAX_FIELDS })}
         </Text>
       )}
@@ -155,7 +155,7 @@ function FieldRow({
     <Accordion
       title={
         <Row horizontal="between" vertical="center" gap="8">
-          <Text variant="body-strong-s" style={{ wordBreak: "break-word" }}>
+          <Text textVariant="body-strong-s" style={{ wordBreak: "break-word" }}>
             {field.name || t("builder.fallback.unnamedField")}
           </Text>
         </Row>

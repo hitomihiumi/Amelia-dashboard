@@ -75,8 +75,8 @@ export function LandingStats({ initialSnapshot }: { initialSnapshot: StatusSnaps
           background="surface"
         >
           <Icon name={stat.icon} size="m" onBackground="brand-medium" />
-          <Text variant="display-strong-xs">{stat.value}</Text>
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="display-strong-xs">{stat.value}</Text>
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {t(stat.label)}
           </Text>
         </Column>

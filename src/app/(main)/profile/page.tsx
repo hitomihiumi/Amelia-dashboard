@@ -101,7 +101,7 @@ export default async function ProfileOverviewPage() {
           <Column gap="16" fillWidth>
             <RevealFx delay={900} translateY={-0.5}>
               <Text
-                variant="label-default-s"
+                textVariant="label-default-s"
                 onBackground="neutral-weak"
                 className={styles.eyebrow}
               >
@@ -144,7 +144,7 @@ export default async function ProfileOverviewPage() {
           <Column gap="16" fillWidth>
             <RevealFx delay={1200} translateY={-0.5}>
               <Text
-                variant="label-default-s"
+                textVariant="label-default-s"
                 onBackground="neutral-weak"
                 className={styles.eyebrow}
               >
@@ -162,8 +162,8 @@ export default async function ProfileOverviewPage() {
                   horizontal="center"
                   fill
                 >
-                  <Text variant="body-strong-m">{t("profile.overview.servers.empty")}</Text>
-                  <Text variant="body-default-s" onBackground="neutral-weak" align="center">
+                  <Text textVariant="body-strong-m">{t("profile.overview.servers.empty")}</Text>
+                  <Text textVariant="body-default-s" onBackground="neutral-weak" align="center">
                     {t("profile.overview.servers.emptyHint")}
                   </Text>
                 </Column>

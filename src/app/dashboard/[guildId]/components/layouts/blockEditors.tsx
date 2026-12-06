@@ -88,7 +88,7 @@ export function TextBlockEditor({
         invalid={invalid("")}
         onChange={(content) => onChange({ ...block, content })}
       />
-      <Text variant="body-default-xs" onBackground="neutral-weak">
+      <Text textVariant="body-default-xs" onBackground="neutral-weak">
         {t("layouts.text.markdownHint")}
       </Text>
     </Column>
@@ -115,7 +115,7 @@ export function SeparatorEditor({
         onCheckedChange={() => onChange({ ...block, divider: !block.divider })}
       />
       <Column gap="8">
-        <Text variant="label-default-s">{t("layouts.separator.spacing")}</Text>
+        <Text textVariant="label-default-s">{t("layouts.separator.spacing")}</Text>
         <SegmentedControl
           fillWidth
           value={block.spacing}
@@ -152,7 +152,7 @@ export function GalleryEditor({
   return (
     <Column gap="12" fillWidth>
       <Row fillWidth horizontal="between" vertical="center" gap="8">
-        <Text variant="label-default-s">
+        <Text textVariant="label-default-s">
           {t("layouts.gallery.items", { count: block.items.length, max })}
         </Text>
         <Button
@@ -169,7 +169,7 @@ export function GalleryEditor({
       {block.items.map((item, i) => (
         <SubCard key={i}>
           <Row fillWidth horizontal="between" vertical="center" gap="8">
-            <Text variant="label-strong-s">{t("layouts.gallery.itemTitle", { n: i + 1 })}</Text>
+            <Text textVariant="label-strong-s">{t("layouts.gallery.itemTitle", { n: i + 1 })}</Text>
             <Row gap="2">
               <IconButton
                 icon="chevronUp"
@@ -304,7 +304,7 @@ export function SectionEditor({
       </Column>
 
       <Column gap="8" fillWidth>
-        <Text variant="label-default-s">{t("layouts.section.accessory")}</Text>
+        <Text textVariant="label-default-s">{t("layouts.section.accessory")}</Text>
         <SegmentedControl
           fillWidth
           value={accessory.kind}
@@ -427,7 +427,7 @@ export function ActionsEditor({
           <NothingStored kind="buttons" onGoto={actions.gotoTab && (() => actions.gotoTab?.("buttons"))} />
         ) : (
           <Column gap="8" fillWidth>
-            <Text variant="label-default-s">
+            <Text textVariant="label-default-s">
               {t("layouts.actions.buttonsCount", { count: block.buttons.length, max })}
             </Text>
 
@@ -448,7 +448,7 @@ export function ActionsEditor({
                 >
                   {button ? <ButtonSwatch style={button.style} /> : null}
                   <Text
-                    variant="body-default-s"
+                    textVariant="body-default-s"
                     onBackground={button ? "neutral-strong" : "danger-medium"}
                     style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis" }}
                   >
@@ -499,7 +499,7 @@ export function ActionsEditor({
                 emptyState={t("layouts.actions.noMoreButtons")}
               />
             ) : (
-              <Text variant="body-default-xs" onBackground="neutral-weak">
+              <Text textVariant="body-default-xs" onBackground="neutral-weak">
                 {t("layouts.actions.rowFull", { max })}
               </Text>
             )}

@@ -88,12 +88,12 @@ export default async function Docs({ params }: { params: Promise<{ slug: string[
             }}
           />
           <Column fillWidth gap="8" vertical="center" paddingTop="40">
-            <Text variant="label-default-l" onBackground="neutral-medium">
+            <Text textVariant="label-default-l" onBackground="neutral-medium">
               {sectionTitle}
             </Text>
-            <Heading variant="display-strong-s">{doc.metadata.title}</Heading>
+            <Heading textVariant="display-strong-s">{doc.metadata.title}</Heading>
             {doc.metadata.updatedAt && (
-              <Text variant="body-default-s" onBackground="neutral-weak">
+              <Text textVariant="body-default-s" onBackground="neutral-weak">
                 {t("docs.page.lastUpdate", {
                   date: formatDate(doc.metadata.updatedAt, false, locale),
                 })}
@@ -147,7 +147,7 @@ export default async function Docs({ params }: { params: Promise<{ slug: string[
                   >
                     <Icon name="chevronLeft" size="s" onBackground="neutral-weak" />
                     <Column gap="4" vertical="center" paddingX="16" paddingY="12">
-                      <Text variant="label-default-s" onBackground="neutral-weak">
+                      <Text textVariant="label-default-s" onBackground="neutral-weak">
                         {prevPage.slug.includes("/")
                           ? `${prevPage.slug
                               .split("/")[0]
@@ -156,7 +156,7 @@ export default async function Docs({ params }: { params: Promise<{ slug: string[
                               .join(" ")}`
                           : t("docs.page.label")}
                       </Text>
-                      <Text onBackground="neutral-strong" variant="heading-strong-m" wrap="balance">
+                      <Text onBackground="neutral-strong" textVariant="heading-strong-m" wrap="balance">
                         {prevPage.metadata.title}
                       </Text>
                     </Column>
@@ -180,7 +180,7 @@ export default async function Docs({ params }: { params: Promise<{ slug: string[
                     paddingX="16"
                   >
                     <Column horizontal="end" gap="4" vertical="center" paddingX="16" paddingY="12">
-                      <Text variant="label-default-s" onBackground="neutral-weak">
+                      <Text textVariant="label-default-s" onBackground="neutral-weak">
                         {nextPage.slug.includes("/")
                           ? `${nextPage.slug
                               .split("/")[0]
@@ -189,7 +189,7 @@ export default async function Docs({ params }: { params: Promise<{ slug: string[
                               .join(" ")}`
                           : t("docs.page.label")}
                       </Text>
-                      <Text onBackground="neutral-strong" variant="heading-strong-m" wrap="balance">
+                      <Text onBackground="neutral-strong" textVariant="heading-strong-m" wrap="balance">
                         {nextPage.metadata.title}
                       </Text>
                     </Column>

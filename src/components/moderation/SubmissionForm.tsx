@@ -211,9 +211,9 @@ function FormField({
         <Row fillWidth gap="12" vertical="center">
           <Switch checked={value === true} onCheckedChange={() => onChange(!(value === true))} />
           <Column gap="4">
-            <Text variant="label-default-s">{label}</Text>
+            <Text textVariant="label-default-s">{label}</Text>
             {field.description && (
-              <Text variant="body-default-xs" onBackground="neutral-weak">
+              <Text textVariant="body-default-xs" onBackground="neutral-weak">
                 {field.description}
               </Text>
             )}

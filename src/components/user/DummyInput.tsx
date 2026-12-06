@@ -158,7 +158,7 @@ const DummyInput = forwardRef<HTMLDivElement, InputProps>(
             {label && (
               <Text
                 as="label"
-                variant="label-default-m"
+                textVariant="label-default-m"
                 htmlFor={id}
                 className={classNames(styles.label, styles.inputLabel, {
                   [styles.floating]: isFocused || isFilled || placeholder,

@@ -31,10 +31,10 @@ export async function NotFoundCapsule() {
         position={"absolute"}
       />
       <Column zIndex={"9"} padding={"xl"}>
-        <Text marginBottom="s" variant="display-strong-xl">
+        <Text marginBottom="s" textVariant="display-strong-xl">
           404
         </Text>
-        <Heading marginBottom="xs" variant="display-default-xs">
+        <Heading marginBottom="xs" textVariant="display-default-xs">
           {t("common.notFound.title")}
         </Heading>
         <Text onBackground="neutral-weak" marginBottom="m">

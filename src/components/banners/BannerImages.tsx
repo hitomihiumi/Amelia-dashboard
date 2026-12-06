@@ -246,10 +246,10 @@ function Thumbnail({
       </Row>
       <Row fillWidth vertical="center" gap="4" paddingX="4">
         <Column flex="1" minWidth={0}>
-          <Text variant="body-default-xs" truncate>
+          <Text textVariant="body-default-xs" truncate>
             {image.name}
           </Text>
-          <Text variant="body-default-xs" onBackground="neutral-weak">
+          <Text textVariant="body-default-xs" onBackground="neutral-weak">
             {image.width}×{image.height}
           </Text>
         </Column>
@@ -305,7 +305,7 @@ function ImageLibrary({
         }}
         style={{ maxHeight: 160 }}
       />
-      <Column paddingX="4"><Text variant="body-default-xs" onBackground="neutral-weak" >
+      <Column paddingX="4"><Text textVariant="body-default-xs" onBackground="neutral-weak" >
         {t(`banners.images.hint.${purpose}`, {
           max: Math.round(BANNER_IMAGE_LIMITS.maxBytes / 1_000_000),
           count: BANNER_IMAGE_LIMITS.maxCount,

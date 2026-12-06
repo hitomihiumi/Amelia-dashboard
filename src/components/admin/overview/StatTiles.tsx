@@ -99,12 +99,12 @@ export async function StatTiles({ metrics }: { metrics: StatusMetrics }) {
           >
             <Row fillWidth vertical="center" gap="12">
               <IconTile name={tile.icon} size={32} tone={tile.tone} />
-              <Text variant="label-default-s" onBackground="neutral-weak" truncate>
+              <Text textVariant="label-default-s" onBackground="neutral-weak" truncate>
                 {tile.label}
               </Text>
             </Row>
             <Text
-              variant="heading-strong-xl"
+              textVariant="heading-strong-xl"
               onBackground={tile.tone ? `${tile.tone}-strong` : "neutral-strong"}
             >
               {tile.value}

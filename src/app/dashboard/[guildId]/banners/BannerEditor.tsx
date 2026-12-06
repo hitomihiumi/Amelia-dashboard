@@ -165,7 +165,7 @@ function BackgroundForm({
             value={background.src}
             onChange={(src) => onChange({ ...background, src })}
           />
-          <Column paddingX="4"><Text variant="body-default-xs" onBackground="neutral-weak" >
+          <Column paddingX="4"><Text textVariant="body-default-xs" onBackground="neutral-weak" >
             {t("banners.background.imageHint")}
           </Text></Column>
           <ColorInput
@@ -317,7 +317,7 @@ export function BannerEditor({ guildId, banner, stats, onChange }: BannerEditorP
         <PreviewPane title={t("banners.editor.panel")} icon={<Icon name="palette" size="xs" />}>
           <Column fillWidth gap="8">
             <Row fillWidth horizontal="between" vertical="center" gap="8" wrap>
-              <Text variant="label-strong-m">
+              <Text textVariant="label-strong-m">
                 {t("banners.editor.elements", {
                   count: banner.layers.length,
                   max: BANNER_LIMITS.layers,
@@ -393,7 +393,7 @@ export function BannerEditor({ guildId, banner, stats, onChange }: BannerEditorP
                       onClick={() => setSelectedId(layer.id)}
                     >
                       <Icon name={LAYER_ICON[layer.type]} size="xs" onBackground="neutral-weak" />
-                      <Text variant="body-default-s" style={{ overflowWrap: "anywhere" }}>
+                      <Text textVariant="body-default-s" style={{ overflowWrap: "anywhere" }}>
                         {layerName(layer)}
                       </Text>
                     </Row>
@@ -456,7 +456,7 @@ export function BannerEditor({ guildId, banner, stats, onChange }: BannerEditorP
                 onClick={() => setSelectedId(null)}
               >
                 <Icon name="image" size="xs" onBackground="neutral-weak" />
-                <Text variant="body-default-s">{t("banners.editor.background")}</Text>
+                <Text textVariant="body-default-s">{t("banners.editor.background")}</Text>
               </Row>
             </Column>
           </Column>
@@ -469,7 +469,7 @@ export function BannerEditor({ guildId, banner, stats, onChange }: BannerEditorP
             border="neutral-medium"
             background="surface"
           >
-            <Text variant="label-strong-m">
+            <Text textVariant="label-strong-m">
               {selected ? layerName(selected) : t("banners.editor.background")}
             </Text>
             {selected ? (
@@ -521,7 +521,7 @@ export function BannerEditor({ guildId, banner, stats, onChange }: BannerEditorP
           onChangeLayer={(id, patch) => updateLayer(id, patch)}
           onDropFiles={(files) => void addPictures(files)}
         />
-        <Text variant="body-default-xs" onBackground="neutral-weak">
+        <Text textVariant="body-default-xs" onBackground="neutral-weak">
           {t("banners.editor.canvasHint")}
         </Text>
       </Column>

@@ -60,10 +60,10 @@ export function CookieBanner() {
           <LuCookie size={20} />
         </Row>
         <Column gap="4" style={{ minWidth: 0 }}>
-          <Text id={titleId} variant="heading-strong-s">
+          <Text id={titleId} textVariant="heading-strong-s">
             {t("common.cookies.title")}
           </Text>
-          <Text id={textId} variant="body-default-s" onBackground="neutral-weak">
+          <Text id={textId} textVariant="body-default-s" onBackground="neutral-weak">
             {t("common.cookies.description")}{" "}
             <SmartLink href="/privacy#cookies" className={styles.link}>
               {t("common.cookies.learnMore")}
@@ -76,20 +76,20 @@ export function CookieBanner() {
         <Column gap="8" paddingTop="4">
           <Row gap="12" vertical="center" horizontal="between" padding="12" radius="m" border="neutral-medium" background="neutral-alpha-weak">
             <Column gap="2" style={{ minWidth: 0 }}>
-              <Text variant="label-strong-s">{t("common.cookies.necessary.title")}</Text>
-              <Text variant="body-default-xs" onBackground="neutral-weak">
+              <Text textVariant="label-strong-s">{t("common.cookies.necessary.title")}</Text>
+              <Text textVariant="body-default-xs" onBackground="neutral-weak">
                 {t("common.cookies.necessary.text")}
               </Text>
             </Column>
-            <Text variant="label-default-xs" onBackground="neutral-weak" style={{ flexShrink: 0, whiteSpace: "nowrap" }}>
+            <Text textVariant="label-default-xs" onBackground="neutral-weak" style={{ flexShrink: 0, whiteSpace: "nowrap" }}>
               {t("common.cookies.alwaysOn")}
             </Text>
           </Row>
 
           <Row gap="12" vertical="center" horizontal="between" padding="12" radius="m" border="neutral-medium" background="neutral-alpha-weak">
             <Column gap="2" style={{ minWidth: 0 }}>
-              <Text variant="label-strong-s">{t("common.cookies.analytics.title")}</Text>
-              <Text variant="body-default-xs" onBackground="neutral-weak">
+              <Text textVariant="label-strong-s">{t("common.cookies.analytics.title")}</Text>
+              <Text textVariant="body-default-xs" onBackground="neutral-weak">
                 {t("common.cookies.analytics.text")}
               </Text>
             </Column>

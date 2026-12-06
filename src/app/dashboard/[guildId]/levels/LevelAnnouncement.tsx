@@ -53,9 +53,9 @@ export interface LevelAnnouncementProps {
 function Heading({ title, hint }: { title: string; hint?: string }) {
   return (
     <Column gap="4" fillWidth>
-      <Text variant="label-strong-m">{title}</Text>
+      <Text textVariant="label-strong-m">{title}</Text>
       {hint ? (
-        <Text variant="body-default-s" onBackground="neutral-weak">
+        <Text textVariant="body-default-s" onBackground="neutral-weak">
           {hint}
         </Text>
       ) : null}
@@ -147,7 +147,7 @@ export function LevelAnnouncement({
             />
             {content.card ? (
               <Text
-                variant="body-default-xs"
+                textVariant="body-default-xs"
                 onBackground="neutral-weak"
                 style={{ flex: "1 1 180px" }}
               >
@@ -216,7 +216,7 @@ export function LevelAnnouncement({
           selectedChannel={value.channel || ""}
           setSelectedChannel={(val) => onChange({ ...value, channel: (val as string) || null })}
         />
-        <Column paddingX="4"><Text variant="body-default-xs" onBackground="neutral-weak" >
+        <Column paddingX="4"><Text textVariant="body-default-xs" onBackground="neutral-weak" >
           {t("levelAnnounce.delivery.channelHint")}
         </Text></Column>
         <Switch

@@ -79,8 +79,8 @@ function FormCard({
       >
         <Icon name={icon} onBackground="neutral-medium" />
         <Column gap="4">
-          <Text variant="heading-strong-s">{title}</Text>
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="heading-strong-s">{title}</Text>
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {description}
           </Text>
         </Column>

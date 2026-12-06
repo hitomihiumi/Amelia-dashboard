@@ -95,7 +95,7 @@ export function AppSidebar({
         >
           <NavIcon onClick={() => setIsOpen(true)} />
           <Text
-            variant="heading-strong-s"
+            textVariant="heading-strong-s"
             truncate
             style={{ marginLeft: "12px", flex: 1, minWidth: 0 }}
           >
@@ -192,7 +192,7 @@ export function AppSidebar({
                           />
                           <Text
                             truncate
-                            variant={
+                            textVariant={
                               active ? "body-strong-s" : "body-default-s"
                             }
                           >
@@ -214,7 +214,7 @@ export function AppSidebar({
                                 className={styles.badge}
                               >
                                 <Text
-                                  variant="label-strong-xs"
+                                  textVariant="label-strong-xs"
                                   onBackground={
                                     active ? undefined : "neutral-strong"
                                   }
@@ -248,7 +248,7 @@ export function AppSidebar({
               className={styles.back}
             >
               <Icon name={footerLink.icon} size="s" />
-              <Text truncate variant="body-default-s">
+              <Text truncate textVariant="body-default-s">
                 {footerLink.label}
               </Text>
             </SmartLink>

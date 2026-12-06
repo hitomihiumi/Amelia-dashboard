@@ -165,8 +165,8 @@ export function PrivateForm({
           >
             <DashIcon name={"plane"} />
             <Column gap="12" style={{ minWidth: 0, maxWidth: "60ch" }}>
-              <Text variant="body-strong-m">{t("settings.private.autoSetupTitle")}</Text>
-              <Text variant="body-default-xs" onBackground="neutral-medium">
+              <Text textVariant="body-strong-m">{t("settings.private.autoSetupTitle")}</Text>
+              <Text textVariant="body-default-xs" onBackground="neutral-medium">
                 {t("settings.private.autoSetupDescription")}
               </Text>
               <Row>
@@ -181,8 +181,8 @@ export function PrivateForm({
         </form>
 
         <Column gap="12">
-          <Text variant="body-strong-s">{t("settings.private.nameTitle")}</Text>
-          <Text variant="body-default-xs" onBackground="neutral-medium" style={{ maxWidth: "72ch" }}>
+          <Text textVariant="body-strong-s">{t("settings.private.nameTitle")}</Text>
+          <Text textVariant="body-default-xs" onBackground="neutral-medium" style={{ maxWidth: "72ch" }}>
             {t("settings.private.nameDescription")}
           </Text>
           <Input
@@ -200,9 +200,9 @@ export function PrivateForm({
         </Column>
 
         <Column gap="12">
-          <Text variant="body-strong-s">{t("settings.private.modeTitle")}</Text>
+          <Text textVariant="body-strong-s">{t("settings.private.modeTitle")}</Text>
           <Text
-            variant="body-default-xs"
+            textVariant="body-default-xs"
             onBackground="neutral-medium"
             style={{ maxWidth: "72ch" }}
           >
@@ -219,7 +219,7 @@ export function PrivateForm({
               { label: t("settings.private.modeNew"), value: "new" },
             ]}
           />
-          <Text variant="body-default-xs" onBackground="neutral-weak" style={{ maxWidth: "72ch" }}>
+          <Text textVariant="body-default-xs" onBackground="neutral-weak" style={{ maxWidth: "72ch" }}>
             {t(mode === "new" ? "settings.private.modeNewHint" : "settings.private.modeReturnHint")}
           </Text>
         </Column>
@@ -232,8 +232,8 @@ export function PrivateForm({
         icon="gear"
       >
         <Column gap="12">
-          <Text variant="body-strong-s">{t("settings.private.triggerTitle")}</Text>
-          <Text variant="body-default-xs" onBackground="neutral-medium" style={{ maxWidth: "72ch" }}>
+          <Text textVariant="body-strong-s">{t("settings.private.triggerTitle")}</Text>
+          <Text textVariant="body-default-xs" onBackground="neutral-medium" style={{ maxWidth: "72ch" }}>
             {t("settings.private.triggerDescription")}
           </Text>
           <ChannelSelect
@@ -248,8 +248,8 @@ export function PrivateForm({
           />
         </Column>
         <Column gap="12">
-          <Text variant="body-strong-s">{t("settings.private.categoryTitle")}</Text>
-          <Text variant="body-default-xs" onBackground="neutral-medium" style={{ maxWidth: "72ch" }}>
+          <Text textVariant="body-strong-s">{t("settings.private.categoryTitle")}</Text>
+          <Text textVariant="body-default-xs" onBackground="neutral-medium" style={{ maxWidth: "72ch" }}>
             {t("settings.private.categoryDescription")}
           </Text>
           <ChannelSelect

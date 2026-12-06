@@ -249,7 +249,7 @@ function FormEditor({
       }
     >
       <Text
-        variant="body-default-s"
+        textVariant="body-default-s"
         onBackground="neutral-weak"
         style={{
           minWidth: 0,
@@ -311,7 +311,7 @@ function FormEditor({
               checked={form.require_target}
               onCheckedChange={() => update({ require_target: !form.require_target })}
             />
-            <Text variant="label-default-s">
+            <Text textVariant="label-default-s">
               {t("moderation.forms.requireTarget")}
             </Text>
           </Row>
@@ -323,10 +323,10 @@ function FormEditor({
               }
             />
             <Column gap="4">
-              <Text variant="label-default-s">
+              <Text textVariant="label-default-s">
                 {t("moderation.forms.hideAuthor")}
               </Text>
-              <Text variant="body-default-xs" onBackground="neutral-weak">
+              <Text textVariant="body-default-xs" onBackground="neutral-weak">
                 {t("moderation.forms.hideAuthorHint")}
               </Text>
             </Column>
@@ -340,7 +340,7 @@ function FormEditor({
             checked={form.allow_banned}
             onCheckedChange={() => update({ allow_banned: !form.allow_banned })}
           />
-          <Text variant="label-default-s">
+          <Text textVariant="label-default-s">
             {t("moderation.forms.allowBanned")}
           </Text>
         </Row>
@@ -349,7 +349,7 @@ function FormEditor({
       <Line />
 
       <Row fillWidth wrap vertical="center" horizontal="between" gap="8">
-        <Text variant="label-default-s">
+        <Text textVariant="label-default-s">
           {t("moderation.forms.questions", {
             count: form.fields.length,
             max: MAX_FIELDS,
@@ -365,7 +365,7 @@ function FormEditor({
       </Row>
 
       {form.fields.length === 0 && (
-        <Text variant="body-default-s" onBackground="neutral-weak">
+        <Text textVariant="body-default-s" onBackground="neutral-weak">
           {t("moderation.forms.noQuestions")}
         </Text>
       )}
@@ -530,7 +530,7 @@ function FieldEditor({
       {field.type === "select" && (
         <Column fillWidth gap="8">
           <Row fillWidth horizontal="between" vertical="center">
-            <Text variant="label-default-s">
+            <Text textVariant="label-default-s">
               {t("moderation.forms.field.options", {
                 count: field.options.length,
                 max: MAX_OPTIONS,

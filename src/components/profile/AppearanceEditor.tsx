@@ -338,7 +338,7 @@ export function AppearanceEditor({
               }))}
             />
           </Flex>
-          <Text variant="body-default-xs" onBackground="neutral-weak">
+          <Text textVariant="body-default-xs" onBackground="neutral-weak">
             {t("profile.appearance.serverHint")}
           </Text>
         </Column>
@@ -408,7 +408,7 @@ export function AppearanceEditor({
                 onFileUpload={uploadBackground}
                 style={{ maxWidth: kind === "profile" ? 320 : undefined }}
               />
-              <Text variant="body-default-xs" onBackground="neutral-weak">
+              <Text textVariant="body-default-xs" onBackground="neutral-weak">
                 {t("profile.appearance.background.hint")}
               </Text>
               {background.image ? (
@@ -467,7 +467,7 @@ export function AppearanceEditor({
                       })
                     }
                   />
-                  <Text variant="body-default-xs" onBackground="neutral-weak" align="right">
+                  <Text textVariant="body-default-xs" onBackground="neutral-weak" align="right">
                     {t("profile.appearance.bio.counter", {
                       count: draft.profile.bio.length,
                       max: BIO_MAX_LENGTH,

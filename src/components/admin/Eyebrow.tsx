@@ -24,7 +24,7 @@ export function Eyebrow({
     <Column paddingX={paddingX}><Text
       as={as}
       id={id}
-      variant="label-strong-xs"
+      textVariant="label-strong-xs"
       onBackground="neutral-weak"
       className={className}
       style={{ textTransform: "uppercase", letterSpacing: "0.06em", ...style }}

@@ -51,8 +51,8 @@ export default async function ReportPage({
   return (
     <Column fillWidth gap="20">
       <Column gap="8">
-        <Text variant="heading-strong-l">{t("site.submit.report.title")}</Text>
-        <Text variant="body-default-m" onBackground="neutral-medium">
+        <Text textVariant="heading-strong-l">{t("site.submit.report.title")}</Text>
+        <Text textVariant="body-default-m" onBackground="neutral-medium">
           {t("site.submit.report.intro")}
         </Text>
       </Column>

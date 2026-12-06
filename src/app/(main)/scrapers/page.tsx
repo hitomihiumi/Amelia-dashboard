@@ -106,11 +106,11 @@ export default async function ScraperLookupPage({
                 <Icon name="navScrapers" size="l" onBackground="brand-strong" />
               </Row>
               <Column gap="4">
-                <Text as="h1" variant="heading-strong-xl">
+                <Text as="h1" textVariant="heading-strong-xl">
                   {t("scrapers.lookup.title")}
                 </Text>
                 <Text
-                  variant="body-default-m"
+                  textVariant="body-default-m"
                   onBackground="neutral-weak"
                   style={{ maxWidth: "40rem" }}
                 >
@@ -149,7 +149,7 @@ export default async function ScraperLookupPage({
                       {t("scrapers.lookup.submit")}
                     </Button>
                   </div>
-                  <Text variant="body-default-xs" onBackground="neutral-weak">
+                  <Text textVariant="body-default-xs" onBackground="neutral-weak">
                     {t("scrapers.lookup.hint")}
                   </Text>
                 </Column>
@@ -162,10 +162,10 @@ export default async function ScraperLookupPage({
                   <Panel className={styles.placeholder}>
                     <Column gap="8" horizontal="center" paddingY="24">
                       <Icon name="search" size="l" onBackground="neutral-weak" />
-                      <Text variant="heading-strong-s">
+                      <Text textVariant="heading-strong-s">
                         {t("scrapers.lookup.placeholderTitle")}
                       </Text>
-                      <Text variant="body-default-s" onBackground="neutral-weak" align="center">
+                      <Text textVariant="body-default-s" onBackground="neutral-weak" align="center">
                         {t("scrapers.lookup.placeholderText")}
                       </Text>
                     </Column>
@@ -189,7 +189,7 @@ export default async function ScraperLookupPage({
 
               <Column gap="16" minWidth={0}>
                 <Panel>
-                  <Text variant="heading-strong-s" as="h2">
+                  <Text textVariant="heading-strong-s" as="h2">
                     {t("scrapers.lookup.statusesTitle")}
                   </Text>
                   {STATUSES.map((status) => (
@@ -199,17 +199,17 @@ export default async function ScraperLookupPage({
                           {t(`scrapers.lookup.status.${status}`)}
                         </Tag>
                       </Row>
-                      <Text variant="body-default-s" onBackground="neutral-weak">
+                      <Text textVariant="body-default-s" onBackground="neutral-weak">
                         {t(`scrapers.lookup.explain.${status}`)}
                       </Text>
                     </Column>
                   ))}
                 </Panel>
                 <Panel>
-                  <Text variant="heading-strong-s" as="h2">
+                  <Text textVariant="heading-strong-s" as="h2">
                     {t("scrapers.lookup.howItWorks")}
                   </Text>
-                  <Text variant="body-default-s" onBackground="neutral-weak">
+                  <Text textVariant="body-default-s" onBackground="neutral-weak">
                     {t("scrapers.lookup.howItWorksText")}
                   </Text>
                 </Panel>

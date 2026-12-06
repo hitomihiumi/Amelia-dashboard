@@ -24,7 +24,7 @@ export async function RecentPosts({ posts }: { posts: PublishedPost[] }) {
     >
       {posts.length === 0 ? (
         <Column fillWidth gap="12" horizontal="start">
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {t("admin.overview.recent.empty")}
           </Text>
           <Button variant="secondary" size="s" prefixIcon="plus" href="/admin/news/new">
@@ -37,10 +37,10 @@ export async function RecentPosts({ posts }: { posts: PublishedPost[] }) {
             <PlainItem key={post.id} vertical="center" gap="4">
               <RowLink href={`/admin/news/${post.id}`}>
                 <Column flex={1} gap="2">
-                  <Text variant="body-strong-s" truncate>
+                  <Text textVariant="body-strong-s" truncate>
                     {post.title || t("admin.overview.attention.untitled")}
                   </Text>
-                  <Text variant="body-default-xs" onBackground="neutral-weak">
+                  <Text textVariant="body-default-xs" onBackground="neutral-weak">
                     {t(`admin.newsCategory.${post.category as "update"}`)}
                     {post.publishedAt ? ` · ${relative(post.publishedAt)}` : ""}
                   </Text>

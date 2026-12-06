@@ -73,7 +73,7 @@ export function ButtonEditor({ value, onChange }: ButtonEditorProps) {
         />
       </TextTools>
       <Column gap="8" className={styles.full}>
-        <Text variant="label-default-s">{t("builder.buttons.style")}</Text>
+        <Text textVariant="label-default-s">{t("builder.buttons.style")}</Text>
         <SegmentedControl
           fillWidth
           value={value.style}
@@ -108,7 +108,7 @@ export function ButtonEditor({ value, onChange }: ButtonEditorProps) {
           />
         </TextTools>
       ) : (
-        <Text variant="body-default-s" onBackground="neutral-weak" className={styles.full}>
+        <Text textVariant="body-default-s" onBackground="neutral-weak" className={styles.full}>
           {t("builder.shared.customId")} <InlineCode>{value.id}</InlineCode>{" "}
           {t("builder.buttons.customIdHint")}
         </Text>

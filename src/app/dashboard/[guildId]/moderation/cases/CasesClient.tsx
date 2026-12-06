@@ -199,7 +199,7 @@ export function CasesClient({
                     : undefined
                 }
                 style={{ gridArea: area }}
-                variant="label-default-xs"
+                textVariant="label-default-xs"
                 onBackground="neutral-weak"
               >
                 {t(`moderation.cases.columns.${key}`)}
@@ -228,7 +228,7 @@ export function CasesClient({
                     <Grid fillWidth className={styles.row}>
                       <Text
                         style={{ gridArea: "num" }}
-                        variant="heading-strong-s"
+                        textVariant="heading-strong-s"
                       >
                         #{item.caseNumber}
                       </Text>
@@ -240,7 +240,7 @@ export function CasesClient({
                       </Tag>
                       <Text
                         style={cell("user")}
-                        variant="code-default-xs"
+                        textVariant="code-default-xs"
                         onBackground="neutral-medium"
                       >
                         {item.targetId}
@@ -248,7 +248,7 @@ export function CasesClient({
                       <Text
                         className={styles.wideOnly}
                         style={cell("mod")}
-                        variant="body-default-xs"
+                        textVariant="body-default-xs"
                         onBackground="neutral-weak"
                       >
                         {moderatorLabel(item.moderatorId)}
@@ -256,7 +256,7 @@ export function CasesClient({
                       <Text
                         className={styles.clamp}
                         style={{ gridArea: "reason" }}
-                        variant="body-default-s"
+                        textVariant="body-default-s"
                         onBackground="neutral-medium"
                       >
                         {item.reason}
@@ -264,14 +264,14 @@ export function CasesClient({
                       <Text
                         className={styles.wideOnly}
                         style={cell("source")}
-                        variant="body-default-xs"
+                        textVariant="body-default-xs"
                         onBackground="neutral-weak"
                       >
                         {sourceLabel(item.source)}
                       </Text>
                       <Text
                         style={cell("date")}
-                        variant="body-default-xs"
+                        textVariant="body-default-xs"
                         onBackground="neutral-weak"
                       >
                         {format.dateTime(item.createdAt, COMPACT_DATE)}
@@ -304,7 +304,7 @@ export function CasesClient({
 
           {!selected && (
             <Column center minWidth={0} className={styles.placeholder}>
-              <Text variant="body-default-m" onBackground="neutral-weak">
+              <Text textVariant="body-default-m" onBackground="neutral-weak">
                 {t("moderation.cases.selectHint")}
               </Text>
             </Column>
@@ -326,7 +326,7 @@ export function CasesClient({
             >
               {t("moderation.cases.previous")}
             </Button>
-            <Text variant="body-default-s" onBackground="neutral-weak">
+            <Text textVariant="body-default-s" onBackground="neutral-weak">
               {t("moderation.cases.pageOf", { page, pages })}
             </Text>
             <Button
@@ -421,7 +421,7 @@ function CaseDetail({
         horizontal="between"
         style={{ gap: "var(--static-space-8) var(--static-space-16)" }}
       >
-        <Text variant="heading-strong-m">
+        <Text textVariant="heading-strong-m">
           {t("moderation.cases.caseTitle", {
             number: item.caseNumber,
             type: item.typeLabel,
@@ -435,7 +435,7 @@ function CaseDetail({
       </Row>
 
       <Text
-        variant="body-default-m"
+        textVariant="body-default-m"
         onBackground="neutral-medium"
         style={{
           maxWidth: "72ch",
@@ -453,7 +453,7 @@ function CaseDetail({
         style={{ overflowWrap: "anywhere" }}
       >
         {facts.map((fact) => (
-          <Text key={fact} variant="body-default-s" onBackground="neutral-weak">
+          <Text key={fact} textVariant="body-default-s" onBackground="neutral-weak">
             {fact}
           </Text>
         ))}

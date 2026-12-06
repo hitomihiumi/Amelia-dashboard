@@ -119,7 +119,7 @@ export function ActionNodeForm({
 
   return (
     <Column gap="12" fillWidth padding="12" border="neutral-weak" radius="m" background="surface">
-      <Text variant="label-strong-s">{t(ACTION_LABELS[action.type])}</Text>
+      <Text textVariant="label-strong-s">{t(ACTION_LABELS[action.type])}</Text>
       <Input
         id={`${step.id}-stepname`}
         label={t("builder.actions.stepName")}
@@ -135,17 +135,17 @@ export function ActionNodeForm({
         update={update}
       />
       {action.type === "show_modal" && afterModalSubmit && (
-        <Text variant="body-default-s" onBackground="warning-medium">
+        <Text textVariant="body-default-s" onBackground="warning-medium">
           {t("builder.flow.modalAfterModalWarning")}
         </Text>
       )}
       {answers.length > 0 && (
-        <Text variant="body-default-s" onBackground="neutral-weak">
+        <Text textVariant="body-default-s" onBackground="neutral-weak">
           {t("builder.flow.answerHint")}
         </Text>
       )}
       {outcomes.length > 0 && (
-        <Text variant="body-default-s" onBackground="neutral-weak">
+        <Text textVariant="body-default-s" onBackground="neutral-weak">
           {t("builder.flow.outcomeHint")}
         </Text>
       )}
@@ -227,7 +227,7 @@ function ActionBody({
             value={action.roleId ?? ""}
             onChange={(v) => update({ roleId: v })}
           />
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {t("builder.actions.toggleRoleHint")}
           </Text>
         </>
@@ -272,7 +272,7 @@ function ActionBody({
             checked={!!action.unpin}
             onCheckedChange={() => update({ unpin: !action.unpin || undefined })}
           />
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {t("builder.actions.pinHint")}
           </Text>
         </>
@@ -302,7 +302,7 @@ function ActionBody({
             value={action.branches ?? SCENARIO_LIMITS.MIN_RANDOM_BRANCHES}
             onValueChange={(v) => update({ branches: Number(v) || SCENARIO_LIMITS.MIN_RANDOM_BRANCHES })}
           />
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {t("builder.actions.randomHint")}
           </Text>
         </>
@@ -450,7 +450,7 @@ function MessageActionFields({
       )}
 
       <Column gap="8" fillWidth>
-        <Text variant="label-default-s">{t("builder.actions.messageType.label")}</Text>
+        <Text textVariant="label-default-s">{t("builder.actions.messageType.label")}</Text>
         <SegmentedControl
           fillWidth
           value={isLayout ? "layout" : "classic"}
@@ -462,7 +462,7 @@ function MessageActionFields({
             { label: t("builder.actions.messageType.layout"), value: "layout" },
           ]}
         />
-        <Text variant="body-default-xs" onBackground="neutral-weak">
+        <Text textVariant="body-default-xs" onBackground="neutral-weak">
           {t(
             isLayout
               ? "builder.actions.messageType.layoutHint"
@@ -636,8 +636,8 @@ export function LayoutPicker({
       >
         <LuLayoutTemplate size={22} aria-hidden />
         <Column gap="4" horizontal="center">
-          <Text variant="label-strong-s">{t("builder.actions.layout.emptyTitle")}</Text>
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="label-strong-s">{t("builder.actions.layout.emptyTitle")}</Text>
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {t("builder.actions.layout.emptyText")}
           </Text>
         </Column>
@@ -684,7 +684,7 @@ export function LayoutPicker({
           <Row gap="8" vertical="center" horizontal="between">
             <Row gap="8" vertical="center" style={{ minWidth: 0 }}>
               <LuLayoutTemplate size={16} aria-hidden style={{ flexShrink: 0 }} />
-              <Text variant="label-strong-s" style={{ wordBreak: "break-word" }}>
+              <Text textVariant="label-strong-s" style={{ wordBreak: "break-word" }}>
                 {selected.name || t("builder.fallback.layout")}
               </Text>
             </Row>
@@ -693,7 +693,7 @@ export function LayoutPicker({
             </Button>
           </Row>
           <Text
-            variant="body-default-s"
+            textVariant="body-default-s"
             onBackground="neutral-weak"
             style={{ wordBreak: "break-word", fontStyle: summary.excerpt ? undefined : "italic" }}
           >
@@ -743,7 +743,7 @@ export function LayoutPicker({
 function SummaryChip({ children }: { children: React.ReactNode }) {
   return (
     <Row paddingX="8" paddingY="2" radius="full" border="neutral-weak" background="surface">
-      <Text variant="label-default-xs" onBackground="neutral-medium">
+      <Text textVariant="label-default-xs" onBackground="neutral-medium">
         {children}
       </Text>
     </Row>
@@ -785,8 +785,8 @@ function ReferenceField({
   if (options.length === 0) {
     return (
       <Column gap="4">
-        <Text variant="label-default-s">{label}</Text>
-        <Text variant="body-default-s" onBackground="danger-medium">
+        <Text textVariant="label-default-s">{label}</Text>
+        <Text textVariant="body-default-s" onBackground="danger-medium">
           {t("builder.actions.noCandidates")}
         </Text>
       </Column>
@@ -818,8 +818,8 @@ export function MultiReferences({
   if (options.length === 0) {
     return (
       <Column gap="4">
-        <Text variant="label-default-s">{label}</Text>
-        <Text variant="body-default-s" onBackground="neutral-weak">
+        <Text textVariant="label-default-s">{label}</Text>
+        <Text textVariant="body-default-s" onBackground="neutral-weak">
           {t("builder.actions.noneAvailable")}
         </Text>
       </Column>
@@ -863,7 +863,7 @@ function ConditionsEditor({
   return (
     <Column gap="8" fillWidth padding="8" border="neutral-weak" radius="s">
       <Row fillWidth horizontal="between" vertical="center">
-        <Text variant="label-default-s">
+        <Text textVariant="label-default-s">
           {t("builder.conditions.title", { count: conditions.length })}
         </Text>
         <Button size="s" variant="secondary" prefixIcon="plus" onClick={addCondition}>
@@ -952,7 +952,7 @@ function ConditionRow({
               value={condition.field ?? ""}
               onChange={(e) => onChange({ field: e.target.value })}
             />
-            <Text variant="body-default-xs" onBackground="neutral-weak">
+            <Text textVariant="body-default-xs" onBackground="neutral-weak">
               {t("builder.conditions.fieldIndexHint")}
             </Text>
           </Column>

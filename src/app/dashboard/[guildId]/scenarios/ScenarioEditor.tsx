@@ -403,7 +403,7 @@ export function ScenarioEditor({
         radius="m"
         background="neutral-alpha-weak"
       >
-        <Text variant="label-strong-s">{t("builder.scenarios.triggerHeading")}</Text>
+        <Text textVariant="label-strong-s">{t("builder.scenarios.triggerHeading")}</Text>
         <Switch
           label={t("builder.scenarios.useTrigger")}
           description={t("builder.scenarios.useTriggerHint")}
@@ -417,7 +417,7 @@ export function ScenarioEditor({
 
         {useTrigger && (
           <Column gap="8" fillWidth>
-            <Text variant="label-default-s">{t("builder.scenarios.triggerType")}</Text>
+            <Text textVariant="label-default-s">{t("builder.scenarios.triggerType")}</Text>
             <SegmentedControl
               fillWidth
               value={triggerType}
@@ -459,8 +459,8 @@ export function ScenarioEditor({
         radius="m"
         background="neutral-alpha-weak"
       >
-        <Text variant="label-strong-s">{t("builder.scenarios.extraTriggers")}</Text>
-        <Text variant="body-default-s" onBackground="neutral-weak">
+        <Text textVariant="label-strong-s">{t("builder.scenarios.extraTriggers")}</Text>
+        <Text textVariant="body-default-s" onBackground="neutral-weak">
           {t("builder.scenarios.extraTriggersHint")}
         </Text>
         {extraTriggers.map((trigger, index) => (
@@ -474,7 +474,7 @@ export function ScenarioEditor({
             background="surface"
           >
             <Row fillWidth vertical="center" horizontal="between">
-              <Text variant="label-default-s">
+              <Text textVariant="label-default-s">
                 {t("builder.flow.extraTrigger", { n: index + 2 })}
               </Text>
               <IconButton
@@ -530,7 +530,7 @@ export function ScenarioEditor({
             {t("builder.scenarios.addTrigger")}
           </Button>
         ) : (
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {t("builder.scenarios.extraTriggerLimit", { max: SCENARIO_LIMITS.MAX_EXTRA_TRIGGERS })}
           </Text>
         )}
@@ -627,7 +627,7 @@ export function ScenarioEditor({
       ) : selectedStep ? (
         <>
           <Column gap="8" minWidth={0}>
-            <Text variant="label-default-s" onBackground="neutral-weak">
+            <Text textVariant="label-default-s" onBackground="neutral-weak">
               {t("builder.workspace.stepPreview")}
             </Text>
             <DiscordPreview message={previewMessage} />
@@ -709,17 +709,17 @@ function VariablesEditor({
   return (
     <Column gap="8" fillWidth>
       {Object.keys(value).length === 0 && (
-        <Text variant="body-default-s" onBackground="neutral-weak">
+        <Text textVariant="body-default-s" onBackground="neutral-weak">
           {t("builder.scenarios.noVariables")}
         </Text>
       )}
       {Object.entries(value).map(([k, v]) => (
         <Row gap="8" fillWidth key={k} vertical="center">
-          <Text variant="body-default-s" style={{ fontFamily: "monospace" }}>
+          <Text textVariant="body-default-s" style={{ fontFamily: "monospace" }}>
             {k}
           </Text>
           <Text
-            variant="body-default-s"
+            textVariant="body-default-s"
             onBackground="neutral-weak"
             style={{ flex: 1, wordBreak: "break-all" }}
           >

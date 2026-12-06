@@ -290,7 +290,7 @@ export function AuditForm({
                 checked={audit.ignore_bots}
                 onCheckedChange={() => update({ ignore_bots: !audit.ignore_bots })}
               />
-              <Text variant="label-default-s">
+              <Text textVariant="label-default-s">
                 {t("moderation.audit.general.skipBots")}
               </Text>
             </Row>

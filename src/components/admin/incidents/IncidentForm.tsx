@@ -103,14 +103,14 @@ export function IncidentForm({ actions, basePath = INCIDENTS_PATH }: IncidentFor
     <Grid fillWidth className={styles.layout}>
       <AdminCard padding="24" gap="24">
         <Column gap="12">
-          <Text variant="label-default-s" onBackground="neutral-weak">
+          <Text textVariant="label-default-s" onBackground="neutral-weak">
             {t("adminIncidents.form.severity")}
           </Text>
           <SeverityPicker value={severity} onChange={setSeverity} />
         </Column>
 
         <Column gap="12">
-          <Text variant="label-default-s" onBackground="neutral-weak">
+          <Text textVariant="label-default-s" onBackground="neutral-weak">
             {t("adminIncidents.form.component")}
           </Text>
           <ComponentPicker value={component} onChange={setComponent} />
@@ -156,7 +156,7 @@ export function IncidentForm({ actions, basePath = INCIDENTS_PATH }: IncidentFor
               }}
             />
             <Row fillWidth vertical="start" horizontal="between" gap="12" marginTop="4">
-              <Text variant="body-default-xs" onBackground="neutral-weak">
+              <Text textVariant="body-default-xs" onBackground="neutral-weak">
                 {t("adminIncidents.form.messageHint")}
               </Text>
               <CharCounter count={body.length} max={BODY_MAX} />
@@ -189,15 +189,15 @@ export function IncidentForm({ actions, basePath = INCIDENTS_PATH }: IncidentFor
         <AdminCard padding="20" gap="16">
           <Row fillWidth horizontal="between" vertical="center" gap="12" wrap>
             <Column gap="2">
-              <Text variant="heading-strong-s">{t("adminIncidents.form.previewTitle")}</Text>
-              <Text variant="body-default-xs" onBackground="neutral-weak">
+              <Text textVariant="heading-strong-s">{t("adminIncidents.form.previewTitle")}</Text>
+              <Text textVariant="body-default-xs" onBackground="neutral-weak">
                 {t("adminIncidents.form.previewHint")}
               </Text>
             </Column>
             <Tag tone="brand" size="m" radius="full">
               <Row vertical="center" gap="8">
                 <Row width="0.5rem" height="0.5rem" radius="full" solid="brand-strong" aria-hidden />
-                <Text variant="label-strong-s">/status</Text>
+                <Text textVariant="label-strong-s">/status</Text>
               </Row>
             </Tag>
           </Row>
@@ -211,7 +211,7 @@ export function IncidentForm({ actions, basePath = INCIDENTS_PATH }: IncidentFor
             borderStyle="dashed"
             background="page"
           >
-            <Text variant="heading-strong-m">{t("site.status.history.title")}</Text>
+            <Text textVariant="heading-strong-m">{t("site.status.history.title")}</Text>
             <IncidentCard
               incident={previewIncident}
               updates={previewUpdates}

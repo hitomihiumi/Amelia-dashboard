@@ -22,8 +22,8 @@ export async function ServerList({
   if (overview.rows.length === 0) {
     return (
       <AdminCard>
-        <Text variant="heading-strong-s">{t("adminServers.empty.title")}</Text>
-        <Text variant="body-default-s" onBackground="neutral-weak">
+        <Text textVariant="heading-strong-s">{t("adminServers.empty.title")}</Text>
+        <Text textVariant="body-default-s" onBackground="neutral-weak">
           {t("adminServers.empty.text")}
         </Text>
       </AdminCard>
@@ -53,13 +53,13 @@ export async function ServerList({
               <ServerIcon id={row.id} icon={row.icon} name={row.name} />
               <Column minWidth={0} gap="2">
                 <span className={styles.name}>{row.name}</span>
-                <Text variant="body-default-xs" onBackground="neutral-weak">
+                <Text textVariant="body-default-xs" onBackground="neutral-weak">
                   {row.leftAt ? t("adminServers.removed", { date: date(row.leftAt) }) : row.id}
                 </Text>
               </Column>
             </Row>
             <span className={`${styles.cell} ${styles.keep}`}>
-              <Text variant="body-default-s">{number(row.memberCount)}</Text>
+              <Text textVariant="body-default-s">{number(row.memberCount)}</Text>
             </span>
             <span className={styles.cell}>{number(row.totals.commands)}</span>
             <span className={styles.cell}>{number(row.totals.messages)}</span>
@@ -70,7 +70,7 @@ export async function ServerList({
               />
             </span>
             <span className={styles.cell}>
-              <Text variant="body-default-s" onBackground="neutral-weak">
+              <Text textVariant="body-default-s" onBackground="neutral-weak">
                 {row.joinedAt ? date(row.joinedAt) : "—"}
               </Text>
             </span>
@@ -80,7 +80,7 @@ export async function ServerList({
 
       {overview.pages > 1 && (
         <Row fillWidth horizontal="between" vertical="center" gap="12">
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {t("adminServers.pageOf", {
               from: (overview.page - 1) * PAGE_SIZE + 1,
               to: Math.min(overview.page * PAGE_SIZE, overview.total),
@@ -90,12 +90,12 @@ export async function ServerList({
           <Row gap="8">
             {overview.page > 1 && (
               <Link href={pageHref(overview.page - 1)}>
-                <Text variant="label-strong-s">{t("adminServers.prev")}</Text>
+                <Text textVariant="label-strong-s">{t("adminServers.prev")}</Text>
               </Link>
             )}
             {overview.page < overview.pages && (
               <Link href={pageHref(overview.page + 1)}>
-                <Text variant="label-strong-s">{t("adminServers.next")}</Text>
+                <Text textVariant="label-strong-s">{t("adminServers.next")}</Text>
               </Link>
             )}
           </Row>

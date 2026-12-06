@@ -83,13 +83,13 @@ export default async function NewsPostPage({ params }: { params: Promise<{ slug:
                 ? t(`site.news.categories.${post.category}`)
                 : post.category}
             </Tag>
-            <Text variant="body-default-xs" onBackground="neutral-weak">
+            <Text textVariant="body-default-xs" onBackground="neutral-weak">
               {format.date(post.publishedAt ?? post.createdAt, { dateStyle: "long" })}
             </Text>
           </Row>
-          <Text as="h1" variant="display-strong-xs">{post.title}</Text>
+          <Text as="h1" textVariant="display-strong-xs">{post.title}</Text>
           {post.summary && (
-            <Text variant="body-default-m" onBackground="neutral-medium">
+            <Text textVariant="body-default-m" onBackground="neutral-medium">
               {post.summary}
             </Text>
           )}

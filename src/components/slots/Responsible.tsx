@@ -34,10 +34,10 @@ export const ResponsibleNotice = memo(function ResponsibleNotice({
   return (
     <Column gap={compact ? "12" : "16"} fillWidth>
       <Column gap="4">
-        <Text variant={compact ? "heading-strong-s" : "heading-strong-m"} id={titleId}>
+        <Text textVariant={compact ? "heading-strong-s" : "heading-strong-m"} id={titleId}>
           {t("slots.notice.title")}
         </Text>
-        <Text variant="body-default-s" onBackground="neutral-weak">
+        <Text textVariant="body-default-s" onBackground="neutral-weak">
           {t("slots.notice.intro")}
         </Text>
       </Column>
@@ -50,7 +50,7 @@ export const ResponsibleNotice = memo(function ResponsibleNotice({
               onBackground={point === "point3" ? "danger-medium" : "brand-medium"}
               style={{ marginTop: 2, flexShrink: 0 }}
             />
-            <Text variant="body-default-s">{t(`slots.notice.${point}`)}</Text>
+            <Text textVariant="body-default-s">{t(`slots.notice.${point}`)}</Text>
           </Row>
         ))}
       </Column>

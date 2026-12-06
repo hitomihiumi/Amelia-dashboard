@@ -47,7 +47,7 @@ export function AddBlockMenu({
             return (
               <Fragment key={group.title}>
                 <Column paddingX="8" paddingTop="8" paddingBottom="4"><Text
-                  variant="label-default-xs"
+                  textVariant="label-default-xs"
                   onBackground="neutral-weak"
                   >
                   {t(group.title)}

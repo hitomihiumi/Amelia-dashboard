@@ -13,7 +13,7 @@ export function Counter({ count, max }: { count: number; max: number }) {
 
   return (
     <Text
-      variant="body-default-xs"
+      textVariant="body-default-xs"
       onBackground={level === "full" ? "danger-strong" : level === "near" ? "warning-strong" : "neutral-weak"}
       aria-hidden
       style={{ fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}
@@ -102,7 +102,7 @@ export function TextField({
         style={{ columnGap: "var(--static-space-12)" }}
       >
         <Text
-          variant="label-default-s"
+          textVariant="label-default-s"
           onBackground="neutral-weak"
           style={{ flex: "1 1 14rem", minWidth: 0 }}
         >

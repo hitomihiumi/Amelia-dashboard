@@ -29,9 +29,9 @@ export default async function SiteLayout({
         fill
         position={"absolute"}
         mask={{
-          radius: 100,
-          x: 100,
-          y: 100,
+          radius: "100%",
+          x: "100%",
+          y: "100%",
         }}
         dots={{
           display: true,
@@ -44,9 +44,9 @@ export default async function SiteLayout({
         fill
         position={"absolute"}
         mask={{
-          radius: 100,
-          x: 0,
-          y: 100,
+          radius: "100%",
+          x: "0%",
+          y: "100%",
         }}
         dots={{
           display: true,

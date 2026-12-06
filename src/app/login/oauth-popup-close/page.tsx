@@ -36,12 +36,12 @@ export default function OAuthPopupClosePage() {
   return (
     <Column center fill gap="16">
       <Spinner size="l" />
-      <Text variant="body-default-s" onBackground="neutral-strong">
+      <Text textVariant="body-default-s" onBackground="neutral-strong">
         {t("common.auth.finishingLogin")}
       </Text>
 
       {showManualClose && (
-        <Text variant="body-default-xs" onBackground="danger-medium">
+        <Text textVariant="body-default-xs" onBackground="danger-medium">
           If this page doesn't close automatically, please close it manually and return to the
           original tab.
         </Text>

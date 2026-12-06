@@ -38,12 +38,12 @@ export async function ServerDetailView({ server }: { server: ServerDetail }) {
       <Row gap="16" vertical="center" wrap>
         <ServerIcon id={server.id} icon={server.icon} name={server.name} size={128} />
         <Column gap="4" minWidth={0}>
-          <Text variant="heading-strong-l">{server.name}</Text>
+          <Text textVariant="heading-strong-l">{server.name}</Text>
           <Row gap="8" vertical="center" wrap>
             <Tag tone={server.leftAt ? "neutral" : "success"}>
               {t(server.leftAt ? "adminServers.status.left" : "adminServers.status.active")}
             </Tag>
-            <Text variant="body-default-xs" onBackground="neutral-weak">
+            <Text textVariant="body-default-xs" onBackground="neutral-weak">
               {t("adminServers.detail.window")}
             </Text>
           </Row>
@@ -69,17 +69,17 @@ export async function ServerDetailView({ server }: { server: ServerDetail }) {
 
       <div className={styles.chartGrid}>
         <AdminCard>
-          <Text variant="heading-strong-s">{t("adminServers.detail.topCommands")}</Text>
+          <Text textVariant="heading-strong-s">{t("adminServers.detail.topCommands")}</Text>
           {server.topCommands.length === 0 ? (
-            <Text variant="body-default-s" onBackground="neutral-weak">
+            <Text textVariant="body-default-s" onBackground="neutral-weak">
               {t("adminServers.detail.noCommands")}
             </Text>
           ) : (
             server.topCommands.map((command) => (
               <Column key={command.name} gap="4" fillWidth>
                 <Row fillWidth horizontal="between" gap="12">
-                  <Text variant="code-default-s">/{command.name}</Text>
-                  <Text variant="body-default-s" style={{ fontVariantNumeric: "tabular-nums" }}>
+                  <Text textVariant="code-default-s">/{command.name}</Text>
+                  <Text textVariant="body-default-s" style={{ fontVariantNumeric: "tabular-nums" }}>
                     {number(command.count)}
                   </Text>
                 </Row>
@@ -93,7 +93,7 @@ export async function ServerDetailView({ server }: { server: ServerDetail }) {
         </AdminCard>
 
         <AdminCard>
-          <Text variant="heading-strong-s">{t("adminServers.detail.modules")}</Text>
+          <Text textVariant="heading-strong-s">{t("adminServers.detail.modules")}</Text>
           {server.config ? (
             <Row wrap gap="8">
               {server.config.modules.map((module) => (
@@ -103,22 +103,22 @@ export async function ServerDetailView({ server }: { server: ServerDetail }) {
               ))}
             </Row>
           ) : (
-            <Text variant="body-default-s" onBackground="neutral-weak">
+            <Text textVariant="body-default-s" onBackground="neutral-weak">
               {t("adminServers.detail.noConfig")}
             </Text>
           )}
         </AdminCard>
 
         <AdminCard>
-          <Text variant="heading-strong-s">{t("adminServers.detail.about")}</Text>
+          <Text textVariant="heading-strong-s">{t("adminServers.detail.about")}</Text>
           <Column gap="12">
             {facts.map((fact) => (
               <Row key={fact.label} fillWidth horizontal="between" gap="16">
-                <Text variant="body-default-s" onBackground="neutral-weak">
+                <Text textVariant="body-default-s" onBackground="neutral-weak">
                   {fact.label}
                 </Text>
                 <Text
-                  variant="body-default-s"
+                  textVariant="body-default-s"
                   style={{ overflowWrap: "anywhere", textAlign: "right" }}
                 >
                   {fact.value}

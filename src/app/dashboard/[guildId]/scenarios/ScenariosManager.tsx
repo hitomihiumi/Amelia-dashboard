@@ -160,8 +160,8 @@ export function ScenariosManager({
         >
           <Row vertical="center" gap="12" minWidth={0}>
             <DashIcon name="gitnet" />
-            <Text variant="heading-strong-s">{t("builder.scenarios.title")}</Text>
-            <Text variant="body-default-s" onBackground="neutral-weak">
+            <Text textVariant="heading-strong-s">{t("builder.scenarios.title")}</Text>
+            <Text textVariant="body-default-s" onBackground="neutral-weak">
               {scenarios.length}/{MAX_SCENARIOS}
             </Text>
           </Row>
@@ -230,7 +230,7 @@ function ScenarioCard({
       className={styles.card}
     >
       <Row fillWidth vertical="start" horizontal="between" gap="12">
-        <Text variant="body-strong-m" style={{ minWidth: 0, overflowWrap: "anywhere" }}>
+        <Text textVariant="body-strong-m" style={{ minWidth: 0, overflowWrap: "anywhere" }}>
           {scenario.name || t("builder.scenarios.untitled")}
         </Text>
         <Row gap="8" style={{ flexShrink: 0 }}>
@@ -259,7 +259,7 @@ function ScenarioCard({
         </Row>
       </Row>
       {scenario.description && (
-        <Text variant="body-default-s" onBackground="neutral-weak" style={{ maxWidth: "100%" }}>
+        <Text textVariant="body-default-s" onBackground="neutral-weak" style={{ maxWidth: "100%" }}>
           {scenario.description}
         </Text>
       )}

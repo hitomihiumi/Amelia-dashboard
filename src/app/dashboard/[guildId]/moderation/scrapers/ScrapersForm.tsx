@@ -128,7 +128,7 @@ export function ScrapersForm({
       >
         <Column gap="16" minWidth={0}>
           <Column gap="8">
-            <Text variant="label-default-s">{t("scrapers.guild.general.mode")}</Text>
+            <Text textVariant="label-default-s">{t("scrapers.guild.general.mode")}</Text>
             <SegmentedControl
               fillWidth={false}
               aria-label={t("scrapers.guild.general.mode")}
@@ -157,9 +157,9 @@ export function ScrapersForm({
                 checked={settings.share_to_global}
                 onCheckedChange={() => update({ share_to_global: !settings.share_to_global })}
               />
-              <Text variant="label-default-s">{t("scrapers.guild.general.share")}</Text>
+              <Text textVariant="label-default-s">{t("scrapers.guild.general.share")}</Text>
             </Row>
-            <Text variant="body-default-xs" onBackground="neutral-weak">
+            <Text textVariant="body-default-xs" onBackground="neutral-weak">
               {t("scrapers.guild.general.shareHint")}
             </Text>
           </Column>
@@ -186,7 +186,7 @@ export function ScrapersForm({
             value={inactiveDays}
             onChange={(event) => setInactiveDays(event.target.value)}
           />
-          <Text variant="body-default-xs" onBackground="neutral-weak">
+          <Text textVariant="body-default-xs" onBackground="neutral-weak">
             {t("scrapers.guild.general.applies")}
           </Text>
         </Column>

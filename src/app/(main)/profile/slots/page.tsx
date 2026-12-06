@@ -84,8 +84,8 @@ export default async function SlotsServersPage() {
           background="surface"
           horizontal="center"
         >
-          <Text variant="body-strong-m">{t("slots.page.empty")}</Text>
-          <Text variant="body-default-s" onBackground="neutral-weak" align="center">
+          <Text textVariant="body-strong-m">{t("slots.page.empty")}</Text>
+          <Text textVariant="body-default-s" onBackground="neutral-weak" align="center">
             {t("slots.page.emptyHint")}
           </Text>
         </Column>
@@ -117,10 +117,10 @@ export default async function SlotsServersPage() {
                       radius="full"
                     />
                     <Column gap="2" minWidth={0}>
-                      <Text variant="heading-strong-s" truncate>
+                      <Text textVariant="heading-strong-s" truncate>
                         {guild.name}
                       </Text>
-                      <Text variant="body-default-s" onBackground="neutral-weak">
+                      <Text textVariant="body-default-s" onBackground="neutral-weak">
                         {t("slots.page.bets", {
                           min: format.number(guild.settings.min),
                           max: format.number(guild.settings.max),
@@ -131,7 +131,7 @@ export default async function SlotsServersPage() {
                   <Row horizontal="between" vertical="center" gap="12">
                     <Column gap="2">
                       <Text
-                        variant="label-default-xs"
+                        textVariant="label-default-xs"
                         onBackground="neutral-weak"
                         className={styles.eyebrow}
                       >
@@ -139,7 +139,7 @@ export default async function SlotsServersPage() {
                       </Text>
                       <Row gap="8" vertical="center">
                         <Text
-                          variant="heading-strong-m"
+                          textVariant="heading-strong-m"
                           style={{ display: "inline-flex", alignItems: "center", gap: 8 }}
                         >
                           <Currency currency={guild.currency} />
@@ -147,7 +147,7 @@ export default async function SlotsServersPage() {
                         </Text>
                       </Row>
                     </Column>
-                    <Text variant="label-strong-s" onBackground="brand-medium">
+                    <Text textVariant="label-strong-s" onBackground="brand-medium">
                       {t("slots.page.play")} →
                     </Text>
                   </Row>
@@ -158,7 +158,7 @@ export default async function SlotsServersPage() {
         </Grid>
       )}
 
-      <Text variant="body-default-xs" onBackground="neutral-weak" align="center">
+      <Text textVariant="body-default-xs" onBackground="neutral-weak" align="center">
         {t("slots.footer.text")}
       </Text>
     </>

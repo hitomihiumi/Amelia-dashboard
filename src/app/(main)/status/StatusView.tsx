@@ -111,10 +111,10 @@ export function StatusView({
           >
             <Icon name={HEADLINE_ICON[overall]} size="l" />
           </Row>
-          <Text as="h1" variant="display-strong-xs" align="center">
+          <Text as="h1" textVariant="display-strong-xs" align="center">
             {t(`site.status.headline.${overall}`)}
           </Text>
-          <Text variant="body-default-m" onBackground="neutral-weak" align="center">
+          <Text textVariant="body-default-m" onBackground="neutral-weak" align="center">
             {t("site.status.lastUpdated", { time: relativeTime(snapshot.checkedAt) })}
           </Text>
         </Column>
@@ -127,7 +127,7 @@ export function StatusView({
             label={t("site.status.metrics.ping.label")}
             value={ping === null ? "—" : (
                   <CountFx
-                      variant="display-strong-xs"
+                      textVariant="display-strong-xs"
                       value={ping}
                       duration={5000}
                       effect="wheel"
@@ -147,7 +147,7 @@ export function StatusView({
             icon="boxes"
             label={t("site.status.metrics.shards.label")}
             value={
-              <Text variant="display-strong-xs">
+              <Text textVariant="display-strong-xs">
                 {snapshot.metrics.shards.ready}/{snapshot.metrics.shards.total || 1}
               </Text>
             }
@@ -158,7 +158,7 @@ export function StatusView({
 
       <RevealFx delay={600} translateY={-0.5}>
         <Column fillWidth gap="12">
-          <Text variant="heading-strong-m">{t("site.status.servicesTitle")}</Text>
+          <Text textVariant="heading-strong-m">{t("site.status.servicesTitle")}</Text>
           <Column
             fillWidth
             radius="l"
@@ -171,13 +171,13 @@ export function StatusView({
                 {index > 0 && <Line />}
                 <Row fillWidth horizontal="between" vertical="center" padding="16" gap="12">
                   <Column gap="2">
-                    <Text variant="body-default-m">
+                    <Text textVariant="body-default-m">
                       {SERVICE_LABEL_KEYS[service.key]
                         ? t(SERVICE_LABEL_KEYS[service.key])
                         : service.label}
                     </Text>
                     {(service.note || (service.key === "shards" && snapshot.metrics.shards.total > 0)) && (
-                      <Text variant="body-default-xs" onBackground="neutral-weak">
+                      <Text textVariant="body-default-xs" onBackground="neutral-weak">
                         {service.note ??
                           t("site.status.shardsReady", {
                             ready: snapshot.metrics.shards.ready,
@@ -196,7 +196,7 @@ export function StatusView({
                         background: STATUS_COLOR[service.status],
                       }}
                     />
-                    <Text variant="body-default-s" onBackground="neutral-medium">
+                    <Text textVariant="body-default-s" onBackground="neutral-medium">
                       {t(`site.status.state.${service.status}`)}
                     </Text>
                   </Row>
@@ -233,7 +233,7 @@ function MetricCard({
       <Row gap="8" vertical="center">
         <Icon name={icon} size="s" onBackground="brand-medium" />
         <Text
-          variant="label-default-s"
+          textVariant="label-default-s"
           onBackground="neutral-weak"
           style={{ textTransform: "uppercase" }}
         >
@@ -241,7 +241,7 @@ function MetricCard({
         </Text>
       </Row>
       {value}
-      <Text variant="body-default-xs" onBackground="neutral-weak">
+      <Text textVariant="body-default-xs" onBackground="neutral-weak">
         {description}
       </Text>
     </Column>
@@ -261,7 +261,7 @@ function formatUptime(
 
   if (days > 0) return <Row gap="8" vertical="end">
     <CountFx
-        variant="display-strong-xs"
+        textVariant="display-strong-xs"
         value={days}
         duration={5000}
         effect="wheel"
@@ -269,7 +269,7 @@ function formatUptime(
         children={unit.day}
     />
     <CountFx
-        variant="display-strong-xs"
+        textVariant="display-strong-xs"
         value={hours}
         duration={5000}
         effect="wheel"
@@ -279,7 +279,7 @@ function formatUptime(
   </Row>;
   if (hours > 0) return <Row gap="8" vertical="end">
     <CountFx
-        variant="display-strong-xs"
+        textVariant="display-strong-xs"
         value={hours}
         duration={5000}
         effect="wheel"
@@ -287,7 +287,7 @@ function formatUptime(
         children={unit.hour}
     />
     <CountFx
-        variant="display-strong-xs"
+        textVariant="display-strong-xs"
         value={minutes}
         duration={5000}
         effect="wheel"
@@ -295,5 +295,5 @@ function formatUptime(
         children={unit.minute}
     />
   </Row>;
-  return <CountFx variant="display-strong-xs" value={minutes} duration={5000} effect="wheel" easing="ease-out" children={unit.minute} />;
+  return <CountFx textVariant="display-strong-xs" value={minutes} duration={5000} effect="wheel" easing="ease-out" children={unit.minute} />;
 }
