@@ -1,10 +1,6 @@
 import React from "react";
-import {
-  Column,
-  Row,
-  Tag,
-} from "@once-ui-system/core";
-import { RevealFx } from "@once-ui-system/fx";
+import { Column, Row, Tag } from "@once-ui-system/core";
+import { Reveal } from "@/components/layout/Reveal";
 import type { StatusSnapshot } from "@/lib/status/status";
 import { STATUS_TONE } from "@/lib/admin/defaults";
 import { AdminPage } from "@/components/admin/AdminPage";
@@ -35,7 +31,7 @@ export async function OverviewDashboard({ data }: { data: OverviewData }) {
   const tone = STATUS_TONE[data.snapshot.overall];
 
   // Panels fade in one after another, after the tiles above them.
-  const reveal = (index: number) => 360 + index * 80;
+  const reveal = (index: number) => 4 + index;
 
   return (
     <AdminPage
@@ -54,15 +50,15 @@ export async function OverviewDashboard({ data }: { data: OverviewData }) {
 
       <Column gap="16" className={styles.body}>
         <Column className={styles.column}>
-          <RevealFx fillWidth className={styles.orderServices} delay={reveal(0)} duration={500} translateY="8">
+          <Reveal fillWidth className={styles.orderServices} index={reveal(0)}>
             <ServicesPanel snapshot={data.snapshot} />
-          </RevealFx>
-          <RevealFx fillWidth className={styles.orderRecent} delay={reveal(2)} duration={500} translateY="8">
+          </Reveal>
+          <Reveal fillWidth className={styles.orderRecent} index={reveal(2)}>
             <RecentPosts posts={data.recent} />
-          </RevealFx>
+          </Reveal>
         </Column>
         <Column className={styles.column}>
-          <RevealFx fillWidth className={styles.orderAttention} delay={reveal(1)} duration={500} translateY="8">
+          <Reveal fillWidth className={styles.orderAttention} index={reveal(1)}>
             <AttentionPanel
               maintenance={data.maintenance}
               incidents={data.incidents}
@@ -70,10 +66,10 @@ export async function OverviewDashboard({ data }: { data: OverviewData }) {
               drafts={data.drafts}
               draftCount={data.draftCount}
             />
-          </RevealFx>
-          <RevealFx fillWidth className={styles.orderActions} delay={reveal(3)} duration={500} translateY="8">
+          </Reveal>
+          <Reveal fillWidth className={styles.orderActions} index={reveal(3)}>
             <QuickActions />
-          </RevealFx>
+          </Reveal>
         </Column>
       </Column>
     </AdminPage>

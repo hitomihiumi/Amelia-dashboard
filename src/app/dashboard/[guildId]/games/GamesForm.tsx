@@ -37,7 +37,6 @@ import {
   Text,
   useToast,
 } from "@once-ui-system/core";
-import { RevealFx } from "@once-ui-system/fx";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { sendGamesPanel, setupGamesChannels, updateGamesSettings } from "./actions";
@@ -219,33 +218,18 @@ export function GamesForm({ guildId, defaultSettings, textChannels, roles }: Gam
 
   return (
     <SectionGrid>
-      <SectionGrid.Full>
-        <RevealFx translateY={-0.5} fillWidth>
-          <Column
-            padding="20"
-            border="neutral-medium"
-            radius="l"
-            background="surface"
-            fillWidth
-          >
-            <Row horizontal="between" vertical="center" gap="16">
-              <Row vertical="center" gap="16" style={{ minWidth: 0 }}>
-                <DashIcon name="gamepad" />
-                <Column gap="4">
-                  <Text textVariant="body-strong-l">{t("games.enable.title")}</Text>
-                  <Text textVariant="body-default-s" onBackground="neutral-weak">
-                    {t("games.enable.description")}
-                  </Text>
-                </Column>
-              </Row>
-              <Switch
-                checked={settings.enabled}
-                onCheckedChange={() => update({ enabled: !settings.enabled })}
-              />
-            </Row>
-          </Column>
-        </RevealFx>
-      </SectionGrid.Full>
+      <Section
+        title={t("games.enable.title")}
+        description={t("games.enable.description")}
+        num={1}
+        icon="gamepad"
+        switcher={
+          <Switch
+            checked={settings.enabled}
+            onCheckedChange={() => update({ enabled: !settings.enabled })}
+          />
+        }
+      />
 
       <Section
         title={t("games.channels.title")}
@@ -263,9 +247,11 @@ export function GamesForm({ guildId, defaultSettings, textChannels, roles }: Gam
               selectedChannel={settings.channel ?? ""}
               setSelectedChannel={(value) => update({ channel: (value as string) || null })}
             />
-            <Column paddingX="4"><Text textVariant="body-default-xs" onBackground="neutral-weak" >
-              {t("games.channels.panelHint")}
-            </Text></Column>
+            <Column paddingX="4">
+              <Text textVariant="body-default-xs" onBackground="neutral-weak">
+                {t("games.channels.panelHint")}
+              </Text>
+            </Column>
           </Column>
           <Column flex="1" gap="4" minWidth="16rem" style={{ flexBasis: 240 }}>
             <ChannelSelect
@@ -276,9 +262,11 @@ export function GamesForm({ guildId, defaultSettings, textChannels, roles }: Gam
               setSelectedChannel={(value) => update({ send_channel: (value as string) || null })}
               error={settings.enabled && !settings.send_channel}
             />
-            <Column paddingX="4"><Text textVariant="body-default-xs" onBackground="neutral-weak" >
-              {t("games.channels.requestsHint")}
-            </Text></Column>
+            <Column paddingX="4">
+              <Text textVariant="body-default-xs" onBackground="neutral-weak">
+                {t("games.channels.requestsHint")}
+              </Text>
+            </Column>
           </Column>
         </Row>
         <Row fillWidth vertical="center" gap="12" wrap>
@@ -291,7 +279,11 @@ export function GamesForm({ guildId, defaultSettings, textChannels, roles }: Gam
           >
             {t("games.channels.setup")}
           </Button>
-          <Text textVariant="body-default-xs" onBackground="neutral-weak" style={{ flex: "1 1 220px" }}>
+          <Text
+            textVariant="body-default-xs"
+            onBackground="neutral-weak"
+            style={{ flex: "1 1 220px" }}
+          >
             {t("games.channels.setupHint")}
           </Text>
         </Row>
@@ -568,9 +560,11 @@ function GameEditor({
           selectedRole={game.role ?? ""}
           setSelectedRole={(value) => onChange({ role: (value as string) || null })}
         />
-        <Column paddingX="4"><Text textVariant="body-default-xs" onBackground="neutral-weak" >
-          {t("games.game.roleHint")}
-        </Text></Column>
+        <Column paddingX="4">
+          <Text textVariant="body-default-xs" onBackground="neutral-weak">
+            {t("games.game.roleHint")}
+          </Text>
+        </Column>
       </Column>
 
       <Text textVariant="label-strong-m">{t("games.game.form")}</Text>

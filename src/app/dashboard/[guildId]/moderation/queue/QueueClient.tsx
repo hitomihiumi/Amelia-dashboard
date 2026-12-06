@@ -14,7 +14,7 @@ import {
   Textarea,
   useToast,
 } from "@once-ui-system/core";
-import { RevealFx } from "@once-ui-system/fx";
+import { Reveal } from "@/components/layout/Reveal";
 import { useRouter } from "next/navigation";
 import type { ModerationSubmissionAnswer } from "@/lib/db/types";
 import type { GuildActionState } from "@/types/dashboard";
@@ -36,10 +36,7 @@ export interface QueueItem {
   createdAt: string;
 }
 
-const STATUS_VARIANT: Record<
-  string,
-  "neutral" | "info" | "success" | "danger"
-> = {
+const STATUS_VARIANT: Record<string, "neutral" | "info" | "success" | "danger"> = {
   pending: "neutral",
   in_review: "info",
   approved: "success",
@@ -83,15 +80,11 @@ export function QueueClient({
   const router = useRouter();
 
   // undefined: first submission, null: the person closed the detail.
-  const [selectedId, setSelectedId] = useState<string | null | undefined>(
-    undefined,
-  );
+  const [selectedId, setSelectedId] = useState<string | null | undefined>(undefined);
   const [drafts, setDrafts] = useState<Record<string, string>>({});
 
   const selected =
-    selectedId === null
-      ? null
-      : (items.find((item) => item.id === selectedId) ?? items[0] ?? null);
+    selectedId === null ? null : (items.find((item) => item.id === selectedId) ?? items[0] ?? null);
 
   const setFilter = (next: { status?: string; kind?: string }) => {
     const params = new URLSearchParams();
@@ -110,7 +103,7 @@ export function QueueClient({
 
   return (
     <Column fillWidth gap="16">
-      <RevealFx delay={100} translateY={-0.5} fillWidth>
+      <Reveal index={1} fillWidth>
         <Row
           fillWidth
           wrap
@@ -120,7 +113,8 @@ export function QueueClient({
         >
           <Row wrap gap="8" minWidth={0} role="group">
             {statusFilters.map((filter) => (
-              <Tag interactive
+              <Tag
+                interactive
                 key={filter.value}
                 // The label and the count render together as children.
                 label=""
@@ -129,9 +123,7 @@ export function QueueClient({
               >
                 <Row as="span" gap="8" vertical="center">
                   {filter.label}
-                  {counts[filter.value] !== undefined && (
-                    <Tag size="s">{counts[filter.value]}</Tag>
-                  )}
+                  {counts[filter.value] !== undefined && <Tag size="s">{counts[filter.value]}</Tag>}
                 </Row>
               </Tag>
             ))}
@@ -154,16 +146,16 @@ export function QueueClient({
             />
           </Column>
         </Row>
-      </RevealFx>
+      </Reveal>
 
       {items.length === 0 && (
-        <RevealFx delay={200} translateY={-0.5} fillWidth>
+        <Reveal index={2} fillWidth>
           <Feedback
             tone="info"
             title={t("moderation.queue.emptyTitle")}
             description={t("moderation.queue.emptyText")}
           />
-        </RevealFx>
+        </Reveal>
       )}
 
       {items.length > 0 && (
@@ -192,12 +184,7 @@ export function QueueClient({
 
             return (
               <React.Fragment key={item.id}>
-                <RevealFx
-                  delay={Math.min(idx * 50, 400)}
-                  translateY={-0.5}
-                  fillWidth
-                  className={styles.rowWrap}
-                >
+                <Reveal index={3 + idx} fillWidth className={styles.rowWrap}>
                   <Card
                     selected={open}
                     onClick={() => setSelectedId(open ? null : item.id)}
@@ -207,12 +194,7 @@ export function QueueClient({
                     radius="l"
                     fillWidth
                   >
-                    <Row
-                      fillWidth
-                      vertical="center"
-                      horizontal="between"
-                      gap="8"
-                    >
+                    <Row fillWidth vertical="center" horizontal="between" gap="8">
                       <Text textVariant="heading-strong-s">{title}</Text>
                       <StatusTag status={item.status} />
                     </Row>
@@ -224,17 +206,11 @@ export function QueueClient({
                         overflowWrap: "anywhere",
                       }}
                     >
-                      <Text
-                        textVariant="code-default-xs"
-                        onBackground="neutral-weak"
-                      >
+                      <Text textVariant="code-default-xs" onBackground="neutral-weak">
                         {item.authorId}
                       </Text>
                       {item.targetId && (
-                        <Text
-                          textVariant="body-default-xs"
-                          onBackground="neutral-weak"
-                        >
+                        <Text textVariant="body-default-xs" onBackground="neutral-weak">
                           → {item.targetId}
                         </Text>
                       )}
@@ -252,16 +228,14 @@ export function QueueClient({
                       {format.dateTime(item.createdAt)}
                     </Text>
                   </Card>
-                </RevealFx>
+                </Reveal>
 
                 {open && (
                   <SubmissionDetail
                     guildId={guildId}
                     item={item}
                     draft={drafts[item.id] ?? item.response ?? ""}
-                    onDraft={(value) =>
-                      setDrafts((prev) => ({ ...prev, [item.id]: value }))
-                    }
+                    onDraft={(value) => setDrafts((prev) => ({ ...prev, [item.id]: value }))}
                   />
                 )}
               </React.Fragment>
@@ -335,16 +309,10 @@ function SubmissionDetail({
 
   const facts = [
     t("moderation.queue.author", { id: item.authorId }),
-    item.targetId
-      ? t("moderation.queue.reported", { id: item.targetId })
-      : null,
-    item.caseNumber !== null
-      ? t("moderation.queue.caseRef", { number: item.caseNumber })
-      : null,
+    item.targetId ? t("moderation.queue.reported", { id: item.targetId }) : null,
+    item.caseNumber !== null ? t("moderation.queue.caseRef", { number: item.caseNumber }) : null,
     t("moderation.queue.sent", { date: format.dateTime(item.createdAt) }),
-    item.handledBy
-      ? t("moderation.queue.handledBy", { id: item.handledBy })
-      : null,
+    item.handledBy ? t("moderation.queue.handledBy", { id: item.handledBy }) : null,
   ].filter(Boolean);
 
   return (
@@ -395,10 +363,7 @@ function SubmissionDetail({
       <Grid gap="20" minWidth={0} className={styles.body}>
         <Grid gap="16" minWidth={0} style={autoFit(240)}>
           {item.answers.map((answer) => {
-            const value =
-              answer.value === null || answer.value === ""
-                ? "—"
-                : String(answer.value);
+            const value = answer.value === null || answer.value === "" ? "—" : String(answer.value);
             return (
               <Column
                 key={answer.fieldId}
@@ -427,9 +392,7 @@ function SubmissionDetail({
         {resolved ? (
           item.response && (
             <Column gap="12" minWidth={0} className={styles.reply}>
-              <Text textVariant="label-default-s">
-                {t("moderation.queue.response")}
-              </Text>
+              <Text textVariant="label-default-s">{t("moderation.queue.response")}</Text>
               <Text textVariant="body-default-s" onBackground="neutral-medium">
                 {item.response}
               </Text>
@@ -454,18 +417,10 @@ function SubmissionDetail({
               >
                 {t("moderation.queue.takeInReview")}
               </Button>
-              <Button
-                tone="danger"
-                disabled={pending}
-                onClick={() => act("rejected")}
-              >
+              <Button tone="danger" disabled={pending} onClick={() => act("rejected")}>
                 {t("moderation.queue.reject")}
               </Button>
-              <Button
-                variant="primary"
-                disabled={pending}
-                onClick={() => act("approved")}
-              >
+              <Button variant="primary" disabled={pending} onClick={() => act("approved")}>
                 {t("moderation.queue.approve")}
               </Button>
             </Row>

@@ -149,7 +149,7 @@ export function Header() {
         paddingLeft="12"
         borderBottom="neutral-alpha-medium"
       >
-        <Row maxWidth={layout.header.width} vertical="center" horizontal="between" gap="l">
+        <Row maxWidth={`${layout.header.width}rem`} vertical="center" horizontal="between" gap="l">
           <Row fillWidth vertical="center" gap="8">
             <Animation
               triggerType="click"

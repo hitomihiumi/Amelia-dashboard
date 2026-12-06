@@ -9,6 +9,8 @@ import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { getGuildAccessForDashboard } from "@/lib/discord/guilds-api";
 import { getBotPreviewIdentity } from "@/lib/discord/bot-preview";
+import { Guild } from "@/lib/db/Guild";
+import { isPremiumActive } from "@/lib/db/types";
 import { SettingsBar } from "@/components/dashboard/SettingsBar";
 
 export default async function GuildDashboardLayout({
@@ -41,6 +43,7 @@ export default async function GuildDashboardLayout({
   }
 
   const botIdentity = await botIdentityPromise;
+  const premiumActive = isPremiumActive(await new Guild(guildId).get("premium"));
 
   return (
     <UnsavedChangesProvider>
@@ -53,7 +56,12 @@ export default async function GuildDashboardLayout({
         }}
       >
         <UnsavedNavigationGuard />
-        <AppShell sidebar={<SettingsBar access={access} guildId={guildId} />}>{children}</AppShell>
+        <AppShell
+          sidebar={<SettingsBar access={access} guildId={guildId} premiumLocked={!premiumActive} />}
+          contentMaxWidth="76rem"
+        >
+          {children}
+        </AppShell>
         <UnsavedBar />
       </DiscordPreviewProvider>
     </UnsavedChangesProvider>

@@ -1,10 +1,5 @@
-import {
-  Column,
-  Flex,
-  Row,
-  Text,
-} from "@once-ui-system/core";
-import { RevealFx } from "@once-ui-system/fx";
+import { Column, Flex, Row, Text } from "@once-ui-system/core";
+import { Reveal } from "@/components/layout/Reveal";
 import type { ReactNode } from "react";
 
 /**
@@ -16,7 +11,10 @@ export function PageHeader({
   description,
   actions,
   badge,
+  eyebrow,
 }: {
+  /** Short caption above the title: the group of the page in the sidebar. */
+  eyebrow?: string;
   title: string;
   description?: string;
   actions?: ReactNode;
@@ -24,7 +22,7 @@ export function PageHeader({
   badge?: ReactNode;
 }) {
   return (
-    <RevealFx translateY={-0.5} fillWidth>
+    <Reveal index={0} fillWidth>
       <Flex
         fillWidth
         horizontal="between"
@@ -33,12 +31,25 @@ export function PageHeader({
         s={{ direction: "column", horizontal: "stretch", gap: "16" }}
       >
         <Column gap="8" minWidth={0}>
+          {eyebrow && (
+            <Text
+              textVariant="label-strong-xs"
+              onBackground="brand-medium"
+              style={{ textTransform: "uppercase", letterSpacing: "0.08em" }}
+            >
+              {eyebrow}
+            </Text>
+          )}
           <Row gap="12" vertical="center" wrap>
             <Text textVariant="heading-strong-l">{title}</Text>
             {badge}
           </Row>
           {description && (
-            <Text textVariant="body-default-m" onBackground="neutral-medium" style={{ maxWidth: "72ch" }}>
+            <Text
+              textVariant="body-default-m"
+              onBackground="neutral-medium"
+              style={{ maxWidth: "72ch" }}
+            >
               {description}
             </Text>
           )}
@@ -49,6 +60,6 @@ export function PageHeader({
           </Row>
         )}
       </Flex>
-    </RevealFx>
+    </Reveal>
   );
 }

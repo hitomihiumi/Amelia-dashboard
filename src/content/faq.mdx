@@ -1,0 +1,51 @@
+---
+title: "Questions and answers"
+updatedAt: "2026-12-06"
+summary: "What to check when something does not work as expected."
+navLabel: "FAQ"
+navIcon: "search"
+---
+
+<Tldr title="In short">
+
+- Most problems come from a missing Discord permission or a role order. The dashboard shows the cause next to the setting.
+- Changes apply after you press **Save** in the bar at the bottom of the page.
+- If a command is missing for a member, an admin has limited it in **Dashboard → Commands**.
+
+</Tldr>
+
+## The bot does not answer a command
+
+| Check | Why |
+| --- | --- |
+| Is the module enabled in the dashboard? | Economy, levels and the other modules are off by default |
+| Can the member use the command? | **Dashboard → Commands** may deny it to their role |
+| Does the bot see the channel? | It needs View Channel and Send Messages there |
+
+## The bot cannot give or remove a role
+
+Discord only lets a bot manage roles below its own. Open **Server settings → Roles** and drag the bot's role above the roles it hands out. It also needs **Manage Roles**.
+
+## An auto moderation filter says "Could not check Discord"
+
+The bot lacks **Manage Server**, so it cannot create or read AutoMod rules. Give it the permission and save the filter again.
+
+## I changed a setting and nothing happened
+
+| Cause | What to do |
+| --- | --- |
+| The changes were not saved | Press **Save** in the bar that appears at the bottom |
+| The session expired | Sign in with Discord again |
+| You are not an administrator | The dashboard is only open to members with Manage Server |
+
+## Why the AI chat is locked
+
+It is a premium feature. Ask the bot's administrators to enable premium for your server. Your settings are stored in the meantime.
+
+## How do I report a self-bot or a problem with the bot
+
+Use the anti-scraper commands `/report` and `/check` for suspicious accounts, and the support link on the main page for everything else.
+
+## What does the bot store
+
+Server settings, moderation cases and member progress such as XP and balance. Members can see and delete what the AI remembers about them with `/memory`.

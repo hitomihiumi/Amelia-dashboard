@@ -77,6 +77,7 @@ export default async function ScenarioEditorRoute({
   return (
     <Column gap="24" fillWidth>
       <PageHeader
+        eyebrow={t("settings.nav.interactions")}
         title={scenario?.name || t("builder.scenarios.untitled")}
         actions={
           <Button
@@ -92,8 +93,11 @@ export default async function ScenarioEditorRoute({
 
       {loadError &&
         (loadError === DISCORD_SESSION_EXPIRED_ERROR ? (
-          <Feedback tone="danger" title={t("builder.shared.sessionExpiredTitle")}
-            description={t("builder.scenarios.sessionExpiredText")} />
+          <Feedback
+            tone="danger"
+            title={t("builder.shared.sessionExpiredTitle")}
+            description={t("builder.scenarios.sessionExpiredText")}
+          />
         ) : (
           <Feedback
             tone="warning"

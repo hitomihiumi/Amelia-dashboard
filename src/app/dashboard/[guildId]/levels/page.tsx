@@ -59,7 +59,11 @@ export default async function LevelsSettingsPage({
 
   return (
     <Column gap="24">
-      <PageHeader title={t("settings.levels.title")} description={t("settings.levels.description")} />
+      <PageHeader
+        eyebrow={t("settings.nav.engagement")}
+        title={t("settings.levels.title")}
+        description={t("settings.levels.description")}
+      />
 
       {loadError &&
         (loadError === DISCORD_SESSION_EXPIRED_ERROR ? (
@@ -69,11 +73,7 @@ export default async function LevelsSettingsPage({
             description={t("settings.shared.sessionExpiredText")}
           />
         ) : (
-          <Feedback
-            tone="danger"
-            title={t("settings.shared.errorTitle")}
-            description={loadError}
-          />
+          <Feedback tone="danger" title={t("settings.shared.errorTitle")} description={loadError} />
         ))}
 
       <LevelsForm

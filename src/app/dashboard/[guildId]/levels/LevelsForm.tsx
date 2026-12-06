@@ -14,7 +14,6 @@ import {
   Line,
   NumberInput,
 } from "@once-ui-system/core";
-import { RevealFx } from "@once-ui-system/fx";
 import { useUnsavedChanges } from "@/contexts/UnsavedChangesContext";
 import { updateLevelsSettings } from "./actions";
 import { ChannelSelect } from "@/components/dashboard/discord/ChannelSelect";
@@ -165,33 +164,18 @@ export function LevelsForm({
 
   return (
     <SectionGrid>
-      <SectionGrid.Full>
-        <RevealFx translateY={-0.5} fillWidth>
-          <Column
-            padding="20"
-            border="neutral-medium"
-            radius="l"
-            background="surface"
-            fillWidth
-          >
-            <Row horizontal="between" vertical="center" gap="16">
-              <Row vertical="center" gap="16" style={{ minWidth: 0 }}>
-                <DashIcon name={"ribbon"} />
-                <Column gap="4">
-                  <Text textVariant="body-strong-l">{t("settings.levels.enableTitle")}</Text>
-                  <Text textVariant="body-default-s" onBackground="neutral-weak">
-                    {t("settings.levels.enableDescription")}
-                  </Text>
-                </Column>
-              </Row>
-              <Switch
-                checked={levels.enabled}
-                onCheckedChange={() => setLevels((p) => ({ ...p, enabled: !p.enabled }))}
-              />
-            </Row>
-          </Column>
-        </RevealFx>
-      </SectionGrid.Full>
+      <Section
+        title={t("settings.levels.enableTitle")}
+        description={t("settings.levels.enableDescription")}
+        num={1}
+        icon="ribbon"
+        switcher={
+          <Switch
+            checked={levels.enabled}
+            onCheckedChange={() => setLevels((p) => ({ ...p, enabled: !p.enabled }))}
+          />
+        }
+      />
 
       <Section
         title={t("settings.levels.rewardsTitle")}

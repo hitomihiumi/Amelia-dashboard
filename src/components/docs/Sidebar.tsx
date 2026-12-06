@@ -343,8 +343,8 @@ const Sidebar: React.FC<SidebarProps> = ({ initialNavigation, ...rest }) => {
 
   return (
     <Column
-      width={layout.sidebar.width}
-      minWidth={layout.sidebar.width}
+      width={`${layout.sidebar.width}rem`}
+      minWidth={`${layout.sidebar.width}rem`}
       position="sticky"
       fitHeight
       gap="2"

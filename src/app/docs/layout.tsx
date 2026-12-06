@@ -14,7 +14,7 @@ export default async function RootLayout({
     <Column fill>
       <Header />
       <Row fillWidth horizontal="center" flex={1}>
-        <Row horizontal="center" maxWidth={layout.body.width} minHeight="0">
+        <Row horizontal="center" maxWidth={`${layout.body.width}rem`} minHeight="0">
           <Row fillWidth gap="24">
             <Sidebar
               style={{ minHeight: "100vh" }}

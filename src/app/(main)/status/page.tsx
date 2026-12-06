@@ -1,10 +1,6 @@
 import React from "react";
-import {
-  Column,
-  Row,
-  Text,
-} from "@once-ui-system/core";
-import { RevealFx } from "@once-ui-system/fx";
+import { Column, Row, Text } from "@once-ui-system/core";
+import { Reveal } from "@/components/layout/Reveal";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { evaluateIncidents, getIncidents, getStatusSnapshot } from "@/lib/status/status";
@@ -41,11 +37,9 @@ export default async function StatusPage() {
   return (
     <Row fillWidth horizontal="center" paddingY="40" paddingX="16">
       <Column maxWidth="m" gap="40">
-        <StatusView
-          initialSnapshot={snapshot}
-        />
+        <StatusView initialSnapshot={snapshot} />
 
-        <RevealFx delay={900} translateY={-0.5}>
+        <Reveal index={1}>
           <Column fillWidth gap="16">
             <Text textVariant="heading-strong-m">{t("site.status.history.title")}</Text>
 
@@ -80,7 +74,7 @@ export default async function StatusPage() {
               );
             })}
           </Column>
-        </RevealFx>
+        </Reveal>
       </Column>
     </Row>
   );

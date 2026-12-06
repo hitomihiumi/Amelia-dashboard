@@ -1,15 +1,8 @@
 import React from "react";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
-import {
-  Button,
-  Column,
-  Feedback,
-  Row,
-  Tag,
-  Text,
-} from "@once-ui-system/core";
-import { RevealFx } from "@once-ui-system/fx";
+import { Button, Column, Feedback, Row, Tag, Text } from "@once-ui-system/core";
+import { Reveal } from "@/components/layout/Reveal";
 import { authOptions } from "@/lib/auth";
 import { getFormatters, getT } from "@/i18n/server";
 import { APPEAL_TEXT, getStanding } from "@/lib/antiScraper/public";
@@ -55,7 +48,7 @@ export default async function StandingPage() {
 
   return (
     <>
-      <RevealFx translateY={-0.5}>
+      <Reveal index={0}>
         <Row fillWidth horizontal="between" vertical="center" gap="16" wrap>
           <Column gap="8">
             <Text as="h1" textVariant="heading-strong-xl">
@@ -69,7 +62,7 @@ export default async function StandingPage() {
             {t("common.nav.profile")}
           </Button>
         </Row>
-      </RevealFx>
+      </Reveal>
 
       {!standing ? (
         <Feedback tone="danger" description={t("scrapers.standing.errors.failed")} />

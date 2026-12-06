@@ -1,9 +1,85 @@
 ---
-title: "Get Started"
-updatedAt: "2026-05-10"
-summary: ""
+title: "Quick start"
+updatedAt: "2026-12-06"
+summary: "Add Amelia to a server, set up the basics and check that everything works."
 navLabel: "Quick start"
 navIcon: "rocket"
 ---
 
-Nothing here. right now.
+<Tldr title="In short">
+
+- Amelia is a Discord bot with moderation, economy, levels, private voice rooms, teammate search, server banners and an optional AI chat.
+- You configure it in the dashboard or with slash commands. You need the **Manage Server** permission on the server.
+- Set the moderator roles and a log channel first, then turn on only the modules you want.
+
+</Tldr>
+
+## If you are a member
+
+You do not need to set anything up. Type `/` in any channel to see what the bot offers on your server.
+
+| You want to | Command |
+| --- | --- |
+| See your level and XP | `/rank` |
+| Open your profile card | `/profile` |
+| Compare yourself with others | `/leaderboard` |
+| Change how your cards look | `/appearance` |
+| Check your balance, get a reward | `/balance`, `/work`, `/timely`, `/daily`, `/weekly` |
+| Buy a role | `/shop` |
+| Ask the AI (if the server has it) | `/ask` |
+
+All commands are listed on the [Commands](/docs/commands) page. Which ones you can use depends on the server: admins can restrict any command by role.
+
+## If you run a server
+
+<Steps>
+
+<Step title="Add the bot">
+
+Sign in on the site with Discord and open **Dashboard**. The list shows servers where you have Manage Server. Press **Invite Amelia** next to yours and confirm in Discord.
+
+</Step>
+
+<Step title="Open the server settings">
+
+Press **Manage** next to the server. The sidebar groups the settings: general, moderation, economy, shop, levels, private rooms, banners, AI chat, components, scenarios.
+
+</Step>
+
+<Step title="Set the bot language and permissions">
+
+In **General settings** pick the language the bot answers in. In **Commands** decide which roles may use which command. Changes apply after you press Save.
+
+</Step>
+
+<Step title="Set up moderation">
+
+In **Moderation → Settings** choose the moderator roles and the log channel. Add the filters you need. Details: [Moderation](/docs/moderation).
+
+</Step>
+
+<Step title="Turn on what you need">
+
+Economy, levels, private rooms and the other modules are off until you enable them. Each has its own page in this documentation.
+
+</Step>
+
+</Steps>
+
+## What the bot needs from Discord
+
+Give the bot the permissions for the modules you use. If a permission is missing, the dashboard says so next to the setting.
+
+| Module | Permissions |
+| --- | --- |
+| Moderation commands | Moderate Members, Kick Members, Ban Members, Manage Messages |
+| Auto moderation filters | Manage Server |
+| Role rewards and the shop | Manage Roles, with the bot's role placed above the roles it hands out |
+| Private rooms | Manage Channels, Move Members |
+| Teammate search | Manage Channels (only for automatic setup) |
+| Server banners | Manage Server, and the server must have boost level 2 |
+| Audit log | Manage Webhooks |
+
+## Where to go next
+
+<PageList range={[1, 12]} thumbnail={false} />

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { ToggleRow } from "@/components/dashboard/ToggleRow";
 import {
   Accordion,
   Button,
@@ -23,11 +24,7 @@ import { ChannelSelect } from "@/components/dashboard/discord/ChannelSelect";
 import { ChannelPill } from "@/components/dashboard/discord/ChannelPill";
 import { generateID } from "@/lib/db/generateID";
 import type { ChannelPickOption } from "@/lib/discord/channel-type";
-import type {
-  ModerationForm,
-  ModerationFormField,
-  ModerationFormFieldType,
-} from "@/lib/db/types";
+import type { ModerationForm, ModerationFormField, ModerationFormFieldType } from "@/lib/db/types";
 import type { GuildActionState } from "@/types/dashboard";
 import { updateModerationForms } from "../actions";
 import { Section } from "@/components/dashboard/Section";
@@ -199,8 +196,7 @@ function FormEditor({
   icon: IconName;
 }) {
   const t = useT();
-  const update = (patch: Partial<ModerationForm>) =>
-    onChange({ ...form, ...patch });
+  const update = (patch: Partial<ModerationForm>) => onChange({ ...form, ...patch });
 
   const addField = () => {
     const field: ModerationFormField = {
@@ -219,9 +215,7 @@ function FormEditor({
 
   const updateField = (index: number, patch: Partial<ModerationFormField>) =>
     update({
-      fields: form.fields.map((field, i) =>
-        i === index ? { ...field, ...patch } : field,
-      ),
+      fields: form.fields.map((field, i) => (i === index ? { ...field, ...patch } : field)),
     });
 
   const removeField = (index: number) =>
@@ -242,10 +236,7 @@ function FormEditor({
       num={num}
       icon={icon}
       switcher={
-        <Switch
-          checked={form.enabled}
-          onCheckedChange={() => update({ enabled: !form.enabled })}
-        />
+        <Switch checked={form.enabled} onCheckedChange={() => update({ enabled: !form.enabled })} />
       }
     >
       <Text
@@ -260,30 +251,18 @@ function FormEditor({
         {t("moderation.forms.publicLink", { url: publicUrl })}
       </Text>
 
-      <Grid
-        fillWidth
-        gap="16"
-        className={styles.labels}
-        style={FIELDS_GRID_WIDE}
-      >
+      <Grid fillWidth gap="16" className={styles.labels} style={FIELDS_GRID_WIDE}>
         <ChannelSelect
           fillWidth
           id={`${kind}-channel`}
           label={t("moderation.forms.channel")}
           options={channelOptions}
           selectedChannel={form.channel ?? ""}
-          setSelectedChannel={(value) =>
-            update({ channel: (value as string) || null })
-          }
+          setSelectedChannel={(value) => update({ channel: (value as string) || null })}
         />
       </Grid>
 
-      <Grid
-        fillWidth
-        gap="16"
-        className={styles.labels}
-        style={FIELDS_GRID_WIDE}
-      >
+      <Grid fillWidth gap="16" className={styles.labels} style={FIELDS_GRID_WIDE}>
         <NumberInput
           id={`${kind}-cooldown`}
           label={t("moderation.forms.cooldown")}
@@ -298,52 +277,32 @@ function FormEditor({
           value={form.max_pending}
           min={1}
           max={20}
-          onValueChange={(value: number) =>
-            update({ max_pending: Number(value) || 1 })
-          }
+          onValueChange={(value: number) => update({ max_pending: Number(value) || 1 })}
         />
       </Grid>
 
       {kind === "report" && (
         <Grid fillWidth style={TOGGLES_GRID}>
-          <Row fillWidth gap="12" vertical="center">
-            <Switch
-              checked={form.require_target}
-              onCheckedChange={() => update({ require_target: !form.require_target })}
-            />
-            <Text textVariant="label-default-s">
-              {t("moderation.forms.requireTarget")}
-            </Text>
-          </Row>
-          <Row fillWidth gap="12" vertical="center">
-            <Switch
-              checked={form.allow_anonymous}
-              onCheckedChange={() =>
-                update({ allow_anonymous: !form.allow_anonymous })
-              }
-            />
-            <Column gap="4">
-              <Text textVariant="label-default-s">
-                {t("moderation.forms.hideAuthor")}
-              </Text>
-              <Text textVariant="body-default-xs" onBackground="neutral-weak">
-                {t("moderation.forms.hideAuthorHint")}
-              </Text>
-            </Column>
-          </Row>
+          <ToggleRow
+            label={t("moderation.forms.requireTarget")}
+            checked={form.require_target}
+            onCheckedChange={() => update({ require_target: !form.require_target })}
+          />
+          <ToggleRow
+            label={t("moderation.forms.hideAuthor")}
+            description={t("moderation.forms.hideAuthorHint")}
+            checked={form.allow_anonymous}
+            onCheckedChange={() => update({ allow_anonymous: !form.allow_anonymous })}
+          />
         </Grid>
       )}
 
       {kind === "appeal" && (
-        <Row fillWidth gap="12" vertical="center">
-          <Switch
-            checked={form.allow_banned}
-            onCheckedChange={() => update({ allow_banned: !form.allow_banned })}
-          />
-          <Text textVariant="label-default-s">
-            {t("moderation.forms.allowBanned")}
-          </Text>
-        </Row>
+        <ToggleRow
+          label={t("moderation.forms.allowBanned")}
+          checked={form.allow_banned}
+          onCheckedChange={() => update({ allow_banned: !form.allow_banned })}
+        />
       )}
 
       <Line />
@@ -355,11 +314,7 @@ function FormEditor({
             max: MAX_FIELDS,
           })}
         </Text>
-        <Button
-          prefixIcon="plus"
-          onClick={addField}
-          disabled={form.fields.length >= MAX_FIELDS}
-        >
+        <Button prefixIcon="plus" onClick={addField} disabled={form.fields.length >= MAX_FIELDS}>
           {t("moderation.forms.addQuestion")}
         </Button>
       </Row>
@@ -444,12 +399,7 @@ function FieldEditor({
 
   return (
     <Column fillWidth gap="16">
-      <Grid
-        fillWidth
-        gap="16"
-        className={styles.labels}
-        style={FIELDS_GRID_WIDE}
-      >
+      <Grid fillWidth gap="16" className={styles.labels} style={FIELDS_GRID_WIDE}>
         <Input
           id={`${field.id}-label`}
           label={t("moderation.forms.field.question")}
@@ -474,20 +424,11 @@ function FieldEditor({
           label: t(`moderation.forms.types.${type}`),
         }))}
         value={field.type}
-        onValueChange={(value) =>
-          onChange({ type: value as ModerationFormFieldType })
-        }
+        onValueChange={(value) => onChange({ type: value as ModerationFormFieldType })}
       />
 
-      {(field.type === "short" ||
-        field.type === "paragraph" ||
-        field.type === "number") && (
-        <Grid
-          fillWidth
-          gap="16"
-          className={styles.labels}
-          style={FIELDS_GRID}
-        >
+      {(field.type === "short" || field.type === "paragraph" || field.type === "number") && (
+        <Grid fillWidth gap="16" className={styles.labels} style={FIELDS_GRID}>
           <NumberInput
             id={`${field.id}-min`}
             label={
@@ -497,9 +438,7 @@ function FieldEditor({
             }
             value={field.min ?? 0}
             min={0}
-            onValueChange={(value: number) =>
-              onChange({ min: Number(value) || null })
-            }
+            onValueChange={(value: number) => onChange({ min: Number(value) || null })}
           />
           <NumberInput
             id={`${field.id}-max`}
@@ -510,9 +449,7 @@ function FieldEditor({
             }
             value={field.max ?? 0}
             min={0}
-            onValueChange={(value: number) =>
-              onChange({ max: Number(value) || null })
-            }
+            onValueChange={(value: number) => onChange({ max: Number(value) || null })}
           />
         </Grid>
       )}

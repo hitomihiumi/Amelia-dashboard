@@ -25,7 +25,11 @@ import {
   Line,
 } from "@once-ui-system/core";
 import { CodeBlock } from "@once-ui-system/core/code";
+import { MdxTable, MdxBlockQuote } from "@once-ui-system/core/mdx";
+import remarkGfm from "remark-gfm";
 import { PageList } from "./PageList";
+import { Tldr, Steps, Step } from "./blocks";
+import { CommandCatalog } from "./CommandCatalog";
 import { getT } from "@/i18n/server";
 
 const onceUIComponents = {
@@ -189,7 +193,13 @@ const components = {
   ol: createList as any,
   li: createListItem as any,
   hr: createHR as any,
+  table: MdxTable as any,
+  blockquote: MdxBlockQuote as any,
   PageList,
+  Tldr,
+  Steps,
+  Step,
+  CommandCatalog,
   ...onceUIComponents,
 };
 
@@ -205,7 +215,7 @@ export async function CustomMDX(props: CustomMDXProps) {
     return (
       <MDXRemote
         {...props}
-        options={{ blockJS: false }}
+        options={{ blockJS: false, mdxOptions: { remarkPlugins: [remarkGfm] } }}
         components={{
           ...components,
           ...(props.components || {}),

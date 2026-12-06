@@ -4,13 +4,23 @@ export const site = {
       tagline: "Open Source",
       wordMultipurpose: "Multipurpose",
       wordCustomizable: "Customizable",
-      text: "Your handy assistant for improving and customizing your Discord guild!",
+      text: "A Discord bot for moderation, economy, levels and custom messages.",
       getStarted: "Get Started",
       inviteBot: "Invite Bot",
+      demo: {
+        channel: "general",
+        dailyUser: "Mira",
+        dailyTitle: "Daily reward",
+        dailyText: "You got 800 coins. Come back in 24 hours.",
+        rankUser: "Dan",
+        rankTitle: "Level 7",
+        rankText: "1240 / 1485 XP to level 8",
+        bot: "APP",
+      },
     },
     stats: {
-      eyebrow: "ALREADY RUNNING",
-      title: "Amelia is live on Discord servers",
+      eyebrow: "IN NUMBERS",
+      title: "Where Amelia works",
       servers: "servers",
       members: "members",
       commands: "commands",
@@ -18,8 +28,8 @@ export const site = {
       alwaysOn: "24/7",
     },
     features: {
-      title: "Everything a community needs",
-      subtitle: "One bot instead of five, configured from the dashboard.",
+      title: "What the bot does",
+      subtitle: "Each module is off until you turn it on in the dashboard.",
       items: {
         moderation: {
           title: "Moderation",
@@ -31,7 +41,7 @@ export const site = {
         },
         audit: {
           title: "Audit log",
-          text: "Joins, bans, edited messages and voice activity, delivered to a channel through a webhook.",
+          text: "Joins, bans, edited messages and voice activity, posted to a channel by a webhook.",
         },
         economy: {
           title: "Economy",
@@ -43,7 +53,7 @@ export const site = {
         },
         scenarios: {
           title: "Scenarios",
-          text: "Buttons, menus and modals wired together in a visual editor — no code required.",
+          text: "Buttons, menus and forms linked in a visual editor, without code.",
         },
       },
     },
@@ -59,7 +69,7 @@ export const site = {
   news: {
     metaDescription: "Updates, new features and maintenance notices.",
     title: "News",
-    subtitle: "Releases, new features and everything else worth knowing about the bot.",
+    subtitle: "Updates, new features and maintenance notices.",
     all: "All",
     allNews: "All news",
     empty: "Nothing published here yet.",
@@ -145,7 +155,8 @@ export const site = {
   legal: {
     lastUpdated: "Last updated: {date}",
     terms: {
-      metaDescription: "How Amelia, the Discord bot, may be used: acceptable use, availability and termination of access.",
+      metaDescription:
+        "How Amelia, the Discord bot, may be used: acceptable use, availability and termination of access.",
       s1: {
         title: "1. Acceptance of Terms",
         text: "By inviting Amelia (the “Bot”) to your Discord server or logging into our Dashboard, you agree to comply with and be bound by these Terms of Service. If you do not agree with these terms, you must remove the Bot from your server and cease using the Dashboard.",
@@ -175,7 +186,8 @@ export const site = {
       },
     },
     privacy: {
-      metaDescription: "What data the Amelia Discord bot and its dashboard store, why, and how to have it removed.",
+      metaDescription:
+        "What data the Amelia Discord bot and its dashboard store, why, and how to have it removed.",
       s1: {
         title: "1. Information We Collect",
         intro:
@@ -289,12 +301,16 @@ export const site = {
       option: 'Field "{label}" has an invalid option selected.',
       discordId: 'Field "{label}" must be a valid Discord ID.',
       link: 'Field "{label}" must be a valid link.',
-      minLength: 'Field "{label}" must be at least {min, plural, one {# character} other {# characters}} long.',
-      maxLength: 'Field "{label}" must be at most {max, plural, one {# character} other {# characters}} long.',
+      minLength:
+        'Field "{label}" must be at least {min, plural, one {# character} other {# characters}} long.',
+      maxLength:
+        'Field "{label}" must be at most {max, plural, one {# character} other {# characters}} long.',
       formDisabled: "This form is currently disabled.",
       notConfigured: "This form is not fully configured yet.",
-      pendingLimit: "You already have {count, plural, one {# submission} other {# submissions}} waiting for review. Please wait until they are handled.",
-      cooldown: "Please wait {minutes, plural, one {# more minute} other {# more minutes}} before submitting again.",
+      pendingLimit:
+        "You already have {count, plural, one {# submission} other {# submissions}} waiting for review. Please wait until they are handled.",
+      cooldown:
+        "Please wait {minutes, plural, one {# more minute} other {# more minutes}} before submitting again.",
     },
     layout: {
       subtitle: "Moderation requests",

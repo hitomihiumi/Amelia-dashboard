@@ -1,39 +1,28 @@
-import { Column, Grid } from "@once-ui-system/core";
+import { Column } from "@once-ui-system/core";
 import type { ReactNode } from "react";
-import styles from "./SectionGrid.module.scss";
 
 /**
- * Lays settings cards out in columns according to the room the page really has (the `page`
- * container of `AppShell`): one column on phones and narrow tablets, two next to a sidebar on
- * wide tablets and desktops, and optionally three on very wide screens.
- *
- * Cards that need the whole row (tables, builders, long lists) pass `span="full"` to
- * `Section`, or wrap themselves in `<SectionGrid.Full>`.
+ * The stack of settings cards on a page: always one column, so the eye only travels down.
+ * `gap` is the space between cards.
  */
 export function SectionGrid({
   children,
-  columns = 2,
-  gap = "24",
+  gap = "16",
 }: {
   children: ReactNode;
-  /** Most columns on the widest screens. */
-  columns?: 1 | 2 | 3;
-  gap?: "16" | "24";
+  gap?: "12" | "16" | "24";
 }) {
   return (
-    <Grid
-      fillWidth
-      gap={gap}
-      className={`${styles.grid} ${styles[`cols${columns}`]}`}
-    >
+    <Column fillWidth gap={gap} minWidth={0}>
       {children}
-    </Grid>
+    </Column>
   );
 }
 
+/** Kept for call sites that used to ask for a full-width cell; in one column every card is full width. */
 function Full({ children }: { children: ReactNode }) {
   return (
-    <Column minWidth={0} className={styles.full}>
+    <Column fillWidth minWidth={0}>
       {children}
     </Column>
   );

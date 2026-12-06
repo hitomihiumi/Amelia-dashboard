@@ -32,7 +32,7 @@ import {
   Text,
   Textarea,
 } from "@once-ui-system/core";
-import { RevealFx } from "@once-ui-system/fx";
+import { Reveal } from "@/components/layout/Reveal";
 import type React from "react";
 import { LuSlidersHorizontal } from "react-icons/lu";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -664,7 +664,7 @@ export function ScenarioEditor({
   );
 
   return (
-    <RevealFx delay={300} translateY={-0.5} fillWidth>
+    <Reveal index={1} fillWidth>
       <Workspace aside={inspectorPane} asideSize="narrow">
         <Column
           fillWidth
@@ -692,7 +692,7 @@ export function ScenarioEditor({
           />
         </Column>
       </Workspace>
-    </RevealFx>
+    </Reveal>
   );
 }
 

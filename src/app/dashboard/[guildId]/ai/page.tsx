@@ -32,7 +32,11 @@ export default async function AiPage({ params }: { params: Promise<{ guildId: st
   if (!isPremiumActive(premium)) {
     return (
       <Column gap="24">
-        <PageHeader title={t("ai.title")} description={t("ai.description")} />
+        <PageHeader
+          eyebrow={t("settings.nav.utils")}
+          title={t("ai.title")}
+          description={t("ai.description")}
+        />
         <Feedback
           tone="info"
           title={t("ai.premium.requiredTitle")}
@@ -70,7 +74,11 @@ export default async function AiPage({ params }: { params: Promise<{ guildId: st
 
   return (
     <Column gap="24">
-      <PageHeader title={t("ai.title")} description={t("ai.description")} />
+      <PageHeader
+        eyebrow={t("settings.nav.utils")}
+        title={t("ai.title")}
+        description={t("ai.description")}
+      />
 
       {loadError &&
         (loadError === DISCORD_SESSION_EXPIRED_ERROR ? (

@@ -21,7 +21,11 @@ export default async function BannersSettingsPage({
 
   return (
     <Column gap="24">
-      <PageHeader title={t("banners.title")} description={t("banners.description")} />
+      <PageHeader
+        eyebrow={t("settings.nav.utils")}
+        title={t("banners.title")}
+        description={t("banners.description")}
+      />
       <BannersForm
         guildId={guildId}
         defaultSettings={normalizeBannerSettings(stored)}

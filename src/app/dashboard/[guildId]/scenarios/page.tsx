@@ -74,12 +74,19 @@ export default async function ScenariosPage({
 
   return (
     <Column gap="24">
-      <PageHeader title={t("builder.scenarios.title")} description={t("builder.scenarios.subtitle")} />
+      <PageHeader
+        eyebrow={t("settings.nav.interactions")}
+        title={t("builder.scenarios.title")}
+        description={t("builder.scenarios.subtitle")}
+      />
 
       {loadError &&
         (loadError === DISCORD_SESSION_EXPIRED_ERROR ? (
-          <Feedback tone="danger" title={t("builder.shared.sessionExpiredTitle")}
-            description={t("builder.scenarios.sessionExpiredText")} />
+          <Feedback
+            tone="danger"
+            title={t("builder.shared.sessionExpiredTitle")}
+            description={t("builder.scenarios.sessionExpiredText")}
+          />
         ) : (
           <Feedback
             tone="warning"

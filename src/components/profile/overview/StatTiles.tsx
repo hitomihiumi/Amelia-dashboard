@@ -1,11 +1,5 @@
-import {
-  Column,
-  Grid,
-  Icon,
-  Row,
-  Text,
-} from "@once-ui-system/core";
-import { RevealFx } from "@once-ui-system/fx";
+import { Column, Grid, Icon, Row, Text } from "@once-ui-system/core";
+import { Reveal } from "@/components/layout/Reveal";
 import styles from "@/components/profile/Profile.module.scss";
 import type { IconName } from "@/resources/icons";
 
@@ -25,12 +19,7 @@ export function StatTiles({ items, start = 0 }: { items: StatTileData[]; start: 
       style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))" }}
     >
       {items.map((item) => (
-        <RevealFx
-          delay={300 + 100 * (start + items.indexOf(item))}
-          translateY={-0.5}
-          fill
-          key={item.label}
-        >
+        <Reveal index={1 + start + items.indexOf(item)} fill key={item.label}>
           <Column
             gap="12"
             padding="20"
@@ -57,7 +46,7 @@ export function StatTiles({ items, start = 0 }: { items: StatTileData[]; start: 
               {item.hint}
             </Text>
           </Column>
-        </RevealFx>
+        </Reveal>
       ))}
     </Grid>
   );

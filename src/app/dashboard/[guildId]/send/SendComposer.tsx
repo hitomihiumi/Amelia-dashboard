@@ -22,7 +22,7 @@ import {
   Text,
   Textarea,
 } from "@once-ui-system/core";
-import { RevealFx } from "@once-ui-system/fx";
+import { Reveal } from "@/components/layout/Reveal";
 import { type CSSProperties, useDeferredValue, useMemo, useState, useTransition } from "react";
 import { PreviewPane, Workspace, WorkspaceCard } from "../components/Workspace";
 import { LayoutPicker, MultiReferences } from "../scenarios/ActionNodeForm";
@@ -175,7 +175,7 @@ export function SendComposer({ guildId, library, channels }: SendComposerProps) 
   );
 
   return (
-    <RevealFx delay={300} translateY={-0.5} fillWidth>
+    <Reveal index={1} fillWidth>
       <Workspace aside={previewPane}>
         <WorkspaceCard>
           <Grid fillWidth gap="16" style={FIELDS_GRID}>
@@ -398,6 +398,6 @@ export function SendComposer({ guildId, library, channels }: SendComposerProps) 
           </Column>
         </WorkspaceCard>
       </Workspace>
-    </RevealFx>
+    </Reveal>
   );
 }

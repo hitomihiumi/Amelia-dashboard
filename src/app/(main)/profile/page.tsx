@@ -1,10 +1,5 @@
-import {
-  Column,
-  Feedback,
-  Grid,
-  Text,
-} from "@once-ui-system/core";
-import { RevealFx } from "@once-ui-system/fx";
+import { Column, Feedback, Grid, Text } from "@once-ui-system/core";
+import { Reveal } from "@/components/layout/Reveal";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import { GuildStatsCard } from "@/components/profile/overview/GuildStatsCard";
@@ -52,17 +47,17 @@ export default async function ProfileOverviewPage() {
 
   return (
     <>
-      <RevealFx delay={300} translateY={-0.5}>
+      <Reveal index={1}>
         <ProfileHeader
           name={user.username || user.name || "User"}
           description={t("profile.overview.description")}
           avatar={user.image ? `${user.image}?size=256` : undefined}
           frame={user.avatarDecoration ? `${user.avatarDecoration}?size=96` : null}
         />
-      </RevealFx>
+      </Reveal>
 
       {standing && (
-        <RevealFx delay={600} translateY={-0.5}>
+        <Reveal index={2}>
           <LinkCard
             href="/profile/standing"
             icon="shield"
@@ -70,20 +65,20 @@ export default async function ProfileOverviewPage() {
             description={t("scrapers.standing.cardText")}
             note={t(`scrapers.levels.${standing}`)}
           />
-        </RevealFx>
+        </Reveal>
       )}
 
       {loadError === "session" && (
-        <RevealFx delay={900} translateY={-0.5}>
+        <Reveal index={3}>
           <Feedback
             tone="danger"
             title={t("settings.shared.sessionExpiredTitle")}
             description={t("settings.shared.sessionExpiredText")}
           />
-        </RevealFx>
+        </Reveal>
       )}
       {(loadError === "rateLimit" || loadError === "generic") && (
-        <RevealFx delay={900} translateY={-0.5}>
+        <Reveal index={3}>
           <Feedback
             tone="danger"
             title={t("profile.overview.errors.title")}
@@ -93,13 +88,13 @@ export default async function ProfileOverviewPage() {
                 : "profile.overview.errors.generic",
             )}
           />
-        </RevealFx>
+        </Reveal>
       )}
 
       {!loadError && (
         <>
           <Column gap="16" fillWidth>
-            <RevealFx delay={900} translateY={-0.5}>
+            <Reveal index={3}>
               <Text
                 textVariant="label-default-s"
                 onBackground="neutral-weak"
@@ -107,7 +102,7 @@ export default async function ProfileOverviewPage() {
               >
                 {t("profile.overview.total")}
               </Text>
-            </RevealFx>
+            </Reveal>
             <StatTiles
               start={4}
               items={[
@@ -142,7 +137,7 @@ export default async function ProfileOverviewPage() {
           </Column>
 
           <Column gap="16" fillWidth>
-            <RevealFx delay={1200} translateY={-0.5}>
+            <Reveal index={4}>
               <Text
                 textVariant="label-default-s"
                 onBackground="neutral-weak"
@@ -150,9 +145,9 @@ export default async function ProfileOverviewPage() {
               >
                 {t("profile.overview.byServer")}
               </Text>
-            </RevealFx>
+            </Reveal>
             {guilds.length === 0 ? (
-              <RevealFx delay={1500} translateY={-0.5} fill>
+              <Reveal index={5} fill>
                 <Column
                   gap="8"
                   padding="32"
@@ -167,7 +162,7 @@ export default async function ProfileOverviewPage() {
                     {t("profile.overview.servers.emptyHint")}
                   </Text>
                 </Column>
-              </RevealFx>
+              </Reveal>
             ) : (
               <Grid
                 fillWidth
@@ -175,14 +170,9 @@ export default async function ProfileOverviewPage() {
                 style={{ gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 420px), 1fr))" }}
               >
                 {guilds.map((guild) => (
-                  <RevealFx
-                    delay={1500 + guilds.indexOf(guild) * 100}
-                    translateY={-0.5}
-                    key={guild.id}
-                    fill
-                  >
+                  <Reveal index={5 + guilds.indexOf(guild)} key={guild.id} fill>
                     <GuildStatsCard guild={guild} t={t} format={format} units={units} />
-                  </RevealFx>
+                  </Reveal>
                 ))}
               </Grid>
             )}

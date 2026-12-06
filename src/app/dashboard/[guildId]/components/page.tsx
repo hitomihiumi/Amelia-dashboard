@@ -77,7 +77,11 @@ export default async function ComponentsPage({
 
   return (
     <Column gap="24">
-      <PageHeader title={t("builder.components.title")} description={t("builder.components.subtitle")} />
+      <PageHeader
+        eyebrow={t("settings.nav.interactions")}
+        title={t("builder.components.title")}
+        description={t("builder.components.subtitle")}
+      />
 
       {loadError &&
         (loadError === DISCORD_SESSION_EXPIRED_ERROR ? (
@@ -87,7 +91,11 @@ export default async function ComponentsPage({
             description={t("builder.shared.sessionExpiredText")}
           />
         ) : (
-          <Feedback tone="warning" title={t("builder.shared.partialDataTitle")} description={loadError} />
+          <Feedback
+            tone="warning"
+            title={t("builder.shared.partialDataTitle")}
+            description={loadError}
+          />
         ))}
 
       <ComponentsManager

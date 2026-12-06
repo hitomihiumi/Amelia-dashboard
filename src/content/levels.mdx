@@ -1,0 +1,56 @@
+---
+title: "Levels and profile"
+updatedAt: "2026-12-06"
+summary: "How XP is earned, how to reward levels with roles and announce level-ups."
+navLabel: "Levels"
+navIcon: "navLevels"
+---
+
+<Tldr title="In short">
+
+- Members earn XP for messages and for time in voice channels and move up levels. Each level needs more XP than the last.
+- You can give roles and currency for reaching a level, and announce level-ups with your own message and a card.
+- Members see their progress with `/rank`, `/profile` and `/leaderboard`, and change the look of their cards with `/appearance`.
+
+</Tldr>
+
+## How XP works
+
+| Source | XP |
+| --- | --- |
+| A message | 2 to 5, chosen at random |
+| A minute in a voice channel | About 4 to 8 |
+
+The XP needed to go from level `L` to the next one is `5 × L² + 50 × L + 100`.
+
+| Level | XP to the next level |
+| --- | --- |
+| 0 | 100 |
+| 5 | 475 |
+| 10 | 1100 |
+| 20 | 3100 |
+| 50 | 15100 |
+
+## Settings
+
+Open **Dashboard → Levels**.
+
+| Setting | What it does | Limit |
+| --- | --- | --- |
+| Enable module | Turns XP and levels on or off for the whole server | |
+| Role rewards | Gives a role when a member reaches a level | Up to 50 rewards, levels 1 to 1000 |
+| Level-up message | Text and embed with placeholders, optionally with a card, sent to a channel or as a reply | |
+| Auto-delete | Removes the announcement after some seconds | 0 to 60, 0 keeps it |
+| Ignored channels and roles | No XP is earned there | Up to 50 each |
+| Cash reward | Gives server currency for each new level | Up to 1,000,000 |
+
+The bot must have **Manage Roles**, and its role must be above the reward roles.
+
+## For members
+
+| Command | What it shows |
+| --- | --- |
+| `/rank` | Level and XP of you or another member |
+| `/profile` | The profile card of you or another member |
+| `/leaderboard` | The top of the server |
+| `/appearance` | The look of your rank card and other cards |

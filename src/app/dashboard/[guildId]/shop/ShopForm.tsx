@@ -1,15 +1,8 @@
 "use client";
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
-import {
-  Text,
-  useToast,
-  Button,
-  Column,
-  Grid,
-  Row,
-} from "@once-ui-system/core";
-import { RevealFx } from "@once-ui-system/fx";
+import { Text, useToast, Button, Column, Grid, Row } from "@once-ui-system/core";
+import { Reveal } from "@/components/layout/Reveal";
 import { useUnsavedChanges } from "@/contexts/UnsavedChangesContext";
 
 import type { GuildSchema, ShopRole } from "@/lib/db/types";
@@ -112,7 +105,7 @@ export function ShopFrom({
 
   return (
     <Column gap="24" fillWidth>
-      <RevealFx delay={300} translateY={-0.5} fillWidth>
+      <Reveal index={1} fillWidth>
         <Row
           padding="24"
           border="neutral-medium"
@@ -146,7 +139,7 @@ export function ShopFrom({
             {t("settings.shop.addButton")}
           </Button>
         </Row>
-      </RevealFx>
+      </Reveal>
 
       {roles.length > 0 ? (
         <Grid
@@ -161,13 +154,7 @@ export function ShopFrom({
           {roles.map((item, id) => {
             const discordRole = guildRoles.find((r) => r.id === item.role) as DiscordRole;
             return (
-              <RevealFx
-                delay={Math.min(400 + 100 * id, 900)}
-                translateY={-0.5}
-                fillWidth
-                key={id}
-                style={{ minWidth: 0 }}
-              >
+              <Reveal index={3 + id} fillWidth key={id} style={{ minWidth: 0 }}>
                 {/* A grid wrapper lets the card stretch to the cell height. */}
                 <Grid fillWidth style={{ minWidth: 0 }}>
                   <RoleCard
@@ -178,12 +165,12 @@ export function ShopFrom({
                     discordRole={discordRole}
                   />
                 </Grid>
-              </RevealFx>
+              </Reveal>
             );
           })}
         </Grid>
       ) : (
-        <RevealFx delay={400} translateY={-0.5} fillWidth>
+        <Reveal index={2} fillWidth>
           <Column
             fillWidth
             horizontal="center"
@@ -206,7 +193,7 @@ export function ShopFrom({
               {t("settings.shop.emptyHint")}
             </Text>
           </Column>
-        </RevealFx>
+        </Reveal>
       )}
 
       <ShopModal

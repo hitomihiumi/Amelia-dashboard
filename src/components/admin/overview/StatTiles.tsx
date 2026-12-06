@@ -1,11 +1,6 @@
 import React from "react";
-import {
-  Column,
-  Grid,
-  Row,
-  Text,
-} from "@once-ui-system/core";
-import { RevealFx } from "@once-ui-system/fx";
+import { Column, Grid, Row, Text } from "@once-ui-system/core";
+import { Reveal } from "@/components/layout/Reveal";
 import type { StatusMetrics } from "@/lib/status/status";
 import type { IconName } from "@/resources/icons";
 import { getFormatters, getT } from "@/i18n/server";
@@ -40,7 +35,12 @@ export async function StatTiles({ metrics }: { metrics: StatusMetrics }) {
   const { number } = await getFormatters();
 
   const { shards } = metrics;
-  const shardTone = shards.total === 0 || shards.ready === 0 ? "danger" : shards.ready < shards.total ? "warning" : undefined;
+  const shardTone =
+    shards.total === 0 || shards.ready === 0
+      ? "danger"
+      : shards.ready < shards.total
+        ? "warning"
+        : undefined;
 
   const tiles: Tile[] = [
     {
@@ -88,7 +88,7 @@ export async function StatTiles({ metrics }: { metrics: StatusMetrics }) {
   return (
     <Grid className={styles.tiles}>
       {tiles.map((tile, index) => (
-        <RevealFx key={tile.key} fillWidth delay={index * 60} duration={500} translateY="8">
+        <Reveal key={tile.key} fillWidth index={index}>
           <Column
             fillWidth
             gap="16"
@@ -110,7 +110,7 @@ export async function StatTiles({ metrics }: { metrics: StatusMetrics }) {
               {tile.value}
             </Text>
           </Column>
-        </RevealFx>
+        </Reveal>
       ))}
     </Grid>
   );

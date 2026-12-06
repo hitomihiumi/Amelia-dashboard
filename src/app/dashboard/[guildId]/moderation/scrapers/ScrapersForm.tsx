@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { ToggleRow } from "@/components/dashboard/ToggleRow";
 import { useRouter } from "next/navigation";
 import {
   Column,
@@ -152,13 +153,11 @@ export function ScrapersForm({
           />
 
           <Column gap="8">
-            <Row gap="12" vertical="center">
-              <Switch
-                checked={settings.share_to_global}
-                onCheckedChange={() => update({ share_to_global: !settings.share_to_global })}
-              />
-              <Text textVariant="label-default-s">{t("scrapers.guild.general.share")}</Text>
-            </Row>
+            <ToggleRow
+              label={t("scrapers.guild.general.share")}
+              checked={settings.share_to_global}
+              onCheckedChange={() => update({ share_to_global: !settings.share_to_global })}
+            />
             <Text textVariant="body-default-xs" onBackground="neutral-weak">
               {t("scrapers.guild.general.shareHint")}
             </Text>

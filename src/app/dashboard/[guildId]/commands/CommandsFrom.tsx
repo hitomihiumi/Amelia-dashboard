@@ -1,17 +1,8 @@
 "use client";
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
-import {
-  Text,
-  useToast,
-  Column,
-  Grid,
-  Line,
-  Row,
-  Select,
-  Tag,
-} from "@once-ui-system/core";
-import { RevealFx } from "@once-ui-system/fx";
+import { Text, useToast, Column, Grid, Line, Row, Select, Tag } from "@once-ui-system/core";
+import { Reveal } from "@/components/layout/Reveal";
 import styles from "./CommandsFrom.module.scss";
 import { useUnsavedChanges } from "@/contexts/UnsavedChangesContext";
 import { updateCommandPermissions } from "./actions";
@@ -524,15 +515,9 @@ export function CommandsFrom({
   return (
     <Grid fillWidth className={styles.grid} style={{ minWidth: 0 }}>
       {commandList.map((cmd, idx) => (
-        <RevealFx
-          key={cmd.name}
-          delay={Math.min(60 * idx, 400)}
-          translateY={-0.5}
-          fillWidth
-          style={{ minWidth: 0 }}
-        >
+        <Reveal key={cmd.name} index={1 + idx} fillWidth style={{ minWidth: 0 }}>
           {renderCategory(cmd)}
-        </RevealFx>
+        </Reveal>
       ))}
     </Grid>
   );

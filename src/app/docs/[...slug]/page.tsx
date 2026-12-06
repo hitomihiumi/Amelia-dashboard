@@ -73,7 +73,7 @@ export default async function Docs({ params }: { params: Promise<{ slug: string[
   return (
     <>
       <Row fillWidth horizontal="center">
-        <Column as="main" maxWidth={layout.content.width} gap="l" paddingBottom="xl">
+        <Column as="main" maxWidth={`${layout.content.width}rem`} gap="l" paddingBottom="xl">
           <Schema
             as="techArticle"
             title={doc.metadata.title + " – " + schema.name}
@@ -156,7 +156,11 @@ export default async function Docs({ params }: { params: Promise<{ slug: string[
                               .join(" ")}`
                           : t("docs.page.label")}
                       </Text>
-                      <Text onBackground="neutral-strong" textVariant="heading-strong-m" wrap="balance">
+                      <Text
+                        onBackground="neutral-strong"
+                        textVariant="heading-strong-m"
+                        wrap="balance"
+                      >
                         {prevPage.metadata.title}
                       </Text>
                     </Column>
@@ -189,7 +193,11 @@ export default async function Docs({ params }: { params: Promise<{ slug: string[
                               .join(" ")}`
                           : t("docs.page.label")}
                       </Text>
-                      <Text onBackground="neutral-strong" textVariant="heading-strong-m" wrap="balance">
+                      <Text
+                        onBackground="neutral-strong"
+                        textVariant="heading-strong-m"
+                        wrap="balance"
+                      >
                         {nextPage.metadata.title}
                       </Text>
                     </Column>
@@ -205,13 +213,23 @@ export default async function Docs({ params }: { params: Promise<{ slug: string[
       </Row>
       <Column
         gap="16"
-        maxWidth={layout.sideNav.width}
+        maxWidth={`${layout.sideNav.width}rem`}
         s={{ hide: true }}
         fillHeight
         paddingLeft="24"
         borderLeft="neutral-alpha-medium"
       >
-        <HeadingNav position="sticky" top="80" fitHeight />
+        <Row
+          gap="12"
+          paddingLeft="2"
+          vertical="center"
+          onBackground="neutral-weak"
+          textVariant="label-default-s"
+        >
+          <Icon name="text" size="xs" />
+          {t("docs.page.onThisPage")}
+        </Row>
+        <HeadingNav header={false} position="sticky" top="80" fitHeight />
       </Column>
     </>
   );

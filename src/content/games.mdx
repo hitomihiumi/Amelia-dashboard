@@ -1,0 +1,44 @@
+---
+title: "Teammate search"
+updatedAt: "2026-12-06"
+summary: "A menu of games and a short form that turns into a request for teammates."
+navLabel: "Teammate search"
+navIcon: "navGames"
+---
+
+<Tldr title="In short">
+
+- Members pick a game in a menu, fill in a short form and the bot posts their request in a channel.
+- Each game has its own form, emoji and an optional role that is mentioned above the request.
+- Open **Dashboard → Teammate search**. The same settings are available with `/games`.
+
+</Tldr>
+
+## Set up
+
+<Steps>
+
+<Step title="Create the channels">
+
+Press **Create channels automatically**: the bot makes a "Find Team" category with a panel channel and a requests channel. It needs **Manage Channels**. You can also pick existing channels.
+
+</Step>
+
+<Step title="Add games">
+
+Each game has a name for the menu, an emoji, a role to mention and a form with the questions members answer, for example rank, role in the game and time to play.
+
+</Step>
+
+<Step title="Send the panel">
+
+Edit the title, text and menu placeholder of the panel, check the preview, save, then press **Send the panel to the channel**. The saved panel is posted as a new message.
+
+</Step>
+
+</Steps>
+
+| Part | Where it appears |
+| --- | --- |
+| Panel with the menu | The panel channel |
+| Request of a member | The requests channel, with a mention of the game role |

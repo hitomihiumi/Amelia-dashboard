@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import { Reveal } from "@/components/layout/Reveal";
 import { notFound } from "next/navigation";
 import { Avatar, Column, Row, Text } from "@once-ui-system/core";
 import { fetchGuildBrief } from "@/lib/discord/rest";
@@ -39,7 +40,9 @@ export default async function SubmitLayout({
           </Column>
         </Row>
 
-        {children}
+        <Reveal index={1} fillWidth>
+          {children}
+        </Reveal>
       </Column>
     </Row>
   );

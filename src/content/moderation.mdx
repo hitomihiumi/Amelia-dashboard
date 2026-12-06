@@ -1,10 +1,18 @@
 ---
 title: "Moderation"
-updatedAt: "2026-10-05"
+updatedAt: "2026-12-06"
 summary: "Set up punishments, auto moderation and the report / appeal forms."
 navLabel: "Moderation"
 navIcon: "security"
 ---
+
+<Tldr title="In short">
+
+- Every punishment, manual or automatic, is saved as a numbered **case** that you can look up, revoke and appeal.
+- Auto moderation uses Discord's own AutoMod, so it keeps working while the bot restarts.
+- Members can send reports and appeals through public forms; you handle them in Discord or in the dashboard.
+
+</Tldr>
 
 ## What the moderation system does
 
@@ -16,7 +24,7 @@ they are mirrored into the moderation log channel.
 
 Open **Moderation → Settings** in the dashboard:
 
-- **Moderator roles** — members holding one of them may use the `/mod` commands. Administrators
+- **Moderator roles** — members holding one of them may use the moderation commands. Administrators
   always can.
 - **Moderation log channel** — every case is posted there.
 - **Notify punished members** — sends a direct message with the reason, the duration and a link
@@ -55,7 +63,7 @@ case (shown in the case log with the source “Auto moderation”) and applies t
 filter: a warn, a kick or a ban. A timeout (the “Mute” punishment) is applied by Discord for the
 invite, link and blocked-word filters, and by the bot for the others.
 
-### What the bot needs
+### What the bot needs for AutoMod
 
 - **Manage Server** to create, update and delete the AutoMod rules (and **Moderate Members** for
   timeouts). Without it the settings are saved, but Discord is not updated: the page says so, and
@@ -119,8 +127,20 @@ time out is removed and a counterpart case is written to the log.
 
 ## Commands
 
-`/warn`, `/unwarn`, `/mute`, `/unmute`, `/kick`, `/ban`, `/unban`,
-`/note`, `/case`, `/cases`, `/purge`, `/slowmode`, `/link`.
+| Command | What it does | Needs |
+| --- | --- | --- |
+| `/warn` | Gives a warning | Moderate Members |
+| `/unwarn` | Revokes an active case by its number | Moderate Members |
+| `/mute`, `/unmute` | Puts a member in a time out or removes it | Moderate Members |
+| `/kick` | Removes a member from the server | Kick Members |
+| `/ban`, `/unban` | Bans for good or for a time, and lifts a ban | Ban Members |
+| `/note` | Adds a private note without a punishment | Moderate Members |
+| `/case`, `/cases` | Shows one case or the history of a member or the server | Moderate Members |
+| `/purge` | Deletes recent messages, optionally by one user or by a word | Manage Messages |
+| `/slowmode` | Sets the slowmode of a channel | Manage Channels |
+| `/link` | Posts the links to the report and appeal forms | Moderate Members |
+
+These are the default requirements. You can change them per command in **Dashboard → Commands**.
 
 Durations accept values like `30m`, `2h`, `7d`; a bare number is read as minutes. Mutes use the
 native Discord time out and are capped at 28 days. Temporary bans are lifted by the bot once they
@@ -148,7 +168,7 @@ then the default audit log channel. Leave a field empty to fall back to the next
 You can also ignore whole channels or roles, skip everything bots do, and give the webhook its own
 name and avatar.
 
-### What the bot needs
+### What the bot needs for the audit log
 
 - **Manage Webhooks** in every channel the log posts to — without it the bot cannot create the
   webhook and the log stays silent.

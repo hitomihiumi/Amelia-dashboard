@@ -13,7 +13,7 @@ import {
   Textarea,
   useToast,
 } from "@once-ui-system/core";
-import { RevealFx } from "@once-ui-system/fx";
+import { Reveal } from "@/components/layout/Reveal";
 import { MediaUpload } from "@once-ui-system/core/media";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { saveAppearance, type CardPatch } from "@/app/(main)/profile/actions";
@@ -307,7 +307,7 @@ export function AppearanceEditor({
         }
       />
 
-      <RevealFx fillWidth delay={300} translateY={-0.5}>
+      <Reveal fillWidth index={1}>
         <Column gap="4" fillWidth>
           <Flex
             gap="16"
@@ -342,7 +342,7 @@ export function AppearanceEditor({
             {t("profile.appearance.serverHint")}
           </Text>
         </Column>
-      </RevealFx>
+      </Reveal>
 
       <div className={styles.layout}>
         <Column gap="24" minWidth={0}>

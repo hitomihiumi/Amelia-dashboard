@@ -1,12 +1,5 @@
-import {
-  Text,
-  Column,
-  Line,
-  List,
-  ListItem,
-  Row,
-} from "@once-ui-system/core";
-import { RevealFx } from "@once-ui-system/fx";
+import { Text, Column, Line, List, ListItem, Row } from "@once-ui-system/core";
+import { Reveal } from "@/components/layout/Reveal";
 import type { Metadata } from "next";
 import { getFormatters, getT } from "@/i18n/server";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -29,22 +22,24 @@ export default async function PrivacyPolicyPage() {
   return (
     <Row fill center paddingX="l" paddingBottom="l">
       <Column maxWidth="m" gap="24">
-        <RevealFx translateY={-0.5}>
+        <Reveal index={0}>
           <Column gap="8">
-            <Text as="h1" textVariant="heading-strong-xl">{t("common.nav.privacy")}</Text>
+            <Text as="h1" textVariant="heading-strong-xl">
+              {t("common.nav.privacy")}
+            </Text>
             <Text textVariant="body-default-m" onBackground="neutral-weak">
               {t("site.legal.lastUpdated", {
                 date: format.date("2026-12-04", { dateStyle: "long", timeZone: "UTC" }),
               })}
             </Text>
           </Column>
-        </RevealFx>
+        </Reveal>
 
-        <RevealFx delay={100} translateY={-0.5}>
+        <Reveal index={1}>
           <Line />
-        </RevealFx>
+        </Reveal>
 
-        <RevealFx delay={400} translateY={-0.5}>
+        <Reveal index={2}>
           <Column gap="16">
             <Text textVariant="heading-strong-m">{t("site.legal.privacy.s1.title")}</Text>
             <Text textVariant="body-default-m" onBackground="neutral-medium">
@@ -69,9 +64,9 @@ export default async function PrivacyPolicyPage() {
               </ListItem>
             </List>
           </Column>
-        </RevealFx>
+        </Reveal>
 
-        <RevealFx delay={700} translateY={-0.5}>
+        <Reveal index={3}>
           <Column gap="16">
             <Text textVariant="heading-strong-m">{t("site.legal.privacy.s2.title")}</Text>
             <Text textVariant="body-default-m" onBackground="neutral-medium">
@@ -84,9 +79,9 @@ export default async function PrivacyPolicyPage() {
               <ListItem>{t("site.legal.privacy.s2.items.i4")}</ListItem>
             </List>
           </Column>
-        </RevealFx>
+        </Reveal>
 
-        <RevealFx delay={1000} translateY={-0.5}>
+        <Reveal index={4}>
           <Column gap="16">
             <Text textVariant="heading-strong-m">{t("site.legal.privacy.s3.title")}</Text>
             <Text textVariant="body-default-m" onBackground="neutral-medium">
@@ -95,18 +90,18 @@ export default async function PrivacyPolicyPage() {
               {t("site.legal.privacy.s3.after")}
             </Text>
           </Column>
-        </RevealFx>
+        </Reveal>
 
-        <RevealFx delay={1300} translateY={-0.5}>
+        <Reveal index={5}>
           <Column gap="16">
             <Text textVariant="heading-strong-m">{t("site.legal.privacy.s4.title")}</Text>
             <Text textVariant="body-default-m" onBackground="neutral-medium">
               {t("site.legal.privacy.s4.text")}
             </Text>
           </Column>
-        </RevealFx>
+        </Reveal>
 
-        <RevealFx delay={1450} translateY={-0.5}>
+        <Reveal index={6}>
           <Column gap="16" id="self-bots" style={{ scrollMarginTop: "6rem" }}>
             <Text textVariant="heading-strong-m">{t("site.legal.privacy.antiScraper.title")}</Text>
             <Text textVariant="body-default-m" onBackground="neutral-medium">
@@ -121,9 +116,9 @@ export default async function PrivacyPolicyPage() {
               ))}
             </List>
           </Column>
-        </RevealFx>
+        </Reveal>
 
-        <RevealFx delay={1600} translateY={-0.5}>
+        <Reveal index={7}>
           <Column gap="16" id="cookies" style={{ scrollMarginTop: "6rem" }}>
             <Text textVariant="heading-strong-m">{t("site.legal.privacy.cookies.title")}</Text>
             <Text textVariant="body-default-m" onBackground="neutral-medium">
@@ -153,16 +148,16 @@ export default async function PrivacyPolicyPage() {
             </List>
             <CookieSettingsButton style={{ alignSelf: "flex-start" }} />
           </Column>
-        </RevealFx>
+        </Reveal>
 
-        <RevealFx delay={1900} translateY={-0.5}>
+        <Reveal index={8}>
           <Column gap="16">
             <Text textVariant="heading-strong-m">{t("site.legal.privacy.s5.title")}</Text>
             <Text textVariant="body-default-m" onBackground="neutral-medium">
               {t("site.legal.privacy.s5.text")}
             </Text>
           </Column>
-        </RevealFx>
+        </Reveal>
       </Column>
     </Row>
   );

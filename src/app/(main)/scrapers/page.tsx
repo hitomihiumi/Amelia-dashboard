@@ -1,17 +1,8 @@
 import React from "react";
 import type { Metadata } from "next";
 import { getServerSession } from "next-auth";
-import {
-  Button,
-  Column,
-  Feedback,
-  Icon,
-  Input,
-  Row,
-  Tag,
-  Text,
-} from "@once-ui-system/core";
-import { RevealFx } from "@once-ui-system/fx";
+import { Button, Column, Feedback, Icon, Input, Row, Tag, Text } from "@once-ui-system/core";
+import { Reveal } from "@/components/layout/Reveal";
 import { authOptions } from "@/lib/auth";
 import { getT } from "@/i18n/server";
 import { PRIVATE_METADATA } from "@/lib/seo/metadata";
@@ -93,7 +84,7 @@ export default async function ScraperLookupPage({
   return (
     <Row fillWidth horizontal="center" paddingY="40" paddingX="16">
       <Column maxWidth="l" gap="24">
-        <RevealFx translateY={-0.5}>
+        <Reveal index={0}>
           <Row fillWidth horizontal="between" vertical="center" gap="16" wrap>
             <Row gap="16" vertical="center">
               <Row
@@ -124,7 +115,7 @@ export default async function ScraperLookupPage({
               </Button>
             )}
           </Row>
-        </RevealFx>
+        </Reveal>
 
         {!viewerId ? (
           <SignInPrompt description={t("scrapers.lookup.signIn")} />

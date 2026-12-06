@@ -1,0 +1,50 @@
+---
+title: "AI chat"
+updatedAt: "2026-12-06"
+summary: "Let Amelia talk with your members: where she answers, limits, memory and personality."
+navLabel: "AI chat"
+navIcon: "navAi"
+---
+
+<Tldr title="In short">
+
+- Amelia answers when she is mentioned, when someone replies to her, and to every message in the chat channels you choose.
+- It is a premium feature. For now the bot's administrators turn premium on for a server on request. Your settings are kept until then.
+- Each member has limits per minute and per day, so one person cannot use up the quota.
+
+</Tldr>
+
+<Feedback tone="warning" title="Privacy">
+
+Messages addressed to Amelia and the pictures attached to them are sent to Google's Gemini API to write the answer, together with the notes she keeps about the people in the conversation. Keep the AI off if your community should not use it.
+
+</Feedback>
+
+## Settings
+
+Open **Dashboard → AI chat** (the section is locked until the server has premium).
+
+| Setting | What it does |
+| --- | --- |
+| Chat channels | Amelia answers every message there, except talk between other members |
+| Ignored channels | She never answers there, even when mentioned |
+| Model | **Automatic** tries Gemma 4 31B first and falls back to 26B when the quota is out. 31B gives smarter answers, 26B is faster and lighter on the quota |
+| Messages per member per minute and per day | Personal limits. The counters reset every minute and every day at 00:00 UTC |
+| Messages per server per day | A limit for the whole server |
+| Short-term memory | Remembers the last exchanges of a channel for 30 minutes |
+| Long-term memory | Remembers lasting facts members tell about themselves, such as a name or a pet |
+| Pictures | She looks at attached images (PNG, JPEG, WebP), up to 3 per message |
+| Code files | She reads attached code and text files (up to 3, 200 KB each) to explain or review them. Obvious secrets are blanked out before anything is sent |
+| Actions for administrators | When an administrator asks in chat, she can prepare a change to the bot's settings, moderation or custom components. She only prepares it: nothing happens until the administrator presses **Apply** under her message |
+| Personality | Extra instructions added to Amelia's own character. The safety rules cannot be turned off |
+
+The bot also has a global limit shared by all servers, so answers can pause when many communities talk to her at once.
+
+## Commands for members
+
+| Command | What it does |
+| --- | --- |
+| `/ask` | Asks a question, with an optional picture or file. Works in any channel that is not ignored |
+| `/memory` | Shows what Amelia remembers about you and lets you delete it |
+| `/reset` | Makes her forget the recent conversation in the channel |
+| `/usage` | Shows how much of your limits you have used |

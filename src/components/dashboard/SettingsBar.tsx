@@ -11,6 +11,8 @@ import styles from "@/components/layout/AppSidebar.module.scss";
 interface SettingsBarProps {
   access: Awaited<ReturnType<typeof getGuildAccessForDashboard>>;
   guildId: string;
+  /** The server has no active premium: paid pages get a lock. */
+  premiumLocked?: boolean;
 }
 
 interface NavEntry {
@@ -19,6 +21,7 @@ interface NavEntry {
   icon: IconName;
   label: MessageKey;
   exact?: boolean;
+  premium?: boolean;
 }
 
 interface NavGroup {
@@ -31,27 +34,8 @@ const NAV: NavGroup[] = [
     label: "settings.nav.manage",
     items: [
       { path: "", icon: "navGeneral", label: "settings.nav.general", exact: true },
+      { path: "/moderation", icon: "navModeration", label: "settings.nav.moderation" },
       { path: "/commands", icon: "navCommands", label: "settings.nav.commands" },
-    ],
-  },
-  {
-    label: "settings.nav.moderation",
-    items: [
-      {
-        path: "/moderation",
-        icon: "navModeration",
-        label: "settings.nav.moderationSettings",
-        exact: true,
-      },
-      { path: "/moderation/forms", icon: "navForms", label: "settings.nav.moderationForms" },
-      { path: "/moderation/queue", icon: "navQueue", label: "settings.nav.moderationQueue" },
-      { path: "/moderation/cases", icon: "navCases", label: "settings.nav.moderationCases" },
-      { path: "/moderation/audit", icon: "navAudit", label: "settings.nav.moderationAudit" },
-      {
-        path: "/moderation/scrapers",
-        icon: "navScrapers",
-        label: "settings.nav.moderationScrapers",
-      },
     ],
   },
   {
@@ -68,7 +52,7 @@ const NAV: NavGroup[] = [
       { path: "/private", icon: "navPrivate", label: "settings.nav.privateRooms" },
       { path: "/games", icon: "navGames", label: "settings.nav.games" },
       { path: "/banners", icon: "navBanners", label: "settings.nav.banners" },
-      { path: "/ai", icon: "navAi", label: "settings.nav.ai" },
+      { path: "/ai", icon: "navAi", label: "settings.nav.ai", premium: true },
     ],
   },
   {
@@ -81,7 +65,7 @@ const NAV: NavGroup[] = [
   },
 ];
 
-export const SettingsBar = ({ access, guildId }: SettingsBarProps) => {
+export const SettingsBar = ({ access, guildId, premiumLocked }: SettingsBarProps) => {
   const t = useT();
   const base = `/dashboard/${guildId}`;
 
@@ -93,6 +77,7 @@ export const SettingsBar = ({ access, guildId }: SettingsBarProps) => {
       icon: entry.icon,
       label: t(entry.label),
       exact: entry.exact,
+      locked: entry.premium && premiumLocked,
     })),
   }));
 
@@ -109,7 +94,11 @@ export const SettingsBar = ({ access, guildId }: SettingsBarProps) => {
             <Text textVariant="heading-strong-s" className={styles.truncate}>
               {access.guildName}
             </Text>
-            <Text textVariant="body-default-xs" onBackground="neutral-weak" className={styles.truncate}>
+            <Text
+              textVariant="body-default-xs"
+              onBackground="neutral-weak"
+              className={styles.truncate}
+            >
               {guildId}
             </Text>
           </Column>

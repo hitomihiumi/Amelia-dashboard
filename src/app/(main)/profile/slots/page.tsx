@@ -1,13 +1,5 @@
-import {
-  Button,
-  Card,
-  Column,
-  Feedback,
-  Grid,
-  Row,
-  Text,
-} from "@once-ui-system/core";
-import { RevealFx } from "@once-ui-system/fx";
+import { Button, Card, Column, Feedback, Grid, Row, Text } from "@once-ui-system/core";
+import { Reveal } from "@/components/layout/Reveal";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
@@ -61,9 +53,9 @@ export default async function SlotsServersPage() {
         }
       />
 
-      <RevealFx delay={200} translateY={-0.5}>
+      <Reveal index={1}>
         <ResponsibleBanner t={t} />
-      </RevealFx>
+      </Reveal>
 
       {loadError && (
         <Feedback
@@ -98,7 +90,7 @@ export default async function SlotsServersPage() {
           style={{ gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 340px), 1fr))" }}
         >
           {guilds.map((guild, index) => (
-            <RevealFx key={guild.id} delay={300 + index * 100} translateY={-0.5} fill>
+            <Reveal key={guild.id} index={2 + index} fill>
               <Card
                 href={`/profile/slots/${guild.id}`}
                 fillWidth
@@ -153,7 +145,7 @@ export default async function SlotsServersPage() {
                   </Row>
                 </Column>
               </Card>
-            </RevealFx>
+            </Reveal>
           ))}
         </Grid>
       )}

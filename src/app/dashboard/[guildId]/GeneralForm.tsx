@@ -1,14 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
-import {
-  Flex,
-  Text,
-  Input,
-  Select,
-  useToast,
-} from "@once-ui-system/core";
-import { RevealFx } from "@once-ui-system/fx";
+import { Flex, Text, Input, Select, useToast } from "@once-ui-system/core";
 import { useUnsavedChanges } from "@/contexts/UnsavedChangesContext";
 import { updateGeneralSettings } from "./actions";
 

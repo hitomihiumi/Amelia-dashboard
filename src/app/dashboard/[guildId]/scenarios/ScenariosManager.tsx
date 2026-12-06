@@ -22,7 +22,7 @@ import {
   Text,
   useToast,
 } from "@once-ui-system/core";
-import { RevealFx } from "@once-ui-system/fx";
+import { Reveal } from "@/components/layout/Reveal";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createScenarioAction, deleteScenarioAction, updateScenarios } from "./actions";
@@ -149,7 +149,7 @@ export function ScenariosManager({
 
   return (
     <Column gap="16" fillWidth>
-      <RevealFx delay={300} translateY={-0.5} fillWidth>
+      <Reveal index={1} fillWidth>
         <Row
           fillWidth
           vertical="center"
@@ -173,16 +173,16 @@ export function ScenariosManager({
             {t("builder.scenarios.newScenario")}
           </Button>
         </Row>
-      </RevealFx>
+      </Reveal>
 
       {scenarios.length === 0 ? (
-        <RevealFx delay={600} translateY={-0.5} fillWidth>
+        <Reveal index={2} fillWidth>
           <Feedback
             tone="info"
             title={t("builder.scenarios.emptyTitle")}
             description={t("builder.scenarios.emptyText")}
           />
-        </RevealFx>
+        </Reveal>
       ) : (
         <Grid
           fillWidth
@@ -190,14 +190,14 @@ export function ScenariosManager({
           style={{ gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 340px), 1fr))" }}
         >
           {scenarios.map((scenario, idx) => (
-            <RevealFx delay={400 + idx * 100} translateY={-0.5} key={scenario.id} fillWidth>
+            <Reveal index={3 + idx} key={scenario.id} fillWidth>
               <ScenarioCard
                 scenario={scenario}
                 guildId={guildId}
                 onDuplicate={() => duplicateScenario(scenario.id)}
                 onDelete={() => deleteScenario(scenario.id)}
               />
-            </RevealFx>
+            </Reveal>
           ))}
         </Grid>
       )}
@@ -269,7 +269,10 @@ function ScenarioCard({
         ) : (
           <Tag label={triggerTypeLabel(scenario.trigger!.type, t)} tone="accent" />
         )}
-        <Tag label={t("builder.scenarios.stepsCount", { count: scenario.steps.length })} tone="brand" />
+        <Tag
+          label={t("builder.scenarios.stepsCount", { count: scenario.steps.length })}
+          tone="brand"
+        />
         {(scenario.cooldown ?? 0) > 0 && (
           <Tag
             label={t("builder.scenarios.cooldownTag", { seconds: scenario.cooldown ?? 0 })}

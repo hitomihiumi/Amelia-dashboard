@@ -50,7 +50,11 @@ export default async function SendPage({ params }: { params: Promise<{ guildId: 
 
   return (
     <Column gap="24">
-      <PageHeader title={t("send.title")} description={t("send.subtitle")} />
+      <PageHeader
+        eyebrow={t("settings.nav.interactions")}
+        title={t("send.title")}
+        description={t("send.subtitle")}
+      />
 
       {loadError &&
         (loadError === DISCORD_SESSION_EXPIRED_ERROR ? (

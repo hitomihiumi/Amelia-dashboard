@@ -1,15 +1,7 @@
 import React from "react";
 import Link from "next/link";
-import {
-  Button,
-  Column,
-  Grid,
-  Row,
-  Tag,
-  Text,
-  Card,
-} from "@once-ui-system/core";
-import { RevealFx } from "@once-ui-system/fx";
+import { Button, Column, Grid, Row, Tag, Text, Card } from "@once-ui-system/core";
+import { Reveal } from "@/components/layout/Reveal";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { getFormatters, getT } from "@/i18n/server";
@@ -65,16 +57,18 @@ export default async function NewsPage({
   return (
     <Row fillWidth horizontal="center" paddingY="40" paddingX="16">
       <Column maxWidth="l" gap="32">
-        <RevealFx translateY={-0.5}>
+        <Reveal index={0}>
           <Column gap="8">
-            <Text as="h1" textVariant="display-strong-xs">{t("site.news.title")}</Text>
+            <Text as="h1" textVariant="display-strong-xs">
+              {t("site.news.title")}
+            </Text>
             <Text textVariant="body-default-m" onBackground="neutral-medium">
               {t("site.news.subtitle")}
             </Text>
           </Column>
-        </RevealFx>
+        </Reveal>
 
-        <RevealFx delay={300} translateY={-0.5}>
+        <Reveal index={1}>
           <Row gap="8" wrap>
             <Button
               size="s"
@@ -94,19 +88,19 @@ export default async function NewsPage({
               </Button>
             ))}
           </Row>
-        </RevealFx>
+        </Reveal>
 
-        <RevealFx delay={600} translateY={-0.5}>
+        <Reveal index={2}>
           {posts.length === 0 && (
             <Text textVariant="body-default-m" onBackground="neutral-weak">
               {t("site.news.empty")}
             </Text>
           )}
-        </RevealFx>
+        </Reveal>
 
         <Grid columns={3} m={{ columns: 2 }} s={{ columns: 1 }} gap="16" fillWidth>
           {posts.map((post, idx) => (
-            <RevealFx key={post.id} delay={900 + 100 * idx} translateY={-0.5}>
+            <Reveal key={post.id} index={3 + idx}>
               <Card
                 direction="column"
                 fill
@@ -125,7 +119,12 @@ export default async function NewsPage({
                     src={post.coverUrl}
                     alt={post.title}
                     loading="lazy"
-                    style={{ width: "100%", aspectRatio: "16 / 9", objectFit: "cover", borderRadius: "var(--radius-m)" }}
+                    style={{
+                      width: "100%",
+                      aspectRatio: "16 / 9",
+                      objectFit: "cover",
+                      borderRadius: "var(--radius-m)",
+                    }}
                   />
                 )}
                 <Row gap="8" vertical="center" wrap>
@@ -138,18 +137,20 @@ export default async function NewsPage({
                     {format.date(post.publishedAt ?? post.createdAt, { dateStyle: "long" })}
                   </Text>
                 </Row>
-                <Text as="h2" textVariant="heading-strong-s">{post.title}</Text>
+                <Text as="h2" textVariant="heading-strong-s">
+                  {post.title}
+                </Text>
                 {post.summary && (
                   <Text textVariant="body-default-s" onBackground="neutral-weak">
                     {post.summary}
                   </Text>
                 )}
               </Card>
-            </RevealFx>
+            </Reveal>
           ))}
         </Grid>
 
-        <RevealFx delay={1200} translateY={-0.5}>
+        <Reveal index={3 + posts.length}>
           {pages > 1 && (
             <Row fillWidth center gap="8">
               <Button
@@ -173,7 +174,7 @@ export default async function NewsPage({
               </Button>
             </Row>
           )}
-        </RevealFx>
+        </Reveal>
       </Column>
     </Row>
   );

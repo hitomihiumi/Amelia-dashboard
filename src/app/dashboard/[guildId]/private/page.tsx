@@ -44,7 +44,11 @@ export default async function GeneralSettingsPage({
 
   return (
     <Column gap="24">
-      <PageHeader title={t("settings.private.title")} description={t("settings.private.description")} />
+      <PageHeader
+        eyebrow={t("settings.nav.utils")}
+        title={t("settings.private.title")}
+        description={t("settings.private.description")}
+      />
 
       {loadError &&
         (loadError === DISCORD_SESSION_EXPIRED_ERROR ? (
@@ -54,11 +58,7 @@ export default async function GeneralSettingsPage({
             description={t("settings.shared.sessionExpiredText")}
           />
         ) : (
-          <Feedback
-            tone="danger"
-            title={t("settings.shared.errorTitle")}
-            description={loadError}
-          />
+          <Feedback tone="danger" title={t("settings.shared.errorTitle")} description={loadError} />
         ))}
 
       <PrivateForm

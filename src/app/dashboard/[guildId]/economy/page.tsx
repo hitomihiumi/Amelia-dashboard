@@ -17,7 +17,11 @@ export default async function GeneralSettingsPage({
 
   return (
     <Column gap="24">
-      <PageHeader title={t("settings.economy.title")} description={t("settings.economy.description")} />
+      <PageHeader
+        eyebrow={t("settings.nav.engagement")}
+        title={t("settings.economy.title")}
+        description={t("settings.economy.description")}
+      />
 
       <EconomyForm
         guildId={resolvedParams.guildId}

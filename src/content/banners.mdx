@@ -1,0 +1,49 @@
+---
+title: "Server banners"
+updatedAt: "2026-12-06"
+summary: "A server banner with live statistics that the bot redraws on a schedule."
+navLabel: "Banners"
+navIcon: "navBanners"
+---
+
+<Tldr title="In short">
+
+- Design a banner with numbers from your server (members, online, voice, boosts) and the bot sets it as the server banner.
+- The server needs boost level 2 and the bot needs **Manage Server**.
+- The banner is redrawn every 10 minutes at the fastest, because Discord limits how often it can change.
+
+</Tldr>
+
+## Set up
+
+<Steps>
+
+<Step title="Pick a template">
+
+In **Dashboard → Banners** press **New banner** and start from a template: server statistics, most active member, minimal counter or members goal.
+
+</Step>
+
+<Step title="Edit the layers">
+
+A banner is a set of layers: text, shapes, pictures, an avatar and a progress bar. Text is one line. Placeholders such as `{members}` are replaced with the current numbers on every update.
+
+</Step>
+
+<Step title="Choose the update interval and turn it on">
+
+Select how often the bot redraws the banner, choose the banner the server uses and enable the module. **Update now** asks the bot to redraw within a minute.
+
+</Step>
+
+</Steps>
+
+## Good to know
+
+| Situation | What you see |
+| --- | --- |
+| The server is below boost level 2 | A notice with the current level. The banner cannot be set |
+| The bot may not change the banner | An error under the status line. Give it Manage Server |
+| The banner could not be drawn | The last error and the time of the last successful update |
+
+You can keep several banners and switch between them. The one marked **On the server** is used.

@@ -1,12 +1,6 @@
 import React from "react";
-import {
-  Button,
-  Column,
-  Line,
-  Row,
-  Text,
-} from "@once-ui-system/core";
-import { RevealFx } from "@once-ui-system/fx";
+import { Button, Column, Line, Row, Text } from "@once-ui-system/core";
+import { Reveal } from "@/components/layout/Reveal";
 import { CONFIG_DEFAULTS, getGlobalConfig } from "@/lib/admin/config";
 import { getStatusSnapshot } from "@/lib/status/status";
 import { getPublishedPosts } from "@/lib/news/news";
@@ -74,7 +68,7 @@ export default async function Home() {
     <Row fill horizontal="center" paddingY="32" paddingX="16">
       <JsonLd data={STRUCTURED_DATA} />
       <Column maxWidth="l" fill gap="xl">
-        <RevealFx translateY={-0.5}>
+        <Reveal index={0}>
           <Row fill center>
             <Row fillWidth fitHeight>
               <Hero
@@ -84,13 +78,13 @@ export default async function Home() {
               />
             </Row>
           </Row>
-        </RevealFx>
+        </Reveal>
 
-        <RevealFx delay={100} translateY={-0.5}>
+        <Reveal index={1}>
           <Line vert={false} />
-        </RevealFx>
+        </Reveal>
 
-        <RevealFx delay={400} translateY={-0.5}>
+        <Reveal index={2}>
           <Column fill gap="16">
             <Column gap="4" horizontal="center">
               <Text textVariant="label-default-s" onBackground="brand-medium">
@@ -103,23 +97,23 @@ export default async function Home() {
             <LandingStats initialSnapshot={snapshot} />
             <StatusTeaser status={snapshot.overall} />
           </Column>
-        </RevealFx>
+        </Reveal>
 
-        <RevealFx delay={500} translateY={-0.5}>
+        <Reveal index={3}>
           <Line vert={false} />
-        </RevealFx>
+        </Reveal>
 
-        <RevealFx delay={800} translateY={-0.5}>
+        <Reveal index={4}>
           <Features />
-        </RevealFx>
+        </Reveal>
 
-        <RevealFx delay={900} translateY={-0.5}>
+        <Reveal index={5}>
           <Line vert={false} />
-        </RevealFx>
+        </Reveal>
 
-        <RevealFx delay={1200} translateY={-0.5}>
+        <Reveal index={6}>
           <LatestNews posts={news.posts} />
-        </RevealFx>
+        </Reveal>
       </Column>
     </Row>
   );

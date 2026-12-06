@@ -1,5 +1,6 @@
 "use client";
 
+import { ToggleRow } from "@/components/dashboard/ToggleRow";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Column,
@@ -138,7 +139,10 @@ export function AiForm({
         span="full"
         num={1}
         icon="navAi"
-        switcher={<Switch checked={ai.enabled} onCheckedChange={() => update({ enabled: !ai.enabled })} />}
+        premium
+        switcher={
+          <Switch checked={ai.enabled} onCheckedChange={() => update({ enabled: !ai.enabled })} />
+        }
       >
         <Grid
           fillWidth
@@ -256,7 +260,7 @@ export function AiForm({
       >
         <Column gap="16" fillWidth>
           {OPTION_KEYS.map((key) => (
-            <Switch
+            <ToggleRow
               key={key}
               label={t(`ai.memory.${key}`)}
               description={t(`ai.memory.${key}Hint`)}

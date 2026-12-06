@@ -39,7 +39,11 @@ export default async function GeneralSettingsPage({
 
   return (
     <Column gap="24">
-      <PageHeader title={t("settings.commands.title")} description={t("settings.commands.description")} />
+      <PageHeader
+        eyebrow={t("settings.nav.manage")}
+        title={t("settings.commands.title")}
+        description={t("settings.commands.description")}
+      />
 
       {loadError &&
         (loadError === DISCORD_SESSION_EXPIRED_ERROR ? (
@@ -49,11 +53,7 @@ export default async function GeneralSettingsPage({
             description={t("settings.shared.sessionExpiredText")}
           />
         ) : (
-          <Feedback
-            tone="danger"
-            title={t("settings.shared.errorTitle")}
-            description={loadError}
-          />
+          <Feedback tone="danger" title={t("settings.shared.errorTitle")} description={loadError} />
         ))}
 
       <CommandsFrom guildId={resolvedParams.guildId} permissions={settings} guildRoles={roles} />

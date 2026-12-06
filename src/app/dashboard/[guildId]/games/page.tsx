@@ -46,7 +46,11 @@ export default async function GamesSettingsPage({
 
   return (
     <Column gap="24">
-      <PageHeader title={t("games.title")} description={t("games.description")} />
+      <PageHeader
+        eyebrow={t("settings.nav.utils")}
+        title={t("games.title")}
+        description={t("games.description")}
+      />
 
       {loadError &&
         (loadError === DISCORD_SESSION_EXPIRED_ERROR ? (
@@ -56,11 +60,7 @@ export default async function GamesSettingsPage({
             description={t("settings.shared.sessionExpiredText")}
           />
         ) : (
-          <Feedback
-            tone="danger"
-            title={t("settings.shared.errorTitle")}
-            description={loadError}
-          />
+          <Feedback tone="danger" title={t("settings.shared.errorTitle")} description={loadError} />
         ))}
 
       <GamesForm

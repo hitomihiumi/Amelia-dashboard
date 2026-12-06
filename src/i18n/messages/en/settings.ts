@@ -2,7 +2,7 @@ export const settings = {
   shared: {
     noResponse: "No response from server",
     saveFailed: "Cannot save settings",
-    saveSuccess: "Successfully updated settings",
+    saveSuccess: "Settings saved",
     sessionExpiredTitle: "Session expired",
     sessionExpiredText: "Your Discord session has expired. Please log in again.",
     errorTitle: "Error",
@@ -69,8 +69,7 @@ export const settings = {
   },
   general: {
     title: "General settings",
-    description:
-      "Configure the basic settings of your bot, such as the command prefix and the language of its responses.",
+    description: "The command prefix and the language the bot answers in.",
     prefixTitle: "Command Prefix",
     prefixDescription:
       "Set the prefix that users will use to invoke bot commands. This will not affect slash commands.",
@@ -84,10 +83,10 @@ export const settings = {
   },
   levels: {
     title: "Leveling System",
-    description: "Manage experience gain, automated role rewards, and level-up announcements.",
+    description: "Role rewards, level-up messages and the places where XP is not earned.",
     enableTitle: "Enable Module",
     enableDescription: "Toggle the entire leveling and XP system.",
-    saved: "Settings saved successfully",
+    saved: "Settings saved",
     saveFailed: "Save failed",
     rewardsTitle: "Role Rewards",
     rewardsDescription: "Roles automatically granted to users when they reach a specific level.",
@@ -124,8 +123,7 @@ export const settings = {
   },
   economy: {
     title: "General economy settings",
-    description:
-      "Configure the basic settings of your guild's economy, such as the income from commands and currency emoji.",
+    description: "The currency emoji and what each earning command pays.",
     currencyTitle: "Currency emoji",
     currencyDescription:
       "This emoji will be used to represent your currency across the bot, such as in the balance command and shop listings.",
@@ -201,7 +199,7 @@ export const settings = {
     emptyTitle: "The shop is empty",
     emptyHint:
       'Use "Add role" to put the first role up for sale. Members buy it with your server currency.',
-    saved: "Successfully updated shop",
+    saved: "Shop saved",
     alreadyExists: "Role already exists in the shop",
     onSale: "On Sale {dates}",
     price: "PRICE",
@@ -228,7 +226,7 @@ export const settings = {
   },
   private: {
     title: "Private rooms settings",
-    description: "Configure the settings for private voice channels in your server.",
+    description: "Temporary voice rooms that members create by joining one channel.",
     sectionTitle: "Private rooms",
     sectionDescription:
       'Users will be able to create temporary voice channels by joining a designated "Join to Create" channel.',
@@ -304,7 +302,7 @@ export const settings = {
       cases: "Moderation history of a user or of the server.",
       link: "Post the links to the report and appeal forms.",
     },
-    saved: "Permissions updated successfully",
+    saved: "Permissions saved",
     saveFailed: "Update failed",
     items: {
       bot: {

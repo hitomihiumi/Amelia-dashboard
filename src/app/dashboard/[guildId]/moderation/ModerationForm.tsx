@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { ToggleRow } from "@/components/dashboard/ToggleRow";
 import {
   Accordion,
   Button,
@@ -66,12 +67,7 @@ const TOGGLES_GRID: React.CSSProperties = {
 type AutoModeration = GuildSchema["moderation"]["auto_moderation"];
 
 /** What the page tells about a rule next to its switch (the Discord side of it). */
-export type AutoModDisplayState =
-  | "active"
-  | "missing"
-  | "off"
-  | "unknown"
-  | "unavailable";
+export type AutoModDisplayState = "active" | "missing" | "off" | "unknown" | "unavailable";
 
 const STATE_SCHEME = {
   active: "success",
@@ -164,18 +160,13 @@ export function ModerationForm({
     fd.set("settings", JSON.stringify(settings));
     fd.set("auto_moderation", JSON.stringify(autoMod));
 
-    const result: GuildActionState = await updateModerationSettings(
-      guildId,
-      fd,
-    );
+    const result: GuildActionState = await updateModerationSettings(guildId, fd);
 
     if (result?.ok) {
       setBaseline({ settings, autoMod });
       addToast({ message: t("moderation.settings.saved"), variant: "success" });
       // What Discord refused or shortened (a rule of its own, a limit, a missing permission).
-      result.automod?.messages.forEach((message) =>
-        addToast({ message, variant: "warning" }),
-      );
+      result.automod?.messages.forEach((message) => addToast({ message, variant: "warning" }));
       router.refresh();
     } else {
       addToast({
@@ -245,12 +236,7 @@ export function ModerationForm({
           icon="shield"
           num={1}
         >
-          <Grid
-            fillWidth
-            gap="16"
-            className={styles.labels}
-            style={FIELDS_GRID}
-          >
+          <Grid fillWidth gap="16" className={styles.labels} style={FIELDS_GRID}>
             <RoleSelect
               fillWidth
               multiple
@@ -282,22 +268,12 @@ export function ModerationForm({
             />
           </Grid>
 
-          <Row fillWidth gap="12" vertical="center">
-            <Switch
-              checked={settings.dm_notify}
-              onCheckedChange={() =>
-                setSettings((prev) => ({ ...prev, dm_notify: !prev.dm_notify }))
-              }
-            />
-            <Column gap="4">
-              <Text textVariant="label-default-s">
-                {t("moderation.settings.general.dmNotify")}
-              </Text>
-              <Text textVariant="body-default-xs" onBackground="neutral-weak">
-                {t("moderation.settings.general.dmNotifyHint")}
-              </Text>
-            </Column>
-          </Row>
+          <ToggleRow
+            label={t("moderation.settings.general.dmNotify")}
+            description={t("moderation.settings.general.dmNotifyHint")}
+            checked={settings.dm_notify}
+            onCheckedChange={() => setSettings((prev) => ({ ...prev, dm_notify: !prev.dm_notify }))}
+          />
         </Section>
 
         <Section
@@ -326,8 +302,7 @@ export function ModerationForm({
                 fillWidth
                 gap="12"
                 style={{
-                  gridTemplateColumns:
-                    "repeat(auto-fill, minmax(min(100%, 300px), 1fr))",
+                  gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 300px), 1fr))",
                 }}
               >
                 {settings.warn_thresholds.map((rule, index) => (
@@ -354,11 +329,7 @@ export function ModerationForm({
                         tooltip={t("moderation.settings.escalation.removeRule")}
                       />
                     </Row>
-                    <Grid
-                      gap="12"
-                      className={styles.labels}
-                      style={autoFit(120)}
-                    >
+                    <Grid gap="12" className={styles.labels} style={autoFit(120)}>
                       <NumberInput
                         id={`threshold-count-${index}`}
                         label={t("moderation.settings.escalation.warns")}
@@ -426,11 +397,7 @@ export function ModerationForm({
         </Section>
       </Column>
 
-      <Column
-        gap="24"
-        minWidth={0}
-        className={`${styles.stack} ${styles.filters}`}
-      >
+      <Column gap="24" minWidth={0} className={`${styles.stack} ${styles.filters}`}>
         <Column gap="24" minWidth={0} className={styles.stack}>
           <AutoModerationSection
             kind="invite"
@@ -469,18 +436,14 @@ export function ModerationForm({
             num={8}
             icon="text"
             issue={
-              autoMod.keywords.keywords.length === 0 &&
-              autoMod.keywords.regex.length === 0
+              autoMod.keywords.keywords.length === 0 && autoMod.keywords.regex.length === 0
                 ? t("moderation.automod.issues.keywords_empty", {
                     kind: t("moderation.automod.kinds.keywords"),
                   })
                 : null
             }
           >
-            <KeywordsEditors
-              rule={autoMod.keywords}
-              onChange={patchRule("keywords")}
-            />
+            <KeywordsEditors rule={autoMod.keywords} onChange={patchRule("keywords")} />
           </AutoModerationSection>
         </Column>
 
@@ -500,10 +463,7 @@ export function ModerationForm({
                 : null
             }
           >
-            <ProfanityEditors
-              rule={autoMod.profanity}
-              onChange={patchRule("profanity")}
-            />
+            <ProfanityEditors rule={autoMod.profanity} onChange={patchRule("profanity")} />
           </AutoModerationSection>
 
           <AutoModerationSection
@@ -516,10 +476,7 @@ export function ModerationForm({
             num={10}
             icon="megaphone"
           >
-            <MentionSpamEditors
-              rule={autoMod.mention_spam}
-              onChange={patchRule("mention_spam")}
-            />
+            <MentionSpamEditors rule={autoMod.mention_spam} onChange={patchRule("mention_spam")} />
           </AutoModerationSection>
 
           <AutoModerationSection
@@ -584,8 +541,7 @@ function AutoModerationSection({
   const nativeTimeout = appliesTimeoutNatively(kind, rule);
   // Discord wants one action per rule, so a rule without any other action blocks the message.
   const blocks =
-    rule.delete_message ||
-    (!rule.alert_channel && nativeTimeoutSeconds(kind, rule) === null);
+    rule.delete_message || (!rule.alert_channel && nativeTimeoutSeconds(kind, rule) === null);
 
   const alertOptions = [
     {
@@ -614,9 +570,7 @@ function AutoModerationSection({
         <Row gap="12" vertical="center">
           {rule.enabled && state && (
             <Tag tone={STATE_SCHEME[state]} size="s" radius="full">
-              <Text textVariant="label-default-xs">
-                {t(`moderation.automod.state.${state}`)}
-              </Text>
+              <Text textVariant="label-default-xs">{t(`moderation.automod.state.${state}`)}</Text>
             </Tag>
           )}
           <Switch
@@ -644,27 +598,17 @@ function AutoModerationSection({
 
       <Column fillWidth gap="8">
         <Grid fillWidth style={TOGGLES_GRID}>
-          <Row fillWidth gap="12" vertical="center">
-            <Switch
-              checked={rule.delete_message}
-              onCheckedChange={() => update({ delete_message: !rule.delete_message })}
-            />
-            <Text textVariant="label-default-s">
-              {t("moderation.settings.autoMod.deleteMessage")}
-            </Text>
-          </Row>
+          <ToggleRow
+            label={t("moderation.settings.autoMod.deleteMessage")}
+            checked={rule.delete_message}
+            onCheckedChange={() => update({ delete_message: !rule.delete_message })}
+          />
 
-          <Row fillWidth gap="12" vertical="center">
-            <Switch
-              checked={rule.moderation_immune}
-              onCheckedChange={() =>
-                update({ moderation_immune: !rule.moderation_immune })
-              }
-            />
-            <Text textVariant="label-default-s">
-              {t("moderation.settings.autoMod.moderatorsExempt")}
-            </Text>
-          </Row>
+          <ToggleRow
+            label={t("moderation.settings.autoMod.moderatorsExempt")}
+            checked={rule.moderation_immune}
+            onCheckedChange={() => update({ moderation_immune: !rule.moderation_immune })}
+          />
         </Grid>
 
         <Text textVariant="body-default-xs" onBackground="neutral-weak">
@@ -672,12 +616,7 @@ function AutoModerationSection({
         </Text>
       </Column>
 
-      <Grid
-        fillWidth
-        gap="16"
-        className={styles.labels}
-        style={FIELDS_GRID}
-      >
+      <Grid fillWidth gap="16" className={styles.labels} style={FIELDS_GRID}>
         <Input
           id={`${kind}-block-message`}
           label={t("moderation.settings.autoMod.blockMessage")}
@@ -701,19 +640,12 @@ function AutoModerationSection({
           options={alertOptions}
           placeholder={t("moderation.settings.autoMod.alertNone")}
           selectedChannel={rule.alert_channel ?? ""}
-          setSelectedChannel={(value) =>
-            update({ alert_channel: (value as string) || null })
-          }
+          setSelectedChannel={(value) => update({ alert_channel: (value as string) || null })}
           description={t("moderation.settings.autoMod.alertChannelHint")}
         />
       </Grid>
 
-      <Grid
-        fillWidth
-        gap="16"
-        className={styles.labels}
-        style={FIELDS_GRID}
-      >
+      <Grid fillWidth gap="16" className={styles.labels} style={FIELDS_GRID}>
         <ChannelSelect
           fillWidth
           multiple
@@ -721,9 +653,7 @@ function AutoModerationSection({
           label={t("moderation.settings.autoMod.ignoredChannels")}
           options={channelOptions}
           selectedChannel={rule.ignore_channels}
-          setSelectedChannel={(value) =>
-            update({ ignore_channels: value as string[] })
-          }
+          setSelectedChannel={(value) => update({ ignore_channels: value as string[] })}
         />
 
         <RoleSelect
@@ -733,9 +663,7 @@ function AutoModerationSection({
           label={t("moderation.settings.autoMod.ignoredRoles")}
           options={roleOptions}
           selectedRole={rule.ignore_roles}
-          setSelectedRole={(value) =>
-            update({ ignore_roles: value as string[] })
-          }
+          setSelectedRole={(value) => update({ ignore_roles: value as string[] })}
         />
       </Grid>
 
@@ -743,9 +671,7 @@ function AutoModerationSection({
 
       <Column fillWidth gap="12">
         <Column fillWidth gap="4">
-          <Text textVariant="label-default-s">
-            {t("moderation.settings.autoMod.punishment")}
-          </Text>
+          <Text textVariant="label-default-s">{t("moderation.settings.autoMod.punishment")}</Text>
           <Text textVariant="body-default-xs" onBackground="neutral-weak">
             {t(
               nativeTimeout
@@ -767,12 +693,7 @@ function AutoModerationSection({
             })
           }
         />
-        <Grid
-          fillWidth
-          gap="16"
-          className={styles.labels}
-          style={FIELDS_GRID}
-        >
+        <Grid fillWidth gap="16" className={styles.labels} style={FIELDS_GRID}>
           <NumberInput
             id={`${kind}-punishment-time`}
             label={t("moderation.settings.autoMod.duration")}
@@ -816,12 +737,7 @@ function ValueChips({
   if (items.length === 0) return null;
 
   return (
-    <Row
-      fillWidth
-      gap="8"
-      wrap
-      style={{ maxHeight: 220, overflowY: "auto" }}
-    >
+    <Row fillWidth gap="8" wrap style={{ maxHeight: 220, overflowY: "auto" }}>
       {items.map((item) => (
         <Row
           key={item}
@@ -1025,9 +941,7 @@ function ProfanityEditors({
   return (
     <Column fillWidth gap="24">
       <Column fillWidth gap="12">
-        <Text textVariant="label-default-s">
-          {t("moderation.settings.profanity.presets")}
-        </Text>
+        <Text textVariant="label-default-s">{t("moderation.settings.profanity.presets")}</Text>
         <Grid fillWidth style={TOGGLES_GRID}>
           {PRESETS.map((preset) => (
             <Checkbox
@@ -1035,9 +949,7 @@ function ProfanityEditors({
               checked={rule.presets.includes(preset)}
               onCheckedChange={() => toggle(preset)}
               label={t(`moderation.settings.profanity.preset.${preset}.title`)}
-              description={t(
-                `moderation.settings.profanity.preset.${preset}.description`,
-              )}
+              description={t(`moderation.settings.profanity.preset.${preset}.description`)}
             />
           ))}
         </Grid>
@@ -1094,20 +1006,12 @@ function MentionSpamEditors({
         </Text>
       </Column>
 
-      <Row fillWidth gap="12" vertical="center">
-        <Switch
-          checked={rule.raid_protection}
-          onCheckedChange={() => onChange({ raid_protection: !rule.raid_protection })}
-        />
-        <Column gap="4">
-          <Text textVariant="label-default-s">
-            {t("moderation.settings.mention_spam.raidProtection")}
-          </Text>
-          <Text textVariant="body-default-xs" onBackground="neutral-weak">
-            {t("moderation.settings.mention_spam.raidProtectionHint")}
-          </Text>
-        </Column>
-      </Row>
+      <ToggleRow
+        label={t("moderation.settings.mention_spam.raidProtection")}
+        description={t("moderation.settings.mention_spam.raidProtectionHint")}
+        checked={rule.raid_protection}
+        onCheckedChange={() => onChange({ raid_protection: !rule.raid_protection })}
+      />
     </Column>
   );
 }
@@ -1122,9 +1026,7 @@ const PATTERN_EXAMPLES = [
 
 /** Discord allow-list entries the patterns expand to (each pattern costs two to four). */
 function allowEntries(patterns: string[]): number {
-  const words = patterns.flatMap(
-    (pattern) => linkPatternToAllowWords(pattern) ?? [],
-  );
+  const words = patterns.flatMap((pattern) => linkPatternToAllowWords(pattern) ?? []);
   return new Set(words).size;
 }
 
@@ -1218,11 +1120,7 @@ function LinkWhitelist({
             }}
           />
         </Column>
-        <Button
-          variant="secondary"
-          onClick={addPattern}
-          disabled={!trimmed || Boolean(draftError)}
-        >
+        <Button variant="secondary" onClick={addPattern} disabled={!trimmed || Boolean(draftError)}>
           {t("moderation.settings.whitelist.add")}
         </Button>
       </Row>
@@ -1246,9 +1144,7 @@ function LinkWhitelist({
       <ValueChips
         items={patterns}
         highlight={probeMatch}
-        onRemove={(pattern) =>
-          onChange(patterns.filter((entry) => entry !== pattern))
-        }
+        onRemove={(pattern) => onChange(patterns.filter((entry) => entry !== pattern))}
       />
 
       <Input
