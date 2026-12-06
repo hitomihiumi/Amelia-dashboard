@@ -284,8 +284,10 @@ export const settings = {
     deniedCount: "Denied: {count}",
     commandCount: "{count, plural, one {# command} other {# commands}}",
     changedCount: "{count, plural, one {# changed} other {# changed}}",
+    syncFailed:
+      "Saved, but the commands on the server could not be updated: the bot applies the new permissions the next time it starts.",
     perCommandHint:
-      "Each moderation command has its own settings. By default a command needs the Discord permission that matches what it does: /purge — Manage Messages, /ban and /unban — Ban Members, /kick — Kick Members, /slowmode — Manage Channels, the rest — Moderate Members. Discord itself also hides a command from members without its default permission: to let them in with a lower requirement, open the command to them in Server Settings → Integrations as well.",
+      "Each moderation command has its own settings. By default a command needs the Discord permission that matches what it does: /purge — Manage Messages, /ban and /unban — Ban Members, /kick — Kick Members, /slowmode — Manage Channels, the rest — Moderate Members. The bot applies the required permission to the command on your server: Discord shows it only to members who hold it.",
     mod: {
       warn: "Warn a member.",
       unwarn: "Revoke an active case by its number.",

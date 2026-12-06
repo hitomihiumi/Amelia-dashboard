@@ -302,6 +302,7 @@ export function CommandsFrom({
     if (result.ok) {
       setBaseline(perms);
       addToast({ message: t("settings.commands.saved"), variant: "success" });
+      if (result.warning) addToast({ message: result.warning, variant: "danger" });
       router.refresh();
     } else {
       addToast({ message: result.error || t("settings.commands.saveFailed"), variant: "danger" });
