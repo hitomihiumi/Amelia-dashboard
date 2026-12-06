@@ -8,7 +8,7 @@ import styles from "@/components/layout/AppSidebar.module.scss";
 interface AdminSidebarProps {
   adminName: string;
   /** Live counters shown next to the entries that need attention. */
-  counts: { drafts: number; openIncidents: number };
+  counts: { drafts: number; openIncidents: number; scraperQueue: number };
 }
 
 export function AdminSidebar({ adminName, counts }: AdminSidebarProps) {
@@ -38,6 +38,12 @@ export function AdminSidebar({ adminName, counts }: AdminSidebarProps) {
       label: t("admin.nav.bot"),
       items: [
         { href: "/admin/servers", icon: "navServers", label: t("admin.nav.servers") },
+        {
+          href: "/admin/scrapers",
+          icon: "navScrapers",
+          label: t("admin.nav.scrapers"),
+          badge: counts.scraperQueue,
+        },
         { href: "/admin/logs", icon: "navLogs", label: t("admin.nav.logs") },
       ],
     },

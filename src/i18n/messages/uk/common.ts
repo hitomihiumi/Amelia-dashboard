@@ -49,6 +49,7 @@ export const common: Dict<typeof en> = {
     docs: "Документація",
     news: "Новини",
     status: "Статус",
+    scrapers: "Перевірка на self-bot",
     terms: "Умови користування",
     privacy: "Політика конфіденційності",
     dashboard: "Панель керування",

@@ -1,0 +1,63 @@
+@use "../styles/breakpoints.scss" as breakpoints;
+
+.scale {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--static-space-8);
+
+  @include breakpoints.phone {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--static-space-16);
+  }
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--static-space-8);
+  text-align: center;
+
+  --tone: var(--neutral-alpha-medium);
+
+  &.clear {
+    --tone: var(--success-solid-strong);
+  }
+  &.watch {
+    --tone: var(--warning-solid-strong);
+  }
+  &.high {
+    --tone: var(--danger-solid-medium);
+  }
+  &.confirmed {
+    --tone: var(--danger-solid-strong);
+  }
+}
+
+.bar {
+  display: block;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--neutral-alpha-weak);
+}
+
+.reached .bar {
+  background: var(--tone);
+  opacity: 0.45;
+}
+
+.current .bar {
+  opacity: 1;
+  box-shadow: 0 0 0 3px var(--neutral-alpha-weak);
+}
+
+.reason {
+  display: flex;
+  flex-direction: column;
+  gap: var(--static-space-4);
+  padding: var(--static-space-12) 0;
+  border-top: 1px solid var(--neutral-alpha-weak);
+
+  &:first-child {
+    border-top: none;
+  }
+}

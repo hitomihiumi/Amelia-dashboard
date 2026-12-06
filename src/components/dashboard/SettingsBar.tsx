@@ -47,6 +47,11 @@ const NAV: NavGroup[] = [
       { path: "/moderation/queue", icon: "navQueue", label: "settings.nav.moderationQueue" },
       { path: "/moderation/cases", icon: "navCases", label: "settings.nav.moderationCases" },
       { path: "/moderation/audit", icon: "navAudit", label: "settings.nav.moderationAudit" },
+      {
+        path: "/moderation/scrapers",
+        icon: "navScrapers",
+        label: "settings.nav.moderationScrapers",
+      },
     ],
   },
   {

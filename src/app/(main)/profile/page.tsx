@@ -9,6 +9,8 @@ import { getFormatters, getT } from "@/i18n/server";
 import { authOptions } from "@/lib/auth";
 import { type ProfileGuild, getProfileGuilds, summarize } from "@/lib/profile/data";
 import { formatDuration } from "@/lib/profile/format";
+import { LinkCard } from "@/components/profile/overview/LinkCard";
+import { getStandingLevel } from "@/lib/antiScraper/public";
 
 export default async function ProfileOverviewPage() {
   const t = await getT();
@@ -40,6 +42,7 @@ export default async function ProfileOverviewPage() {
   }
 
   const totals = summarize(guilds);
+  const standing = await getStandingLevel(user.id).catch(() => null);
 
   return (
     <>
@@ -51,6 +54,18 @@ export default async function ProfileOverviewPage() {
           frame={user.avatarDecoration ? `${user.avatarDecoration}?size=96` : null}
         />
       </RevealFx>
+
+      {standing && (
+        <RevealFx delay={600} translateY={-0.5}>
+          <LinkCard
+            href="/profile/standing"
+            icon="shield"
+            title={t("scrapers.standing.card")}
+            description={t("scrapers.standing.cardText")}
+            note={t(`scrapers.levels.${standing}`)}
+          />
+        </RevealFx>
+      )}
 
       {loadError === "session" && (
         <RevealFx delay={900} translateY={-0.5}>
