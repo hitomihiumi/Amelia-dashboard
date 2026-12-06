@@ -10,16 +10,6 @@ export const site: Dict<typeof en> = {
       text: "Бот для Discord: модерация, экономика, уровни и собственные сообщения.",
       getStarted: "Начать",
       inviteBot: "Пригласить бота",
-      demo: {
-        channel: "общий",
-        dailyUser: "Мира",
-        dailyTitle: "Ежедневная награда",
-        dailyText: "Вы получили 800 монет. Приходите через 24 часа.",
-        rankUser: "Дэн",
-        rankTitle: "Уровень 7",
-        rankText: "1240 / 1485 опыта до уровня 8",
-        bot: "APP",
-      },
     },
     stats: {
       eyebrow: "В ЦИФРАХ",

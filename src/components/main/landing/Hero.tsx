@@ -1,11 +1,10 @@
 "use client";
 
-import { Background, Button, Column, Row, Text } from "@once-ui-system/core";
+import { Background, Button, Column, Media, Row, Text } from "@once-ui-system/core";
 import { BlobFx, TypeFx } from "@once-ui-system/fx";
 import { signIn, useSession } from "next-auth/react";
 import { openDiscordOAuthPopup } from "@/lib/discord/popup-signin";
 import { useT } from "@/i18n/client";
-import { DemoChat } from "./DemoChat";
 
 export function Hero({
   tagline,
@@ -75,7 +74,11 @@ export function Hero({
           </Button>
         </Row>
       </Column>
-      <DemoChat />
+      <Column fill height="12rem" width="12rem" s={{ hide: true }}>
+        <Row fill padding="2" radius="full" border="brand-medium" borderWidth="2">
+          <Media fill src="/images/avatar.jpg" radius="full" alt="Amelia" />
+        </Row>
+      </Column>
     </Row>
   );
 }

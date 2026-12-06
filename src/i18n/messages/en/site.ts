@@ -7,16 +7,6 @@ export const site = {
       text: "A Discord bot for moderation, economy, levels and custom messages.",
       getStarted: "Get Started",
       inviteBot: "Invite Bot",
-      demo: {
-        channel: "general",
-        dailyUser: "Mira",
-        dailyTitle: "Daily reward",
-        dailyText: "You got 800 coins. Come back in 24 hours.",
-        rankUser: "Dan",
-        rankTitle: "Level 7",
-        rankText: "1240 / 1485 XP to level 8",
-        bot: "APP",
-      },
     },
     stats: {
       eyebrow: "IN NUMBERS",
