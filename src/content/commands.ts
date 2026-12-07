@@ -8,6 +8,22 @@ export interface CommandInfo {
   options: string[];
 }
 
+/**
+ * Categories whose commands are registered as top-level slash commands (`/ban`) instead of
+ * sub-commands of the category (`/eco work`). Mirrors `standalone` in the bot's manifests.
+ */
+const STANDALONE: CommandCategory[] = ["mod", "root"];
+
+/** What a member types in Discord: `/ban` for standalone commands, `/eco work` for the rest. */
+export function commandPath(c: Pick<CommandInfo, "category" | "name">): string {
+  return STANDALONE.includes(c.category) ? `/${c.name}` : `/${c.category} ${c.name}`;
+}
+
+/** The part shared by every command of a category, e.g. `/eco`; `null` for standalone ones. */
+export function groupPrefix(category: CommandCategory): string | null {
+  return STANDALONE.includes(category) ? null : `/${category}`;
+}
+
 export const COMMANDS: CommandInfo[] = [
   { category: "ai", name: "ask", description: { en: "Ask Amelia something.", ru: "Задать вопрос Амелии.", uk: "Поставити запитання Амелії." }, options: ["message", "image", "file"] },
   { category: "ai", name: "memory", description: { en: "See what Amelia remembers about you, and make her forget it.", ru: "Посмотреть, что Амелия помнит о тебе, и заставить её это забыть.", uk: "Подивитися, що Амелія пам'ятає про тебе, і змусити її це забути." }, options: [] },
