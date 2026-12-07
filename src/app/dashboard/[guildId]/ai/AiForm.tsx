@@ -8,9 +8,7 @@ import {
   Grid,
   NumberInput,
   Row,
-  SegmentedControl,
   Text,
-  Textarea,
   useToast,
   Switch,
 } from "@once-ui-system/core";
@@ -18,12 +16,15 @@ import { useRouter } from "next/navigation";
 import { useUnsavedChanges } from "@/contexts/UnsavedChangesContext";
 import { ChannelSelect } from "@/components/dashboard/discord/ChannelSelect";
 import { ChannelPill } from "@/components/dashboard/discord/ChannelPill";
+import { RolePill } from "@/components/dashboard/discord/RolePill";
+import { RoleSelect } from "@/components/dashboard/discord/RoleSelect";
+import type { DiscordRole } from "@/lib/discord/role-style";
 import { Section } from "@/components/dashboard/Section";
 import { SectionGrid } from "@/components/layout/SectionGrid";
 import type { ChannelPickOption } from "@/lib/discord/channel-type";
 import type { GuildActionState } from "@/types/dashboard";
-import type { AiLimits, AiModelChoice, AiOptions, AiSettings } from "@/lib/db/types";
-import { AI_MODEL_CHOICES, AI_PERSONA_MAX_LENGTH, limitBounds } from "@/lib/db/types";
+import type { AiLimits, AiOptions, AiSettings } from "@/lib/db/types";
+import { limitBounds } from "@/lib/db/types";
 import { useT } from "@/i18n/client";
 import { clearAiMemories, updateAiSettings } from "./actions";
 import { ConfirmIconButton } from "@/components/dashboard/ConfirmIconButton";
@@ -35,18 +36,21 @@ const OPTION_KEYS = [
   "images",
   "code",
   "actions",
+  "moods",
 ] as const satisfies (keyof AiOptions)[];
 
 export function AiForm({
   guildId,
   defaultSettings,
   textChannels,
+  roles,
   caps,
   memoryCount,
 }: {
   guildId: string;
   defaultSettings: AiSettings;
   textChannels: ChannelPickOption[];
+  roles: DiscordRole[];
   /** Highest limits the bot's administrators let a server set. */
   caps: AiLimits;
   /** Notes the AI keeps about members of the server. */
@@ -74,6 +78,15 @@ export function AiForm({
         value: channel.id,
       })),
     [textChannels],
+  );
+
+  const roleOptions = useMemo(
+    () =>
+      roles.map((role) => ({
+        label: <RolePill roleColor={role.color} label={role.name} />,
+        value: role.id,
+      })),
+    [roles],
   );
 
   const handleSave = useCallback(async () => {
@@ -192,23 +205,36 @@ export function AiForm({
       </Section>
 
       <Section
-        title={t("ai.model.title")}
-        description={t("ai.model.description")}
+        title={t("ai.roles.title")}
+        description={t("ai.roles.description")}
         num={2}
         icon="navAi"
       >
-        <SegmentedControl
-          fillWidth
-          value={ai.model}
-          onValueChange={(value) => update({ model: value as AiModelChoice })}
-          buttons={AI_MODEL_CHOICES.map((choice) => ({
-            label: t(`ai.model.options.${choice}`),
-            value: choice,
-          }))}
-        />
-        <Text textVariant="body-default-s" onBackground="neutral-weak">
-          {t(`ai.model.hints.${ai.model}`)}
-        </Text>
+        <Column gap="16" fillWidth>
+          <RoleSelect
+            fillWidth
+            multiple
+            id="ai-roles-allow"
+            label={t("ai.roles.allow")}
+            description={t("ai.roles.allowHint")}
+            options={roleOptions}
+            selectedRole={ai.roles_allow}
+            setSelectedRole={(value) => update({ roles_allow: value as string[] })}
+          />
+          <RoleSelect
+            fillWidth
+            multiple
+            id="ai-roles-deny"
+            label={t("ai.roles.deny")}
+            description={t("ai.roles.denyHint")}
+            options={roleOptions}
+            selectedRole={ai.roles_deny}
+            setSelectedRole={(value) => update({ roles_deny: value as string[] })}
+          />
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
+            {t("ai.roles.note")}
+          </Text>
+        </Column>
       </Section>
 
       <Section
@@ -281,32 +307,6 @@ export function AiForm({
                 onConfirm={handleClearMemories}
               />
             )}
-          </Row>
-        </Column>
-      </Section>
-
-      <Section
-        title={t("ai.persona.title")}
-        description={t("ai.persona.description")}
-        span="full"
-        num={5}
-        icon="navAi"
-      >
-        <Column gap="12" fillWidth>
-          <Textarea
-            id="ai-persona"
-            label={t("ai.persona.label")}
-            placeholder={t("ai.persona.placeholder")}
-            lines={6}
-            maxLength={AI_PERSONA_MAX_LENGTH}
-            characterCount
-            value={ai.persona ?? ""}
-            onChange={(e) => update({ persona: e.target.value || null })}
-          />
-          <Row fillWidth>
-            <Text textVariant="body-default-s" onBackground="neutral-weak">
-              {t("ai.persona.hint")}
-            </Text>
           </Row>
         </Column>
       </Section>

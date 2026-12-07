@@ -1,18 +1,16 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { Column, Feedback, Grid, NumberInput, Text, useToast } from "@once-ui-system/core";
+import { Feedback, Grid, NumberInput, useToast } from "@once-ui-system/core";
 import { useRouter } from "next/navigation";
 import { useUnsavedChanges } from "@/contexts/UnsavedChangesContext";
 import { Section } from "@/components/dashboard/Section";
 import { SectionGrid } from "@/components/layout/SectionGrid";
 import {
   AI_CAP_BOUNDS,
-  AI_MODEL_KEYS,
   AI_QUOTA_BOUNDS,
   type AiGlobalConfig,
   type AiLimits,
-  type AiModelKey,
   type AiModelQuota,
 } from "@/lib/db/types";
 import { useT } from "@/i18n/client";
@@ -25,7 +23,7 @@ const outOfRange = (value: number, min: number, max: number) =>
   !Number.isInteger(value) || value < min || value > max;
 
 /**
- * Quota of the API key per model and ceilings for the servers' own limits. Dirty state, save and
+ * Quota of the API key and ceilings for the servers' own limits. Dirty state, save and
  * cancel go through the admin layout's unsaved-changes bar, like the site settings page.
  */
 export function AiLimitsForm({ config }: { config: AiGlobalConfig }) {
@@ -48,14 +46,8 @@ export function AiLimitsForm({ config }: { config: AiGlobalConfig }) {
 
   const invalid = useMemo(
     () =>
-      AI_MODEL_KEYS.some((model) =>
-        QUOTA_FIELDS.some((field) =>
-          outOfRange(
-            state.quota[model][field],
-            AI_QUOTA_BOUNDS[field].min,
-            AI_QUOTA_BOUNDS[field].max,
-          ),
-        ),
+      QUOTA_FIELDS.some((field) =>
+        outOfRange(state.quota[field], AI_QUOTA_BOUNDS[field].min, AI_QUOTA_BOUNDS[field].max),
       ) ||
       CAP_FIELDS.some((field) =>
         outOfRange(state.caps[field], AI_CAP_BOUNDS[field].min, AI_CAP_BOUNDS[field].max),
@@ -97,13 +89,10 @@ export function AiLimitsForm({ config }: { config: AiGlobalConfig }) {
   // Leaving the page must not leave the bar behind.
   useEffect(() => () => setIsDirty(false), [setIsDirty]);
 
-  const setQuota = (model: AiModelKey, field: keyof AiModelQuota, value: number) => {
+  const setQuota = (field: keyof AiModelQuota, value: number) => {
     setState((prev) => ({
       ...prev,
-      quota: {
-        ...prev.quota,
-        [model]: { ...prev.quota[model], [field]: Number(value) || 0 },
-      },
+      quota: { ...prev.quota, [field]: Number(value) || 0 },
     }));
   };
 
@@ -127,32 +116,27 @@ export function AiLimitsForm({ config }: { config: AiGlobalConfig }) {
           fillWidth
           gap="24"
           style={{
-            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
             alignItems: "start",
           }}
         >
-          {AI_MODEL_KEYS.map((model) => (
-            <Column key={model} gap="16" minWidth={0}>
-              <Text textVariant="heading-strong-s">{t(`adminAi.models.${model}`)}</Text>
-              {QUOTA_FIELDS.map((field) => {
-                const { min, max } = AI_QUOTA_BOUNDS[field];
-                const bad = outOfRange(state.quota[model][field], min, max);
-                return (
-                  <NumberInput
-                    key={field}
-                    id={`ai-quota-${model}-${field}`}
-                    label={t(`adminAi.quota.${field}`)}
-                    value={state.quota[model][field]}
-                    min={min}
-                    max={max}
-                    error={bad}
-                    errorMessage={bad ? t("adminAi.range", { min, max }) : undefined}
-                    onValueChange={(value: number) => setQuota(model, field, value)}
-                  />
-                );
-              })}
-            </Column>
-          ))}
+          {QUOTA_FIELDS.map((field) => {
+            const { min, max } = AI_QUOTA_BOUNDS[field];
+            const bad = outOfRange(state.quota[field], min, max);
+            return (
+              <NumberInput
+                key={field}
+                id={`ai-quota-${field}`}
+                label={t(`adminAi.quota.${field}`)}
+                value={state.quota[field]}
+                min={min}
+                max={max}
+                error={bad}
+                errorMessage={bad ? t("adminAi.range", { min, max }) : undefined}
+                onValueChange={(value: number) => setQuota(field, value)}
+              />
+            );
+          })}
         </Grid>
         <Feedback
           tone="info"

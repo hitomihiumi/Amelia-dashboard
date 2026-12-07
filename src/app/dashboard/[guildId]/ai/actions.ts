@@ -6,12 +6,7 @@ import { prisma } from "@/lib/db/db";
 import { requireGuildAdmin } from "@/app/dashboard/[guildId]/actions";
 import type { GuildActionState } from "@/types/dashboard";
 import type { AiGlobalConfig, AiLimits, AiSettings } from "@/lib/db/types";
-import {
-  AI_MODEL_CHOICES,
-  AI_PERSONA_MAX_LENGTH,
-  isPremiumActive,
-  limitBounds,
-} from "@/lib/db/types";
+import { AI_MAX_ROLES, isPremiumActive, limitBounds } from "@/lib/db/types";
 import { getAiGlobalConfig } from "@/lib/admin/ai";
 import { getT } from "@/i18n/server";
 import type { Translator } from "@/i18n/translate";
@@ -19,7 +14,7 @@ import type { Translator } from "@/i18n/translate";
 const SNOWFLAKE = /^\d{17,20}$/;
 const MAX_CHANNELS = 25;
 
-/** AI chat settings: switch, chat and ignored channels, model, personality text, limits, memory. */
+/** AI chat settings: switch, chat and ignored channels, roles, limits, memory and the other switches. */
 export async function updateAiSettings(
   guildId: string,
   formData: FormData,
@@ -45,14 +40,12 @@ export async function updateAiSettings(
     const error = validateAi(ai, (await getAiGlobalConfig()).caps, t);
     if (error) return { ok: false, error };
 
-    const persona = ai.persona?.trim() ? ai.persona.trim() : null;
-
     await guild.setMany([
       ["ai.enabled", ai.enabled],
       ["ai.channels", ai.channels],
       ["ai.ignore_channels", ai.ignore_channels],
-      ["ai.model", ai.model],
-      ["ai.persona", persona],
+      ["ai.roles_allow", ai.roles_allow],
+      ["ai.roles_deny", ai.roles_deny],
       [
         "ai.limits",
         {
@@ -69,6 +62,7 @@ export async function updateAiSettings(
           images: ai.options.images,
           code: ai.options.code,
           actions: ai.options.actions,
+          moods: ai.options.moods,
         },
       ],
     ]);
@@ -86,8 +80,6 @@ export async function updateAiSettings(
 function validateAi(ai: AiSettings, caps: AiGlobalConfig["caps"], t: Translator): string | null {
   if (typeof ai?.enabled !== "boolean") return t("ai.errors.invalid");
 
-  if (!AI_MODEL_CHOICES.includes(ai.model)) return t("ai.errors.model");
-
   for (const list of [ai.channels, ai.ignore_channels]) {
     if (!Array.isArray(list) || list.length > MAX_CHANNELS) {
       return t("ai.errors.channelsLimit", { max: MAX_CHANNELS });
@@ -97,13 +89,17 @@ function validateAi(ai: AiSettings, caps: AiGlobalConfig["caps"], t: Translator)
     }
   }
 
-  if (ai.persona !== null && typeof ai.persona !== "string") return t("ai.errors.invalid");
-  if ((ai.persona?.length ?? 0) > AI_PERSONA_MAX_LENGTH) {
-    return t("ai.errors.personaLength", { max: AI_PERSONA_MAX_LENGTH });
+  for (const list of [ai.roles_allow, ai.roles_deny]) {
+    if (!Array.isArray(list) || list.length > AI_MAX_ROLES) {
+      return t("ai.errors.rolesLimit", { max: AI_MAX_ROLES });
+    }
+    if (list.some((entry) => !SNOWFLAKE.test(String(entry)))) {
+      return t("ai.errors.rolesInvalid");
+    }
   }
 
   const options = ai.options as unknown as Record<string, unknown> | undefined;
-  for (const key of ["short_term", "long_term", "images", "code", "actions"]) {
+  for (const key of ["short_term", "long_term", "images", "code", "actions", "moods"]) {
     if (typeof options?.[key] !== "boolean") return t("ai.errors.invalid");
   }
 

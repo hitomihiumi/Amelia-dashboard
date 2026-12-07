@@ -1,7 +1,7 @@
 ---
 title: "AI chat"
-updatedAt: "2026-12-06"
-summary: "Let Amelia talk with your members: where she answers, limits, memory and personality."
+updatedAt: "2026-12-08"
+summary: "Let Amelia talk with your members: where she answers, who may talk to her, limits, memory and moods."
 navLabel: "AI chat"
 navIcon: "navAi"
 ---
@@ -16,7 +16,7 @@ navIcon: "navAi"
 
 <Feedback tone="warning" title="Privacy">
 
-Messages addressed to Amelia and the pictures attached to them are sent to Google's Gemini API to write the answer, together with the notes she keeps about the people in the conversation. Keep the AI off if your community should not use it.
+Messages addressed to Amelia and the pictures attached to them are sent to the OpenAI API to write the answer, together with the notes she keeps about the people in the conversation. Keep the AI off if your community should not use it.
 
 </Feedback>
 
@@ -28,7 +28,6 @@ Open **Dashboard → AI chat** (the section is locked until the server has premi
 | --- | --- |
 | Chat channels | Amelia answers every message there, except talk between other members |
 | Ignored channels | She never answers there, even when mentioned |
-| Model | **Automatic** tries Gemma 4 31B first and falls back to 26B when the quota is out. 31B gives smarter answers, 26B is faster and lighter on the quota |
 | Messages per member per minute and per day | Personal limits. The counters reset every minute and every day at 00:00 UTC |
 | Messages per server per day | A limit for the whole server |
 | Short-term memory | Remembers the last exchanges of a channel for 30 minutes |
@@ -36,7 +35,9 @@ Open **Dashboard → AI chat** (the section is locked until the server has premi
 | Pictures | She looks at attached images (PNG, JPEG, WebP), up to 3 per message |
 | Code files | She reads attached code and text files (up to 3, 200 KB each) to explain or review them. Obvious secrets are blanked out before anything is sent |
 | Actions for administrators | When an administrator asks in chat, she can prepare a change to the bot's settings, moderation or custom components. She only prepares it: nothing happens until the administrator presses **Apply** under her message |
-| Personality | Extra instructions added to Amelia's own character. The safety rules cannot be turned off |
+| Roles that may talk to her | If you pick roles, only members with one of them can talk to the AI. Leave empty to let everyone |
+| Roles that may not | Members with one of these roles never get an answer. This wins over the list above. Server administrators are never limited |
+| Moods | Amelia can take offence at members who are rude to her and stop answering them for a while. See below |
 
 The bot also has a global limit shared by all servers, so answers can pause when many communities talk to her at once.
 
@@ -44,7 +45,16 @@ The bot also has a global limit shared by all servers, so answers can pause when
 
 | Command | What it does |
 | --- | --- |
-| `/ai ask` | Asks a question, with an optional picture or file. Works in any channel that is not ignored |
-| `/ai memory` | Shows what Amelia remembers about you and lets you delete it |
-| `/ai reset` | Makes her forget the recent conversation in the channel |
-| `/ai usage` | Shows how much of your limits you have used |
+| `/ask` | Asks a question, with an optional picture or file. Works in any channel that is not ignored |
+| `/memory` | Shows what Amelia remembers about you and lets you delete it |
+| `/reset` | Makes her forget the recent conversation in the channel. With `user`, a moderator makes her stop being cross with that member on this server |
+| `/usage` | Shows how much of your limits you have used |
+
+## Moods
+
+Amelia is one character on every server, and she has feelings. Swearing, teasing and disagreement do not bother her, but when a member is clearly rude to her she gets **hurt**: short, cold answers, and she waits for an apology. If they go on she warns them, and then stops answering them for a while. A sincere apology makes her warm up again.
+
+- A member who gets ignored on several servers is ignored on **every** server for three days, and one who repeats it is **blacklisted**: the bot never answers them anywhere, whatever the server settings say. Only the bot's administrators can lift that, the administrators of a server cannot.
+- Administrators and moderators are not exempt. Managing the bot does not need the chat: settings, commands and this dashboard keep working.
+- Turn **Moods** off if you do not want this on your server. She then answers everyone the same way. The blacklist still applies.
+- A moderator can make her forgive a member on the server with `/reset user:@member`. The bot keeps a short history of who was ignored and where, never why or what was said.

@@ -52,3 +52,48 @@ export async function listPremiumGuilds(): Promise<PremiumGuildRow[]> {
     active: isPremiumActive({ enabled: true, until: row.premiumUntil }),
   }));
 }
+
+export interface BlacklistRow {
+  userId: string;
+  /** ISO date. */
+  createdAt: string;
+  /** Put there by repeated rudeness, not by an administrator. */
+  auto: boolean;
+  note: string | null;
+}
+
+export interface GlobalIgnoreRow {
+  userId: string;
+  /** ISO date the ignore ends. */
+  until: string;
+}
+
+export interface AiRestrictions {
+  blacklist: BlacklistRow[];
+  ignored: GlobalIgnoreRow[];
+}
+
+/** Members the bot is not talking to on any server: the blacklist and the general ignores still running. */
+export async function listAiRestrictions(): Promise<AiRestrictions> {
+  const [blacklist, ignored] = await Promise.all([
+    prisma.aiBlacklist.findMany({ orderBy: { createdAt: "desc" }, take: MAX_ROWS }),
+    prisma.aiGrudge.findMany({
+      where: { kind: "global", until: { gt: new Date() } },
+      orderBy: { until: "desc" },
+      take: MAX_ROWS,
+      select: { userId: true, until: true },
+    }),
+  ]);
+
+  return {
+    blacklist: blacklist.map((row) => ({
+      userId: row.userId,
+      createdAt: row.createdAt.toISOString(),
+      auto: row.auto,
+      note: row.note,
+    })),
+    ignored: ignored
+      .filter((row): row is { userId: string; until: Date } => row.until !== null)
+      .map((row) => ({ userId: row.userId, until: row.until.toISOString() })),
+  };
+}
