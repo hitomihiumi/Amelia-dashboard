@@ -6,6 +6,8 @@ import { authOptions } from "@/lib/auth";
 import { Guild } from "@/lib/db/Guild";
 import { prisma } from "@/lib/db/db";
 import { fetchGuildTextChannels } from "@/lib/discord/channels-api";
+import { fetchGuildRoles } from "@/lib/discord/roles-api";
+import type { DiscordRole } from "@/lib/discord/role-style";
 import { DISCORD_SESSION_EXPIRED_ERROR } from "@/lib/auth-errors";
 import type { ChannelPickOption } from "@/lib/discord/channel-type";
 import type { AiSettings } from "@/lib/db/types";
@@ -47,11 +49,17 @@ export default async function AiPage({ params }: { params: Promise<{ guildId: st
   }
 
   let textChannels: ChannelPickOption[] = [];
+  let roles: DiscordRole[] = [];
   let loadError: string | null = null;
 
   if (session?.accessToken) {
     try {
-      textChannels = await fetchGuildTextChannels(session.accessToken, guildId);
+      const [channels, list] = await Promise.all([
+        fetchGuildTextChannels(session.accessToken, guildId),
+        fetchGuildRoles(session.accessToken, guildId),
+      ]);
+      textChannels = channels;
+      roles = list.map(({ id, name, color }) => ({ id, name, color }));
     } catch (e) {
       loadError = e instanceof Error ? e.message : t("ai.errors.loadChannels");
     }
@@ -65,7 +73,8 @@ export default async function AiPage({ params }: { params: Promise<{ guildId: st
     ...raw,
     channels: raw.channels ?? [],
     ignore_channels: raw.ignore_channels ?? [],
-    persona: raw.persona ?? null,
+    roles_allow: raw.roles_allow ?? [],
+    roles_deny: raw.roles_deny ?? [],
     // What really applies: a limit above the administrators' ceiling is brought down to it.
     limits: clampLimits({ ...DEFAULT_AI_LIMITS, ...(raw.limits ?? {}) }, caps),
     options: normalizeAiOptions(raw.options),
@@ -107,6 +116,7 @@ export default async function AiPage({ params }: { params: Promise<{ guildId: st
         guildId={guildId}
         defaultSettings={settings}
         textChannels={textChannels}
+        roles={roles}
         caps={caps}
         memoryCount={memoryCount}
       />

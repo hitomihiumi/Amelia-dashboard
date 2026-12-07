@@ -5,7 +5,6 @@ import { prisma } from "@/lib/db/db";
 import { requireSiteAdmin } from "@/lib/admin/access";
 import {
   AI_CAP_BOUNDS,
-  AI_MODEL_KEYS,
   AI_QUOTA_BOUNDS,
   type AiGlobalConfig,
   type AiLimits,
@@ -20,7 +19,7 @@ const NOTE_MAX = 200;
 const isWholeNumber = (value: unknown, min: number, max: number) =>
   typeof value === "number" && Number.isInteger(value) && value >= min && value <= max;
 
-/** Quota of the API key per model and the ceilings for what a server may set. */
+/** Quota of the API key and the ceilings for what a server may set. */
 export async function updateAiGlobalConfig(formData: FormData): Promise<AdminActionState> {
   const t = await getT();
   try {
@@ -32,19 +31,13 @@ export async function updateAiGlobalConfig(formData: FormData): Promise<AdminAct
 
     const config = JSON.parse(raw as string) as AiGlobalConfig;
 
-    for (const model of AI_MODEL_KEYS) {
-      for (const field of Object.keys(AI_QUOTA_BOUNDS) as (keyof AiModelQuota)[]) {
-        const { min, max } = AI_QUOTA_BOUNDS[field];
-        if (!isWholeNumber(config?.quota?.[model]?.[field], min, max)) {
-          return {
-            ok: false,
-            error: t("adminAi.errors.range", {
-              field: `${t(`adminAi.models.${model}`)} · ${t(`adminAi.quota.${field}`)}`,
-              min,
-              max,
-            }),
-          };
-        }
+    for (const field of Object.keys(AI_QUOTA_BOUNDS) as (keyof AiModelQuota)[]) {
+      const { min, max } = AI_QUOTA_BOUNDS[field];
+      if (!isWholeNumber(config?.quota?.[field], min, max)) {
+        return {
+          ok: false,
+          error: t("adminAi.errors.range", { field: t(`adminAi.quota.${field}`), min, max }),
+        };
       }
     }
 
@@ -59,16 +52,11 @@ export async function updateAiGlobalConfig(formData: FormData): Promise<AdminAct
     }
 
     // Only the known numbers are stored, whatever else the payload carried.
-    const quota = Object.fromEntries(
-      AI_MODEL_KEYS.map((model) => [
-        model,
-        {
-          rpm: config.quota[model].rpm,
-          rpd: config.quota[model].rpd,
-          tpm: config.quota[model].tpm,
-        },
-      ]),
-    );
+    const quota = {
+      rpm: config.quota.rpm,
+      rpd: config.quota.rpd,
+      tpm: config.quota.tpm,
+    };
     const caps = {
       user_per_minute: config.caps.user_per_minute,
       user_per_day: config.caps.user_per_day,
@@ -173,6 +161,68 @@ export async function revokePremium(guildId: string): Promise<AdminActionState> 
     return { ok: true };
   } catch (error) {
     console.error("[Admin Premium Error]:", error);
+    return { ok: false, error: t("adminAi.errors.saveFailed") };
+  }
+}
+
+/**
+ * Put a member on the blacklist: the bot never answers them, on any server. Only a bot
+ * administrator can take them off again.
+ */
+export async function addToBlacklist(userId: string, note: string): Promise<AdminActionState> {
+  const t = await getT();
+  try {
+    const gate = await requireSiteAdmin();
+    if (!gate.ok) return gate;
+
+    const id = userId.trim();
+    if (!SNOWFLAKE.test(id)) return { ok: false, error: t("adminAi.errors.invalidUser") };
+
+    const text = note.trim();
+    if (text.length > NOTE_MAX) {
+      return { ok: false, error: t("adminAi.errors.noteLength", { max: NOTE_MAX }) };
+    }
+
+    await prisma.aiBlacklist.upsert({
+      where: { userId: id },
+      create: { userId: id, auto: false, note: text || null, addedBy: gate.admin.id },
+      update: { note: text || null, addedBy: gate.admin.id },
+    });
+
+    console.info(`[Admin] ${gate.admin.id} blacklisted ${id} for the AI chat`);
+
+    revalidatePath("/admin/ai");
+    return { ok: true };
+  } catch (error) {
+    console.error("[Admin AI Blacklist Error]:", error);
+    return { ok: false, error: t("adminAi.errors.saveFailed") };
+  }
+}
+
+/**
+ * Forgive a member completely: off the blacklist, any general ignore ended and their history of
+ * episodes wiped, so they start over instead of being one slip from the same result.
+ */
+export async function pardonUser(userId: string): Promise<AdminActionState> {
+  const t = await getT();
+  try {
+    const gate = await requireSiteAdmin();
+    if (!gate.ok) return gate;
+
+    const id = userId.trim();
+    if (!SNOWFLAKE.test(id)) return { ok: false, error: t("adminAi.errors.invalidUser") };
+
+    await prisma.$transaction([
+      prisma.aiBlacklist.deleteMany({ where: { userId: id } }),
+      prisma.aiGrudge.deleteMany({ where: { userId: id } }),
+    ]);
+
+    console.info(`[Admin] ${gate.admin.id} pardoned ${id} for the AI chat`);
+
+    revalidatePath("/admin/ai");
+    return { ok: true };
+  } catch (error) {
+    console.error("[Admin AI Pardon Error]:", error);
     return { ok: false, error: t("adminAi.errors.saveFailed") };
   }
 }

@@ -1,7 +1,7 @@
 export const ai = {
   title: "AI chat",
   description:
-    "Let Amelia chat with your members: pick where she talks, which model answers, how much each member can use her and what she is like on your server.",
+    "Let Amelia chat with your members: pick where she talks, who may talk to her and how much each member can use her.",
   saved: "AI chat settings saved.",
 
   premium: {
@@ -22,10 +22,10 @@ export const ai = {
     parseFailed: "Failed to parse data payload.",
     internalSave: "Internal server error occurred while saving.",
     invalid: "Invalid AI chat data.",
-    model: "Unknown model.",
     channelsLimit: "Channel lists can hold at most {max} channels.",
     channelsInvalid: "A channel list contains an invalid ID.",
-    personaLength: "The personality text can be at most {max} characters long.",
+    rolesLimit: "Role lists can hold at most {max} roles.",
+    rolesInvalid: "A role list contains an invalid ID.",
     limit: "{limit}: enter a whole number between {min} and {max}.",
   },
 
@@ -41,22 +41,7 @@ export const ai = {
       "When she is mentioned, when someone replies to one of her answers, and to every message in a chat channel (except talk between other members). /ai ask works anywhere that is not ignored.",
     privacyTitle: "Privacy",
     privacyText:
-      "Messages addressed to her, and the pictures attached to them, are sent to Google's Gemini API on a free key to write the answer, together with the notes she keeps about the people in the conversation. Keep the AI off if your community should not use it.",
-  },
-
-  model: {
-    title: "Model",
-    description: "Which Gemma 4 model writes the answers.",
-    options: {
-      auto: "Automatic",
-      "31b": "Gemma 4 31B",
-      "26b": "Gemma 4 26B",
-    },
-    hints: {
-      auto: "Gemma 4 31B first. When it is out of quota or unavailable, Gemma 4 26B answers instead.",
-      "31b": "Only Gemma 4 31B: smarter answers, a smaller daily quota.",
-      "26b": "Only Gemma 4 26B: faster answers, lighter on the quota.",
-    },
+      "Messages addressed to her, and the pictures attached to them, are sent to the OpenAI API to write the answer, together with the notes she keeps about the people in the conversation. Keep the AI off if your community should not use it.",
   },
 
   limits: {
@@ -82,22 +67,27 @@ export const ai = {
     imagesHint: "Looks at images attached to a message (PNG, JPEG, WebP), up to 3 per message.",
     code: "Code files",
     codeHint:
-      "Reads code and text files attached to a message (up to 3, 200 KB each) to explain or review them. Obvious secrets are blanked out before anything is sent. Files go to Google together with the message, so do not enable it for private code.",
+      "Reads code and text files attached to a message (up to 3, 200 KB each) to explain or review them. Obvious secrets are blanked out before anything is sent. Files go to OpenAI together with the message, so do not enable it for private code.",
     actions: "Actions for administrators",
     actionsHint:
       "When a server administrator asks her in chat, she can change the bot's settings, moderate members and build custom components (embeds, buttons, scenarios). She only prepares the change: nothing happens until that administrator presses Apply under her message. Other members cannot use this.",
+    moods: "Moods",
+    moodsHint:
+      "Amelia can take offence at members who are rude to her and stop answering them for a while. A member who keeps doing it on several servers is ignored everywhere, and then blacklisted. Turn this off and she answers everyone the same way. Administrators and moderators are not exempt. Members the bot's administrators blacklisted get no answer whatever you set here.",
     stored: "Notes kept about members: {count}",
     clear: "Forget all notes",
     clearConfirm: "Delete everything Amelia has noted about the members of this server?",
     cleared: "All notes about the members were deleted.",
   },
 
-  persona: {
-    title: "Personality",
-    description: "Tell Amelia how to behave on your server.",
-    label: "Extra instructions",
-    placeholder:
-      "For example: we are a study group, keep the tone friendly but a bit more formal, and avoid spoilers.",
-    hint: "These are added to Amelia's own personality. Leave empty to use her personality as it is. The safety rules cannot be turned off here.",
+  roles: {
+    title: "Who may talk to her",
+    description: "Limit the AI to some roles, or keep others out.",
+    allow: "Roles that may talk to her",
+    allowHint:
+      "If you pick roles here, only members with one of them can talk to the AI. Leave empty to let everyone.",
+    deny: "Roles that may not",
+    denyHint: "Members with one of these roles never get an answer.",
+    note: "A role in the second list wins over the first. Server administrators are never limited. Members who are not let in get no answer in chat; /ai ask tells them why.",
   },
 };
