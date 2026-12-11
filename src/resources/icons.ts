@@ -75,6 +75,8 @@ import {
   IoShieldCheckmarkOutline,
   IoTerminalOutline,
   IoWalletOutline,
+  IoHeartOutline,
+  IoTrophyOutline,
   IoHomeOutline,
   IoNewspaperOutline,
   IoSettingsOutline,
@@ -172,6 +174,9 @@ export const iconLibrary = {
   navAudit: IoDocumentTextOutline,
   navEconomy: IoWalletOutline,
   navShop: IoCartOutline,
+  navTransfers: IoSwapHorizontalOutline,
+  navQuests: IoTrophyOutline,
+  navMarriage: IoHeartOutline,
   navLevels: IoRibbonOutline,
   navPrivate: IoMicOutline,
   navAi: IoSparklesOutline,
@@ -277,6 +282,9 @@ declare module "@once-ui-system/core" {
     navAudit: true;
     navEconomy: true;
     navShop: true;
+    navTransfers: true;
+    navQuests: true;
+    navMarriage: true;
     navLevels: true;
     navPrivate: true;
     navAi: true;

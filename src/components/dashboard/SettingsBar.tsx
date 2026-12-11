@@ -43,6 +43,9 @@ const NAV: NavGroup[] = [
     items: [
       { path: "/economy", icon: "navEconomy", label: "settings.nav.economy" },
       { path: "/shop", icon: "navShop", label: "settings.nav.shop" },
+      { path: "/transfers", icon: "navTransfers", label: "settings.nav.transfers" },
+      { path: "/quests", icon: "navQuests", label: "settings.nav.quests" },
+      { path: "/marriage", icon: "navMarriage", label: "settings.nav.marriage" },
       { path: "/levels", icon: "navLevels", label: "settings.nav.leveling" },
     ],
   },
