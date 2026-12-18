@@ -20,5 +20,6 @@ import { games } from "./games";
 import { levelAnnounce } from "./levelAnnounce";
 import { banners } from "./banners";
 import { slots } from "./slots";
+import { community } from "./community";
 
-export const uk = { common, site, admin, settings, builder, moderation, docs, adminNews, adminIncidents, adminLogs, adminServers, adminScrapers, scrapers, layouts, send, ai, adminAi, profile, levelAnnounce, games, banners, slots, };
+export const uk = { common, site, admin, settings, builder, moderation, docs, adminNews, adminIncidents, adminLogs, adminServers, adminScrapers, scrapers, layouts, send, ai, adminAi, profile, levelAnnounce, games, banners, slots, ...community, };
