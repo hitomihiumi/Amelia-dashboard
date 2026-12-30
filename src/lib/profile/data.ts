@@ -78,10 +78,13 @@ export async function getProfileGuilds(
         if (!row) {
           return { ...base, hasData: false, stats: EMPTY_STATS, rank: null, ranked: 0 };
         }
-        const [ahead, ranked] = await Promise.all([
-          prisma.user.count({ where: { guildId: g.id, totalXp: { gt: row.totalXp } } }),
-          prisma.user.count({ where: { guildId: g.id } }),
-        ]);
+        // Members the bot has marked as gone are not ranked (and do not count for the others).
+        const [ahead, ranked] = row.leftAt
+          ? [0, 0]
+          : await Promise.all([
+              prisma.user.count({ where: { guildId: g.id, leftAt: null, totalXp: { gt: row.totalXp } } }),
+              prisma.user.count({ where: { guildId: g.id, leftAt: null } }),
+            ]);
         return {
           ...base,
           hasData: true,
@@ -94,7 +97,7 @@ export async function getProfileGuilds(
             wallet: row.wallet,
             bank: row.bank,
           },
-          rank: ahead + 1,
+          rank: row.leftAt ? null : ahead + 1,
           ranked,
         };
       }),

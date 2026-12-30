@@ -53,6 +53,7 @@ const SELECT = {
 /**
  * One page of a server's leaderboard, ordered like the bot orders it: by total XP, by voice time
  * or by wallet + bank. Ties are broken by member id so pages never shuffle between requests.
+ * Members who left the server (`leftAt` is set) keep their data but are neither listed nor counted.
  */
 export async function getLeaderboard(
   guildId: string,
@@ -60,7 +61,7 @@ export async function getLeaderboard(
   requestedPage: number,
   viewerId: string,
 ): Promise<Leaderboard> {
-  const where = { guildId };
+  const where = { guildId, leftAt: null };
   const total = await prisma.user.count({ where });
   const pages = Math.max(1, Math.ceil(total / LEADERBOARD_PAGE_SIZE));
   const page = Math.min(requestedPage, pages);
@@ -96,7 +97,7 @@ export async function getLeaderboard(
       skip,
       take: LEADERBOARD_PAGE_SIZE,
     }),
-    prisma.user.findFirst({ where: { guildId, userId: viewerId }, select: SELECT }),
+    prisma.user.findFirst({ where: { guildId, userId: viewerId, leftAt: null }, select: SELECT }),
   ]);
 
   let viewerPosition: number | null = null;
@@ -104,6 +105,7 @@ export async function getLeaderboard(
     const ahead = await prisma.user.count({
       where: {
         guildId,
+        leftAt: null,
         OR: [
           { [column]: { gt: viewer[column] } },
           { [column]: viewer[column], userId: { lt: viewer.userId } },

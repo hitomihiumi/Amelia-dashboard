@@ -59,12 +59,15 @@ export default async function ProfileServerPage({
   ]);
   if (!guild) notFound();
 
-  const [ahead, ranked] = row
-    ? await Promise.all([
-        prisma.user.count({ where: { guildId, totalXp: { gt: row.totalXp } } }),
-        prisma.user.count({ where: { guildId } }),
-      ])
-    : [0, 0];
+  // Members the bot has marked as gone are not ranked and do not count for the others.
+  const isRanked = Boolean(row && !row.leftAt);
+  const [ahead, ranked] =
+    row && isRanked
+      ? await Promise.all([
+          prisma.user.count({ where: { guildId, leftAt: null, totalXp: { gt: row.totalXp } } }),
+          prisma.user.count({ where: { guildId, leftAt: null } }),
+        ])
+      : [0, 0];
 
   const units = {
     day: t("profile.overview.units.day"),
@@ -88,7 +91,7 @@ export default async function ProfileServerPage({
             title={access.name}
             description={t("profile.server.description")}
             badge={
-              row ? (
+              isRanked ? (
                 <Tag size="m" tone="brand">
                   {t("profile.overview.servers.rank", { rank: ahead + 1, total: ranked })}
                 </Tag>
