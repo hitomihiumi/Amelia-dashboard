@@ -3,9 +3,10 @@ import { ImageResponse } from "next/og";
 export const runtime = "edge";
 
 export async function GET(request: Request) {
-  let url = new URL(request.url);
-  let title = url.searchParams.get("title") || "Documentation";
-  let description = url.searchParams.get("description");
+  const url = new URL(request.url);
+  // The text comes from the link, so its length is capped before it is laid out.
+  const title = url.searchParams.get("title")?.slice(0, 200) || "Documentation";
+  const description = url.searchParams.get("description")?.slice(0, 400);
 
   async function loadGoogleFont(font: string) {
     const url = `https://fonts.googleapis.com/css2?family=${font}`;

@@ -2,6 +2,7 @@ import { getServerSession } from "next-auth";
 import { Column, Feedback, Row, Tag, Text } from "@once-ui-system/core";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db/db";
+import { requireSubmitGuild } from "@/lib/moderation/submitGuild";
 import { SignInPrompt } from "@/components/moderation/SignInPrompt";
 import { getFormatters, getT } from "@/i18n/server";
 import type { MessageKey } from "@/i18n/messages";
@@ -28,6 +29,7 @@ export default async function StatusPage({
   const t = await getT();
   const format = await getFormatters();
   const { guildId } = await params;
+  await requireSubmitGuild(guildId);
   const session = await getServerSession(authOptions);
 
   if (!session?.user?.id) {

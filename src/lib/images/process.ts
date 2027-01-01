@@ -2,6 +2,20 @@ import "server-only";
 
 import sharp from "sharp";
 
+/**
+ * Only the decoders of the accepted formats may run. Otherwise the library looks at the bytes and
+ * starts whatever fits them (SVG, TIFF, HEIF, PDF...), so any decoder could be fed a crafted file.
+ */
+sharp.block({ operation: ["VipsForeignLoad"] });
+sharp.unblock({
+  operation: [
+    "VipsForeignLoadJpegBuffer",
+    "VipsForeignLoadPngBuffer",
+    "VipsForeignLoadWebpBuffer",
+    "VipsForeignLoadNsgifBuffer",
+  ],
+});
+
 /** What the upload routes accept; hosts such as Vercel refuse request bodies above ~4.5 MB. */
 export const MAX_UPLOAD_BYTES = 4_200_000;
 

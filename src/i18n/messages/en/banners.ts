@@ -184,6 +184,7 @@ export const banners = {
     uploaded: "Uploaded",
     errors: {
       tooBig: "The picture is too big. Choose a smaller one.",
+      tooOften: "Too many pictures in a short time. Try again in a few minutes.",
       tooMany: "The server already has the most pictures it can keep. Delete one first.",
       notAPicture: "This file is not a picture the bot can use (PNG, JPEG, WebP or GIF).",
       inUse: "A banner still uses this picture. Remove it from the banner first.",

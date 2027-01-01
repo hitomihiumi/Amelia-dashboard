@@ -1,7 +1,7 @@
 import "server-only";
 
 import { prisma } from "@/lib/db/db";
-import { botFetch } from "@/lib/discord/rest";
+import { botFetch, channelOwnership } from "@/lib/discord/rest";
 import { getT } from "@/i18n/server";
 
 /**
@@ -24,6 +24,17 @@ export async function ensureWebhook(
   name: string | null,
   avatar: string | null,
 ): Promise<{ ok: true; webhookId: string } | { ok: false; error: string }> {
+  const t = await getT();
+
+  // A webhook in a channel of another server would send this server's log there.
+  const ownership = await channelOwnership(guildId, channelId);
+  if (ownership !== "own") {
+    // One stored before this check existed would go on posting there. Not on "unknown": that can be
+    // a passing failure of Discord.
+    if (ownership === "foreign") await removeWebhook(guildId, channelId);
+    return { ok: false, error: t("moderation.errors.auditForeignChannel", { id: channelId }) };
+  }
+
   const existing = await prisma.guildWebhook.findUnique({
     where: { guildId_channelId: { guildId, channelId } },
   });
@@ -39,8 +50,6 @@ export async function ensureWebhook(
       .delete({ where: { id: existing.id } })
       .catch(() => null);
   }
-
-  const t = await getT();
 
   const res = await botFetch(
     `/channels/${channelId}/webhooks`,

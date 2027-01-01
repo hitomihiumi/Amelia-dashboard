@@ -9,7 +9,38 @@ const withMDXConfig = withMDX({
   },
 });
 
+/**
+ * The policy names only what cannot break a page: nobody may put the site in a frame (a hidden
+ * dashboard under somebody else's buttons), change the base of its links, embed plugins or send its
+ * forms elsewhere.
+ */
+const contentPolicy = {
+  key: "Content-Security-Policy",
+  value:
+    "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self' https://discord.com",
+};
+
+const securityHeaders = [
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+  },
+  { key: "Strict-Transport-Security", value: "max-age=63072000" },
+];
+
 const nextConfig = {
+  poweredByHeader: false,
+  async headers() {
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Not for the API: headers set here replace those of a route, and the routes that serve
+      // pictures set a stricter policy of their own.
+      { source: "/((?!api/).*)", headers: [contentPolicy] },
+    ];
+  },
   allowedDevOrigins: ["192.168.88.200"],
   sassOptions: {
     compiler: "modern",

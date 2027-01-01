@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Column, Feedback, Icon, Row, Text } from "@once-ui-system/core";
 import { Guild } from "@/lib/db/Guild";
 import { normalizeForm } from "@/lib/moderation/forms";
+import { requireSubmitGuild } from "@/lib/moderation/submitGuild";
 import type { IconName } from "@/resources/icons";
 import { getT } from "@/i18n/server";
 
@@ -12,6 +13,7 @@ export default async function SubmitIndexPage({
 }) {
   const t = await getT();
   const { guildId } = await params;
+  await requireSubmitGuild(guildId);
   const guild = new Guild(guildId);
 
   const report = normalizeForm(await guild.get("moderation.forms.report"), "report");

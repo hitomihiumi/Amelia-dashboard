@@ -83,6 +83,7 @@ export const moderation: Dict<typeof en> = {
 
     auditInvalid: "Недопустимые данные журнала аудита.",
     auditChannel: "Недопустимый канал журнала аудита.",
+    auditForeignChannel: "Канала {id} нет на этом сервере, или бот его не видит.",
     auditUnknownCategory: "Неизвестная категория аудита «{key}».",
     auditCategoryChannel:
       "Для категории «{category}» выбран недопустимый канал.",

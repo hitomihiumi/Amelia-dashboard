@@ -77,6 +77,7 @@ export const moderation = {
     // Audit log
     auditInvalid: "Invalid audit log data.",
     auditChannel: "Invalid audit log channel.",
+    auditForeignChannel: "Channel {id} is not on this server, or the bot cannot see it.",
     auditUnknownCategory: "Unknown audit category “{key}”.",
     auditCategoryChannel:
       "Invalid channel selected for the “{category}” category.",

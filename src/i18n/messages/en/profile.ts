@@ -120,6 +120,7 @@ export const profile = {
       replace: "Replace the picture",
       remove: "Remove the picture",
       tooBig: "The picture is too big. Choose a smaller one.",
+      tooOften: "Too many pictures in a short time. Try again in a few minutes.",
       notAPicture: "This file is not a picture the bot can use (PNG, JPEG, WebP or GIF).",
       failed: "The picture could not be uploaded.",
     },

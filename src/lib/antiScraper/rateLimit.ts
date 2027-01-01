@@ -29,3 +29,10 @@ export const LOOKUP_LIMIT = { limit: 60, window: 600 };
 export async function allowLookup(userId: string): Promise<boolean> {
   return rateLimit(`scrapers:user:${userId}`, LOOKUP_LIMIT.limit, LOOKUP_LIMIT.window);
 }
+
+/** Pictures one person may upload per window: each one is decoded, scaled and stored. */
+export const UPLOAD_LIMIT = { limit: 40, window: 600 };
+
+export async function allowUpload(userId: string): Promise<boolean> {
+  return rateLimit(`upload:user:${userId}`, UPLOAD_LIMIT.limit, UPLOAD_LIMIT.window);
+}

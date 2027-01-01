@@ -5,14 +5,13 @@ import { useSearchParams } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { Button, Column, Heading, Text } from "@once-ui-system/core";
 import { useT } from "@/i18n/client";
-import { isSafeAfterLoginPath } from "@/lib/discord/popup-signin";
+import { afterLoginPath } from "@/lib/afterLogin";
 
 function LoginContent() {
   const t = useT();
   const params = useSearchParams();
   const error = params.get("error");
-  const callbackUrl = params.get("callbackUrl");
-  const next = isSafeAfterLoginPath(callbackUrl) ? callbackUrl : "/dashboard";
+  const next = afterLoginPath(params.get("callbackUrl"));
 
   return (
     <Column fill center gap="16" paddingX="s">

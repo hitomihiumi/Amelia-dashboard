@@ -1,7 +1,8 @@
 import "server-only";
 
-import type { ModerationCase, ModerationSubmission } from "@prisma/client";
+import type { ModerationCase, ModerationSubmission, Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db/db";
+import { withLock } from "@/lib/db/lock";
 import { Guild } from "@/lib/db/Guild";
 import {
   clearMemberTimeout,
@@ -28,14 +29,15 @@ import {
 async function nextSequence(
   guildId: string,
   field: "modCaseSeq" | "modReportSeq" | "modAppealSeq",
+  db: Prisma.TransactionClient = prisma,
 ): Promise<number> {
-  await prisma.guild.upsert({
+  await db.guild.upsert({
     where: { id: guildId },
     update: {},
     create: { id: guildId },
   });
 
-  const row = await prisma.guild.update({
+  const row = await db.guild.update({
     where: { id: guildId },
     data: { [field]: { increment: 1 } },
     select: { modCaseSeq: true, modReportSeq: true, modAppealSeq: true },
@@ -73,58 +75,66 @@ export async function createSubmission(
   if (!form.channel)
     return { ok: false, error: t("site.submit.validation.notConfigured") };
 
-  const pending = await prisma.moderationSubmission.count({
-    where: {
-      guildId,
-      kind,
-      authorId,
-      status: { in: ["pending", "in_review"] },
-    },
-  });
+  // The limits are counted and the submission is stored under one lock per author, so requests sent
+  // at the same moment cannot all pass the same check and flood the moderation channel.
+  const stored = await withLock(
+    `submission:${guildId}:${kind}:${authorId}`,
+    async (tx): Promise<CreateSubmissionResult> => {
+      const pending = await tx.moderationSubmission.count({
+        where: { guildId, kind, authorId, status: { in: ["pending", "in_review"] } },
+      });
 
-  if (pending >= form.max_pending) {
-    return {
-      ok: false,
-      error: t("site.submit.validation.pendingLimit", { count: pending }),
-    };
-  }
-
-  if (form.cooldown > 0) {
-    const last = await prisma.moderationSubmission.findFirst({
-      where: { guildId, kind, authorId },
-      orderBy: { createdAt: "desc" },
-      select: { createdAt: true },
-    });
-
-    if (last) {
-      const elapsed = (Date.now() - last.createdAt.getTime()) / 1000;
-      if (elapsed < form.cooldown) {
-        const wait = Math.ceil((form.cooldown - elapsed) / 60);
+      if (pending >= form.max_pending) {
         return {
           ok: false,
-          error: t("site.submit.validation.cooldown", { minutes: wait }),
+          error: t("site.submit.validation.pendingLimit", { count: pending }),
         };
       }
-    }
-  }
 
-  const number = await nextSequence(
-    guildId,
-    kind === "report" ? "modReportSeq" : "modAppealSeq",
-  );
+      if (form.cooldown > 0) {
+        const last = await tx.moderationSubmission.findFirst({
+          where: { guildId, kind, authorId },
+          orderBy: { createdAt: "desc" },
+          select: { createdAt: true },
+        });
 
-  const submission = await prisma.moderationSubmission.create({
-    data: {
-      guildId,
-      number,
-      kind,
-      authorId,
-      targetId: input.targetId,
-      caseId: input.caseId,
-      answers: input.answers as unknown as object,
-      channelId: form.channel,
+        if (last) {
+          const elapsed = (Date.now() - last.createdAt.getTime()) / 1000;
+          if (elapsed < form.cooldown) {
+            const wait = Math.ceil((form.cooldown - elapsed) / 60);
+            return {
+              ok: false,
+              error: t("site.submit.validation.cooldown", { minutes: wait }),
+            };
+          }
+        }
+      }
+
+      const number = await nextSequence(
+        guildId,
+        kind === "report" ? "modReportSeq" : "modAppealSeq",
+        tx,
+      );
+
+      return {
+        ok: true,
+        submission: await tx.moderationSubmission.create({
+          data: {
+            guildId,
+            number,
+            kind,
+            authorId,
+            targetId: input.targetId,
+            caseId: input.caseId,
+            answers: input.answers as unknown as object,
+            channelId: form.channel,
+          },
+        }),
+      };
     },
-  });
+  );
+  if (!stored.ok) return stored;
+  const { submission } = stored;
 
   const relatedCase = submission.caseId
     ? await prisma.moderationCase.findUnique({
@@ -132,7 +142,7 @@ export async function createSubmission(
       })
     : null;
 
-  const messageId = await postChannelMessage(form.channel, {
+  const messageId = await postChannelMessage(guildId, form.channel, {
     embeds: [
       buildSubmissionEmbed(submission, relatedCase, form.allow_anonymous),
     ],
@@ -180,8 +190,9 @@ export async function resolveSubmission(
     return { ok: false, error: t("moderation.errors.submissionHandled") };
   }
 
-  const updated = await prisma.moderationSubmission.update({
-    where: { id: submission.id },
+  // Only while it is still open: of two decisions made at once, the first one counts.
+  const { count } = await prisma.moderationSubmission.updateMany({
+    where: { id: submission.id, status: { in: ["pending", "in_review"] } },
     data: {
       status,
       handledBy: moderatorId,
@@ -189,6 +200,10 @@ export async function resolveSubmission(
       response: response ?? submission.response,
     },
   });
+  const updated = await prisma.moderationSubmission.findUnique({ where: { id: submission.id } });
+  if (count === 0 || !updated) {
+    return { ok: false, error: t("moderation.errors.submissionHandled") };
+  }
 
   // Approving an appeal lifts the punishment it was filed against.
   if (status === "approved" && updated.kind === "appeal" && updated.caseId) {
@@ -227,8 +242,14 @@ async function refreshSubmissionMessage(
       })
     : null;
 
-  await editChannelMessage(submission.channelId, submission.messageId, {
-    embeds: [buildSubmissionEmbed(submission, relatedCase, false)],
+  // The author of an anonymous report was promised to stay hidden in the channel, also after
+  // somebody has handled the report.
+  const form = (await new Guild(submission.guildId).get(
+    `moderation.forms.${submission.kind === "appeal" ? "appeal" : "report"}`,
+  )) as ModerationForm | null;
+
+  await editChannelMessage(submission.guildId, submission.channelId, submission.messageId, {
+    embeds: [buildSubmissionEmbed(submission, relatedCase, form?.allow_anonymous === true)],
     components: buildSubmissionComponents(submission),
   });
 }
@@ -359,7 +380,7 @@ export async function logCase(
     | null;
   if (!channelId) return;
 
-  await postChannelMessage(channelId, { embeds: [buildCaseEmbed(entry)] });
+  await postChannelMessage(guildId, channelId, { embeds: [buildCaseEmbed(entry)] });
 }
 
 async function notifyRevocation(

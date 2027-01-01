@@ -547,6 +547,7 @@ export const builder = {
       layoutNotString: "{ctx}: layoutId must be a string",
       layoutRequired: "{ctx}: pick a layout, or switch the message back to classic",
       layoutMissing: "{ctx}: layout \"{id}\" does not exist",
+      channelForeign: "Scenario \"{scenario}\": channel {id} is not on this server",
       roleRequired: "{ctx}: {type} requires a role",
       threadNameRequired: "{ctx}: create_thread requires a thread name",
       archiveInvalid: "{ctx}: invalid auto-archive duration",

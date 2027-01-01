@@ -178,8 +178,9 @@ export function AppearanceEditor({
       const res = await fetch("/api/profile/card-background", { method: "POST", body: form });
       const json = await res.json().catch(() => null);
       if (!res.ok || !json?.ok) {
-        const code =
-          json?.error === "tooBig" || json?.error === "notAPicture" ? json.error : "failed";
+        const code = ["tooBig", "notAPicture", "tooOften"].includes(json?.error)
+          ? json.error
+          : "failed";
         addToast({
           variant: "danger",
           message: t(`profile.appearance.background.${code}` as MessageKey),

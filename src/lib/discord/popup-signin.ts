@@ -1,4 +1,5 @@
 import { signIn } from "next-auth/react";
+import { isSafeAfterLoginPath } from "@/lib/afterLogin";
 
 export const DISCORD_OAUTH_MESSAGE_TYPE = "amelia:discord-oauth-done" as const;
 
@@ -6,11 +7,6 @@ export type DiscordOAuthPopupMessage = {
   type: typeof DISCORD_OAUTH_MESSAGE_TYPE;
   next?: string;
 };
-
-export function isSafeAfterLoginPath(path: string | null | undefined): path is string {
-  if (!path || !path.startsWith("/") || path.startsWith("//") || path.includes("://")) return false;
-  return true;
-}
 
 const NEXT_AUTH_BASE = "/api/auth";
 

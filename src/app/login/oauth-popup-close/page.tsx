@@ -4,11 +4,13 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Text, Spinner, Column } from "@once-ui-system/core";
 import { useT } from "@/i18n/client";
+import { afterLoginPath } from "@/lib/afterLogin";
 
 export default function OAuthPopupClosePage() {
   const t = useT();
   const searchParams = useSearchParams();
-  const nextRaw = searchParams.get("next");
+  // Anyone can put anything in the link, a `javascript:` address included.
+  const next = afterLoginPath(searchParams.get("next"));
   const [showManualClose, setShowManualClose] = useState(false);
 
   useEffect(() => {
@@ -18,20 +20,20 @@ export default function OAuthPopupClosePage() {
 
     if (isPopup) {
       const channel = new BroadcastChannel("amelia_auth_channel");
-      channel.postMessage({ type: "oauth_done", next: nextRaw });
+      channel.postMessage({ type: "oauth_done", next });
       channel.close();
 
       localStorage.setItem("amelia_auth_sync", Date.now().toString());
-      if (nextRaw) localStorage.setItem("amelia_auth_next", nextRaw);
+      localStorage.setItem("amelia_auth_next", next);
 
       window.close();
 
       const timer = setTimeout(() => setShowManualClose(true), 2000);
       return () => clearTimeout(timer);
     } else {
-      window.location.replace(nextRaw || "/dashboard");
+      window.location.replace(next);
     }
-  }, [nextRaw]);
+  }, [next]);
 
   return (
     <Column center fill gap="16">

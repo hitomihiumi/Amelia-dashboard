@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         // Longest match wins: the generated social cards stay reachable for link previews.
-        allow: ["/", "/api/og/"],
+        allow: ["/", "/api/og/generate"],
         disallow: ["/api/", "/admin", "/dashboard", "/profile", "/submit", "/login"],
       },
     ],

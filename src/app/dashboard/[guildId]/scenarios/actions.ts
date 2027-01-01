@@ -19,6 +19,7 @@ import {
   type ScenarioTriggerType,
   type SelectMenuCustom,
 } from "@/lib/db/types";
+import { channelOwnership } from "@/lib/discord/rest";
 import type { GuildActionState } from "@/types/dashboard";
 import { getServerSession } from "next-auth";
 import { revalidatePath } from "next/cache";
@@ -300,9 +301,36 @@ export async function updateScenarios(
     return fail(`${t("builder.errors.validationFailed")}\n${errors.join("\n")}`);
   }
 
+  const foreign = await foreignChannel(guildId, parsed);
+  if (foreign) return fail(t("builder.errors.scenarios.channelForeign", foreign));
+
   await guild.set("utils.components.scenarios", parsed);
   revalidatePath(`/dashboard/${guildId}/scenarios`);
   return { ok: true };
+}
+
+/**
+ * The first channel a scenario would send to that is on another server. A channel that is gone or
+ * cannot be checked passes: the bot reports it when the scenario runs.
+ */
+async function foreignChannel(
+  guildId: string,
+  scenarios: ScenarioCustom[],
+): Promise<{ scenario: string; id: string } | null> {
+  const used = new Map<string, string>();
+  for (const scenario of scenarios) {
+    for (const { action } of scenario.steps) {
+      if (action.channelId) used.set(String(action.channelId), scenario.name);
+    }
+  }
+  const checked = await Promise.all(
+    [...used].map(async ([id, scenario]) => ({
+      id,
+      scenario,
+      foreign: !/^\d{15,25}$/.test(id) || (await channelOwnership(guildId, id)) === "foreign",
+    })),
+  );
+  return checked.find((channel) => channel.foreign) ?? null;
 }
 
 function validateConditions(step: ScenarioStep, sctx: string, errors: string[], t: Translator) {
