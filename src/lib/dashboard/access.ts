@@ -23,8 +23,11 @@ export const requireGuildAccess = cache(async (guildId: string): Promise<GuildAc
   let access: GuildAccess;
   try {
     access = await getGuildAccessForDashboard(session.accessToken, guildId);
-  } catch {
-    redirect("/dashboard?discord=access");
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    console.error(`[Dashboard] Could not check the access to server ${guildId}: ${reason}`);
+    // Signing in again helps only when Discord refuses the token.
+    redirect(`/dashboard?discord=${/^Discord API 40[13]/.test(reason) ? "access" : "busy"}`);
   }
   if (!access.allowed) redirect("/dashboard");
 

@@ -56,6 +56,9 @@ export const settings = {
     title: "Your Guilds",
     description:
       'List of servers where you have permission to manage the bot. If you don\'t see a server here, make sure you have the "Manage Server" permission on that server and try refreshing.',
+    busyTitle: "Discord did not answer",
+    busyText:
+      "Your access to the server could not be checked right now. Wait a few seconds and open it again.",
     accessTitle: "Discord Access Required",
     accessText:
       "To use the dashboard, you need to grant access to your Discord account. Please log out and log in again, making sure to authorize the required permissions.",
