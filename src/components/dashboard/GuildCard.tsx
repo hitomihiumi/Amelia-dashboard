@@ -1,15 +1,6 @@
 "use client";
 
-import {
-  Button,
-  Column,
-  Line,
-  Row,
-  Tag,
-  Text,
-  Animation,
-  Skeleton,
-} from "@once-ui-system/core";
+import { Button, Column, Line, Row, Tag, Text, Animation, Skeleton } from "@once-ui-system/core";
 import { useT } from "@/i18n/client";
 import { AvatarWFrame } from "@/components/user/AvatarWFrame";
 
@@ -49,7 +40,9 @@ export const GuildCard: React.FC<GuildCardProps> = ({ name, id, icon, hasBot, in
       </Row>
       <Line />
       {hasBot ? (
-        <Button fillWidth prefixIcon={"gear"} href={`/dashboard/${id}`}>
+        // Not prefetched: every server would have its access checked with Discord as soon as the
+        // list is shown, which runs into the rate limit of Discord.
+        <Button fillWidth prefixIcon={"gear"} href={`/dashboard/${id}`} {...{ prefetch: false }}>
           {t("settings.guilds.manage")}
         </Button>
       ) : (

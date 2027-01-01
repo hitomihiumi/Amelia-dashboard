@@ -220,6 +220,15 @@ export default function Page() {
             />
           </Reveal>
         )}
+        {discordParam === "busy" && (
+          <Reveal index={0}>
+            <Feedback
+              tone="warning"
+              title={t("settings.guilds.busyTitle")}
+              description={t("settings.guilds.busyText")}
+            />
+          </Reveal>
+        )}
         {guildsWithBot.length > 0 && (
           <Column gap={"m"} maxWidth={"l"}>
             <Reveal index={0} direction="column" gap="m">

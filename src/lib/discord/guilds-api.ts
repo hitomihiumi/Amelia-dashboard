@@ -1,4 +1,5 @@
 import type { DiscordPartialGuild, UserGuildCard } from "@/types/discord";
+import { readGuildList, storeGuildList } from "./guild-list-store";
 
 const DISCORD_API = "https://discord.com/api/v10";
 
@@ -63,6 +64,9 @@ export async function fetchDiscordUserGuildsWithRetry(
       }
 
       await sleep(Math.ceil(waitSec * 1000) + 150);
+      // Usually another instance was asking for the same list and has it by now.
+      const shared = await readGuildList(accessToken);
+      if (shared) return shared;
       continue;
     }
 
@@ -71,7 +75,9 @@ export async function fetchDiscordUserGuildsWithRetry(
       throw new Error(`Discord API ${res.status}: ${body.slice(0, 200)}`);
     }
 
-    return res.json() as Promise<DiscordPartialGuild[]>;
+    const guilds = (await res.json()) as DiscordPartialGuild[];
+    await storeGuildList(accessToken, guilds, GUILD_LIST_CACHE_TTL_MS);
+    return guilds;
   }
 
   throw new Error("Discord API: max retries exceeded");
@@ -87,7 +93,8 @@ export async function fetchDiscordUserGuilds(accessToken: string): Promise<Disco
   let p = inFlightGuilds.get(accessToken);
   if (p) return p;
 
-  p = fetchDiscordUserGuildsWithRetry(accessToken)
+  p = readGuildList(accessToken)
+    .then((shared) => shared ?? fetchDiscordUserGuildsWithRetry(accessToken))
     .then((data) => {
       guildListCache.set(accessToken, {
         expires: Date.now() + GUILD_LIST_CACHE_TTL_MS,
