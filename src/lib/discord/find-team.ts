@@ -2,7 +2,7 @@ import "server-only";
 
 import type { FindTeamSettings } from "@/lib/games/findTeam";
 import { parseEmojiText } from "./emojis-api";
-import { botFetch } from "./rest";
+import { botFetch, isGuildChannel } from "./rest";
 import { invalidateGuildChannels } from "./channels-api";
 
 const CHANNEL_TYPE_TEXT = 0;
@@ -122,10 +122,14 @@ export function findTeamPanelPayload(settings: FindTeamSettings, language: strin
 
 /** Posts the panel in the channel of the settings. */
 export async function postFindTeamPanel(
+  guildId: string,
   settings: FindTeamSettings,
   language: string,
 ): Promise<{ ok: true } | Failure> {
   if (!settings.channel) return { ok: false, error: "No channel is set for the panel." };
+  if (!(await isGuildChannel(guildId, settings.channel))) {
+    return { ok: false, error: "The channel is not on this server, or the bot cannot see it." };
+  }
 
   const res = await botFetch(`/channels/${settings.channel}/messages`, {
     method: "POST",

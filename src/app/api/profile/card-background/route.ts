@@ -1,3 +1,4 @@
+import { allowUpload } from "@/lib/antiScraper/rateLimit";
 import { authOptions } from "@/lib/auth";
 import { CARD_KINDS } from "@/lib/profile/appearance";
 import { CARD_BACKGROUND_MAX_BYTES } from "@/lib/profile/cardBackground";
@@ -19,6 +20,13 @@ export async function POST(req: Request) {
   const length = Number(req.headers.get("content-length") ?? 0);
   if (length > CARD_BACKGROUND_MAX_BYTES + 100_000) {
     return NextResponse.json({ ok: false, error: "tooBig" }, { status: 413 });
+  }
+
+  if (!(await allowUpload(userId))) {
+    return NextResponse.json(
+      { ok: false, error: "tooOften" },
+      { status: 429, headers: { "Retry-After": "600" } },
+    );
   }
 
   let file: FormDataEntryValue | null;

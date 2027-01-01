@@ -1,7 +1,8 @@
 import "server-only";
 
-import type { Incident, IncidentUpdate } from "@prisma/client";
+import type { Incident, IncidentUpdate, Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db/db";
+import { withLock } from "@/lib/db/lock";
 import { RedisService } from "@/lib/db/redis";
 import { getGlobalConfig, serviceOverrides } from "@/lib/admin/config";
 
@@ -213,46 +214,68 @@ export async function getIncidentById(id: string): Promise<IncidentWithUpdates |
  */
 export async function evaluateIncidents(snapshot: StatusSnapshot): Promise<void> {
   try {
-    const open = await prisma.incident.findMany({ where: { resolvedAt: null, auto: true } });
+    const where = { resolvedAt: null, auto: true };
+    if (!hasChanges(snapshot, await prisma.incident.findMany({ where }))) return;
 
-    for (const service of snapshot.services) {
-      const existing = open.find((incident) => incident.component === service.key);
-      const broken = service.status === "down" || service.status === "degraded";
-
-      if (broken && !existing) {
-        await prisma.incident.create({
-          data: {
-            title: `${service.label} is ${service.status === "down" ? "unavailable" : "degraded"}`,
-            body: service.note,
-            severity: service.status === "down" ? "critical" : "major",
-            status: "investigating",
-            component: service.key,
-            auto: true,
-            updates: {
-              create: {
-                status: "investigating",
-                body: "Automatically detected by the health check.",
-              },
-            },
-          },
-        });
-      }
-
-      if (!broken && existing) {
-        await prisma.incident.update({
-          where: { id: existing.id },
-          data: {
-            status: "resolved",
-            resolvedAt: new Date(),
-            updates: {
-              create: { status: "resolved", body: "The service recovered." },
-            },
-          },
-        });
-      }
-    }
+    // Visitors who open the page at the same moment would each report the same outage: look again
+    // under a lock, and write only what is still missing.
+    await withLock("status-incidents", async (tx) => {
+      await applyChanges(tx, snapshot, await tx.incident.findMany({ where }));
+    });
   } catch (error) {
     console.error("[Status] Failed to evaluate incidents:", error);
+  }
+}
+
+const isBroken = (service: ServiceState) =>
+  service.status === "down" || service.status === "degraded";
+
+function hasChanges(snapshot: StatusSnapshot, open: Incident[]): boolean {
+  return snapshot.services.some(
+    (service) => isBroken(service) !== open.some((incident) => incident.component === service.key),
+  );
+}
+
+async function applyChanges(
+  tx: Prisma.TransactionClient,
+  snapshot: StatusSnapshot,
+  open: Incident[],
+): Promise<void> {
+  for (const service of snapshot.services) {
+    const existing = open.find((incident) => incident.component === service.key);
+    const broken = isBroken(service);
+
+    if (broken && !existing) {
+      await tx.incident.create({
+        data: {
+          title: `${service.label} is ${service.status === "down" ? "unavailable" : "degraded"}`,
+          body: service.note,
+          severity: service.status === "down" ? "critical" : "major",
+          status: "investigating",
+          component: service.key,
+          auto: true,
+          updates: {
+            create: {
+              status: "investigating",
+              body: "Automatically detected by the health check.",
+            },
+          },
+        },
+      });
+    }
+
+    if (!broken && existing) {
+      await tx.incident.update({
+        where: { id: existing.id },
+        data: {
+          status: "resolved",
+          resolvedAt: new Date(),
+          updates: {
+            create: { status: "resolved", body: "The service recovered." },
+          },
+        },
+      });
+    }
   }
 }
 

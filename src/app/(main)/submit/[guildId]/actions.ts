@@ -57,6 +57,9 @@ export async function submitForm(
     if (!form.enabled) {
       return { ok: false, error: t("site.submit.actions.formDisabled") };
     }
+    if (access.isBanned && !form.allow_banned) {
+      return { ok: false, error: t("site.submit.appeal.bannedClosedDescription") };
+    }
 
     if (!payload.answers || typeof payload.answers !== "object") {
       return { ok: false, error: t("site.submit.actions.invalidData") };

@@ -1,4 +1,5 @@
 import React from "react";
+import { requireSiteAdminPage } from "@/lib/admin/access";
 import { Column } from "@once-ui-system/core";
 import { AdminPage } from "@/components/admin/AdminPage";
 import { getAiGlobalConfig, listAiRestrictions, listPremiumGuilds } from "@/lib/admin/ai";
@@ -10,6 +11,7 @@ import { RestrictionsPanel } from "./RestrictionsPanel";
 export const dynamic = "force-dynamic";
 
 export default async function AdminAiPage() {
+  await requireSiteAdminPage();
   const t = await getT();
   const [config, guilds, restrictions] = await Promise.all([
     getAiGlobalConfig(),

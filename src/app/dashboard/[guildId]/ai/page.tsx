@@ -1,4 +1,5 @@
 import React from "react";
+import { requireGuildAccess } from "@/lib/dashboard/access";
 import { getServerSession } from "next-auth";
 import { Column, Feedback } from "@once-ui-system/core";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -24,6 +25,7 @@ import { AiForm } from "./AiForm";
 
 export default async function AiPage({ params }: { params: Promise<{ guildId: string }> }) {
   const { guildId } = await params;
+  await requireGuildAccess(guildId);
   const t = await getT();
   const session = await getServerSession(authOptions);
 

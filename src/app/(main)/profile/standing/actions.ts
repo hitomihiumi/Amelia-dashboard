@@ -3,7 +3,7 @@
 import { getServerSession } from "next-auth";
 import { revalidatePath } from "next/cache";
 import { authOptions } from "@/lib/auth";
-import { prisma } from "@/lib/db/db";
+import { withLock } from "@/lib/db/lock";
 import { getT } from "@/i18n/server";
 import { APPEAL_TEXT, getStanding } from "@/lib/antiScraper/public";
 
@@ -44,13 +44,18 @@ export async function submitScraperAppeal(input: {
       visible.has(id),
     );
 
-    await prisma.$transaction([
-      prisma.scraperAppeal.create({ data: { userId, text, evidenceIds } }),
-      prisma.scraperEvidence.updateMany({
+    // Counted again under a lock: requests sent at the same moment must not open several appeals.
+    const created = await withLock(`scraper-appeal:${userId}`, async (tx) => {
+      const open = await tx.scraperAppeal.count({ where: { userId, status: "pending" } });
+      if (open > 0) return false;
+      await tx.scraperAppeal.create({ data: { userId, text, evidenceIds } });
+      await tx.scraperEvidence.updateMany({
         where: { userId, id: { in: evidenceIds } },
         data: { disputed: true },
-      }),
-    ]);
+      });
+      return true;
+    });
+    if (!created) return { ok: false, error: t("scrapers.standing.errors.pending") };
 
     revalidatePath("/profile/standing");
     revalidatePath(`/admin/scrapers/${userId}`);

@@ -1,5 +1,6 @@
 {
   "buildCommand": "pnpm run build",
+  "regions": ["fra1"],
   "crons": [
     {
       "path": "/api/status/check",

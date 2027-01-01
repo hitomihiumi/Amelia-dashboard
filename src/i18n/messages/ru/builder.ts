@@ -558,6 +558,7 @@ export const builder: Dict<typeof en> = {
       layoutNotString: "{ctx}: layoutId должен быть строкой",
       layoutRequired: "{ctx}: выберите макет или верните сообщению обычный тип",
       layoutMissing: "{ctx}: макет «{id}» не найден",
+      channelForeign: "Сценарий «{scenario}»: канал {id} не на этом сервере",
       roleRequired: "{ctx}: для {type} нужно выбрать роль",
       threadNameRequired: "{ctx}: для create_thread нужно название ветки",
       archiveInvalid: "{ctx}: неверное время автоархивации",

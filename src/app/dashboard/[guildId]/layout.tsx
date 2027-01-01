@@ -4,10 +4,7 @@ import { UnsavedChangesProvider } from "@/contexts/UnsavedChangesContext";
 import { DiscordPreviewProvider } from "@/contexts/DiscordPreviewContext";
 import { UnsavedNavigationGuard } from "@/components/layout/UnsavedNavigationGuard";
 import { UnsavedBar } from "@/components/layout/UnsavedBar";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
-import { redirect } from "next/navigation";
-import { getGuildAccessForDashboard } from "@/lib/discord/guilds-api";
+import { requireGuildAccess } from "@/lib/dashboard/access";
 import { getBotPreviewIdentity } from "@/lib/discord/bot-preview";
 import { Guild } from "@/lib/db/Guild";
 import { isPremiumActive } from "@/lib/db/types";
@@ -23,24 +20,9 @@ export default async function GuildDashboardLayout({
   const resolvedParams = await params;
   const guildId = resolvedParams.guildId;
 
-  const session = await getServerSession(authOptions);
-
-  if (!session?.accessToken) {
-    redirect("/");
-  }
-
   // The bot identity does not depend on the access check, so both run at once.
   const botIdentityPromise = getBotPreviewIdentity();
-
-  let access: Awaited<ReturnType<typeof getGuildAccessForDashboard>>;
-  try {
-    access = await getGuildAccessForDashboard(session.accessToken, guildId);
-  } catch {
-    redirect("/dashboard?discord=access");
-  }
-  if (!access.allowed) {
-    redirect("/dashboard");
-  }
+  const access = await requireGuildAccess(guildId);
 
   const botIdentity = await botIdentityPromise;
   const premiumActive = isPremiumActive(await new Guild(guildId).get("premium"));

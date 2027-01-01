@@ -1,5 +1,7 @@
 import "server-only";
 
+import { cachedDiscord } from "./cache";
+
 export const DISCORD_API = "https://discord.com/api/v10";
 
 function sleep(ms: number) {
@@ -147,8 +149,54 @@ export interface DiscordMessagePayload {
   allowed_mentions?: { parse: string[] };
 }
 
-/** Post a message to a channel; returns the created message id. */
+const CHANNEL_ID = /^\d{15,25}$/;
+/** A channel never moves to another server, so the answer may be kept for a while. */
+const CHANNEL_GUILD_TTL_MS = 10 * 60_000;
+
+/**
+ * Where a channel belongs. Channel ids in the settings come from the browser, and the bot token works
+ * on every server the bot is on: without this check the administrator of one server could make the
+ * bot write in the channels of another.
+ *
+ * `unknown`: the channel is gone, the bot cannot see it, or Discord did not answer.
+ */
+export async function channelOwnership(
+  guildId: string,
+  channelId: string,
+): Promise<"own" | "foreign" | "unknown"> {
+  if (!CHANNEL_ID.test(channelId)) return "unknown";
+  try {
+    const owner = await cachedDiscord(
+      `channel-guild:${channelId}`,
+      CHANNEL_GUILD_TTL_MS,
+      async () => {
+        const res = await botFetch(`/channels/${channelId}`);
+        if (!res?.ok) throw new Error(`Discord API ${res?.status ?? "without a token"}`);
+        return ((await res.json()) as { guild_id?: string }).guild_id ?? null;
+      },
+    );
+    return owner === guildId ? "own" : "foreign";
+  } catch {
+    return "unknown";
+  }
+}
+
+/** Whether the bot may write to a channel on behalf of a server; anything but a clear yes is a no. */
+export async function isGuildChannel(guildId: string, channelId: string): Promise<boolean> {
+  return (await channelOwnership(guildId, channelId)) === "own";
+}
+
+/** Post a message to a channel of a server; returns the created message id. */
 export async function postChannelMessage(
+  guildId: string,
+  channelId: string,
+  payload: DiscordMessagePayload,
+): Promise<string | null> {
+  if (!(await isGuildChannel(guildId, channelId))) return null;
+  return await postMessage(channelId, payload);
+}
+
+async function postMessage(
   channelId: string,
   payload: DiscordMessagePayload,
 ): Promise<string | null> {
@@ -165,10 +213,12 @@ export async function postChannelMessage(
 
 /** Edit a message previously posted by the bot. */
 export async function editChannelMessage(
+  guildId: string,
   channelId: string,
   messageId: string,
   payload: DiscordMessagePayload,
 ): Promise<boolean> {
+  if (!(await isGuildChannel(guildId, channelId))) return false;
   const res = await botFetch(`/channels/${channelId}/messages/${messageId}`, {
     method: "PATCH",
     body: JSON.stringify({ allowed_mentions: { parse: [] }, ...payload }),
@@ -190,5 +240,5 @@ export async function sendDirectMessage(
   if (!channelRes?.ok) return false;
 
   const channel = (await channelRes.json()) as { id: string };
-  return (await postChannelMessage(channel.id, payload)) !== null;
+  return (await postMessage(channel.id, payload)) !== null;
 }

@@ -1,4 +1,5 @@
 import React from "react";
+import { requireSiteAdminPage } from "@/lib/admin/access";
 import { Button, Row, Text } from "@once-ui-system/core";
 import { AdminCard, AdminPage } from "@/components/admin/AdminPage";
 import { Tiles } from "@/components/admin/servers/Tiles";
@@ -23,6 +24,7 @@ export default async function AdminScrapersPage({
 }: {
   searchParams: Promise<{ q?: Param; filter?: Param; sort?: Param; page?: Param; cluster?: Param }>;
 }) {
+  await requireSiteAdminPage();
   const t = await getT();
   const { number } = await getFormatters();
   const params = await searchParams;

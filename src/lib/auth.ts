@@ -1,8 +1,19 @@
 import DiscordProvider from "next-auth/providers/discord";
 import { refreshDiscordAccessToken } from "@/lib/discord/oauth-refresh";
-import { NextAuthOptions } from "next-auth";
+import type { NextAuthOptions, Session } from "next-auth";
 import { isSiteAdmin } from "@/lib/admin/ids";
 
+/**
+ * The session as the browser may see it. The Discord token is for the server only: a script that
+ * gets onto a page must not be able to read it and act on Discord as the visitor.
+ */
+export function publicSession(session: Session | null): Session | null {
+  if (!session) return null;
+  const { accessToken: _serverOnly, ...visible } = session;
+  return visible;
+}
+
+/** For server code (`getServerSession`). Never send its session to the browser as it is. */
 export const authOptions: NextAuthOptions = {
   pages: {
     signIn: "/login",

@@ -167,7 +167,8 @@ function consumeUrl(rest: string): { node: ReactNode; consumed: number } | null 
 }
 
 function consumeMarkdownLink(rest: string): { node: ReactNode; consumed: number } | null {
-  const m = /^\[([^\]]*)\]\(([^)\s]+)\)/.exec(rest);
+  // Web links only, like Discord: the text was written by somebody else.
+  const m = /^\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)/i.exec(rest);
   if (!m) return null;
   return {
     node: (

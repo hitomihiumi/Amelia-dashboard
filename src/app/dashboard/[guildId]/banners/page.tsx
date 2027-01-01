@@ -1,4 +1,5 @@
 import { PageHeader } from "@/components/layout/PageHeader";
+import { requireGuildAccess } from "@/lib/dashboard/access";
 import { getT } from "@/i18n/server";
 import { normalizeBannerSettings } from "@/lib/banners/normalize";
 import { loadBannerContext } from "@/lib/banners/server";
@@ -13,6 +14,7 @@ export default async function BannersSettingsPage({
 }) {
   const t = await getT();
   const { guildId } = await params;
+  await requireGuildAccess(guildId);
 
   const [stored, context] = await Promise.all([
     new Guild(guildId).get("utils.banners"),

@@ -1,4 +1,5 @@
 import { Column, Feedback } from "@once-ui-system/core";
+import { requireGuildAccess } from "@/lib/dashboard/access";
 import { getServerSession } from "next-auth";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { getT } from "@/i18n/server";
@@ -14,6 +15,7 @@ import { MarriageForm } from "./MarriageForm";
 export default async function MarriagePage({ params }: { params: Promise<{ guildId: string }> }) {
   const t = await getT();
   const { guildId } = await params;
+  await requireGuildAccess(guildId);
   const session = await getServerSession(authOptions);
 
   let channels: ChannelPickOption[] = [];

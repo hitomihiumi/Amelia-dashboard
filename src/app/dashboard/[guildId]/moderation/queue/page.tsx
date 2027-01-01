@@ -1,4 +1,5 @@
 import React from "react";
+import { requireGuildAccess } from "@/lib/dashboard/access";
 import { Column } from "@once-ui-system/core";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { prisma } from "@/lib/db/db";
@@ -17,6 +18,7 @@ export default async function ModerationQueuePage({
   searchParams: Promise<{ status?: string; kind?: string }>;
 }) {
   const { guildId } = await params;
+  await requireGuildAccess(guildId);
   const query = await searchParams;
   const t = await getT();
 

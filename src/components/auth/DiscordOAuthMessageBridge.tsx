@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect } from "react";
+import { afterLoginPath } from "@/lib/afterLogin";
 
 export function DiscordOAuthMessageBridge() {
   useEffect(() => {
     const handleLoginSuccess = (nextPath?: string | null) => {
-      const targetUrl = nextPath || "/dashboard";
+      const targetUrl = afterLoginPath(nextPath);
       if (window.location.pathname === targetUrl) {
         window.location.reload();
       } else {

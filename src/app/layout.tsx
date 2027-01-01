@@ -10,7 +10,7 @@ import { Column, Row, ThemeInit } from "@once-ui-system/core";
 import { Providers } from "@/components/Providers";
 
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
+import { authOptions, publicSession } from "@/lib/auth";
 import { baseURL, meta, schema } from "@/resources";
 import { Metadata } from "next";
 import { ogCardUrl } from "@/lib/seo/metadata";
@@ -114,7 +114,7 @@ export default async function RootLayout({
           }}
         />
       </head>
-      <Providers session={session} locale={locale} messages={loadMessages(locale)}>
+      <Providers session={publicSession(session)} locale={locale} messages={loadMessages(locale)}>
         <CookieConsentProvider initial={consent}>
           <Column
             as="body"

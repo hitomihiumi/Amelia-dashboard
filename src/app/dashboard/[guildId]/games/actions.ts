@@ -98,7 +98,7 @@ export async function sendGamesPanel(guildId: string): Promise<GuildActionState>
     if (!settings.channel) return { ok: false, error: t("games.errors.panelChannelRequired") };
 
     const language = (await guild.get("settings.language")) as string;
-    const sent = await postFindTeamPanel(settings, language);
+    const sent = await postFindTeamPanel(guildId, settings, language);
     if (!sent.ok) return { ok: false, error: sent.error };
 
     return { ok: true };

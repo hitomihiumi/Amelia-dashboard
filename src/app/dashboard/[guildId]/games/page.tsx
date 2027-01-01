@@ -1,4 +1,5 @@
 import { PageHeader } from "@/components/layout/PageHeader";
+import { requireGuildAccess } from "@/lib/dashboard/access";
 import { getT } from "@/i18n/server";
 import { authOptions } from "@/lib/auth";
 import { DISCORD_SESSION_EXPIRED_ERROR } from "@/lib/auth-errors";
@@ -20,6 +21,7 @@ export default async function GamesSettingsPage({
 }) {
   const t = await getT();
   const { guildId } = await params;
+  await requireGuildAccess(guildId);
   const session = await getServerSession(authOptions);
 
   let textChannels: ChannelPickOption[] = [];
