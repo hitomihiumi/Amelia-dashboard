@@ -1,4 +1,5 @@
 import React from "react";
+import { requireSiteAdminPage } from "@/lib/admin/access";
 import { notFound } from "next/navigation";
 import { Button } from "@once-ui-system/core";
 import { AdminPage } from "@/components/admin/AdminPage";
@@ -9,6 +10,7 @@ import { getT } from "@/i18n/server";
 export const dynamic = "force-dynamic";
 
 export default async function AdminServerPage({ params }: { params: Promise<{ id: string }> }) {
+  await requireSiteAdminPage();
   const t = await getT();
   const { id } = await params;
   if (!/^\d{5,25}$/.test(id)) notFound();

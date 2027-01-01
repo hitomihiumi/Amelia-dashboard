@@ -1,4 +1,5 @@
 import { Guild } from "@/lib/db/Guild";
+import { requireGuildAccess } from "@/lib/dashboard/access";
 import { early } from "@/lib/utils";
 import { LevelsForm } from "./LevelsForm";
 import { fetchGuildRoles } from "@/lib/discord/roles-api";
@@ -22,6 +23,7 @@ export default async function LevelsSettingsPage({
 }) {
   const t = await getT();
   const { guildId } = await params;
+  await requireGuildAccess(guildId);
   const session = await getServerSession(authOptions);
 
   let voiceChannels: ChannelPickOption[] = [];

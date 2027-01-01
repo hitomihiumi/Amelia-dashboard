@@ -1,4 +1,5 @@
 import { getT } from "@/i18n/server";
+import { requireGuildAccess } from "@/lib/dashboard/access";
 import { authOptions } from "@/lib/auth";
 import { DISCORD_SESSION_EXPIRED_ERROR } from "@/lib/auth-errors";
 import { Guild } from "@/lib/db/Guild";
@@ -27,6 +28,7 @@ export default async function ScenarioEditorRoute({
   params: Promise<{ guildId: string; scenarioId: string }>;
 }) {
   const { guildId, scenarioId } = await params;
+  await requireGuildAccess(guildId);
   const t = await getT();
   const session = await getServerSession(authOptions);
 

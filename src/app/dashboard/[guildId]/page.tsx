@@ -1,4 +1,5 @@
 import { Guild } from "@/lib/db/Guild";
+import { requireGuildAccess } from "@/lib/dashboard/access";
 import { GeneralForm } from "./GeneralForm";
 import { Column } from "@once-ui-system/core";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -11,6 +12,7 @@ export default async function GeneralSettingsPage({
 }) {
   const t = await getT();
   const resolvedParams = await params;
+  await requireGuildAccess(resolvedParams.guildId);
 
   const guild = new Guild(resolvedParams.guildId);
   const settings = await guild.get("settings");

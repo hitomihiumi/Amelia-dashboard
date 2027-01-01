@@ -1,6 +1,6 @@
 import React from "react";
 import { prisma } from "@/lib/db/db";
-import { getSiteAdmin } from "@/lib/admin/access";
+import { requireSiteAdminPage } from "@/lib/admin/access";
 import { getGlobalConfig } from "@/lib/admin/config";
 import { getStatusSnapshot } from "@/lib/status/status";
 import { OverviewDashboard } from "@/components/admin/overview/OverviewDashboard";
@@ -18,9 +18,9 @@ const orElse = <T,>(promise: Promise<T>, fallback: T): Promise<T> =>
   });
 
 export default async function AdminOverviewPage() {
-  const [admin, snapshot, config, incidentCount, incidents, draftCount, drafts, recent] =
+  const admin = await requireSiteAdminPage();
+  const [snapshot, config, incidentCount, incidents, draftCount, drafts, recent] =
     await Promise.all([
-      getSiteAdmin(),
       getStatusSnapshot(),
       getGlobalConfig(),
       orElse(prisma.incident.count({ where: { resolvedAt: null } }), 0),
@@ -57,7 +57,7 @@ export default async function AdminOverviewPage() {
   return (
     <OverviewDashboard
       data={{
-        adminName: admin?.name ?? "",
+        adminName: admin.name,
         snapshot,
         maintenance: config.maintenance,
         incidents,

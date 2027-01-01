@@ -1,4 +1,5 @@
 import React from "react";
+import { requireSiteAdminPage } from "@/lib/admin/access";
 import { Button } from "@once-ui-system/core";
 import { AdminPage } from "@/components/admin/AdminPage";
 import { IncidentForm } from "@/components/admin/incidents/IncidentForm";
@@ -8,6 +9,7 @@ import { createIncident } from "../actions";
 export const dynamic = "force-dynamic";
 
 export default async function NewIncidentPage() {
+  await requireSiteAdminPage();
   const t = await getT();
 
   return (

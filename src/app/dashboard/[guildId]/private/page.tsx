@@ -1,4 +1,5 @@
 import { Guild } from "@/lib/db/Guild";
+import { requireGuildAccess } from "@/lib/dashboard/access";
 import { early } from "@/lib/utils";
 import { PrivateForm } from "@/app/dashboard/[guildId]/private/PrivateForm";
 import { Column, Feedback } from "@once-ui-system/core";
@@ -17,6 +18,7 @@ export default async function GeneralSettingsPage({
 }) {
   const t = await getT();
   const resolvedParams = await params;
+  await requireGuildAccess(resolvedParams.guildId);
   const session = await getServerSession(authOptions);
 
   let voiceChannels: ChannelPickOption[] = [];

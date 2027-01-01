@@ -1,4 +1,5 @@
 import React from "react";
+import { requireSiteAdminPage } from "@/lib/admin/access";
 import { Text } from "@once-ui-system/core";
 import { AdminCard, AdminPage } from "@/components/admin/AdminPage";
 import { ActivityCharts } from "@/components/admin/servers/ActivityCharts";
@@ -21,6 +22,7 @@ export default async function AdminServersPage({
 }: {
   searchParams: Promise<{ q?: Param; status?: Param; sort?: Param; page?: Param }>;
 }) {
+  await requireSiteAdminPage();
   const t = await getT();
   const { number } = await getFormatters();
   const params = await searchParams;

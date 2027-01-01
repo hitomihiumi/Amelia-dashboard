@@ -1,4 +1,5 @@
 import React from "react";
+import { requireSiteAdminPage } from "@/lib/admin/access";
 import { Button } from "@once-ui-system/core";
 import { AdminPage } from "@/components/admin/AdminPage";
 import { IncidentsList } from "@/components/admin/incidents/IncidentsList";
@@ -12,6 +13,7 @@ export default async function AdminIncidentsPage({
 }: {
   searchParams: Promise<{ tab?: string | string[] }>;
 }) {
+  await requireSiteAdminPage();
   const t = await getT();
   const { tab } = await searchParams;
   const incidents = await getIncidents(200);

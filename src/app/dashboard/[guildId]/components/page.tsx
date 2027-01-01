@@ -1,4 +1,5 @@
 import { getT } from "@/i18n/server";
+import { requireGuildAccess } from "@/lib/dashboard/access";
 import { authOptions } from "@/lib/auth";
 import { DISCORD_SESSION_EXPIRED_ERROR } from "@/lib/auth-errors";
 import { Guild } from "@/lib/db/Guild";
@@ -30,6 +31,7 @@ export default async function ComponentsPage({
   searchParams: Promise<{ tab?: string | string[] }>;
 }) {
   const { guildId } = await params;
+  await requireGuildAccess(guildId);
   const { tab } = await searchParams;
   const initialTab = parseComponentsTab(Array.isArray(tab) ? tab[0] : tab);
   const t = await getT();

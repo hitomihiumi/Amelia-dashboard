@@ -1,4 +1,5 @@
 import React from "react";
+import { requireSiteAdminPage } from "@/lib/admin/access";
 import { AdminPage } from "@/components/admin/AdminPage";
 import { LogsView } from "@/components/admin/logs/LogsView";
 import { getLogs, LOG_WINDOW_HOURS, type LogLevel } from "@/lib/admin/logs";
@@ -14,6 +15,7 @@ export default async function AdminLogsPage({
 }: {
   searchParams: Promise<{ level?: Param; container?: Param; q?: Param; hours?: Param }>;
 }) {
+  await requireSiteAdminPage();
   const t = await getT();
   const params = await searchParams;
 

@@ -1,4 +1,5 @@
 import React from "react";
+import { requireGuildAccess } from "@/lib/dashboard/access";
 import { getServerSession } from "next-auth";
 import { Column, Feedback, Row, Tag, Text } from "@once-ui-system/core";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -18,6 +19,7 @@ export default async function AntiScraperPage({
   params,
 }: { params: Promise<{ guildId: string }> }) {
   const { guildId } = await params;
+  await requireGuildAccess(guildId);
   const t = await getT();
   const { relative, number, date, dateTime } = await getFormatters();
   const session = await getServerSession(authOptions);

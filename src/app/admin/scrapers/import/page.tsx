@@ -1,4 +1,5 @@
 import React from "react";
+import { requireSiteAdminPage } from "@/lib/admin/access";
 import { Button, Column, Row, Text } from "@once-ui-system/core";
 import { AdminCard, AdminPage } from "@/components/admin/AdminPage";
 import { ImportForm } from "@/components/admin/scrapers/ImportForm";
@@ -10,6 +11,7 @@ import { getFormatters, getT } from "@/i18n/server";
 export const dynamic = "force-dynamic";
 
 export default async function AdminScraperImportPage() {
+  await requireSiteAdminPage();
   const t = await getT();
   const { number, dateTime } = await getFormatters();
   const imports = await prisma.scraperImport
