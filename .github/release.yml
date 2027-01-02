@@ -1,0 +1,33 @@
+# Groups the release notes GitHub generates from merged pull requests by their labels.
+# Kept identical to the file in hitomihiumi/amelia.
+changelog:
+  exclude:
+    labels:
+      - ignore-for-release
+    authors:
+      - bot
+  categories:
+    - title: 'New Features'
+      labels:
+        - 'feat'
+        - 'feature'
+        - 'enhancement'
+    - title: 'Bug Fixes'
+      labels:
+        - 'fix'
+        - 'bug'
+    - title: 'Maintenance'
+      labels:
+        - 'chore'
+        - 'refactor'
+        - 'maintenance'
+    - title: 'Documentation'
+      labels:
+        - 'documentation'
+        - 'docs'
+    - title: 'Breaking Changes'
+      labels:
+        - 'breaking'
+    - title: 'Other Changes'
+      labels:
+        - '*'
