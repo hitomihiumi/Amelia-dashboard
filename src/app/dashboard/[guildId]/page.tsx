@@ -29,6 +29,7 @@ export default async function GeneralSettingsPage({
         guildId={resolvedParams.guildId}
         defaultPrefix={settings.prefix}
         defaultLanguage={settings.language}
+        defaultColor={settings.color ?? ""}
       />
     </Column>
   );

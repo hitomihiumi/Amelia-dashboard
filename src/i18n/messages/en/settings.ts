@@ -86,6 +86,13 @@ export const settings = {
     languageLabel: "Choose a language",
     invalidPrefix: "You need to specify a valid prefix setting",
     invalidLanguage: "You need to specify a valid language setting",
+    colorTitle: "Embed colour",
+    colorDescription:
+      "The stripe of the bot's panels: settings, info messages, shop, quests and the like. Errors and successes stay red and green.",
+    colorLabel: "Colour (HEX)",
+    colorPreviewTitle: "Settings panel",
+    colorPreviewText: "This is how the bot's panels will look on the server.",
+    invalidColor: "Enter a colour as #rrggbb",
   },
   levels: {
     title: "Leveling System",

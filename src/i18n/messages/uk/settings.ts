@@ -90,6 +90,13 @@ export const settings: Dict<typeof en> = {
     languageLabel: "Виберіть мову",
     invalidPrefix: "Вкажіть коректний префікс",
     invalidLanguage: "Вкажіть коректну мову",
+    colorTitle: "Колір ембедів",
+    colorDescription:
+      "Смуга на панелях бота: налаштування, інформаційні повідомлення, крамниця, квести тощо. Помилки та успіхи лишаються червоними й зеленими.",
+    colorLabel: "Колір (HEX)",
+    colorPreviewTitle: "Панель налаштувань",
+    colorPreviewText: "Так панелі бота виглядатимуть на сервері.",
+    invalidColor: "Вкажіть колір у форматі #rrggbb",
   },
   levels: {
     title: "Система рівнів",
