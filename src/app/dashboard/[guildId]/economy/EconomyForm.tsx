@@ -21,6 +21,7 @@ import { GuildActionState } from "@/types/dashboard";
 
 import type { GuildSchema } from "@/lib/db/types";
 import { useRouter } from "next/navigation";
+import { EmojiGlyph } from "@/components/dashboard/discord/EmojiPicker";
 import { EmojiPickerDropdown } from "@/components/dashboard/discord/EmojiPickerDropdown";
 import { emojiFromString, emojiToText, isUnicodeEmoji } from "@/lib/discord/emojis-api";
 import { Section } from "@/components/dashboard/Section";
@@ -126,8 +127,21 @@ export function EconomyForm({
           icon="money"
         >
           <Column gap="8">
-            <Row wrap vertical="end" gap="12">
-              <Row style={{ flex: "1 1 200px", minWidth: 0 }}>
+            <Row wrap vertical="center" gap="12">
+              <Row
+                center
+                width="3.5rem"
+                minHeight="3.5rem"
+                radius="m"
+                border="neutral-medium"
+                background="neutral-alpha-weak"
+                overflow="hidden"
+                style={{ flexShrink: 0 }}
+                aria-hidden
+              >
+                <EmojiGlyph value={currency?.emoji} size={30} />
+              </Row>
+              <Row style={{ flex: "0 1 22rem", minWidth: 0 }}>
                 <Input
                   id={"currency-emoji"}
                   label={t("settings.economy.currencyLabel")}

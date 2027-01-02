@@ -21,7 +21,7 @@ export function ToggleRow({
   disabled?: boolean;
 }) {
   return (
-    <Setting fillWidth label={label} description={description}>
+    <Setting fillWidth wrap={false} label={label} description={description}>
       <Switch checked={checked} onCheckedChange={onCheckedChange} disabled={disabled} />
     </Setting>
   );
