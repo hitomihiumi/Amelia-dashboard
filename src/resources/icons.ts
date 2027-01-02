@@ -93,6 +93,7 @@ import {
   IoEllipse,
   IoBarChartOutline,
   IoPersonCircleOutline,
+  IoStatsChartOutline,
 } from "react-icons/io5";
 
 import { FaDiscord, FaGithub, FaHashtag } from "react-icons/fa";
@@ -166,6 +167,7 @@ export const iconLibrary = {
   clipboard: IoClipboardOutline,
   // Dashboard navigation: one outline set, so every row has the same visual weight.
   navGeneral: IoOptionsOutline,
+  navStatistics: IoStatsChartOutline,
   navCommands: IoTerminalOutline,
   navModeration: IoShieldCheckmarkOutline,
   navForms: IoClipboardOutline,
@@ -274,6 +276,7 @@ declare module "@once-ui-system/core" {
     invite: true;
     clipboard: true;
     navGeneral: true;
+    navStatistics: true;
     navCommands: true;
     navModeration: true;
     navForms: true;

@@ -34,6 +34,7 @@ const NAV: NavGroup[] = [
     label: "settings.nav.manage",
     items: [
       { path: "", icon: "navGeneral", label: "settings.nav.general", exact: true },
+      { path: "/statistics", icon: "navStatistics", label: "settings.nav.statistics" },
       { path: "/moderation", icon: "navModeration", label: "settings.nav.moderation" },
       { path: "/commands", icon: "navCommands", label: "settings.nav.commands" },
     ],
