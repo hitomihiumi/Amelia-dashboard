@@ -33,6 +33,9 @@ const securityHeaders = [
 
 const nextConfig = {
   poweredByHeader: false,
+  // AGENTS.md is written by hand: stop `next dev` from adding its own blocks to it.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

@@ -34,6 +34,8 @@ alone unless the task is about them, and do not copy them. A drawing that no com
 - A settings page saves through the bar at the bottom: `useSettingsForm` with `Section` cards.
 - A page under `/dashboard/[guildId]` awaits `requireGuildAccess` before reading anything; an admin
   page awaits `requireSiteAdminPage`. Server actions check access again.
+- This Next.js differs from older releases: read the matching guide in `node_modules/next/dist/docs/`
+  before using a framework API.
 - The database schema is owned by the bot repository: read `prisma/README.md` before touching it.
 
 ## Verify
