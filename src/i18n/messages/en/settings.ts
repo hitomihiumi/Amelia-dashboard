@@ -23,6 +23,7 @@ export const settings = {
   nav: {
     manage: "Manage",
     general: "General settings",
+    statistics: "Statistics",
     commands: "Commands",
     moderation: "Moderation",
     moderationSettings: "Settings",

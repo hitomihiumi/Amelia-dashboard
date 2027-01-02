@@ -27,6 +27,7 @@ export const settings: Dict<typeof en> = {
   nav: {
     manage: "Керування",
     general: "Загальні налаштування",
+    statistics: "Статистика",
     commands: "Команди",
     moderation: "Модерація",
     moderationSettings: "Налаштування",

@@ -62,17 +62,20 @@ export const PAGE_SIZE = 20;
 const EMPTY: ServerTotals = { commands: 0, components: 0, messages: 0, joins: 0, leaves: 0 };
 
 /** UTC midnight, `daysAgo` days back. */
-function dayStart(daysAgo: number): Date {
+export function dayStart(daysAgo: number): Date {
   const now = new Date();
   return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - daysAgo));
 }
 
 /** Every day of the window, oldest first, zero where nothing was recorded. */
-function fillDays<T extends ServerTotals>(rows: (T & { day: Date })[]): DailyPoint[] {
+export function fillDays<T extends ServerTotals>(
+  rows: (T & { day: Date })[],
+  days = STATS_DAYS,
+): DailyPoint[] {
   const byDay = new Map(rows.map((row) => [row.day.getTime(), row]));
 
-  return Array.from({ length: STATS_DAYS }, (_, index) => {
-    const day = dayStart(STATS_DAYS - 1 - index);
+  return Array.from({ length: days }, (_, index) => {
+    const day = dayStart(days - 1 - index);
     const row = byDay.get(day.getTime());
     return {
       day: day.toISOString(),
@@ -85,7 +88,7 @@ function fillDays<T extends ServerTotals>(rows: (T & { day: Date })[]): DailyPoi
   });
 }
 
-const sum = (values: ServerTotals[]): ServerTotals =>
+export const sumTotals = (values: ServerTotals[]): ServerTotals =>
   values.reduce(
     (total, value) => ({
       commands: total.commands + value.commands,
@@ -201,7 +204,7 @@ export async function getServersOverview(query: ServersQuery): Promise<ServersOv
       joined30: presences.filter((presence) => (presence.joinedAt?.getTime() ?? 0) >= sinceMs)
         .length,
       left30: presences.filter((presence) => (presence.leftAt?.getTime() ?? 0) >= sinceMs).length,
-      totals: sum(daily),
+      totals: sumTotals(daily),
     },
     daily,
   };
@@ -304,7 +307,7 @@ export async function getServerDetail(id: string): Promise<ServerDetail | null> 
       : null,
     trackedUsers,
     moderationCases30,
-    totals: sum(daily),
+    totals: sumTotals(daily),
     daily,
     topCommands: commands.map((row) => ({ name: row.name, count: row._sum.count ?? 0 })),
   };
